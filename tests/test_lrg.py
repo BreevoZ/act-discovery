@@ -95,3 +95,32 @@ def test_poisson_shared_targets():
             v.append(z@excess(y.counts(a),summarize(alt))[0][PRIMARY].values)
         derivatives.append((v[1]-v[0])/2.e-6)
     np.testing.assert_allclose(q.shot_se,np.linalg.norm(derivatives,axis=0),atol=1.e-9)
+
+
+def test_paired_recentering_and_grouping():
+    from actx.lrg_center import Matches,spectra,EDGES as ZEDGES,compare_windows
+    from actx.lrg_stats import excess,MAIN,RINGS
+    a=pd.DataFrame(dict(id=[1,2,3],ra=[359.999,4.,48.],dec=[3.1,-6.,4.],z=[.88,.89,.8]))
+    rows=[]
+    for idx,(key,r,d,z) in enumerate(a.itertuples(index=False,name=None)):
+        for i in range(2 if idx==1 else 1):
+            rows.append([r,d+.00001*i,z-.06,1.,2.,0.,1.])
+        for j in range(3):
+            for u,sep in zip([-.055,-.04,-.014,.006,.019,.045],[.16,.06,.32,.07,.20,.11]):
+                rows.append([r,d+sep,z+u*(1.+z),.9,2.,j,1.])
+    rows=np.array(rows)
+    finder=Matches(rows)
+    m=finder.nearest(a)
+    np.testing.assert_equal(finder.inside(m,1.),[True,False,True])
+    sky=Sky(rows)
+    spec=m.zs.values
+    x,y=sky.counts(a),sky.counts(a.assign(z=spec))
+    compare_windows(x,y)
+    bins=spectra(a,spec,rows,sky.totals,batch=7)
+    for t,field in enumerate([x,y]):
+        values=bins[t,:,:,:,0]-bins[t,:,:,:,1]
+        q=excess(field,sky.totals,rings={k:RINGS[k] for k in MAIN})[0]
+        mid=.5*(ZEDGES[:-1]+ZEDGES[1:])
+        for j,ring in enumerate(MAIN):
+            np.testing.assert_allclose(values[:,j,abs(mid)<.025].sum(axis=1),q[ring+'_near'],atol=1.e-11)
+            np.testing.assert_allclose(values[:,j,mid<-.08].sum(axis=1),q[ring+'_far_front'],atol=1.e-11)

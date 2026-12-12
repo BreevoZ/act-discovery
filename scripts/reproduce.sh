@@ -153,6 +153,9 @@ reproduce_stage() {
             run_actx_module lrg_catalog
             run_actx_module lrg_analysis
             run_actx_module lrg_validation
+            run_actx_module lrg_center
+            run_actx_module center_analysis
+            run_actx_module center_shift
             ;;
         plots)
             run_actx_module figures
