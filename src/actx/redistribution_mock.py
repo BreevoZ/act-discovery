@@ -6,8 +6,8 @@ from .redistribution import RINGS,ALT,volume,change,dip,OUT
 from .radial_filter import kernel
 
 
-def population(variant):
-    v,w=leggauss(96)
+def population(variant,order=96):
+    v,w=leggauss(order)
     size=.60+.165*v
     p=np.exp(-.5*((size-.611)/.071)**2)*w
     p/=p.sum()
