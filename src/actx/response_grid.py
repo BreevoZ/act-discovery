@@ -34,7 +34,7 @@ def dims(limits):
     return offset,nt,ns
 
 
-def sweep(x,y,limits):
+def sweep(x,y,limits,full_covariance=False):
     same=y is None
     z=x if same else y
     u=np.column_stack([x[:,4],np.ones(len(x))])
@@ -69,7 +69,9 @@ def sweep(x,y,limits):
     radial_error=max(abs(total[:ids[0]]).max(),abs(np.add.reduceat(total,ids,axis=0)-DISTANT).max())
     if max(angular_error,radial_error)>5.e-9:
         raise ValueError('Inconsistent response totals')
-    var=R[0].dim*np.outer([r.norm[0,0] for r in R],(FILTERS*h).sum(axis=0))
+    angular_cov=FILTERS.T@h
+    factor=R[0].dim*np.array([r.norm[0,0] for r in R])
+    var=factor[:,None,None]*angular_cov if full_covariance else np.outer(factor,(FILTERS*h).sum(axis=0))
     return H,L,var,[angular_error,radial_error]
 
 
