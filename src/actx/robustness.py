@@ -67,11 +67,13 @@ def center(df,ra,dec,tag):
     """For secondary centers only, mark missing or masked centers before extraction."""
     a,d=df.RA_XFIT.to_numpy(),df.DEC_XFIT.to_numpy()
     size=df.theta.to_numpy()
-    sep=abs(vector(a,d,ra,dec))/size
+    valid=np.isfinite(ra)&np.isfinite(dec)&(np.abs(dec)<=90)&(ra>=0)&(ra<=360)
+    sep=np.full(len(df),np.inf)
+    sep[valid]=abs(vector(a[valid],d[valid],ra[valid],dec[valid]))/size[valid]
     ok=(sep<=.5)&np.isfinite(sep)
     use=ok.copy()
     use[ok]=mask_extrema('mask',ra[ok],dec[ok],2*size[ok])[:,0]>.99
-    changed=df.assign(ra_new=np.where(use,ra,a),dec_new=np.where(use,dec,d))
+    changed=df[['DETUID','theta']].assign(ra_new=np.where(use,ra,a),dec_new=np.where(use,dec,d))
     save('y',changed,tag,ra='ra_new',dec='dec_new')
     return use
 

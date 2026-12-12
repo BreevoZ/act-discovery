@@ -23,6 +23,12 @@
     "sha256": "7a09c0251d174d2fe891dfb1f5f3ae11972189ab3da86b0a0c87369cf67d635c",
     "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/deprojections/cib_cibdBeta/ilc_actplanck_ymap_deproj_cib_cibdBeta_1.7_10.7.fits"
   },
+  "cib4": {
+    "bytes": 1783298880,
+    "first_utc": "2026-12-12T15:54:11.674277+00:00",
+    "sha256": "810ad887fd15c58eaba1d57c3cc6519f6e8377775a1d1e639eba2f8e1683c6f9",
+    "url": "https://lambda.gsfc.nasa.gov/data/act/nilc/published/act-planck_dr6.02_nilc_ComptonY_deproj_cib_1.4_24.0.fits"
+  },
   "inpaint": {
     "bytes": 3566594880,
     "first_utc": "2026-12-12T15:24:14.102224+00:00",
@@ -58,6 +64,12 @@
     "first_utc": "2026-12-12T15:33:37.899284+00:00",
     "sha256": "49dd1a306e1292d53945f51fba48a760248bc6fa8a1604804c40387bc11204e4",
     "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/masks/mask_subtracted_sources.fits"
+  },
+  "tsznull": {
+    "bytes": 1783298880,
+    "first_utc": "2026-12-12T15:49:33.624124+00:00",
+    "sha256": "ee0b2cb0235777824c7b88cc9ad6aa78ab109ef69076c2f891a6f1baa85f9699",
+    "url": "https://lambda.gsfc.nasa.gov/data/act/nilc/published/act-planck_dr6.02_nilc_blackbody_T_deproj_SZ.fits"
   },
   "xray": {
     "bytes": 23764095,

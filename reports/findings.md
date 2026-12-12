@@ -35,3 +35,32 @@ The plots use eRASS1 primary objects outside our main sample. Count weights cont
 ## Local sky controls
 
 We measured the same filters at 24 randomized positions per cluster, 50–95 arcmin away, retaining apertures inside the wide mask. One cluster had fewer than eight usable positions and was excluded only from this check. All four average offset correlations are within one standard error of zero. For the reserved objects the centered scalar statistic of 4.29 ± 1.72 in (10⁻⁶ y)² changes to 4.61 ± 2.09 after subtraction of the local mean offset statistic. The tensor diagnostic remains weak. The nearby sky includes other clusters and diffuse structure. This check cannot remove foregrounds associated with the target clusters. Details are in [sky_noise.csv](../results/sky_noise.csv).
+
+## Which features survive changes of map and center?
+
+The [sensitivity table](../results/robustness.csv) and [paired differences](../results/paired.csv) use the same sky regions on both sides of each comparison. These are exploratory checks. Differences account for covariance between maps.
+
+| Analysis | Hosts | Dipole | Quadrupole |
+|---|---:|---:|---:|
+| Baseline | 1,809 | 0.352 ± 0.060 | 0.370 ± 0.038 |
+| [ACT DR6.02](https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_nilc_info.html) | 1,809 | 0.345 ± 0.060 | 0.357 ± 0.038 |
+| DR6.02, CIB removed for β=1.4, T=24 K | 1,809 | 0.337 ± 0.062 | 0.351 ± 0.040 |
+| Earlier y, CIB and spectral-index derivative removed | 1,809 | 0.373 ± 0.097 | 0.403 ± 0.073 |
+| Away from marked inpainted and subtracted sources through 2 R500 | 1,043 | 0.356 ± 0.084 | 0.324 ± 0.050 |
+| Optical center | 1,692 | 0.346 ± 0.109 | 0.392 ± 0.046 |
+| eSASS detection position | 1,809 | 0.710 ± 0.069 | 0.390 ± 0.040 |
+| No nearby ACT catalog match by the adopted rule | 977 | 0.119 ± 0.061 | 0.205 ± 0.045 |
+
+Units are 10⁻⁶ in Compton y. Errors are one geographic-block standard error. The y releases share measurements. Their agreement probes processing choices. For the [DR6.02 blackbody temperature map with tSZ removed](https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_nilc_info.html), corresponding numbers are −0.17 ± 0.67 and −0.07 ± 0.32 **µK**. This control can be affected by residual foregrounds and primary CMB temperature fluctuations.
+
+The eSASS shift increases the dipole by 0.358 ± 0.041, while shifting to the optical center changes it by −0.018 ± 0.090 on common objects. Moving to the ACT position changes it by −0.335 ± 0.089 for 821 close matches. The latter recentering uses correlated microwave data. It is a sensitivity check. The ACT association uses nearest position within min(5 arcmin, 0.75 R500) and |Δz| ≤ 0.04(1+z) in the [DR6 catalog](https://arxiv.org/abs/2507.21459). For recentering we further limit to 0.5 R500. A missing match does not imply absence of an SZ signal or a confirmed below-threshold detection.
+
+## Scale of the quadrupole
+
+Under a small affine shear of a circular source and a circular Gaussian beam of dispersion s, the aligned response of the measured radial profile F is −r F′ − s²(F″ − F′/r). Integrating by parts avoids differentiating noisy data. With weight r sin²(πr/1.3) in 0–1.3 R500, the catalog-direction projection of the resulting pressure ellipticity is 0.0531 ± 0.0058, compared with an apparent 0.0431 ± 0.0047 if the beam term is omitted. The response is linearized in (a−b)/(a+b). Angle noise, twists, and departures from ellipses affect it. The exploratory difference between outer 0.5–1.3 and inner 0–0.5 R500 is inconclusive under the block bootstrap. See [response measurements](../results/ellipticity.csv) and [contrasts](../results/ellipticity_contrast.csv).
+
+## Do internal directions predict neighboring groups?
+
+In [protocol C](../research/environment_plan.md) we tested both low orders on galaxy groups and outer y. We found 2,799 group–host pairs within 2–5 projected R500 and |Δz|/(1+z) < 0.02 using [Wen & Han 2024](https://arxiv.org/abs/2404.02002). After subtraction of wider redshift sidebands, the mean per-host sum of cos(2φ) relative to the X-ray axis is 0.122 ± 0.025 with quadrature 0.004 ± 0.026. The excess count is 0.872 ± 0.050. The quadrupole is the only one of the four tests to survive Holm (adjusted Monte Carlo p=0.00002). The sum stays positive for spectroscopic host and neighbor pairs (0.064 ± 0.021), when all repeated projected neighbors are removed (0.109 ± 0.023), and with half the redshift tolerance (0.090 ± 0.020). Foreground and background terms are small, though their total counts are very different. Selection and redshift-density variations prevent a clean conversion to a physical neighbor fraction.
+
+The dipole count excess was 0.013 ± 0.025. In 1,785 wide-mask hosts the outer y dipole was 0.0349 ± 0.0174 (adjusted p=0.130), quadrupole 0.0172 ± 0.0163 (adjusted p=0.580), and quadrupole control 0.0327 ± 0.0150. We find no secure outer pressure alignment in this window. These data alone cannot identify coherent gas accretion or diffuse bridges. [Full table](../results/surroundings.csv).
