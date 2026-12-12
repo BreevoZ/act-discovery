@@ -130,6 +130,8 @@ reproduce_stage() {
             run_actx_module bridge_pairs --photo
             run_actx_module member_maps
             run_actx_module member_analysis
+            run_actx_module member_local
+            run_actx_module member_shifts
             ;;
         plots)
             run_actx_module figures
