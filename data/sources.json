@@ -62,5 +62,9 @@
   "cib4": [
     1783298880,
     "https://lambda.gsfc.nasa.gov/data/act/nilc/published/act-planck_dr6.02_nilc_ComptonY_deproj_cib_1.4_24.0.fits"
+  ],
+  "wh": [
+    210300107,
+    "https://content.cld.iop.org/journals/0067-0049/272/2/39/revision1/apjsad409dt2_mrt.txt"
   ]
 }
