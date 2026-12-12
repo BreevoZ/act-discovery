@@ -123,9 +123,8 @@ def footprint():
     return pd.DataFrame(rows)
 
 
-def main():
+def measure(a):
     start=monotonic()
-    a=sample()
     ra,dec=a.ra.values,a.dec.values
     where=loc(ra,dec)
     b={}
@@ -140,6 +139,12 @@ def main():
             assert np.isfinite(out).all()
             print(key,band,'seconds',round(monotonic()-start,2),flush=True)
             b[key+'_'+band]=out
+    return b
+
+
+def main():
+    a=sample()
+    b=measure(a)
     atomic(DERIVED/'marks_lensing.npz',ids=a.id.values,**b)
     mask=np.array([np.sum(b[k+'_mask']>.99) for k in VARIANTS])
     table=footprint()

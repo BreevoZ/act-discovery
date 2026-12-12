@@ -14,25 +14,30 @@ def sample():
     return pd.read_csv(SAMPLE,float_precision='round_trip')
 
 
-def main():
-    w=wh_table()
+def selected(w,keep):
     extra=bcg_table(w)
-    a=w[w.z.between(.15,.7)&w.mass.between(.47,3.)&((w.spec==1)|(w.mass<1.))].copy()
+    a=w[keep].copy()
     for k,v in extra.items():
         a[k]=v[a.index]
     a['logM']=np.log10(a.mass)
     a['logR']=np.log10(a.r500)
     a['S']=a.logR-a.logM/3.+(2./3.)*np.log10(E(a.z))
     a['logN']=np.log10(a.Ngal)
-    a['primary']=(a.spec==1)&(a.mass>=.7)
     a['zW1']=a.zmag-a.w1mag
-    print('Eligible optical',len(a),'primary',a.primary.sum(),flush=True)
+    print('Eligible optical',len(a),flush=True)
     keep=good_caps('mask4',a.ra.values,a.dec.values,np.full(len(a),17.))
     a=a[keep].copy()
-    print('Wide mask',len(a),'primary',a.primary.sum(),flush=True)
+    print('Wide mask',len(a),flush=True)
     for key in ['inpaint','sources','mask']:
         a[key]=good_caps(key,a.ra.values,a.dec.values,np.full(len(a),17.))
         print(key,a[key].sum(),flush=True)
+    return a
+
+
+def main():
+    w=wh_table()
+    a=selected(w,w.z.between(.15,.7)&w.mass.between(.47,3.)&((w.spec==1)|(w.mass<1.)))
+    a.insert(a.columns.get_loc('zW1'),'primary',(a.spec==1)&(a.mass>=.7))
     a.to_csv(SAMPLE,index=False)
 
 
