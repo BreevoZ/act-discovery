@@ -301,6 +301,8 @@ reproduce_stage() {
             run_actx_module transfer_score
             run_actx_module transfer_validate
             run_actx_module transfer_checks
+            run_actx_module transfer_grid
+            run_actx_module transfer_area
             ;;
         plots)
             run_actx_module figures

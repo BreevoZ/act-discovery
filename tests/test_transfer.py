@@ -37,3 +37,16 @@ def test_forecast_refits():
     g=pair_risk(c,b,q0,x[ok],y[ok])
     np.testing.assert_allclose(g.values,r([f.blocks[h]],-1.),atol=1.e-11)
 
+
+
+def test_area_gain_and_derivatives():
+    from actx.transfer_area import risk
+    rng=np.random.default_rng(203)
+    b=np.repeat(15000+np.arange(56),23)
+    x=rng.normal(size=(len(b),3))
+    y=x@np.array([-1.,0.,2.])
+    cal=calibrate(b,x,y)
+    f=risk(cal,b[:990],x[:990],y[:990]+rng.normal(size=990),verify=True)
+    assert .7<f.values[0]<.9
+    np.testing.assert_allclose(f.scores.sum(axis=0),0.,atol=1.e-11)
+
