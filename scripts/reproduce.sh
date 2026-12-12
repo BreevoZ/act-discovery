@@ -288,6 +288,8 @@ reproduce_stage() {
             run_actx_module planck_condition
             run_actx_module planck_response
             run_actx_module planck_checks
+            run_actx_module planck_shifts
+            run_actx_module planck_holes
             ;;
         plots)
             run_actx_module figures

@@ -42,3 +42,25 @@ def test_pool_and_gain():
     y=np.array([(residual(m+e*r)-residual(m-e*r))/(2.*e) for r in f.z])
     np.testing.assert_allclose(h['residual_se'],np.linalg.norm(y)*np.sqrt(190./189.),rtol=1.e-8)
 
+
+
+def test_simultaneous_offsets():
+    from actx.planck_shifts import adjust
+    rng=np.random.default_rng(8001)
+    z=rng.normal(size=(170,2))
+    f=pd.DataFrame(dict(t=[1.,2.]))
+    a=adjust(f,z,608,1999)
+    d=adjust(f,z[:,::-1]*np.array([-3.,10.]),608,1999)
+    np.testing.assert_allclose(a.critical,d.critical)
+    np.testing.assert_equal(a.p_global.values,d.p_global.values)
+    assert a.p_global.iloc[1]<=a.p_global.iloc[0]
+
+
+def test_clearance():
+    from scipy.spatial import cKDTree
+    from actx.planck_holes import query
+    from actx.lensing import loc
+    t=cKDTree(np.array([[1.,0.,0.],[-1.,0.,0.]]))
+    a=loc(np.array([0.,179.5,1.,270.,359.9]),np.array([0.,0.,0.,45.,0.]))
+    np.testing.assert_allclose(query(t,a),[0.,30.,60.,5400.,6.],atol=1.e-9)
+
