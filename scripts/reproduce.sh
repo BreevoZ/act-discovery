@@ -87,11 +87,13 @@ reproduce_stage() {
             run_actx_module sky_calibration
             run_actx_module endpoint
             run_actx_module sky_shape
+            run_actx_module pair_images
             ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
             run_actx_module photon_figures
+            run_actx_module bridge_figures
             ;;
         offline)
             for s in tests maps primary closure pairs photons higher bridges catalog_model plots; do reproduce_stage "$s"; done

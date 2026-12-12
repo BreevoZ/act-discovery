@@ -73,3 +73,18 @@ def test_individual_integrals_match_whole_image():
     for j,axis in enumerate([False,True]):
         ref=native(*pairs.values.T,2.,im,hdr,workers=2,axis=axis)
         np.testing.assert_allclose(got[:,3*j:3*j+3],ref[:,:,0],atol=2.e-9)
+
+
+def test_rotated_images():
+    from actx.pair_images import grid,images
+    from actx.geometry import sample,destination,car_xy
+    hdr=dict(HEADER,CRPIX2=101.,NAXIS2=201)
+    pairs=pd.DataFrame(dict(ra=[.01,359.97],dec=[.02,-.03],sep=[21.,8.],phi=[.17,2.24]))
+    im=np.random.default_rng(47896).normal(size=(201,43200)).astype('>f4')
+    _,nodes=grid()
+    out,ref=images(pairs,hdr,im,np.zeros(3,np.int64),np.empty((0,11)),nodes,workers=2)
+    assert np.all(out[:,1:]==0.) and np.all(ref[:,:,1:]==0.)
+    for b,(a,d,r,phi) in enumerate(pairs.values):
+        dest=destination(a,d,r*nodes[:,0],phi+np.arctan2(nodes[:,2],nodes[:,1]))
+        expected=sample(im,*car_xy(hdr,*dest))
+        np.testing.assert_allclose(out[b,0]/1.e6,expected,atol=3.e-7)
