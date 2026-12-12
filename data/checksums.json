@@ -149,6 +149,12 @@
     "sha256": "b09a94314a56ad4906970a1e3c5234c329df8a975cc04add58925c60c8962c18",
     "url": "https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/KlugeM_DR1/eRASS1_clusters_optical.fits.tgz"
   },
+  "pact": {
+    "bytes": 7487345,
+    "first_utc": "2026-12-12T23:38:23.700698+00:00",
+    "sha256": "77d785d0421efed03074e08651634aa6e0ba4f178cc0bbc6071680593a5ed719",
+    "url": "https://lambda.gsfc.nasa.gov/data/act/pspipe/best_fits/act_dr6.02_best_fits_pact_lcdm.tar.gz"
+  },
   "pr4": {
     "bytes": 252317696,
     "first_utc": "2026-12-12T21:35:29.002958+00:00",

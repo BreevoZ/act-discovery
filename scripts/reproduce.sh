@@ -17,7 +17,7 @@ reproduce_stage() {
             run_actx_module fetch act xray morph opt y mask beam calibration cib cib2 sources inpaint mask4 y4 tsznull cib4 wh pointsrc lensing triple inpaint4 sources4
             run_actx_module fetch lrg_sgc lrg_ngc lrg_sgc_random lrg_ngc_random
             run_actx_module fetch cmass_ngc cmass_sgc dr16lrg_ngc dr16lrg_sgc dr16elg_ngc dr16elg_sgc elg_ngc elg_sgc
-            run_actx_module fetch pr4 cosm000
+            run_actx_module fetch pr4 cosm000 pact
             run_actx_module range_data bb_header bb_equator
             run_actx_module measure --sample
             run_actx_module xray_data Image
@@ -381,6 +381,11 @@ reproduce_stage() {
             run_actx_module ilc_adjoint
             run_actx_module ilc_stack
             ;;
+        ilc_bounds)
+            run_actx_module ilc_bounds
+            run_actx_module ilc_cmb
+            run_actx_module ilc_gram
+            ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
@@ -393,7 +398,7 @@ reproduce_stage() {
             run_actx_module planck_figures
             ;;
         offline)
-            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members optical_index angular source_masks redshift line_of_sight background membership_edge edge_marks joint_thresholds first_aperture redistribution constrained transferred spectral exact_count balance tracers scales tomography zframe conditional planck transfer_sky tracer_ratio pair_covariance proximity dual_graph redshift_space repeat selection_stress selection_mc clustered signed_weights signed_test blackbody ilc_cal ilc_stack plots; do reproduce_stage "$s"; done
+            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members optical_index angular source_masks redshift line_of_sight background membership_edge edge_marks joint_thresholds first_aperture redistribution constrained transferred spectral exact_count balance tracers scales tomography zframe conditional planck transfer_sky tracer_ratio pair_covariance proximity dual_graph redshift_space repeat selection_stress selection_mc clustered signed_weights signed_test blackbody ilc_cal ilc_stack ilc_bounds plots; do reproduce_stage "$s"; done
             ;;
         *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
     esac

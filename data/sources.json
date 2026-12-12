@@ -142,5 +142,9 @@
   "pr4": [
     252317696,
     "https://github.com/carronj/planck_PR4_lensing/releases/download/Data/PR42018like_maps.tar"
+  ],
+  "pact": [
+    7487345,
+    "https://lambda.gsfc.nasa.gov/data/act/pspipe/best_fits/act_dr6.02_best_fits_pact_lcdm.tar.gz"
   ]
 }
