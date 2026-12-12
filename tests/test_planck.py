@@ -102,3 +102,46 @@ def test_sign_calibration():
     assert (prob['p']>=2./len(t)).all()
     np.testing.assert_allclose(calibrate(t[:,:2])['p'],calibrate(t[:,:2])['min_p'])
 
+
+
+def test_rotated_adjoint():
+    from actx.planck_window import rotate,multiplicity,adjoint,contract
+    from actx.mark_window import modes
+    rng=np.random.default_rng(21)
+    n=16
+    cap=97
+    ra,dec=rng.uniform(0.,360.,n),rng.uniform(-90.,90.,n)
+    w=rng.normal(size=n)
+    ell,mult=modes(cap)
+    np.testing.assert_equal(mult,multiplicity(cap))
+    a=rng.normal(size=len(ell))+1.j*rng.normal(size=len(ell))
+    a[:cap+1]=a[:cap+1].real
+    h=rotate(a,cap)
+    t=rng.normal(size=cap+1)
+    expected=w@synth(a*t[ell],galactic(ra,dec),cap)
+    v=adjoint(w,loc(ra,dec),cap)
+    out=contract(v,h[None,:]*mult,ell,cap)
+    np.testing.assert_allclose(out[0]@t,expected,atol=1.e-6)
+
+
+def test_scan():
+    import pandas as pd
+    from actx.planck_window import grid
+    from actx.planck_scan import calibrate_by_family,pooled
+    from actx.planck_signs import calibrate
+    g=grid()
+    np.testing.assert_allclose(filters()['to400'],g['400'])
+    assert all((g[str(i+10)]>=g[str(i)]).all() for i in range(150,591,10))
+    rng=np.random.default_rng(123)
+    x=rng.normal(size=(100,4))
+    a,y,s=pooled(x)
+    np.testing.assert_allclose(y/s,a.sum())
+    np.testing.assert_allclose((a*a).sum(),1.)
+    meta=pd.DataFrame(dict(direction=['a','a','b','b']*2,field=list('abababab')))
+    h=rng.normal(size=(231,8))**2
+    r=calibrate_by_family(h,meta)
+    p=calibrate(h)
+    np.testing.assert_allclose(r.p_full,p['min_p'])
+    np.testing.assert_allclose(r.p,p['p'])
+    assert ((r.p_full>=r.p_direction)&(r.p_direction>=r.p_field)&(r.p_field>=r.p)).all()
+

@@ -281,6 +281,8 @@ reproduce_stage() {
             run_actx_module planck_analysis
             run_actx_module planck_gap
             run_actx_module planck_signs
+            run_actx_module planck_window
+            run_actx_module planck_scan
             ;;
         plots)
             run_actx_module figures
