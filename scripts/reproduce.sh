@@ -161,6 +161,7 @@ reproduce_stage() {
             run_actx_module los_sample
             run_actx_module los_measure
             run_actx_module los_analysis
+            run_actx_module los_validation
             ;;
         plots)
             run_actx_module figures
