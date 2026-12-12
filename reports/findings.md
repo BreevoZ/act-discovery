@@ -15,3 +15,23 @@ The two angle conventions differ. The 96 independent off-map clusters with eROSI
 ## Data and scope
 
 The standard product is [Coulton et al.](https://arxiv.org/abs/2307.01258), based on ACT DR6v3 and Planck, with a 1.6 arcmin beam and 0.5 arcmin pixels. Cluster positions and proper radii come from [Bulbul et al.](https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/), and projected shape angles from [Sanders et al.](https://arxiv.org/abs/2502.02239). The term *slosh* is the name of a phenomenological X-ray template. The sample is restricted by X-ray detection, count and redshift quality, angular scale and ACT footprint. It cannot establish an unbiased intrinsic shape distribution. The statement of novelty is provisional. Oriented stacking and morphology analyses have substantial precedent.
+
+## Observed spatial structure
+
+![Residual pressure maps and coefficients](../figures/alignment.png)
+
+The top-left panel shows half the difference between a stack oriented toward the extended X-ray side and its 180° rotation. The lower-left panel averages the two senses of the ellipse axis and differences the result against its 90° rotation with the same factor of one half. Red and blue indicate positive and negative residuals. These symmetries are imposed for visualization. Higher harmonics of the same symmetry can contribute to the residual maps. Circles mark R500. The right panels isolate the indicated harmonics by angular integration. Shading marks the primary annulus and bars are pointwise geographic-block standard errors. Neighboring radial bins are correlated.
+
+![Amplitudes in development, reserved and full samples](../figures/harmonics.png)
+
+Bars give pointwise 95% block bootstrap intervals. The pooled estimates are correlated with both subsamples. Their four adjusted p-values, and the additional five-test check including the reserved scalar result, are reported separately in [primary_all.csv](../results/primary_all.csv) and [family.csv](../results/family.csv).
+
+## Independent check of phase selection
+
+![Catalog angle weighting selection](../figures/angles.png)
+
+The plots use eRASS1 primary objects outside our main sample. Count weights contribute to each comparison. The raw-error method uses the mean absolute quoted endpoints. The width method uses half the difference of endpoints. The leakage bound is the modulus of the weighted mean unit phase. A truly constant angular signal fixed to the map frame can contribute at most this fraction of its amplitude, depending on the relative angle. A varying systematic can behave differently.
+
+## Local sky controls
+
+We measured the same filters at 24 randomized positions per cluster, 50–95 arcmin away, retaining apertures inside the wide mask. One cluster had fewer than eight usable positions and was excluded only from this check. All four average offset correlations are within one standard error of zero. For the reserved objects the centered scalar statistic of 4.29 ± 1.72 in (10⁻⁶ y)² changes to 4.61 ± 2.09 after subtraction of the local mean offset statistic. The tensor diagnostic remains weak. The nearby sky includes other clusters and diffuse structure. This check cannot remove foregrounds associated with the target clusters. Details are in [sky_noise.csv](../results/sky_noise.csv).

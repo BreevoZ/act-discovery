@@ -29,6 +29,12 @@
     "sha256": "4045a7fc91c2bc7f83a808aad0ec770f79318b78f60be181e65b5eee30ff38ae",
     "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_adv/Compton_y_maps/wide_mask_GAL070_apod_1.50_deg_wExtended.fits"
   },
+  "mask4": {
+    "bytes": 1783298880,
+    "first_utc": "2026-12-12T15:28:49.171619+00:00",
+    "sha256": "4045a7fc91c2bc7f83a808aad0ec770f79318b78f60be181e65b5eee30ff38ae",
+    "url": "https://lambda.gsfc.nasa.gov/data/act/nilc/published/ilc_footprint_mask.fits"
+  },
   "morph": {
     "bytes": 5373487,
     "first_utc": "2026-12-12T15:16:58.924006+00:00",
