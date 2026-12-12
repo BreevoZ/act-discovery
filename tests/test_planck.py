@@ -145,3 +145,50 @@ def test_scan():
     np.testing.assert_allclose(r.p,p['p'])
     assert ((r.p_full>=r.p_direction)&(r.p_direction>=r.p_field)&(r.p_field>=r.p)).all()
 
+
+
+def test_band_normalization_and_interpolation():
+    from actx.planck_power import interp,normalization
+    x=np.ones(141)
+    np.testing.assert_allclose(normalization(x),141.**2/(4.*np.pi))
+    h=np.array([np.eye(2),np.ones((2,2)),2.*np.eye(2)])
+    u=interp([40,80,120],h)
+    np.testing.assert_allclose(u[60],(h[0]+h[1])/2.)
+    np.testing.assert_allclose(u[0],h[0])
+    assert np.linalg.eigvalsh(u).min()>=-1.e-11
+
+
+def test_window_covariance_addition_theorem():
+    from actx.planck_window import adjoint
+    from actx.planck_gaussian import window_powers
+    from scipy.special import eval_legendre
+    from actx.robustness import xyz
+    rng=np.random.default_rng(543)
+    ra=rng.uniform(0.,360.,30)
+    dec=rng.uniform(-90.,90.,30)
+    w=rng.normal(size=(4,len(ra)))
+    cap=32
+    h=window_powers([adjoint(v,loc(ra,dec),cap) for v in w],cap)
+    u=xyz(ra,dec)
+    for j,row in enumerate(h):
+        f=(2*j+1)/(4.*np.pi)*eval_legendre(j,u@u.T)
+        np.testing.assert_allclose(row,w@f@w.T,atol=1.e-6)
+
+
+def test_multifield_propagation():
+    from actx.planck_gaussian import covariance,grouped,factor
+    rng=np.random.default_rng(1)
+    X=rng.normal(size=(15,3,3))
+    H=rng.normal(size=(15,6,6))
+    X=X@X.transpose(0,2,1)
+    H=H@H.transpose(0,2,1)
+    y=covariance(X,H)
+    t=rng.normal(size=(5,15))
+    t[-1]=t[1]+t[0]
+    c=grouped(y,t)
+    s=sum(np.kron(np.outer(b,b),np.kron(x,np.ones((2,2)))*h) for b,x,h in zip(t.T,X,H))
+    np.testing.assert_allclose(c,s,atol=1.e-11)
+    w=factor(c)
+    np.testing.assert_allclose(w@w.T,s,atol=1.e-10)
+    assert w.shape==(30,24)
+

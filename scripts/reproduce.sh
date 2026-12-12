@@ -283,6 +283,8 @@ reproduce_stage() {
             run_actx_module planck_signs
             run_actx_module planck_window
             run_actx_module planck_scan
+            run_actx_module planck_power
+            run_actx_module planck_gaussian
             ;;
         plots)
             run_actx_module figures
