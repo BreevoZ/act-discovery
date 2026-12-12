@@ -46,3 +46,16 @@ def test_retains_host_and_rejects_companion():
     u=ring_components(modes(host+other))
     assert abs(u[0]-v[0])>1.e-4
     np.testing.assert_allclose(combine(u,d),v[0],atol=5.e-9)
+
+
+def test_random_direction_average():
+    from actx.null_sky import filters
+    rng=np.random.default_rng(40)
+    x,y=rng.normal(size=(2,8,3))+1j*rng.normal(size=(2,8,3))
+    delta=rng.uniform(.1,1.,8)
+    phi=rng.uniform(-np.pi,np.pi,8)
+    f=filters(x,y,delta,phi)
+    np.testing.assert_allclose(f['reference']['x'],f['random']['x'])
+    u=np.stack([np.ones_like(delta),1/delta**2,np.ones_like(delta)],axis=1)
+    np.testing.assert_allclose(f['random']['total'],((x.conj()*y).real*u).sum(axis=1))
+    np.testing.assert_allclose(f['delta_random']['cross'],f['null']['cross']-f['random']['cross'])

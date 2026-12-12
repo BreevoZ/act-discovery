@@ -59,6 +59,7 @@ reproduce_stage() {
             run_actx_module projection_tests
             run_actx_module superposition
             run_actx_module null_sim
+            run_actx_module null_sky
             ;;
         plots)
             run_actx_module figures
