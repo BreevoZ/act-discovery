@@ -241,3 +241,5 @@ The [two-frame profiles](../results/zframe_profiles.csv) recover the central ove
 After generating the earlier intermediates, the stages exact_count, balance, tracers, scales, tomography, zframe and plots in the [offline driver](../scripts/reproduce.sh) reproduce these tests. [Reproduction notes](../research/reproducibility.md) record the CPU reruns. The [chronology](../research/log.md) retains failed checks, adaptive choices, control indications and model dependence.
 
 A next test should discriminate a true change in the distribution of matter from projected structures entering the optical count or local background estimate. Priorities are an external tracer selected differently from DESI LRGs, an empirically measured angular response to background structure and independent checks of the thermal side. Until such tests the strongest conclusion concerns the joint ordering of selected systems in public maps.
+
+**Subsequent work.** The [Planck follow-up](planck.md) measures the ordering on a separate footprint, checks differences on the same targets and evaluates transfer of the V5 forecast.

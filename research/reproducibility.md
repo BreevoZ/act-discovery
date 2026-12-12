@@ -52,3 +52,7 @@ Archive 090f769 in .local/replay11 extended replay10. Ran tests (206 passed in 9
 ## 12 December 2026 · mask and lag controls through X4
 
 Replayed b2b22ae in .local/replay12 by extension of replay11. Ran 211 tests in 8.97 s, repeated planck_scan and planck_response after generalizing those routines, and ran planck_checks through planck_dual. All twelve additional tables are identical and the two amended methods reproduced their outputs. 363 of 377 accumulated tables are byte-identical and the 14 earlier tables match in dimensions, labels, missingness and numeric tolerances. 58 of 58 graphics unchanged. No interruptions.
+
+## 12 December 2026 · cross-instrument transfer and graphics
+
+Archive a4bda0d in .local/replay13, continuing from the independently regenerated inputs of replay12. Ran 215 tests (9.65 s), transfer_sky and planck_figures. The shell exited 143 in transfer_validate with no cgroup OOM event, then completed after restarting from that module, through the rest of the stage and figures. All new tables and six PDF/PNG pairs reproduced byte-for-byte. There are 376 byte-identical tables of 390 and all 70 graphics are byte-identical. The same 14 prior tables still agree in labels, shapes, missingness and numerical tolerances. All stages CPU-only in local act-research.
