@@ -48,3 +48,34 @@ def test_mark_offset_and_weak_denominator():
     r=evaluation(ratio_info(a,y,u,k))
     assert r['marginal_set'] in ['all','outside']
     assert r['change_set'] in ['all','outside']
+
+
+def test_toy_limits_and_failure_modes():
+    from actx.edge_mock import integrate
+    d=integrate('one_count',h=.0001)
+    np.testing.assert_allclose([d['ratio'],d['excess'],d['count']],[.7,0.,9.9],atol=1.e-8)
+    d=integrate('clean',h=.0001)
+    np.testing.assert_allclose([d['ratio'],d['excess']],[d['entrant'],.07],atol=1.e-8)
+    assert integrate('demote')['ratio']<0.
+    assert abs(integrate('cancel')['den'])<1.e-12
+    assert integrate('radius')['den']<0.
+    assert integrate('abrupt')['ratio']>1.5
+    assert abs(integrate('blur',.025)['den'])<.03
+    assert integrate('rounding')['den']>.195
+
+
+def test_toy_batch_matches_geo():
+    from actx.edge_mock import score_moments
+    a,y,u,k=data()
+    v=ratio_info(a,y,u,k)
+    o=evaluation(v)
+    d,m=(u[:,0]-u[:,1])[k],y[k]
+    groups=sky_blocks(a.ra.values[k],a.dec.values[k])
+    totals=pd.DataFrame(dict(count=1.,A=d,M=m,L=d*m,extra=0.)).groupby(groups).sum().values
+    avg,s=score_moments(totals[None])
+    for j,key in enumerate(['D','M','L']):
+        np.testing.assert_allclose(avg[key][0],v['avg'][j])
+        if key!='M':
+            np.testing.assert_allclose(s[key][0],v['score'][:,j],atol=1.e-14)
+    np.testing.assert_allclose(avg['H'][0],o['centered'])
+    np.testing.assert_allclose(np.sqrt((s['H'][0]**2).sum()*len(totals)/(len(totals)-1)),o['se'])

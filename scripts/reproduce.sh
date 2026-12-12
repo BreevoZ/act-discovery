@@ -180,6 +180,7 @@ reproduce_stage() {
         edge_marks)
             run_actx_module edge_maps
             run_actx_module edge_analysis
+            run_actx_module edge_mock
             ;;
         plots)
             run_actx_module figures
