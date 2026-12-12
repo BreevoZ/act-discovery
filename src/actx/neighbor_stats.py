@@ -53,7 +53,7 @@ def inside(x,bounds):
 
 
 def common(a,mid=(5000.,11000.),far=(24000.,36000.),compact=(1.65,3.),wide=(4.,6.5),
-           use=None,unique=False,fine=False,radius=False,variable='q'):
+           use=None,unique=False,fine=False,radius=False,variable='q',extra_mass=()):
     q=a[variable].values
     dv=abs(a.dv.values)
     b=inside(q,wide)
@@ -73,6 +73,8 @@ def common(a,mid=(5000.,11000.),far=(24000.,36000.),compact=(1.65,3.),wide=(4.,6
     group=2*b[k].astype(int)+d[k].astype(int)
     cuts=[
         ('z',[.2,.3,.4,.5,.6]),('mass',[.7,.9,1.2,1.6,2.2]),('other_mass',[.8,1.3])]
+    if extra_mass:
+        cuts[1]=('mass',sorted(cuts[1][1]+list(extra_mass)))
     if fine:
         cuts[0]=('z',np.arange(.15,.66,.05).round(2))
         cuts[1]=('mass',[.57,.67,.77,.9,1.,1.25,1.5,1.85,2.25,2.6])

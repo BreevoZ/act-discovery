@@ -108,6 +108,10 @@ reproduce_stage() {
             run_actx_module neighbor_inference
             run_actx_module neighbor_analysis
             ;;
+        radius)
+            run_actx_module aperture_pairs
+            run_actx_module radius_test
+            ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
@@ -116,7 +120,7 @@ reproduce_stage() {
             run_actx_module window_figures
             ;;
         offline)
-            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors plots; do reproduce_stage "$s"; done
+            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius plots; do reproduce_stage "$s"; done
             ;;
         *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
     esac
