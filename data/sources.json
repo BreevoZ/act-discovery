@@ -86,5 +86,21 @@
   "sources4": [
     445826880,
     "https://lambda.gsfc.nasa.gov/data/act/nilc/published/ilc_subtracted_mask.fits"
+  ],
+  "lrg_ngc": [
+    143196480,
+    "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/LRG_NGC_clustering.dat.fits"
+  ],
+  "lrg_ngc_random": [
+    985916160,
+    "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/LRG_NGC_0_clustering.ran.fits"
+  ],
+  "lrg_sgc": [
+    64272960,
+    "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/LRG_SGC_clustering.dat.fits"
+  ],
+  "lrg_sgc_random": [
+    520781760,
+    "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/LRG_SGC_0_clustering.ran.fits"
   ]
 }

@@ -47,6 +47,30 @@
     "sha256": "5253f48ba046280f5fe9272a3c4dde85219143e75437e3632e7ee542593916b8",
     "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_dr6/dr6_lensing_release.tar.gz"
   },
+  "lrg_ngc": {
+    "bytes": 143196480,
+    "first_utc": "2026-12-12T19:03:34.812034+00:00",
+    "sha256": "84548c4ea5208232f1c2f04416ddf272c72fa31313e3bbb60e67d134f186a027",
+    "url": "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/LRG_NGC_clustering.dat.fits"
+  },
+  "lrg_ngc_random": {
+    "bytes": 985916160,
+    "first_utc": "2026-12-12T19:05:42.381014+00:00",
+    "sha256": "f80aaa1bd48f2695c07cbccd480065f74e8e393e6a9e93b209af42419749e2bd",
+    "url": "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/LRG_NGC_0_clustering.ran.fits"
+  },
+  "lrg_sgc": {
+    "bytes": 64272960,
+    "first_utc": "2026-12-12T19:03:27.606239+00:00",
+    "sha256": "ae478557d9ef70257cc689197052515f5ebbc0b23359c81159a8ad3289332e69",
+    "url": "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/LRG_SGC_clustering.dat.fits"
+  },
+  "lrg_sgc_random": {
+    "bytes": 520781760,
+    "first_utc": "2026-12-12T19:04:20.523987+00:00",
+    "sha256": "70821a9609c4f825fecd6c45f6ede3b95bc309103e7ca580231b212a27e2592e",
+    "url": "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/LRG_SGC_0_clustering.ran.fits"
+  },
   "mask": {
     "bytes": 1783298880,
     "first_utc": "2026-12-12T15:16:44.747054+00:00",
