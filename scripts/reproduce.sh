@@ -322,6 +322,7 @@ reproduce_stage() {
             run_actx_module edge_fields
             run_actx_module edge_estimate
             run_actx_module edge_profile
+            run_actx_module edge_robust
             ;;
         plots)
             run_actx_module figures
