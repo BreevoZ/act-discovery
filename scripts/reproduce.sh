@@ -55,6 +55,8 @@ reproduce_stage() {
         higher)
             run_actx_module higher_photons baseline no_mask larger_mask opt detect
             run_actx_module higher_analysis
+            run_actx_module crowding
+            run_actx_module projection_tests
             ;;
         plots)
             run_actx_module figures

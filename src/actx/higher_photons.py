@@ -92,14 +92,26 @@ def worker(item):
     return moment,power,np.array(low)
 
 
-def process(a,label,workers):
+def process(a,label,workers,resume=False):
     meta=read(a,label)
     ok=meta.reason=='ok'
     conf=CONFIG[label].copy()
     b=centers(a,conf.pop('center','xfit')).loc[ok]
     args=[(i,r,conf) for i,r in b.iterrows()]
+    results=[]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        results=list(pool.map(worker,args,chunksize=6))
+        for j in range(0,len(args),200):
+            file=DERIVED/f'higher_{label}_{j:04d}.npz'
+            if resume and file.is_file():
+                split=np.load(file)
+                assert np.array_equal(split['detuid'],b.DETUID.values[j:j+200])
+                batch=list(zip(split['X'],split['A'],split['L']))
+            else:
+                batch=list(pool.map(worker,args[j:j+200],chunksize=4))
+                XX,AA,LL=map(np.asarray,zip(*batch))
+                np.savez(file,detuid=np.asarray(b.DETUID.values[j:j+200],dtype=str),X=XX,A=AA,L=LL)
+            results.extend(batch)
+            print(label,len(results),'of',len(b),flush=True)
     X,A,L=map(np.asarray,zip(*results))
     np.testing.assert_allclose(X[:,1],(meta.m0.values+1j*meta.m1.values)[ok],atol=1e-11)
     np.savez(DERIVED/f'higher_{label}.npz',detuid=np.asarray(b.DETUID,dtype=str),ix=b.index,X=X,A=A,L=L)
@@ -109,8 +121,9 @@ def process(a,label,workers):
 if __name__=='__main__':
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument('--workers',type=int,default=5)
+    args.add_argument('--resume',action='store_true',help='Reuse parts from this same configuration')
     args.add_argument('variants',nargs='+',choices=VARIANTS)
     cfg=args.parse_args()
     a=read_sample()
     for key in cfg.variants:
-        process(a,key,cfg.workers)
+        process(a,key,cfg.workers,cfg.resume)
