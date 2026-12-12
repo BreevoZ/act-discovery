@@ -1,0 +1,9 @@
+cut,remaining
+eRASS1,12247
+0.05<=z<0.8,11218
+PCONT<=0.1,8395
+CTS500>=50,3804
+2.5<=theta<=12,3386
+valid XFIT,3386
+wide mask >0.99 through 2R500,1810
+finite primary shapes,1809

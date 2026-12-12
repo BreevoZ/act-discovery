@@ -13,3 +13,7 @@ Starting references are the [ACT catalog data model](https://lambda.gsfc.nasa.go
 ## 15:09–15:11 · environment change
 
 The first acquisition and column inspection used a project-local bootstrap venv. On request paused the downloader at byte 1,547,698,176 of the y map and switched to a dedicated local Conda environment named act-research. Reused the installed CPython 3.12 wheel files with matching Python 3.12.10, verified all pinned requirements offline and checked imports. Retired the bootstrap environment. Existing PyTorch is built for other Python minor versions. No duplicate CUDA or PyTorch installation. All subsequent research runs use the new Conda prefix.
+
+## 15:12–15:18 · angle calibration and change of weights
+
+Commit 9c681d4 froze the initial protocol before extracting SZ signals. The primary sample has 1,809 clusters over 217 sky blocks. 723 are in development blocks and 1,086 in reserved blocks. The external calibration used 75 eROSITA sky tiles, 96 clusters, band 024, raw 0.2–2.3 keV WCS-projected images. Pre-observation amendment to the angular weighting and signs is documented in research/protocol.md. The full eROSITA morphology sample can independently check the orientation selection issue. The observed behavior does not by itself establish a software bug.

@@ -11,6 +11,18 @@
     "sha256": "2db6b32075837473201d22173638b4e59439d71ec82ebe60855910e3228ed657",
     "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_adv/Compton_y_maps/ilc_beam.txt"
   },
+  "mask": {
+    "bytes": 1783298880,
+    "first_utc": "2026-12-12T15:16:44.747054+00:00",
+    "sha256": "4045a7fc91c2bc7f83a808aad0ec770f79318b78f60be181e65b5eee30ff38ae",
+    "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_adv/Compton_y_maps/wide_mask_GAL070_apod_1.50_deg_wExtended.fits"
+  },
+  "morph": {
+    "bytes": 5373487,
+    "first_utc": "2026-12-12T15:16:58.924006+00:00",
+    "sha256": "25ecc6a6a231c32f37cb084d1754bc95e80e910da3cf2210ed727e6e6eda7cf7",
+    "url": "https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/SandersJ_DR1/erass1_cluster_morphology_v1.0.fits.tgz"
+  },
   "xray": {
     "bytes": 23764095,
     "first_utc": "2026-12-12T15:06:05.347886+00:00",

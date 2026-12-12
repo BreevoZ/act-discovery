@@ -23,3 +23,17 @@ if __name__ == '__main__':
         if raw(k).exists():
             with table(k) as t:
                 print(k, len(t), ' '.join(t.names))
+
+
+def r500_arcmin(z, r500):
+    from astropy.cosmology import FlatLambdaCDM
+    return r500 / FlatLambdaCDM(H0=70, Om0=.3).kpc_proper_per_arcmin(z).value
+
+
+def id_match(ids, other):
+    """Map DETUID to row. Reject missing and ambiguous keys instead of guessing by position."""
+    import numpy as np
+    lookup = {str(v): i for i,v in enumerate(other)}
+    if len(lookup) != len(other):
+        raise ValueError('Duplicate DETUID')
+    return np.array([lookup[str(v)] for v in ids], dtype=int)
