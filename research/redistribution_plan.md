@@ -1,0 +1,19 @@
+# S5c · Predicting the projected dip from the initial aperture
+
+S4 showed a deficit of galaxies at separated redshifts at x=1.4–1.7 times the reported membership radius. S5 and S5b measured a strong positive jump in the centered radius mark at the initial aperture. A projected tracer can change the scale on which its own separation is measured. We now ask if the observed first-aperture response at fixed reported radius can predict a dip at larger scaled separations, using disjoint sky folds. This is a post-hoc diagnostic using a region chosen from full-sky results.
+
+## An angular redistribution model
+
+Define $q=R/r_1$ using the journal aperture, $x=R/r_{500}$ and $a=r_{500}/r_1$, so $q=ax$. Use the S4 separated window, weights, centers and original guard, with the journal guard as a sensitivity analysis. Suppose the expected observed joint intensity per center per unit q, at fixed a and other conditioning variables averaged implicitly, changes by $j(a)$ at q=1. Approximate that contribution to the inner intensity as $j(a)q$ wherever x>1. This is a constant change per solid angle in the flat sky limit. The rest of the profile can have a smooth trend. Thus the contribution to $dN/(x\,dx)$ at x>1 is the average of $j(a)a^2$ for $a<1/x$, with the normalization over **all** target systems. A negative j in small-radius systems and positive j in larger systems can give a broad negative dip around x=1/typical a even when the total step in q is small. For an x annulus from l to u the predicted extra number is
+
+$$
+ \tfrac12\,\mathbb E\{j(a)[\min(1,au)^2-\min(1,al)^2]\}.
+$$
+
+Estimate this expectation directly with each target's signed one-sided local linear jump A at q=1, initially h=0.10. No fitting of a change to the density in the test rings. A beyond 1/l contributes zero, so the membership aperture is outside the training window for all l≥1.20 and h≤0.15. The marked jump measures conditional intensity, not how a particular object moves. Report the empirical response by a bins. Estimate the size of the angular small-angle approximation.
+
+## A diagnostic without shared pairs
+
+- Split targets by the earlier fixed 6°-cell hash into two geographic samples. For each direction compare predicted to observed ring contrast in the other fold. No normalization by a fitted amplitude. Include the paired full-sample difference with joint covariance and report both folds' means. The cross-predicted contrasts need not be independent of one another. Include paired Fieller intervals for the ratio of predicted to observed on all targets.
+- Use the mean intensity in a ring, count divided by $(u^2-l^2)/2$, without random subtraction for the first diagnostic. Define C as the linear interpolation of the two flanks [1.20,1.35), [1.90,2.10) minus the central [1.40,1.70) value. Use ring centers weighted by x dx. This exactly rejects an affine nuisance in $dN/(x\,dx)$. Compare net of randoms and the random catalog separately, a more widely separated window at u_z≥0.02 and <0.05, distant spectra, unit weights and NTILE≥3. Inspect dependence on the coverage guard, spectroscopy, redshift, angular size, optical radius ratio and sky. Explore alternate training kernels, backgrounds and x-flanks, and compare profiles in q, angle and x. Include negative results and avoid extrapolating the toy amplitude to true contamination.
+- Verify the identity on synthetic populations including a tracer that increases the estimated radius, smooth trends, masking and radius-independent null cases. Test sensitivity to departures from constant surface-density changes, proximity to the membership aperture, and angular resolution. A model that matches one scalar contrast on the existing data cannot establish the cause of the feature. Use other tracers if available within the transfer budget.
