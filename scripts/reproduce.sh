@@ -86,6 +86,7 @@ reproduce_stage() {
             run_actx_module sky_jack
             run_actx_module sky_calibration
             run_actx_module endpoint
+            run_actx_module sky_shape
             ;;
         plots)
             run_actx_module figures
