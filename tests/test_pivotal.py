@@ -24,3 +24,17 @@ def test_pivotal_influence():
     w=z-z.mean()
     np.testing.assert_allclose(r['estimate'],z.mean())
     np.testing.assert_allclose(r['se']**2,1.5*(w[:2].sum()**2+w[2:]@w[2:])/16.)
+
+
+def test_single_count_limit_and_other_entry():
+    from actx.count_bound import bound
+    a=pd.DataFrame(dict(ra=np.arange(10.,90.,10.),dec=2.,Ngal=[6,6,7,7,7,8,9,10]))
+    # Three pairs promoted to six. All survivors appear with one more count inside.
+    q=np.array([[1.,1.],[2.,1.],[1.,0.],[0.,0.],[1.,1.],[1.,0.],[0.,1.],[1.,0.]])
+    m=np.ones(len(a),bool)
+    v=bound(a,q,m,6)
+    assert v['remainder']==0. and v['jump']==v['exact_in']==3./8.
+    # An additional promotion at count seven cannot be assigned to the six cut.
+    q[3,0]+=1.
+    v=bound(a,q,m,6)
+    np.testing.assert_allclose([v['remainder'],v['ratio']],[1./8.,1./4.])

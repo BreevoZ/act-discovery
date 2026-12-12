@@ -175,6 +175,7 @@ reproduce_stage() {
             run_actx_module pivotal_recheck
             run_actx_module pivotal_spectra
             run_actx_module pivotal_scan
+            run_actx_module count_bound
             ;;
         plots)
             run_actx_module figures

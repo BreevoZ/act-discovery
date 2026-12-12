@@ -20,8 +20,8 @@ def selections(a,key,threshold):
     return k
 
 
-def fraction(a,num,denom,keep):
-    v=analyze(a,np.column_stack([num,denom]),keep)
+def fraction(a,num,denom,keep,**kw):
+    v=analyze(a,np.column_stack([num,denom]),keep,**kw)
     x,y=v['avg']
     kind,lo,hi=fieller(x,y,v['cov'],v['blocks'])
     return dict(ratio=x/y if y else np.nan,set95=kind,ratio_lo=lo,ratio_hi=hi,
