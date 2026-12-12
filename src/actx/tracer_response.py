@@ -37,7 +37,7 @@ def characterize(M,S):
         rho=c/np.sqrt(r*e)
         d=dc/np.sqrt(r*e)-.5*rho*(dr/r+de/e)
         rec.update(rho=rho,rho_se=np.sqrt(covariance(d)))
-    for j,k in enumerate(MOMENTS):
+    for j,k in enumerate(MOMENTS[:len(M)]):
         rec.update({k:M[j],k+'_se':np.sqrt(V[j,j])})
     for j,k in enumerate(['red','elg']):
         x,y=M[j:j+2]

@@ -319,6 +319,9 @@ reproduce_stage() {
             run_actx_module ucenter_measure
             run_actx_module ucenter_validate
             run_actx_module ucenter_noise
+            run_actx_module edge_fields
+            run_actx_module edge_estimate
+            run_actx_module edge_profile
             ;;
         plots)
             run_actx_module figures
