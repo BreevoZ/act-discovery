@@ -1,0 +1,20 @@
+{
+  "act": {
+    "bytes": 25971840,
+    "first_utc": "2026-12-12T15:04:58.592580+00:00",
+    "sha256": "732e293382ccc1aeb1ba48407b5bed1503dd482047cf56b73a7ecf26190200fe",
+    "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/actadv_dr6_cluster_cat/DR6_cluster-catalog_v1.0.fits"
+  },
+  "beam": {
+    "bytes": 1000012,
+    "first_utc": "2026-12-12T15:06:05.808560+00:00",
+    "sha256": "2db6b32075837473201d22173638b4e59439d71ec82ebe60855910e3228ed657",
+    "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_adv/Compton_y_maps/ilc_beam.txt"
+  },
+  "xray": {
+    "bytes": 23764095,
+    "first_utc": "2026-12-12T15:06:05.347886+00:00",
+    "sha256": "f9e9e8f750a2831ac68dad1fb24a028b024c00d3b5879f7a5760af81fc9a40ca",
+    "url": "https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/BulbulE_DR1/erass1cl_primary_v3.2.fits.tgz"
+  }
+}

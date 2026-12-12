@@ -1,1 +1,21 @@
 # act-discovery
+
+Local investigation of thermal Sunyaev–Zel’dovich structure in ACT data using independent cluster tracers. Work in progress. The [research record](research/log.md) tracks decisions and limitations.
+
+## Environment
+
+Use Bash in the repository root. The environment, package caches, temporary work and data all live inside the project. Conda is required. No CUDA packages are needed for the initial CPU analysis.
+
+```bash
+source scripts/workspace.sh
+conda env create -f environment.yml  # first use only
+source scripts/env.sh
+python -m pip check
+python -c 'import sys, actx; print(sys.executable)'
+```
+
+In a fresh shell use `source scripts/env.sh` before every batch. This activates the local Conda environment `act-research`, restricts native thread pools to one thread per process and redirects writable caches. It also redirects HOME for the current shell. Use a separate shell for Git. The exact wheel versions are in requirements.txt. Code checks the active Conda prefix on import. No modifications to base or other environments are required.
+
+## Inputs
+
+Download names, byte sizes and primary URLs are in [data/sources.json](data/sources.json). The [SHA-256 manifest](data/checksums.json) records the file contents. Raw data are excluded from Git. A ledger counts reservations and actual transfers in `data/raw/ledger.jsonl`. Rerun the same fetch command to verify completed downloads or resume an interrupted one. Never run files from downloaded archives.
