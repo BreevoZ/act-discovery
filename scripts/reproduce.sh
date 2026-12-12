@@ -261,6 +261,7 @@ reproduce_stage() {
         zframe)
             run_actx_module zframe_counts
             run_actx_module zframe_analysis
+            run_actx_module zframe_checks
             ;;
         plots)
             run_actx_module figures
