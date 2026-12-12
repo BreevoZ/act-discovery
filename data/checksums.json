@@ -11,6 +11,18 @@
     "sha256": "2db6b32075837473201d22173638b4e59439d71ec82ebe60855910e3228ed657",
     "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_adv/Compton_y_maps/ilc_beam.txt"
   },
+  "cib": {
+    "bytes": 1783298880,
+    "first_utc": "2026-12-12T15:19:24.233055+00:00",
+    "sha256": "d29420da69caffaff70d0987df2a26dda3d32c721194d3bcdcc9373261f965b8",
+    "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/deprojections/cib/ilc_actplanck_ymap_deproj_cib_1.7_10.7.fits"
+  },
+  "inpaint": {
+    "bytes": 3566594880,
+    "first_utc": "2026-12-12T15:24:14.102224+00:00",
+    "sha256": "0d416734b877ab45095b5446078d090506988415047707811a2a2be936b03aaa",
+    "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/masks/inpainted_regions_mask.fits"
+  },
   "mask": {
     "bytes": 1783298880,
     "first_utc": "2026-12-12T15:16:44.747054+00:00",
