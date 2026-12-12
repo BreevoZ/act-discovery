@@ -229,6 +229,7 @@ reproduce_stage() {
         balance)
             run_actx_module balance_analysis
             run_actx_module balance_checks
+            run_actx_module circulation_analysis
             ;;
         plots)
             run_actx_module figures
