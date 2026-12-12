@@ -51,8 +51,8 @@ extern "C" int prepare(int n,const double *rows,int64_t *offset,Point *data,int 
 static_assert(sizeof(Point)==56,"Unexpected record padding");
 
 extern "C" int accumulate(int n,const double *centers,const int64_t *offset,const Point *data,
-                          int bins,const double *edges,double *output,int workers) {
-    if(n<1 || workers<1 || bins<1 || edges[bins-1]>90.) return 1;
+                          int bins,const double *edges,int nb,const double *cuts,double *output,int workers) {
+    if(n<1 || workers<1 || bins<1 || edges[bins-1]>90. || nb<1) return 1;
     std::vector<double> chord(bins);
     for(int i=0;i<bins;i++) {
         double a=2*std::sin(.5*edges[i]*RAD/60.);
@@ -79,9 +79,9 @@ extern "C" int accumulate(int n,const double *centers,const int64_t *offset,cons
                 if(sep>=chord.back()) continue;
                 int t=int(std::upper_bound(chord.begin(),chord.end(),sep)-chord.begin());
                 double u=(p.redshift-z)/(1.+z);
-                int s=(std::abs(u)>=.025)+(std::abs(u)>=.08);
+                int s=int(std::upper_bound(cuts,cuts+nb,std::abs(u))-cuts);
                 int sign=int(u>=0.);
-                auto h=output+(((k*int64_t(NG)+p.group)*bins+t)*6+2*s+sign)*NV;
+                auto h=output+(((k*int64_t(NG)+p.group)*bins+t)*(2*nb+2)+2*s+sign)*NV;
                 h[0]+=1.;
                 h[1]+=p.weight;
                 h[2]+=p.weight*p.weight;

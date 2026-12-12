@@ -46,7 +46,7 @@ def methods():
     i=ct.c_int
     lib.prepare.argtypes=[i,F64,I64,F64,i]
     lib.prepare.restype=i
-    lib.accumulate.argtypes=[i,F64,I64,F64,i,F64,F64,i]
+    lib.accumulate.argtypes=[i,F64,I64,F64,i,F64,i,F64,F64,i]
     lib.accumulate.restype=i
     return lib
 
@@ -80,14 +80,17 @@ class Sky:
         if ret or self.index[-1]!=len(rows) or (np.diff(self.index)<0).any():
             raise RuntimeError('Bad LRG grid')
 
-    def counts(self,a,delta=0.,edges=EDGES):
+    def counts(self,a,delta=0.,edges=EDGES,cuts=(.025,.08)):
         centers=np.column_stack([(a.ra.values+delta)%360.,a.dec.values,a.z.values])
         edges=np.ascontiguousarray(edges,dtype=float)
         assert (np.diff(edges)>0).all() and edges[0]>0 and np.isfinite(centers).all()
         assert (centers[:,2]>0).all() and (abs(centers[:,1])<88.).all()
         # object, data / background / guard, angular ring, redshift band, sign, weight choice
-        out=np.zeros((len(a),3,len(edges),3,2,5))
-        status=methods().accumulate(len(a),centers,self.index,self.records,len(edges),edges,out,self.workers)
+        cuts=np.ascontiguousarray(cuts,dtype=float)
+        assert cuts.ndim==1 and (np.diff(cuts)>0).all() and cuts[0]>0.
+        out=np.zeros((len(a),3,len(edges),len(cuts)+1,2,5))
+        status=methods().accumulate(len(a),centers,self.index,self.records,len(edges),edges,
+                                    len(cuts),cuts,out,self.workers)
         if status or not np.isfinite(out).all():
             raise RuntimeError('Angular accumulation failed')
         return out
