@@ -1,0 +1,19 @@
+# W3e · Does the angular trend persist with pairs close in redshift?
+
+22:42 UTC, after the broadband W3c and class W3d tests, before evaluating spectral proximity on the galaxy pairs. [DESI modeling of this population](https://arxiv.org/abs/2512.04362) shows that joint occupation, halo exclusion and satellite dynamics can affect the three correlations in different ways. [Paviot et al.](https://arxiv.org/abs/2110.10184) analyze the removal of angular modes from clustering measurements. Our conditional redshift marks make a different measurement from a spatial two-point function. No angular randoms are needed. They do not eliminate selection that is both spatial and radial.
+
+### Radial kernel
+
+Use the same angular graphs, scaling of the redshift distributions, survey populations (including the trimmed eBOSS+CMASS sample), matched angular response and weights of geographic cells as [W3c](edge_projection_plan.md). Replace the products of the prior spectral responses by a direct comparison in logarithmic redshift. Define $\ell_i=\ln(1+z_i)$ and $k_{ij}=1\{|\ell_i-\ell_j|<d\}$. For pair type $rs$ let $u_i$ be the W3a balanced individual spectrum weight divided by its mean in this region and tracer. Let $p_s(\ell_i)$ be the u-weighted fraction of all s within d of $\ell_i$. Use the full cell including any self for estimating p. Let $\bar p$ be the u-weighted average of $p_s$ over r. Define the pair response
+$$
+J_{ij}=u_i u_j [k_{ij}-p_s(\ell_i)-p_r(\ell_j)+\bar p].
+$$
+This product has zero weighted-kernel row and column sums after including all combinations. In a graph with excluded edges or no self-pairs, account explicitly for the missing terms. Use the actual observation weights and a separate raw comparison after the same redshift overlap weighting. With unit u, subtracting the linear and constant terms is redundant because the angular weights already remove them. The quantity compares the excess of close redshift pairs at fixed observed positions. It does not directly give the ratio of linear galaxy biases or a uniquely interpretable measure of stochasticity.
+
+### Tests
+
+Set d=0.01 for the primary comparison. This is roughly 3,000 km/s in the small-velocity interpretation and includes line-of-sight distance, redshift errors and motions. Using the normalized cross response of the [matched-separation estimator](edge_projection_plan.md), test **negative** 3–8′ minus 8–15′ in DESI and **positive** 3–8′ minus 30–60′ in eBOSS. Compare every band with 60–120′. Use one-sided Holm-two because W3c gives the directions. These are tests of *transfer to another spectral statistic on the same sky*. They cannot provide independent confirmation. Report failure if nonpositive terms occur. Compare with the broadband marks, redshift and survey components, a range of d, and the two individual relative-response estimates, including negative controls well away from the close line-of-sight interval. Preserve the observed profile if the trend changes sign. Propagate the entire regional covariance. Estimate sensitivity to individual regions and one sided directional choices as appropriate.
+
+### Computation and falsification
+
+For each bin sum the raw kernel products, and the incident partner weights for each endpoint. These suffice for the two terms that depend separately on the redshift of only one endpoint. For the vertex totals of J, subtract forbidden and diagonal pairs from the zero complete sum. With a within-tracer matrix the exact permutation variance factor requires the squared Frobenius norm of its U-centered off-diagonal part. Cross terms use the rectangular double centering. Compare to literal pair enumeration including membership boundaries and a small permutation calculation. Check output stability across subregions and angular masks. A coherent redshift signal on independent tracer positions is still susceptible to preferential sky and redshift selection.
