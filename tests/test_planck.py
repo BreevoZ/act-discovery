@@ -34,3 +34,34 @@ def test_synthesis_orientation():
         a[j+m*(2*lmax+1-m)//2]=b
         q+=np.real(b*sph_harm_y(j,m,*u.T))*(1 if m==0 else 2)
     np.testing.assert_allclose(synth(a,u,lmax),q,atol=4.e-8)
+
+
+def test_aligned_scores():
+    from types import SimpleNamespace
+    from actx.planck_gap import union
+    a=SimpleNamespace(names=['y','x'],scores=np.array([[3.,1.],[-3.,-1.]]),
+                      block=np.array([15000,15002]),mean=np.array([0.,1.]))
+    b=SimpleNamespace(names=['x'],scores=np.array([[4.],[-4.]]),
+                      block=np.array([15001,15002]),mean=np.array([-2.]))
+    x,z=union({'A':a,'B':b},['x'])
+    np.testing.assert_allclose(x,[1.,-2.])
+    np.testing.assert_allclose(z.sort_index().values,np.sqrt(2.)*np.array([[1.,0.],[0.,4.],[-1.,-4.]]))
+    assert list(z.columns)==['A_x','B_x']
+
+
+def test_multivariate_gap():
+    from actx.planck_gap import summarize
+    import pytest
+    rng=np.random.default_rng(341)
+    z=rng.normal(size=(100,6))@rng.normal(size=(6,6))
+    z-=z.mean(axis=0)
+    y=rng.normal(size=6)
+    expected=y@np.linalg.solve(z.T@z,y)
+    out=summarize(y,z,767,1999)
+    assert out['value']==pytest.approx(expected)
+    s=np.exp(rng.normal(size=6))
+    b=summarize(y*s,z*s,767,1999)
+    assert abs(b['value']-expected)<1.e-8 and b['p_q']==out['p_q']
+    with pytest.raises(ValueError):
+        summarize(y,np.column_stack([z[:,0],z[:,:5]]),437,499)
+

@@ -279,6 +279,7 @@ reproduce_stage() {
             run_actx_module planck_io
             run_actx_module planck_maps
             run_actx_module planck_analysis
+            run_actx_module planck_gap
             ;;
         plots)
             run_actx_module figures
