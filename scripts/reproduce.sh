@@ -251,6 +251,8 @@ reproduce_stage() {
         tomography)
             run_actx_module tomo_maps
             run_actx_module tomo_analysis
+            run_actx_module tomo_checks
+            run_actx_module tomo_validate
             ;;
         plots)
             run_actx_module figures
