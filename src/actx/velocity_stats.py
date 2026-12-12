@@ -77,8 +77,9 @@ def stats(tag,seed):
     s=S[:,primary]
     for j,item in enumerate(labels):
         if item['proxy']=='primary' or (item['map']=='tsznull' and item['radius']==2.1):
-            delta=main-y[j]
-            se=np.sqrt(covariance(s-S[:,j]))
+            comparable=item['map']=='tsznull'
+            delta=main-y[j] if comparable else np.nan
+            se=np.sqrt(covariance(s-S[:,j])) if comparable else np.nan
             yield 'pairing',dict(**item,difference=delta,se=se,
                  t=delta/se if se>0. else np.nan,r=V[primary,j]/np.sqrt(V[primary,primary]*V[j,j]))
     for i,b in enumerate(block):
@@ -89,7 +90,8 @@ def stats(tag,seed):
         for label,Q in groups(S[:,idx,None],block):
             se=np.sqrt(covariance(Q)[0,0])
             yield 'groups',dict(survey=tag,map=key,**label,groups=len(Q),value=y[idx],
-                                se=se,t=y[idx]/se,p=student.sf(y[idx]/se,len(Q)-1))
+                                se=se,t=y[idx]/se,p=2.*student.sf(abs(y[idx]/se),len(Q)-1),
+                                excess=student.sf(y[idx]/se,len(Q)-1))
     yield 'resample',dict(survey=tag,**resample(n,packed[:,primary],s,main,seed))
     for i,r in enumerate(RADII):
         for j,v in enumerate(RADII):
