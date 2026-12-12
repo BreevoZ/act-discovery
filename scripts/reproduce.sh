@@ -185,6 +185,7 @@ reproduce_stage() {
         joint_thresholds)
             run_actx_module transport
             run_actx_module transport_checks
+            run_actx_module projected
             ;;
         plots)
             run_actx_module figures
