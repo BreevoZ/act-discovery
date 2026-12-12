@@ -65,3 +65,33 @@ def test_redshift_sign_projection():
     np.testing.assert_allclose(B['B'][0],[R.resid.iat[0],R.along.iat[0]],atol=1.e-12)
     np.testing.assert_allclose(np.diag(B['cov'])**.5,[R.resid_se.iat[0],R.along_se.iat[0]],atol=1.e-12)
     assert abs(R.resid.iat[0]-6.)<.3
+
+
+def test_poisson_shared_targets():
+    from actx.lrg_validation import shot
+    from actx.lrg_catalog import summarize
+    from actx.lrg_stats import excess,PRIMARY
+    # Exactly shared points. Identical directions and opposite weights null all shot influence.
+    rows=np.array([[.1,0.,.85,1.,3.,0.,1.],[.1,0.,.85,2.,1.,1.,2.],[14.,0.,.90,1.,2.,0.,1.],
+                   [14.,0.,.85,6.,1.,1.,6.]])
+    a=pd.DataFrame(dict(ra=[0.,0.],dec=[0.,0.],z=[.85,.85]))
+    sky=Sky(rows)
+    r=shot(a,np.array([.5,-.5]),rows,sky.totals,batch=2)
+    assert r.shot_se.max()<1.e-12 and r.no_repeats_se.max()>.1
+    z=np.array([.4,.75])
+    T=sky.totals
+    q=shot(a,z,rows,T,batch=2)
+    x=sky.counts(a)
+    expected=z@excess(x,T)[0][PRIMARY].values
+    np.testing.assert_allclose(q.observed,expected,atol=1.e-12)
+    # Independent Poisson multiplicities, evaluated by a finite perturbation of the weights.
+    derivatives=[]
+    for j in range(len(rows)):
+        v=[]
+        for c in [1.-1.e-6,1.+1.e-6]:
+            alt=rows.copy()
+            alt[j,3]*=c
+            y=Sky(alt)
+            v.append(z@excess(y.counts(a),summarize(alt))[0][PRIMARY].values)
+        derivatives.append((v[1]-v[0])/2.e-6)
+    np.testing.assert_allclose(q.shot_se,np.linalg.norm(derivatives,axis=0),atol=1.e-9)

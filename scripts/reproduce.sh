@@ -152,6 +152,7 @@ reproduce_stage() {
         redshift)
             run_actx_module lrg_catalog
             run_actx_module lrg_analysis
+            run_actx_module lrg_validation
             ;;
         plots)
             run_actx_module figures

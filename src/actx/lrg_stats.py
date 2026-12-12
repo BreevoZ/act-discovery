@@ -68,13 +68,16 @@ def projected(fit,table,variant,angle=DEG):
 
 def frame(a,x,totals,fields,variant,guard=2,req8=.6,req30=.7,weight=1,subset=None,full=False,
           angle=DEG,**fit_options):
-    c=coverage(x,guard=guard)
+    edges=EDGES[:x.shape[2]]
+    assert edges[-1]>=30.
+    c=coverage(x,edges=edges,guard=guard)
     use=keep(c,req8,req30)
     if subset is not None:
         use&=subset
     k=np.flatnonzero(use)
     b=a.iloc[k].reset_index(drop=True)
-    e,r=excess(x[k],totals,guard=guard,weight=weight,rings=None if full else {v:RINGS[v] for v in MAIN},both=full)
+    e,r=excess(x[k],totals,guard=guard,weight=weight,rings=None if full else {v:RINGS[v] for v in MAIN},both=full,
+               edges=edges)
     table=pd.concat([e,r.add_prefix('bg_'),fields.iloc[k].reset_index(drop=True)],axis=1)
     table['cover_8']=c[k,0]
     table['cover_30']=c[k,1]
