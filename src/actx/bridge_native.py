@@ -6,32 +6,32 @@ from pathlib import Path
 import os
 import subprocess
 import numpy as np
-from .two_center import expansion
+from .two_center import expansion,directional_expansion
 from .geometry import ARCMIN,car_xy
 from .fetch import ROOT
 
 
-def source():
+def source(axis=False):
     """Convert the tested exact Taylor coefficients to straight line C++ expressions."""
     lines=['inline void polynomials(double s,double x2,double h2,double kap,double *out) {']
     terms=['kap','x2','(1.-.5*h2*s)','h2','(1.-s)','std::max(0.,s-.25*h2*s*s-x2)']
     names=['ka','xp','zp','hp','gp','wp']
-    for expr,name,power in zip(terms,names,[3,3,6,3,9,6]):
+    for expr,name,power in zip(terms,names,[3,4,6,3,9,7]):
         lines.append(f'    const double {name}1={expr};')
         for j in range(2,power+1):
             lines.append(f'    const double {name}{j}={name}1*{name}{j-1};')
     for p in [1,2,3]:
         poly=[]
-        for coeff,*powers in expansion(p,2*p+3):
+        for coeff,*powers in (directional_expansion if axis else expansion)(p,2*p+3):
             poly.append('*'.join([str(coeff)]+[f'{name}{j}' for name,j in zip(names,powers) if j]))
         lines.append(f'    out[{p-1}]='+'\n        +'.join(poly)+';')
     return '\n'.join(lines+['}',''])
 
 
 @lru_cache(maxsize=1)
-def library():
+def library(axis=False):
     path=Path(__file__).with_name('bridge_kernel.cpp')
-    header=source()
+    header=source(axis)
     flags=['-O3','-fPIC','-shared','-fopenmp','-std=c++17','-ffp-contract=off']
     code=hashlib.sha256(path.read_bytes()+header.encode()+str(flags).encode()).hexdigest()[:20]
     work=ROOT/'.local'/'native'/code
@@ -55,7 +55,7 @@ def library():
     return fun
 
 
-def native(ra,dec,sep,phi,factor,im,hdr,workers=4):
+def native(ra,dec,sep,phi,factor,im,hdr,workers=4,axis=False):
     """One map, factor times the half-separation is the aperture radius."""
     ra,dec,sep,phi=map(np.asarray,(ra,dec,sep,phi))
     x,y=car_xy(hdr,ra,dec)
@@ -69,7 +69,7 @@ def native(ra,dec,sep,phi,factor,im,hdr,workers=4):
         raise ValueError('Missing geometry')
     dra,ddec=np.deg2rad([hdr['CDELT1'],hdr['CDELT2']])
     out=np.full((len(x),3,4),np.nan)
-    bad=library()(len(geom),geom,im,*im.shape,dra,ddec,factor,out,workers)
+    bad=library(axis)(len(geom),geom,im,*im.shape,dra,ddec,factor,out,workers)
     if bad or not np.isfinite(out).all():
         raise ValueError(f'Bad integrals, {bad} geometries missing or unsafe')
     return out

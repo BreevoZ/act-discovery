@@ -36,7 +36,35 @@ def expansion(p,q):
     return terms
 
 
-def evaluate(s,x2,h2,kappa,p=1,q=None):
+@lru_cache(maxsize=48)
+def directional_expansion(p,q):
+    """Expansion after differentiating an odd potential along constant midpoint radius."""
+    if not isinstance(p,int) or p<1 or not isinstance(q,int) or q<2*p:
+        raise ValueError('Require positive integer p and integer q >= 2p')
+    const=prod(2*p-.5-j for j in range(2*p))
+    values={}
+    # x² w^(2p-1/2) minus w^(2p+1/2)/(4p+1). t counts derivatives of the x².
+    for degree,shift,mult in [(2,0,1.),(0,1,-1./(4*p+1))]:
+        power=2*p-.5+shift
+        fall=[prod(power-i for i in range(j)) for j in range(2*p+1)]
+        for a in range(p+1):
+            dx,ds=2*a,2*(p-a)
+            base=mult*comb(p,a)*(-1)**a*factorial(dx)*factorial(ds)/const
+            for t in range(min(degree,dx)+1):
+                for j in range((dx-t)//2+1):
+                    i=dx-t-2*j
+                    for l in range(ds//2+1):
+                        for n in range(ds-2*l+1):
+                            k=ds-2*l-n
+                            count=i+j+k+l
+                            term=base*fall[count]*comb(q,n)*comb(degree,t)*(-1)**(j+l+n)*(-2)**i/4**l
+                            term/=factorial(i)*factorial(j)*factorial(k)*factorial(l)
+                            key=(a,(i+degree-t)//2,k,l,q-n,2*p+shift-count)
+                            values[key]=values.get(key,0.)+term
+    return [(value,*key) for key,value in values.items() if value!=0]
+
+
+def evaluate(s,x2,h2,kappa,p=1,q=None,axis=False):
     """K in scaled coordinates s, x², h² and kappa. Output normalized to K(0)=1.
 
     s = (sin(r/2)/sin(H/2))²; x = sin(r) cos(phi)/h; h=2 sin(H/2).
@@ -52,21 +80,22 @@ def evaluate(s,x2,h2,kappa,p=1,q=None):
     w=np.maximum(0.,u-h2*u**2/4-x2)
     g=1-u
     out=0.
-    for val,a,i,k,l,m,n in expansion(p,q):
+    terms=directional_expansion(p,q) if axis else expansion(p,q)
+    for val,a,i,k,l,m,n in terms:
         out=out+val*kappa**a*x2**i*z**k*h2**l*g**m*w**n
     return np.where((s>=0.)&(s<1.),out,0.)
 
 
-def kernel(r,phi,c,H,p=1,q=None):
+def kernel(r,phi,c,H,p=1,q=None,axis=False):
     """Spherical filter in angular polar coordinates relative to the midpoint."""
     h=2*np.sin(H/2)
     s=(2*np.sin(r/2)/h)**2
-    return evaluate(s,(np.sin(r)*np.cos(phi)/h)**2,h**2,(h/(2*np.tan(c)))**2,p,q)
+    return evaluate(s,(np.sin(r)*np.cos(phi)/h)**2,h**2,(h/(2*np.tan(c)))**2,p,q,axis)
 
 
-def flat(x,y,half=1.,p=1,q=None):
+def flat(x,y,half=1.,p=1,q=None,axis=False):
     """Flat-sky limit in aperture units, with endpoints at ±half."""
-    return evaluate(x*x+y*y,x*x,0.,.25/np.asarray(half)**2,p,q)
+    return evaluate(x*x+y*y,x*x,0.,.25/np.asarray(half)**2,p,q,axis)
 
 
 def p1(s,x2,h2,kappa,q=5):
@@ -92,10 +121,10 @@ def circles(c,H,radial,angle,side=1):
     return 2*ds/h**2,(x/h)**2
 
 
-def shell(c,H,radial,angle,side=1,p=1,q=None):
+def shell(c,H,radial,angle,side=1,p=1,q=None,axis=False):
     s,x2=circles(c,H,radial,angle,side)
     h=2*np.sin(H/2)
-    return evaluate(s,x2,h*h,(h/(2*np.tan(c)))**2,p,q)
+    return evaluate(s,x2,h*h,(h/(2*np.tan(c)))**2,p,q,axis)
 
 
 @lru_cache(maxsize=8)

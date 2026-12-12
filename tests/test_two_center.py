@@ -56,3 +56,23 @@ def test_response_to_narrow_spine():
         q=2*p+3
         expected=(np.cos(r)**2-(np.sin(r)/np.tan(c))**2)**p*(1-(np.sin(r/2)/np.sin(c/2))**2)**q
         np.testing.assert_allclose(kernel(r,0.,c,c,p),expected,atol=2.e-13)
+
+
+@pytest.mark.parametrize('c,H',[(.002,.004),(.59,.77)])
+def test_three_center_null(c,H):
+    t=np.arange(128)[None,:]*np.pi/64
+    r=H*np.linspace(0.,.999,24)[:,None]
+    x,w=roots_legendre(128)
+    radius=H*np.linspace(.01,c/H+.9,22)[:,None]
+    limit=(2*np.sin(c/2)**2+2*np.cos(c)*np.sin(radius/2)**2-2*np.sin(H/2)**2)
+    cap=np.arccos(np.clip(limit/(np.sin(c)*np.sin(radius)),-1.,1.))
+    phi=np.pi+cap*x
+    for p in [1,2,3]:
+        k=kernel(r,t,c,H,p=p,axis=True)
+        np.testing.assert_allclose(k.mean(axis=1),0.,atol=1.e-13)
+        for side in [-1,1]:
+            u=shell(c,H,radius,phi,side,p=p,axis=True)
+            for j in range(p):
+                np.testing.assert_allclose((u*np.exp(1j*j*phi)*cap/(2*np.pi))@w,0.,atol=1.e-13)
+        ref=kernel(r,0.,c,H,p=p)
+        np.testing.assert_allclose(k[:,0],(ref*(np.sin(r)/(2*np.sin(H/2)))**2).ravel(),atol=2.e-13)

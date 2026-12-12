@@ -11,7 +11,7 @@ from .geometry import ARCMIN,vector
 from .fetch import ROOT,DERIVED
 
 
-def field(p,w,i,j,fac=2.,rotation=0.):
+def field(p,w,i,j,fac=2.,rotation=0.,axis=False):
     """Use catalog positions in double precision after retaining only in-cap objects."""
     out=np.empty((len(i),3))
     transverse=np.empty(len(i))
@@ -27,7 +27,7 @@ def field(p,w,i,j,fac=2.,rotation=0.):
         transverse[idx]=np.sin(r)*np.sin(phi)/h
         s=(2*np.sin(.5*r)/h)**2
         for k in range(3):
-            out[idx,k]=evaluate(s,x*x,h*h,(h/(2*np.tan(c)))**2,k+1)
+            out[idx,k]=evaluate(s,x*x,h*h,(h/(2*np.tan(c)))**2,k+1,axis=axis)
     return out,transverse
 
 

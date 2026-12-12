@@ -24,11 +24,11 @@ def path(label,key,factor):
 
 
 @lru_cache(maxsize=16)
-def identity(key):
+def identity(key,axis=False):
     digest=hashlib.sha256()
     for f in ['bridge_measure.py','bridge_native.py','bridge_kernel.cpp','geometry.py']:
         digest.update((ROOT/'src'/'actx'/f).read_bytes())
-    digest.update(source().encode())
+    digest.update(source(axis).encode())
     digest.update(json.loads((ROOT/'data/checksums.json').read_text())[key]['sha256'].encode())
     return digest.hexdigest()
 
@@ -39,12 +39,12 @@ def atomic(file,**fields):
     tmp.replace(file)
 
 
-def measure(p,label,key,factor,workers=5,resume=False):
+def measure(p,label,key,factor,workers=5,resume=False,axis=False):
     start=time.monotonic()
-    meta=identity(key)
+    meta=identity(key,axis)
     out=np.zeros((len(p),3,4),float)
     order=np.argsort(p.dec.values,kind='stable')
-    dest=path(label,key,factor)
+    dest=path(label+('_axis' if axis else ''),key,factor)
     chunks=DERIVED/'bridge_chunks'
     chunks.mkdir(exist_ok=True)
     with fits.open(raw(key),memmap=True) as hdul:
@@ -59,7 +59,7 @@ def measure(p,label,key,factor,workers=5,resume=False):
                     assert f['meta']==meta and np.array_equal(f['geometry'],geom)
                     v=f['data']
             else:
-                v=native(*geom.T,factor,im,h,workers=workers)
+                v=native(*geom.T,factor,im,h,workers=workers,axis=axis)
                 if key!='tsznull':
                     v*=1.e6
                 atomic(ck,geometry=geom,data=v,meta=meta)
@@ -81,9 +81,10 @@ if __name__=='__main__':
     ap.add_argument('--label',choices=['spec','photo'],default='spec')
     ap.add_argument('--workers',type=int,default=5)
     ap.add_argument('--resume',action='store_true')
+    ap.add_argument('--axis',action='store_true',help='Reject radial midpoint profiles as well')
     ap.add_argument('--factor',type=float,choices=FACTORS,default=2.)
     ap.add_argument('maps',nargs='+',choices=MAPS)
     args=ap.parse_args()
     p=pairs(args.label)
     for key in args.maps:
-        measure(p,args.label,key,args.factor,args.workers,args.resume)
+        measure(p,args.label,key,args.factor,args.workers,args.resume,args.axis)

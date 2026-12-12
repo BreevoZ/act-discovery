@@ -1,0 +1,7 @@
+# Reproduction checks
+
+## 12 December 2026 · first offline run
+
+Snapshot 5f5b7c3, investigations A–H, inside the named act-research environment. An isolated copy under the ignored workspace path .local/replay01 reused the verified raw files and the environment. It started with empty directories for intermediate products, results and plots. The driver was run in sequence. The operating environment sent SIGTERM during three stages with no cgroup OOM kill reported. Resumed from the affected modules, including use of the keyed checkpoint mechanism. Compared the **entire directories** against a preserved copy of the tracked outputs with diff -qr. All 64 files in results/ and all 20 files in figures/ matched byte for byte. This checks deterministic regeneration on one system. It cannot detect shared modeling or coding errors and does not test independent installations or reacquisition.
+
+For a repeatable comparison from a Git snapshot, export it into a fresh directory *under the workspace*, link only the named environment and raw input cache, preserve reference output directories separately and run the driver with the offline stage. Use the same packages, compiler, locale, seeds and fonts for byte-level comparisons. Check numerical values where library or hardware versions differ. Consult the ledger before any transfer. The additional model stages are verified separately as recorded below.

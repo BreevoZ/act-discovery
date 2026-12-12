@@ -75,6 +75,8 @@ reproduce_stage() {
             run_actx_module bridge_neighbors
             run_actx_module bridge_checks
             run_actx_module third_field
+            run_actx_module bridge_measure --axis cib4 y4 y cib cib2 tsznull
+            run_actx_module axis_field
             ;;
         plots)
             run_actx_module figures
