@@ -121,6 +121,10 @@ reproduce_stage() {
         mark_tests)
             run_actx_module mark_model
             run_actx_module mark_analysis
+            run_actx_module mark_calibration
+            run_actx_module mark_shifts
+            run_actx_module mark_window
+            run_actx_module mark_selection
             ;;
         plots)
             run_actx_module figures

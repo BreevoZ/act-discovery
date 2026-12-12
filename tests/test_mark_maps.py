@@ -56,3 +56,20 @@ def test_aperture_pixels():
             wt=u*np.cos(np.deg2rad(b))
             pred=(im[:,h]*wt).sum()/wt.sum()
             np.testing.assert_allclose(pred,y[j,k],atol=1.e-10,rtol=1.e-10)
+
+
+def test_sparse_harmonic_window():
+    from actx.mark_window import window,cross
+    maximum=28
+    rng=np.random.default_rng(22241)
+    u=loc(rng.uniform(-360,360,210),rng.uniform(-90,90,210))
+    w=rng.normal(size=len(u))
+    n=(maximum+1)*(maximum+2)//2
+    a=rng.normal(size=n)+1j*rng.normal(size=n)
+    a[:maximum+1]=a[:maximum+1].real
+    b=window(w,u,maximum,epsilon=1.e-12)
+    s=w@synth(a,u,maximum,epsilon=1.e-12)
+    np.testing.assert_allclose(s,cross(b,a,maximum).sum(),atol=1.e-10)
+    # Addition theorem for a single direction.
+    v=window(np.ones(1),u[:1],maximum,epsilon=1.e-12)
+    np.testing.assert_allclose(cross(v,v,maximum),(2*np.arange(maximum+1)+1)/(4*np.pi),atol=1.e-10)
