@@ -32,3 +32,15 @@ def test_harmonic_codec():
     l,m=modes(7)
     np.testing.assert_equal(np.bincount(l,weights=m),np.arange(8)*2+1)
     assert ((beam(l)>0.)&(beam(l)<=1.)).all()
+
+
+def test_nominal_aperture_and_offset_limit():
+    from actx.scale_point import offset_ratio,effective_width,aperture_ratio,BEAM,flat_ratio
+    np.testing.assert_allclose(offset_ratio(0.),aperture_ratio())
+    for s in [.01,.3,.8,2.,4.]:
+        np.testing.assert_allclose(effective_width(aperture_ratio(np.hypot(BEAM,s))),s)
+    assert np.isnan(effective_width(.8)) and np.isnan(effective_width(.1))
+    np.testing.assert_allclose(flat_ratio(1.e6),aperture_ratio())
+    v=np.array([offset_ratio(t) for t in np.linspace(0.,2.,101)])
+    assert np.min(np.diff(v))>0.
+
