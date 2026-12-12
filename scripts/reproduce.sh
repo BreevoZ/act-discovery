@@ -272,6 +272,7 @@ reproduce_stage() {
             run_actx_module conditional_checks
             run_actx_module conditional_guard
             run_actx_module conditional_unique
+            run_actx_module conditional_sweep
             ;;
         plots)
             run_actx_module figures

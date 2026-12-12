@@ -151,3 +151,35 @@ def test_nonlinear_derivative():
         ref=d.evaluate_pairs(pd.DataFrame(G))
         np.testing.assert_allclose(ref.mean,res.mean,atol=1.e-11)
         np.testing.assert_allclose(ref.scores,res.scores,atol=1.e-11)
+
+
+def test_sweep_exact_enumeration():
+    from actx.conditional_sweep import exact,xyz
+    from actx.geometry import ARCMIN
+    rng=np.random.default_rng(92845)
+    a=np.array([359.9,0.,.16,.41,.5,.78])
+    d=np.array([1.,.85,1.1,1.,1.,1.1])
+    z=np.array([.46,.56,.565,.6,.64,.83])
+    w=rng.uniform(.5,3.,size=6)
+    theta=np.array([.03,359.89,.4,.7])
+    dec=np.array([1.,1.12,1.04,1.])
+    s=np.array([.54,.58,.63,.68])
+    X=np.column_stack([xyz(theta,dec),s])
+    Y=np.column_stack([xyz(a,d),z,w])
+    coeff=rng.uniform(-1.,1.,size=(4,3))
+    perm=np.array(list(itertools.permutations(range(len(a))))).T
+    res,cov,stats=exact(X,Y,coeff,perm)
+    angle=angular_separation(*map(np.deg2rad,[theta[:,None],dec[:,None],a,d]))/ARCMIN
+    area=(angle>=8.)&(angle<30.)
+    assert stats[0]==area.sum()
+    u=abs(s[:,None]-z)/(1.+s[:,None])
+    near=((u>=.01)&(u<.05))*w
+    far=(u>=.065)*w
+    denom=(near+far).sum(axis=1,keepdims=True)
+    p=np.divide(near.sum(axis=1,keepdims=True),denom,out=np.zeros_like(denom),where=denom>0.)
+    h=near-p*(near+far)
+    trial=np.sum(area[:,perm]*h[:,:,None],axis=1).T@coeff
+    np.testing.assert_allclose(res[1:],trial,atol=1.e-12)
+    np.testing.assert_allclose(res[0],trial[0],atol=1.e-12)
+    np.testing.assert_allclose(trial.mean(axis=0),0.,atol=1.e-12)
+    np.testing.assert_allclose(cov,np.cov(trial.T,ddof=0),atol=1.e-12)
