@@ -16,5 +16,11 @@
     "first_utc": "2026-12-12T15:06:05.347886+00:00",
     "sha256": "f9e9e8f750a2831ac68dad1fb24a028b024c00d3b5879f7a5760af81fc9a40ca",
     "url": "https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/BulbulE_DR1/erass1cl_primary_v3.2.fits.tgz"
+  },
+  "y": {
+    "bytes": 1783298880,
+    "first_utc": "2026-12-12T15:11:56.041218+00:00",
+    "sha256": "0f47b211d98a09ad67b60cbfe5f76c08366393db96903722a8a3caf67171f423",
+    "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_adv/Compton_y_maps/ilc_actplanck_ymap.fits"
   }
 }

@@ -1,0 +1,362 @@
+{
+  "003156": [
+    12402793,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/003/EXP_010/em01_003156_024_Image_c010.fits.gz"
+  ],
+  "005162": [
+    12066527,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/005/EXP_010/em01_005162_024_Image_c010.fits.gz"
+  ],
+  "005165": [
+    11738224,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/005/EXP_010/em01_005165_024_Image_c010.fits.gz"
+  ],
+  "008171": [
+    12872759,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/171/008/EXP_010/em01_008171_024_Image_c010.fits.gz"
+  ],
+  "012159": [
+    13941192,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/159/012/EXP_010/em01_012159_024_Image_c010.fits.gz"
+  ],
+  "017156": [
+    15172324,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/017/EXP_010/em01_017156_024_Image_c010.fits.gz"
+  ],
+  "019168": [
+    13113263,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/168/019/EXP_010/em01_019168_024_Image_c010.fits.gz"
+  ],
+  "020159": [
+    15218795,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/159/020/EXP_010/em01_020159_024_Image_c010.fits.gz"
+  ],
+  "024156": [
+    16549556,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/024/EXP_010/em01_024156_024_Image_c010.fits.gz"
+  ],
+  "026165": [
+    15096544,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/026/EXP_010/em01_026165_024_Image_c010.fits.gz"
+  ],
+  "028153": [
+    15606253,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/153/028/EXP_010/em01_028153_024_Image_c010.fits.gz"
+  ],
+  "035159": [
+    19724873,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/159/035/EXP_010/em01_035159_024_Image_c010.fits.gz"
+  ],
+  "038156": [
+    19406836,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/038/EXP_010/em01_038156_024_Image_c010.fits.gz"
+  ],
+  "045156": [
+    21716342,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/045/EXP_010/em01_045156_024_Image_c010.fits.gz"
+  ],
+  "045168": [
+    16595833,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/168/045/EXP_010/em01_045168_024_Image_c010.fits.gz"
+  ],
+  "050162": [
+    23549117,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/050/EXP_010/em01_050162_024_Image_c010.fits.gz"
+  ],
+  "054153": [
+    30801761,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/153/054/EXP_010/em01_054153_024_Image_c010.fits.gz"
+  ],
+  "056174": [
+    15646275,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/174/056/EXP_010/em01_056174_024_Image_c010.fits.gz"
+  ],
+  "057171": [
+    18777777,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/171/057/EXP_010/em01_057171_024_Image_c010.fits.gz"
+  ],
+  "058165": [
+    22899377,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/058/EXP_010/em01_058165_024_Image_c010.fits.gz"
+  ],
+  "058168": [
+    20603463,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/168/058/EXP_010/em01_058168_024_Image_c010.fits.gz"
+  ],
+  "059156": [
+    31066208,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/059/EXP_010/em01_059156_024_Image_c010.fits.gz"
+  ],
+  "059162": [
+    27685961,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/059/EXP_010/em01_059162_024_Image_c010.fits.gz"
+  ],
+  "066156": [
+    44780243,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/066/EXP_010/em01_066156_024_Image_c010.fits.gz"
+  ],
+  "067159": [
+    38765907,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/159/067/EXP_010/em01_067159_024_Image_c010.fits.gz"
+  ],
+  "068162": [
+    34407021,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/068/EXP_010/em01_068162_024_Image_c010.fits.gz"
+  ],
+  "069165": [
+    28090345,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/069/EXP_010/em01_069165_024_Image_c010.fits.gz"
+  ],
+  "071168": [
+    23605119,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/168/071/EXP_010/em01_071168_024_Image_c010.fits.gz"
+  ],
+  "079165": [
+    31297872,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/079/EXP_010/em01_079165_024_Image_c010.fits.gz"
+  ],
+  "087156": [
+    386952635,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/087/EXP_010/em01_087156_024_Image_c010.fits.gz"
+  ],
+  "090165": [
+    44402250,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/090/EXP_010/em01_090165_024_Image_c010.fits.gz"
+  ],
+  "090171": [
+    23460587,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/171/090/EXP_010/em01_090171_024_Image_c010.fits.gz"
+  ],
+  "092153": [
+    119833213,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/153/092/EXP_010/em01_092153_024_Image_c010.fits.gz"
+  ],
+  "095162": [
+    89103455,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/095/EXP_010/em01_095162_024_Image_c010.fits.gz"
+  ],
+  "096168": [
+    36832067,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/168/096/EXP_010/em01_096168_024_Image_c010.fits.gz"
+  ],
+  "098159": [
+    167705765,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/159/098/EXP_010/em01_098159_024_Image_c010.fits.gz"
+  ],
+  "099066": [
+    4096784,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/066/099/EXP_010/em01_099066_024_Image_c010.fits.gz"
+  ],
+  "100156": [
+    117146336,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/100/EXP_010/em01_100156_024_Image_c010.fits.gz"
+  ],
+  "104162": [
+    81148069,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/104/EXP_010/em01_104162_024_Image_c010.fits.gz"
+  ],
+  "106159": [
+    95978996,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/159/106/EXP_010/em01_106159_024_Image_c010.fits.gz"
+  ],
+  "106171": [
+    31576226,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/171/106/EXP_010/em01_106171_024_Image_c010.fits.gz"
+  ],
+  "107156": [
+    64893658,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/107/EXP_010/em01_107156_024_Image_c010.fits.gz"
+  ],
+  "108057": [
+    4526251,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/057/108/EXP_010/em01_108057_024_Image_c010.fits.gz"
+  ],
+  "108063": [
+    4600810,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/063/108/EXP_010/em01_108063_024_Image_c010.fits.gz"
+  ],
+  "111165": [
+    49541293,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/111/EXP_010/em01_111165_024_Image_c010.fits.gz"
+  ],
+  "112066": [
+    4645084,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/066/112/EXP_010/em01_112066_024_Image_c010.fits.gz"
+  ],
+  "113159": [
+    65602363,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/159/113/EXP_010/em01_113159_024_Image_c010.fits.gz"
+  ],
+  "113162": [
+    61746236,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/113/EXP_010/em01_113162_024_Image_c010.fits.gz"
+  ],
+  "115054": [
+    4624987,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/054/115/EXP_010/em01_115054_024_Image_c010.fits.gz"
+  ],
+  "115057": [
+    4777183,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/057/115/EXP_010/em01_115057_024_Image_c010.fits.gz"
+  ],
+  "118060": [
+    4995573,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/060/118/EXP_010/em01_118060_024_Image_c010.fits.gz"
+  ],
+  "121159": [
+    51621338,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/159/121/EXP_010/em01_121159_024_Image_c010.fits.gz"
+  ],
+  "122162": [
+    48946974,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/122/EXP_010/em01_122162_024_Image_c010.fits.gz"
+  ],
+  "129054": [
+    4982423,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/054/129/EXP_010/em01_129054_024_Image_c010.fits.gz"
+  ],
+  "139171": [
+    29362407,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/171/139/EXP_010/em01_139171_024_Image_c010.fits.gz"
+  ],
+  "140162": [
+    34685579,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/140/EXP_010/em01_140162_024_Image_c010.fits.gz"
+  ],
+  "143165": [
+    29748572,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/143/EXP_010/em01_143165_024_Image_c010.fits.gz"
+  ],
+  "146174": [
+    25665710,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/174/146/EXP_010/em01_146174_024_Image_c010.fits.gz"
+  ],
+  "150057": [
+    6229826,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/057/150/EXP_010/em01_150057_024_Image_c010.fits.gz"
+  ],
+  "152063": [
+    6693369,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/063/152/EXP_010/em01_152063_024_Image_c010.fits.gz"
+  ],
+  "154057": [
+    6901668,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/057/154/EXP_010/em01_154057_024_Image_c010.fits.gz"
+  ],
+  "158054": [
+    7496320,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/054/158/EXP_010/em01_158054_024_Image_c010.fits.gz"
+  ],
+  "158162": [
+    26246302,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/158/EXP_010/em01_158162_024_Image_c010.fits.gz"
+  ],
+  "159060": [
+    7201294,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/060/159/EXP_010/em01_159060_024_Image_c010.fits.gz"
+  ],
+  "169174": [
+    21948476,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/174/169/EXP_010/em01_169174_024_Image_c010.fits.gz"
+  ],
+  "176159": [
+    19399883,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/159/176/EXP_010/em01_176159_024_Image_c010.fits.gz"
+  ],
+  "180066": [
+    6780283,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/066/180/EXP_010/em01_180066_024_Image_c010.fits.gz"
+  ],
+  "212162": [
+    15995275,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/212/EXP_010/em01_212162_024_Image_c010.fits.gz"
+  ],
+  "236174": [
+    17774774,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/174/236/EXP_010/em01_236174_024_Image_c010.fits.gz"
+  ],
+  "237171": [
+    16226378,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/171/237/EXP_010/em01_237171_024_Image_c010.fits.gz"
+  ],
+  "238165": [
+    16299510,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/238/EXP_010/em01_238165_024_Image_c010.fits.gz"
+  ],
+  "249153": [
+    14249329,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/153/249/EXP_010/em01_249153_024_Image_c010.fits.gz"
+  ],
+  "249165": [
+    15115062,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/249/EXP_010/em01_249165_024_Image_c010.fits.gz"
+  ],
+  "254171": [
+    14495165,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/171/254/EXP_010/em01_254171_024_Image_c010.fits.gz"
+  ],
+  "259165": [
+    13598288,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/259/EXP_010/em01_259165_024_Image_c010.fits.gz"
+  ],
+  "291165": [
+    9170828,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/291/EXP_010/em01_291165_024_Image_c010.fits.gz"
+  ],
+  "302165": [
+    9214692,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/302/EXP_010/em01_302165_024_Image_c010.fits.gz"
+  ],
+  "303171": [
+    8549511,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/171/303/EXP_010/em01_303171_024_Image_c010.fits.gz"
+  ],
+  "322156": [
+    8841802,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/322/EXP_010/em01_322156_024_Image_c010.fits.gz"
+  ],
+  "323165": [
+    9753819,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/323/EXP_010/em01_323165_024_Image_c010.fits.gz"
+  ],
+  "326174": [
+    10443414,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/174/326/EXP_010/em01_326174_024_Image_c010.fits.gz"
+  ],
+  "334165": [
+    10104629,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/334/EXP_010/em01_334165_024_Image_c010.fits.gz"
+  ],
+  "336156": [
+    9045664,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/156/336/EXP_010/em01_336156_024_Image_c010.fits.gz"
+  ],
+  "338153": [
+    9034709,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/153/338/EXP_010/em01_338153_024_Image_c010.fits.gz"
+  ],
+  "340177": [
+    11210542,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/177/340/EXP_010/em01_340177_024_Image_c010.fits.gz"
+  ],
+  "344153": [
+    9995471,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/153/344/EXP_010/em01_344153_024_Image_c010.fits.gz"
+  ],
+  "344165": [
+    10708828,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/165/344/EXP_010/em01_344165_024_Image_c010.fits.gz"
+  ],
+  "347162": [
+    10258948,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/162/347/EXP_010/em01_347162_024_Image_c010.fits.gz"
+  ],
+  "349174": [
+    11427905,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/174/349/EXP_010/em01_349174_024_Image_c010.fits.gz"
+  ],
+  "352171": [
+    11709875,
+    "https://heasarc.gsfc.nasa.gov/FTP/srg/data/erosita/erass1/obs/171/352/EXP_010/em01_352171_024_Image_c010.fits.gz"
+  ]
+}

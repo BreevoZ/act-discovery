@@ -1,10 +1,11 @@
-"""Fetch only listed files. Serialize transfers, count partial attempts, verify SHA-256."""
+"""Fetch only listed files. Serialize transfers per manifest, count partial attempts, verify SHA-256."""
 import argparse
 import datetime as dt
 import fcntl
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 
 import requests
@@ -14,7 +15,9 @@ DATA = ROOT / "data"
 RAW = DATA / "raw"
 DERIVED = DATA / "derived"
 SOURCES = json.loads((DATA / "sources.json").read_text())
-LOCK = DATA / "checksums.json"
+TILES = json.loads((DATA / "tiles.json").read_text()) if (DATA / "tiles.json").exists() else {}
+SOURCES.update(TILES)
+CAL_TILES = sorted(t for t in TILES if TILES[t][0] < 40_000_000)
 LEDGER = RAW / "ledger.jsonl"
 # Leave a 1 GB margin for documentation, failed requests and environment setup.
 LIMIT = 49_000_000_000
@@ -41,15 +44,21 @@ def spent():
 
 
 def append(**record):
-    with LEDGER.open("a") as log:
-        print(json.dumps(dict(utc=now(), **record)), file=log, flush=True)
-        os.fsync(log.fileno())
+    with (RAW/"budget.lock").open("a") as guard:
+        fcntl.flock(guard, fcntl.LOCK_EX)
+        if record["bytes"] > 0 and spent()+record["bytes"] > LIMIT:
+            raise RuntimeError("Data budget reached")
+        with LEDGER.open("a") as log:
+            log.write(json.dumps(dict(utc=now(), **record))+"\n")
+            log.flush()
+            os.fsync(log.fileno())
 
 
 def fetch(key, record=False):
     n, url = SOURCES[key]
     path = raw(key)
-    checks = json.loads(LOCK.read_text()) if LOCK.exists() else {}
+    manifest = DATA / ("tile_checksums.json" if key in TILES else "checksums.json")
+    checks = json.loads(manifest.read_text()) if manifest.exists() else {}
     if key not in checks and not record:
         raise ValueError(f"No checksum for {key}. First acquisition requires --record.")
     if path.exists():
@@ -95,19 +104,31 @@ def fetch(key, record=False):
         raise ValueError(f"Checksum changed for {key}")
     if key not in checks:
         checks[key] = dict(sha256=digest, first_utc=now(), bytes=n, url=url)
-        LOCK.write_text(json.dumps(checks, indent=2, sort_keys=True)+"\n")
+        fresh = manifest.with_suffix(".tmp")
+        fresh.write_text(json.dumps(checks, indent=2, sort_keys=True)+"\n")
+        fresh.replace(manifest)
     tmp.rename(path)
     print(now(), key, digest, "cumulative bytes", spent(), flush=True)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("keys", nargs="+", choices=sorted(SOURCES))
+    p.add_argument("keys", nargs="+", choices=sorted(SOURCES)+["calibration"])
     p.add_argument("--record", action="store_true", help="Record new hashes on first use only")
     args = p.parse_args()
     RAW.mkdir(parents=True, exist_ok=True)
     DERIVED.mkdir(parents=True, exist_ok=True)
-    with (RAW / "transfer.lock").open("a") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        for k in args.keys:
-            fetch(k, args.record)
+    for key in args.keys:
+        for k in (CAL_TILES if key == 'calibration' else [key]):
+            name = "tile_transfer.lock" if k in TILES else "transfer.lock"
+            with (RAW / name).open("a") as f:
+                fcntl.flock(f, fcntl.LOCK_EX)
+                for trial in range(4):
+                    try:
+                        fetch(k, args.record)
+                        break
+                    except requests.RequestException as error:
+                        if trial == 3:
+                            raise
+                        print(now(), k, "retry", trial+1, str(error), flush=True)
+                        time.sleep(2**trial)

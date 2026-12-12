@@ -30,5 +30,21 @@
   "beam": [
     1000012,
     "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_adv/Compton_y_maps/ilc_beam.txt"
+  ],
+  "cib": [
+    1783298880,
+    "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/deprojections/cib/ilc_actplanck_ymap_deproj_cib_1.7_10.7.fits"
+  ],
+  "cib2": [
+    1783298880,
+    "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/deprojections/cib_cibdBeta/ilc_actplanck_ymap_deproj_cib_cibdBeta_1.7_10.7.fits"
+  ],
+  "inpaint": [
+    3566594880,
+    "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/masks/inpainted_regions_mask.fits"
+  ],
+  "sources": [
+    3566594880,
+    "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/masks/mask_subtracted_sources.fits"
   ]
 }
