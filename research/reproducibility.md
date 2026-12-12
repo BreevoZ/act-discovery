@@ -32,3 +32,7 @@ The 657b830 archive in .local/replay06 used linked intermediates and copied outp
 ## 12 December 2026 · V2 and V3
 
 Archive 4c3efb9 under .local/replay07, extending the CPU replay with tests, balance and tracers. Reused only previous regenerated intermediates and outputs, the named local Conda environment and verified raw inputs. All 167 tests passed in 7.76 s, and all 26 additional tables matched byte for byte. 276 of 290 result files identical and all 46 figures identical including earlier stages. The same 14 numeric tables passed label, shape, missing value and tolerance checks as before. No resume required.
+
+## 12 December 2026 · ACT scales, sky covariance and V5 forecast
+
+Replayed archive 8204e67 under .local/replay08 extending replay07. Ran tests (177 passed in 8.83 s), scales and tomography through tomo_validate with the portable CPU path. All 19 additional result files were identical, including the V4b null simulation summaries whose reference used GPU for two of the cohorts. Of 309 total result files 295 were byte-identical, and all 46 earlier figure files also matched byte for byte. The previous 14 tables again agreed element by element within the recorded tolerances and labels, missing values and shapes agreed. No stage required resumption.
