@@ -212,6 +212,11 @@ reproduce_stage() {
             run_actx_module external_checks
             run_actx_module external_verify
             ;;
+        spectral)
+            run_actx_module spectral_maps
+            run_actx_module spectral_analysis
+            run_actx_module spectral_score
+            ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
@@ -222,7 +227,7 @@ reproduce_stage() {
             run_actx_module aperture_figures
             ;;
         offline)
-            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members optical_index angular source_masks redshift line_of_sight background membership_edge edge_marks joint_thresholds first_aperture redistribution constrained transferred plots; do reproduce_stage "$s"; done
+            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members optical_index angular source_masks redshift line_of_sight background membership_edge edge_marks joint_thresholds first_aperture redistribution constrained transferred spectral plots; do reproduce_stage "$s"; done
             ;;
         *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
     esac
