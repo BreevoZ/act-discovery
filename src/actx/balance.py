@@ -74,7 +74,7 @@ def fit_tilt(w,D,eps=2.e-11,limit=80):
 
 class Design:
     """A fitted tilt and geographic scores. Observed variables enter only after fitting."""
-    def __init__(self,block,i,j,w,basis):
+    def __init__(self,block,i,j,w,basis,*,averages=False):
         b=np.asarray(block)
         np.testing.assert_equal(b[i],b[j])
         self.blocks,k=np.unique(b[i],return_inverse=True)
@@ -97,6 +97,7 @@ class Design:
         right=np.bincount(j,weights=u,minlength=self.n)
         self.net=left-right
         self.degree=left+right
+        self.mid_moments=None
         # Fast scores for many h. Collapse each signed term on the endpoint before multiplying.
         r=z.shape[1]
         if r:
@@ -105,9 +106,14 @@ class Design:
             self.condition=np.linalg.cond(gram)
             self.first=add(k,UZ,B)
             moments=np.empty((self.n,r))
+            if averages:
+                self.mid_moments=np.empty_like(moments)
             for c in range(r):
-                moments[:,c]=(np.bincount(i,weights=UZ[:,c],minlength=self.n)
-                              -np.bincount(j,weights=UZ[:,c],minlength=self.n))
+                high_m=np.bincount(i,weights=UZ[:,c],minlength=self.n)
+                low_m=np.bincount(j,weights=UZ[:,c],minlength=self.n)
+                moments[:,c]=high_m-low_m
+                if averages:
+                    self.mid_moments[:,c]=(high_m+low_m)*.5
             self.adjust=self.first@np.linalg.inv(gram)
             self.moments=moments
         else:
@@ -115,6 +121,8 @@ class Design:
             self.first=np.empty((B,0))
             self.moments=np.empty((self.n,0))
             self.adjust=self.first.copy()
+            if averages:
+                self.mid_moments=self.moments
         ratio=u*w.sum()/w
         self.meta=dict(n=self.n,pairs=len(i),support=(self.degree>0.).sum(),blocks=B,steps=steps,
             terms=r,condition=self.condition,max_bias=np.max(abs(h),initial=0.),
@@ -125,23 +133,29 @@ class Design:
         if self.meta['max_bias']>1.e-7:
             raise ValueError('Failed original balance constraints')
 
-    def evaluate(self,y):
+    def evaluate(self,y,*,average=False):
+        """Average pair differences or, optionally, pair midpoints at the same fitted tilt."""
         v=y.to_numpy(dtype=float)
         if not (np.isfinite(v).all() and len(y)==self.n):
             raise ValueError('Bad outcome')
-        v=v-v.mean(axis=0)
-        weighted=self.net[:,None]*v
+        if average and self.mid_moments is None:
+            raise ValueError('Build with averages=True first')
+        if not average:
+            v=v-v.mean(axis=0)
+        weight=self.degree*.5 if average else self.net
+        moments=self.mid_moments if average else self.moments
+        weighted=weight[:,None]*v
         m=weighted.sum(axis=0)
         B=len(self.blocks)
         scores=add(self.block,weighted,B)-self.total[:,None]*m[None,:]
-        sensitivity=self.moments.T@v-self.first.sum(axis=0)[:,None]*m[None,:]
+        sensitivity=moments.T@v-self.first.sum(axis=0)[:,None]*m[None,:]
         scores-=self.adjust@sensitivity
         cov=scores.T@scores*(B/(B-1))
         return Estimate(m,scores,cov,np.sqrt(cov.diagonal()),self.blocks,list(y.columns),self.total,
                         abs(weighted).max(axis=0))
 
 
-def build(a,ordering,style='spline',extra=None,restriction=None,positions=None):
+def build(a,ordering,style='spline',extra=None,restriction=None,positions=None,*,averages=False):
     if ordering not in ['logM','bcg']:
         raise ValueError('Unknown ordering variable')
     ctrl='logM' if ordering=='bcg' else 'bcg'
@@ -151,7 +165,7 @@ def build(a,ordering,style='spline',extra=None,restriction=None,positions=None):
         use=restriction(i,j)
         i,j,w=i[use],j[use],w[use]
     X,cols=features(a,ctrl,style,extra)
-    t=Design(sky_blocks(a.ra.values,a.dec.values),i,j,w,X)
+    t=Design(sky_blocks(a.ra.values,a.dec.values),i,j,w,X,averages=averages)
     t.names=cols
     t.ordering=ordering
     return t
