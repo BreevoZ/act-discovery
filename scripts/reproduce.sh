@@ -72,6 +72,8 @@ reproduce_stage() {
             run_actx_module bridge_measure --factor 1.5 cib4 y4
             run_actx_module bridge_measure --factor 1.0 cib4 y4
             run_actx_module bridge_stats
+            run_actx_module bridge_neighbors
+            run_actx_module bridge_checks
             ;;
         plots)
             run_actx_module figures

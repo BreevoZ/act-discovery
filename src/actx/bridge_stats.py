@@ -103,7 +103,8 @@ def stats(p,V,tag='primary',method='default',equal=False,lower=0.,upper=1500.,si
     ng=len(z)
     cov=z.T@z*ng/(ng-1)
     se=np.sqrt(np.diag(cov))
-    pval=2*t.sf(abs(obs/se),ng-1)
+    zval=np.divide(obs,se,out=np.full_like(obs,np.nan),where=se>0)
+    pval=2*t.sf(abs(zval),ng-1)
     all_rows=[]
     if full:
         bootstrap,leave=resample(cell,near,w,Y,block,draws=19999)
