@@ -1,0 +1,22 @@
+# Z3b · Using the galaxy–CMB lensing dipole to test spectral mixing
+
+Proposed after Z3a bounds and synthetic frequency maps, 23:44 UTC. No oriented dipoles measured yet. Candidate method, distinct from claiming a new detection of cluster lensing, and exploratory given many previous experiments on these galaxies. [Madhavacheril & Hill](https://arxiv.org/abs/1802.08230) discuss using gradients free of thermal SZ. [Raghunathan et al.](https://arxiv.org/abs/2305.06326) study foreground bias in dipole stacks. See also [gradient inversion](https://arxiv.org/abs/1710.10236). The aim here is to measure the response to deflected background light in the released ACT blackbody and thermal maps. A match would give a physical check of the spectral model without a velocity reconstruction. The same sky is used throughout.
+
+## Observable
+
+At a positive projected density, the deflection to the unlensed source position is inward for a circular mass. For a background gradient G it produces a dipole proportional to $-\hat r\cdot G$. Around a sharp enough peak this yields a local small-scale gradient opposite G. Use west and north coordinates in arcmin. Estimate $G=\nabla W_g T$ from DR6.02 thermal-deprojected blackbody T in μK. A four-number window means a half-cosine rise, flat interval and half-cosine fall. Use $W_g=(200,500,1200,1800)$ in multipole. Estimate
+$$
+H_X=\nabla W_h(3500/\ell)^2 X,\qquad W_h=(2200,2900,4500,5500).
+$$
+The inverse Laplacian weighting favors deflection-like dipoles at nearly white high-frequency noise. Use the signed scalar $-G\cdot H_X$ and its parity check $G_y H_{X,x}-G_x H_{X,y}$. Carry temperatures in μK and Compton maps in millionths. In a band where Y responds to a unit blackbody with q we predict a **negative** scalar on Y, a positive scalar on B and T and a null on $Y-qT$ using the interpolated q of Z2b. Also test B−T which should remove the blackbody, and $Y-qB$ which is sensitive to a different combination of contaminants. Note $Y-qB$ can also nearly cancel thermal SZ when pq is near unity. Estimate q from patches outside the target region as in Z2c. Allow for multipole dependence in every measurement.
+
+## Samples and controls
+
+Use the three Z1 samples and the primary Z1 masking plus a clear footprint through 75′ and clearance of both DR6.02 source masks through 9.5′. Require |Dec|<18.5° to allow padding. For each center use a control mean at offsets in right ascension ±18, ±24, ±36, ±48 and ±60 arcmin in RA at the same declination. Require the same footprint and source clearance individually and at least four valid controls for the center. Subtract each center's own control mean before geographic scoring. Unit weight, 6° regions of the original centers, discard regions with fewer than 300 such centers. Uncertainty from centered region totals as in Z1, also coarser regions. Measure actual and displaced moments and paired differences. Local controls may subtract signal as well. Record their size.
+
+Test at the primary window for positive B and T and negative Y on each of three samples, Holm family of nine. Test B−T, Y−qT and the three rotated components B,T,Y against zero, two-sided family of 15. Also explore Y−qB, pressure with a CIB constraint, gradient from B, a lower-gradient band, source radius, control displacements, Fourier windows, declination and population splits. Measure stability to geographic area, Fourier and sampling method. Signed moments can be biased by foreground residuals in gradients, correlated unresolved emission, source masks and mapmaking. A tSZ-nulled gradient keeps infrared contributions and can be aligned with the small-scale fields for other reasons. Test lensing-like signal with injected dipoles and the zero case without deflection. Account for covariance in any ratios, including the possibility that the reference is consistent with zero. Do not infer an absolute lensing mass. A sign agreement here tests a different sky contraction from the velocity analysis and does not by itself validate a kSZ optical depth.
+
+## Computation
+
+Use padded flat charts centered on subregions of geographic cells. Correct RA scale to the local latitude. Window the outer edge, never derivative-filter across a bare boundary. Enforce masks using each file's WCS. Use the same filter for every sky position in a comparison. Assess effective sky transfer including the sign, interpolation and chart-size errors. Additional offsets beyond 60′ will support explicit velocity controls. This protocol does not use the optical two-photo thermal pair reserve.
+
