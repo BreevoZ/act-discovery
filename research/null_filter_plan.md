@@ -9,7 +9,7 @@ Let the origin be a host and the companion lie on the positive x axis at separat
 Choose a positive target spin m and p≥2, and take
 
     f = 2i ρ^(m+1) (1−t)^p exp[i(m+1)φ] / ((m+1)δ)
-    K = −L f
+    K = L f
 
 inside the unit disk and zero outside. Then
 
