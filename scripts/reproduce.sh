@@ -290,6 +290,7 @@ reproduce_stage() {
             run_actx_module planck_checks
             run_actx_module planck_shifts
             run_actx_module planck_holes
+            run_actx_module planck_edges
             ;;
         plots)
             run_actx_module figures

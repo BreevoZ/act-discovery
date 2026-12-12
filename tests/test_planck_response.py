@@ -64,3 +64,20 @@ def test_clearance():
     a=loc(np.array([0.,179.5,1.,270.,359.9]),np.array([0.,0.,0.,45.,0.]))
     np.testing.assert_allclose(query(t,a),[0.,30.,60.,5400.,6.],atol=1.e-9)
 
+
+
+def test_partition_by_holes():
+    from actx.planck_edges import split
+    rng=np.random.default_rng(508)
+    n=1100
+    q=pd.DataFrame(dict(ra=3.+rng.integers(0,30,n)*6.,dec=3.,z=.85,
+                        source=1,Ngal=rng.integers(6,12,n),logM=rng.normal(size=n)))
+    d=rng.uniform(size=n)
+    v=pd.DataFrame(dict(inside=(d<=.4)*1.,value=rng.normal(size=n)))
+    f,p=split(q,v,d,.4)
+    assert abs(f['any'][0]+f['far'][0]-1.)<1.e-12
+    for key,r,t in [('far',0.,0.),('high',1.,.5),('low',-1.,.5),('both',0.,1.)]:
+        np.testing.assert_allclose(f[key][1].m[0],r,atol=1.e-12)
+        np.testing.assert_allclose(p[key][1].m[0],t,atol=1.e-12)
+    np.testing.assert_allclose(f['any-far'][1].z,f['any'][1].z-f['far'][1].z)
+
