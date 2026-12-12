@@ -6,7 +6,8 @@ from .fetch import raw,DERIVED
 from .robustness import xyz
 from .geometry import ARCMIN,vector
 
-FIELDS=['ra','dec','source_extent','extent_likelihood','b0_detect_likelihood','b1_count_rate','b1_counts']
+FIELDS=['ra','dec','source_extent','extent_likelihood','b0_detect_likelihood','b1_count_rate','b1_counts',
+        'skyfield_number','ra_raw','dec_raw']
 PATH=DERIVED/'erass1main.npz'
 
 

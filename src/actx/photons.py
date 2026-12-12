@@ -58,8 +58,9 @@ def measurement(i,b,mask=1.,h=H,nr=NR,return_pixels=False):
     covered=e>=b.EXP*.5
     visible=covered.copy()
     if mask>0:
+        extent=max(h,2.) if return_pixels else h
         for pt,rad in zip(p,mask*r):
-            if abs(pt)<(h+b.center_shift)*b.theta+rad:
+            if abs(pt)<(extent+b.center_shift)*b.theta+rad:
                 visible &= abs(z*b.theta-pt)>rad
     record.update(n_photon=int(n[use].sum()),n_used=int(n[use&visible].sum()),
                   n_pixels=int(use.sum()),n_masked=int((use&~visible).sum()),
