@@ -191,6 +191,9 @@ reproduce_stage() {
             run_actx_module initial_pairs
             run_actx_module initial_analysis
             run_actx_module published
+            run_actx_module location_analysis
+            run_actx_module location_verify
+            run_actx_module location_mock
             ;;
         plots)
             run_actx_module figures
