@@ -89,6 +89,10 @@ reproduce_stage() {
             run_actx_module sky_shape
             run_actx_module pair_images
             ;;
+        window)
+            run_actx_module exclusion
+            run_actx_module seam_audit
+            ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
@@ -96,7 +100,7 @@ reproduce_stage() {
             run_actx_module bridge_figures
             ;;
         offline)
-            for s in tests maps primary closure pairs photons higher bridges catalog_model plots; do reproduce_stage "$s"; done
+            for s in tests maps primary closure pairs photons higher bridges catalog_model window plots; do reproduce_stage "$s"; done
             ;;
         *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
     esac
