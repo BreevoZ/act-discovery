@@ -142,6 +142,7 @@ reproduce_stage() {
         angular)
             run_actx_module angular_fields
             run_actx_module angular_analysis
+            run_actx_module angular_window
             ;;
         plots)
             run_actx_module figures

@@ -77,3 +77,23 @@ def test_joint_projection_matches_pairs():
     p=gradients(joint,f,'test')
     np.testing.assert_allclose(p.logM.values,B0:=joint['B'][:,0])
     assert abs(B0[0]-1.)<.2
+
+
+def test_rotation_against_synthesis(monkeypatch):
+    from actx.angular_window import rotation
+    from actx.mark_window import window
+    from actx.lensing import synth
+    L=36
+    rng=np.random.default_rng(786566)
+    ra,dec=rng.uniform(-360.,360.,78),rng.uniform(-90.,90.,78)
+    w=rng.normal(size=78)
+    b=window(w,loc(ra,dec),L,epsilon=1.e-12)
+    alm=rng.normal(size=len(b))+1j*rng.normal(size=len(b))
+    alm[:L+1]=alm[:L+1].real
+    ell,m=modes(L)
+    f=rng.random(size=L+1)
+    monkeypatch.setattr('actx.angular_window.taper',lambda k:f)
+    shifts=np.array([0.,-32.,2.5,130.,270.,360.,800.])
+    curve=rotation(alm,b,L,['test'],shifts)['test']
+    expected=[w@synth(alm*f[ell],loc(ra+s,dec),L,epsilon=1.e-12) for s in shifts]
+    np.testing.assert_allclose(curve,expected,rtol=1.e-11,atol=1.e-10)
