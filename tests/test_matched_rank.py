@@ -49,3 +49,29 @@ def test_cells_and_permutation():
     np.testing.assert_allclose(fit.cov,f.cov)
     assert np.isfinite(paired(f,'A','B')['p'])
 
+
+
+def test_permutation_covariance_exhaustive():
+    from itertools import permutations,product
+    from actx.matched_inference import permutation
+    g=np.array([0,0,0,1,1,1,1,2])
+    x=np.array([1,1,2,1,2,3,4,7])
+    w=rank_weights(g,x)[0]
+    y=np.random.default_rng(97).normal(size=(8,4))
+    a=np.stack([np.r_[i,j,0.]@y for i,j in product(permutations(w[:3]),permutations(w[3:7]))])
+    np.testing.assert_allclose(permutation(y,w,g),np.cov(a.T,ddof=0),atol=1.e-12)
+
+
+def test_literal_at_redshift_boundaries():
+    from actx.matched_literal import direct_pairs,aggregate
+    n=32
+    g=np.arange(n)
+    a=pd.DataFrame(dict(ra=(g%2)*120.,dec=np.full(n,11.),source=np.ones(n),
+        z=np.repeat([.7399,.7400,.7401,.7600],8),Ngal=np.full(n,7),mass=(g%7).astype(float)))
+    i,j,w=direct_pairs(a)
+    q=Contrast(a)
+    fit=q.evaluate(a)
+    direct=aggregate(a,a,i,j,w)
+    np.testing.assert_allclose(direct.mean,fit.mean,atol=1.e-12)
+    np.testing.assert_allclose(direct.cov,fit.cov,atol=1.e-12)
+

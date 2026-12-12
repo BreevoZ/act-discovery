@@ -222,6 +222,9 @@ reproduce_stage() {
         exact_count)
             run_actx_module matched_maps
             run_actx_module matched_analysis
+            run_actx_module matched_literal
+            run_actx_module matched_checks
+            run_actx_module matched_inference
             ;;
         plots)
             run_actx_module figures
