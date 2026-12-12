@@ -291,6 +291,10 @@ reproduce_stage() {
             run_actx_module planck_shifts
             run_actx_module planck_holes
             run_actx_module planck_edges
+            run_actx_module planck_fourier
+            run_actx_module planck_nulls
+            run_actx_module planck_lags
+            run_actx_module planck_dual
             ;;
         plots)
             run_actx_module figures

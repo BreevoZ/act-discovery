@@ -81,3 +81,37 @@ def test_partition_by_holes():
         np.testing.assert_allclose(p[key][1].m[0],t,atol=1.e-12)
     np.testing.assert_allclose(f['any-far'][1].z,f['any'][1].z-f['far'][1].z)
 
+
+
+def test_lag_polynomial():
+    from actx.planck_fourier import orders,evaluate,multiplicity,adjoint
+    from actx.planck_lags import differences
+    from actx.lensing import synth,loc
+    rng=np.random.default_rng(813)
+    cap=47
+    ix=[i*(2*cap+3-i)//2 for i in range(cap+1)]
+    mult=multiplicity(cap)
+    v=rng.normal(size=len(mult))+1.j*rng.normal(size=len(mult))
+    v[:cap+1]=v[:cap+1].real
+    ra=rng.uniform(0.,360.,20)
+    dec=rng.uniform(-90.,90.,20)
+    w=rng.normal(size=20)
+    h=orders(adjoint(w,loc(ra,dec),cap),v*mult,ix)
+    d=np.array([0.,.25,-4.,10.,123.,-180.,-359.6])
+    z=evaluate(h,d)
+    u=np.array([w@synth(v,loc(ra+t,dec),cap) for t in d])
+    np.testing.assert_allclose(z,u,atol=1.e-6)
+    np.testing.assert_allclose(differences(h,d),z-evaluate(h,-d),atol=1.e-11)
+
+
+def test_lag_signs():
+    from actx.planck_lags import sign_scan
+    r=np.random.default_rng(232)
+    z=r.normal(size=(33,3,4))
+    a,b,t=sign_scan(z,499,131)
+    assert np.all(a<=b)
+    s,u,g=sign_scan(z[:,::-1,:]*-2.,499,131)
+    np.testing.assert_allclose(a,s[::-1])
+    np.testing.assert_allclose(b,u[::-1])
+    np.testing.assert_allclose(t,g)
+

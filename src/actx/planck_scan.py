@@ -18,13 +18,13 @@ def pooled(z):
     return v[:,None]/s,v.sum(),s
 
 
-def suite(table):
+def suite(table,channels=MAPS,*,subtract=True):
     filters=grid()
     fields=[]
     mats=[]
     loc=[]
-    for j,p in enumerate(MAPS):
-        gap=table[:,:,2*j]-table[:,:,2*j+1]
+    for j,p in enumerate(channels):
+        gap=table[:,:,2*j]-table[:,:,2*j+1] if subtract else table[:,:,j]
         a=gap@np.array(list(filters.values())).T
         windows=dict(zip(filters,a.transpose(2,0,1)))
         for name,z in windows.items():
