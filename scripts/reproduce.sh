@@ -94,6 +94,8 @@ reproduce_stage() {
             run_actx_module seam_audit
             run_actx_module window_check
             run_actx_module window_impact
+            run_actx_module gated_mock
+            run_actx_module gated_field
             ;;
         plots)
             run_actx_module figures
