@@ -230,6 +230,7 @@ reproduce_stage() {
             run_actx_module balance_analysis
             run_actx_module balance_checks
             run_actx_module circulation_analysis
+            run_actx_module optical_closure
             ;;
         plots)
             run_actx_module figures
