@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Run from the project root. The default is offline. Passing "fetch" explicitly enables downloads.
+set -eo pipefail
+source scripts/env.sh
+set -u
+mkdir -p results figures data/derived
+run_actx_module() {
+    local module=$1
+    shift
+    printf '\n[%s] %s %s\n' "$(date -u +%FT%TZ)" "$module" "$*"
+    python -u -m "actx.$module" "$@"
+}
+reproduce_stage() {
+    local stage=$1
+    case "$stage" in
+        fetch)
+            run_actx_module fetch act xray morph opt y mask beam calibration cib cib2 sources inpaint mask4 y4 tsznull cib4 wh pointsrc
+            run_actx_module measure --sample
+            run_actx_module xray_data Image
+            run_actx_module xray_data ExposureMap
+            ;;
+        tests)
+            python -m pip check
+            python -m pytest -q
+            ;;
+        maps)
+            run_actx_module calibrate
+            run_actx_module measure --sample y cubic detect cib cib2 y4 tsznull cib4
+            ;;
+        primary)
+            for sample in dev test all; do run_actx_module primary --sample "$sample"; done
+            for task in confirm orientation sky_noise stacks nulls robustness paired ellipticity inject surroundings; do
+                run_actx_module "$task"
+            done
+            ;;
+        closure)
+            for task in offsets offset_bounds closure closure_calibration closure_result closure_bounds closure_checks validation_sky; do
+                run_actx_module "$task"
+            done
+            ;;
+        pairs)
+            run_actx_module pair_sky --select y y4 cib4 tsznull
+            run_actx_module pair_analysis
+            ;;
+        photons)
+            run_actx_module points
+            run_actx_module cutouts --replace
+            run_actx_module psf
+            run_actx_module psf_response
+            run_actx_module centering_mock
+            run_actx_module photons baseline no_mask larger_mask smaller_mask detect opt bcg compact wide narrow_bins --workers 5
+            run_actx_module empirical
+            run_actx_module response_ratio
+            ;;
+        plots) run_actx_module figures ;;
+        offline)
+            for s in tests maps primary closure pairs photons plots; do reproduce_stage "$s"; done
+            ;;
+        *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
+    esac
+}
+if (($# == 0)); then set -- offline; fi
+for arg in "$@"; do reproduce_stage "$arg"; done
