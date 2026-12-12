@@ -1,0 +1,98 @@
+{
+  "maps/baseline/N_L_kk_act_dr6_lensing_v1_baseline.txt": {
+    "bytes": 105126,
+    "sha256": "364ef7e651b97ca638cfbb497ac04823c042f382e162c6a4541d89e2ca7595f3"
+  },
+  "maps/baseline/kappa_alm_data_act_dr6_lensing_v1_baseline.fits": {
+    "bytes": 96079680,
+    "sha256": "caf923c0c4ef74f8e498309a948f7291ed62c5e4071756d98caaf82c58498797"
+  },
+  "maps/baseline/kappa_filter_act_dr6_lensing_v1_baseline.txt": {
+    "bytes": 34912,
+    "sha256": "4b343856e2ba1879e30a4e38352d3fb8bd647ae90ed611c21969958d2e2f4569"
+  },
+  "maps/baseline/mask_act_dr6_lensing_v1_healpix_nside_4096_baseline.fits": {
+    "bytes": 1610619840,
+    "sha256": "2bca9299511222433b5db2f3bae29bbe042ba2e9a23578d603c26ad992f6f18a"
+  },
+  "maps/cibdeproj/N_L_kk_act_dr6_lensing_v1_cibdeproj.txt": {
+    "bytes": 105126,
+    "sha256": "d39b51b9c5d09ae65993701319bdb6e820612c5fb2d827709238c1df66146847"
+  },
+  "maps/cibdeproj/kappa_alm_data_act_dr6_lensing_v1_cibdeproj.fits": {
+    "bytes": 96079680,
+    "sha256": "ad222bf22166c836c2f9b5ad35ec92ef045364d12fd244c6ce9962363343df9f"
+  },
+  "maps/cibdeproj/kappa_filter_act_dr6_lensing_v1_cibdeproj.txt": {
+    "bytes": 34912,
+    "sha256": "4b343856e2ba1879e30a4e38352d3fb8bd647ae90ed611c21969958d2e2f4569"
+  },
+  "maps/cibdeproj/mask_act_dr6_lensing_v1_healpix_nside_4096_cibdeproj.fits": {
+    "bytes": 1610619840,
+    "sha256": "2fd8e0579b29a375cda050f8d680982c7bd37c9c8c61b0a5f81364947273875c"
+  },
+  "maps/curl/N_L_kk_act_dr6_lensing_v1_curl.txt": {
+    "bytes": 105126,
+    "sha256": "5337f81b0620cdb1ac538ea0107d3b0a7292f1ee93e8346093a80192bc2b0c32"
+  },
+  "maps/curl/kappa_alm_data_act_dr6_lensing_v1_curl.fits": {
+    "bytes": 96079680,
+    "sha256": "69aad2943001ef25ee9b0136928df24de9c2a0d85c76aed67f60d1462cb157c3"
+  },
+  "maps/curl/kappa_filter_act_dr6_lensing_v1_curl.txt": {
+    "bytes": 34912,
+    "sha256": "4b343856e2ba1879e30a4e38352d3fb8bd647ae90ed611c21969958d2e2f4569"
+  },
+  "maps/curl/mask_act_dr6_lensing_v1_healpix_nside_4096_curl.fits": {
+    "bytes": 1610619840,
+    "sha256": "2bca9299511222433b5db2f3bae29bbe042ba2e9a23578d603c26ad992f6f18a"
+  },
+  "maps/diff_f150_f090/N_L_kk_act_dr6_lensing_v1_diff_f150_f090.txt": {
+    "bytes": 105126,
+    "sha256": "cbc12ccbe6c80b64bf454e34d5953fc35769aa784c3e8ff43df0572dfe9fcdfe"
+  },
+  "maps/diff_f150_f090/kappa_alm_data_act_dr6_lensing_v1_diff_f150_f090.fits": {
+    "bytes": 96079680,
+    "sha256": "6431e34396eb327a169c7a806bce3676d9d926aa6d1e426bc3bf4f73e008b7ee"
+  },
+  "maps/diff_f150_f090/kappa_filter_act_dr6_lensing_v1_diff_f150_f090.txt": {
+    "bytes": 34912,
+    "sha256": "4b343856e2ba1879e30a4e38352d3fb8bd647ae90ed611c21969958d2e2f4569"
+  },
+  "maps/diff_f150_f090/mask_act_dr6_lensing_v1_healpix_nside_4096_diff_f150_f090.fits": {
+    "bytes": 1610619840,
+    "sha256": "2bca9299511222433b5db2f3bae29bbe042ba2e9a23578d603c26ad992f6f18a"
+  },
+  "maps/polonly/N_L_kk_act_dr6_lensing_v1_polonly.txt": {
+    "bytes": 105126,
+    "sha256": "6d537b3a049c8fb4ed5711322afac8044c8884ae5c282ebe8e4ce07596af0c63"
+  },
+  "maps/polonly/kappa_alm_data_act_dr6_lensing_v1_polonly.fits": {
+    "bytes": 96079680,
+    "sha256": "f3f4aaf9ad8946d787d52d86f4a4d40d3487855e6282cfae478dce7e3bbbea7d"
+  },
+  "maps/polonly/kappa_filter_act_dr6_lensing_v1_polonly.txt": {
+    "bytes": 34912,
+    "sha256": "4b343856e2ba1879e30a4e38352d3fb8bd647ae90ed611c21969958d2e2f4569"
+  },
+  "maps/polonly/mask_act_dr6_lensing_v1_healpix_nside_4096_polonly.fits": {
+    "bytes": 1610619840,
+    "sha256": "2bca9299511222433b5db2f3bae29bbe042ba2e9a23578d603c26ad992f6f18a"
+  },
+  "maps/tonly/N_L_kk_act_dr6_lensing_v1_tonly.txt": {
+    "bytes": 105126,
+    "sha256": "c9864cdfe4d3187636867fad6ab3c2395c8d0a4ae223246a98a63756bdded6ab"
+  },
+  "maps/tonly/kappa_alm_data_act_dr6_lensing_v1_tonly.fits": {
+    "bytes": 96079680,
+    "sha256": "530bfe6424826cd69bd33663ea0770212550b351d72037a100fc72691ec45e75"
+  },
+  "maps/tonly/kappa_filter_act_dr6_lensing_v1_tonly.txt": {
+    "bytes": 34912,
+    "sha256": "4b343856e2ba1879e30a4e38352d3fb8bd647ae90ed611c21969958d2e2f4569"
+  },
+  "maps/tonly/mask_act_dr6_lensing_v1_healpix_nside_4096_tonly.fits": {
+    "bytes": 1610619840,
+    "sha256": "2bca9299511222433b5db2f3bae29bbe042ba2e9a23578d603c26ad992f6f18a"
+  }
+}

@@ -70,5 +70,9 @@
   "pointsrc": [
     906886597,
     "https://heasarc.gsfc.nasa.gov/FTP/heasarc/dbase/tdat_files/heasarc_erass1main.tdat.gz"
+  ],
+  "lensing": [
+    1371472486,
+    "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_dr6/dr6_lensing_release.tar.gz"
   ]
 }

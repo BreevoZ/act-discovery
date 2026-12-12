@@ -35,6 +35,12 @@
     "sha256": "0d416734b877ab45095b5446078d090506988415047707811a2a2be936b03aaa",
     "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/masks/inpainted_regions_mask.fits"
   },
+  "lensing": {
+    "bytes": 1371472486,
+    "first_utc": "2026-12-12T18:28:42.527964+00:00",
+    "sha256": "5253f48ba046280f5fe9272a3c4dde85219143e75437e3632e7ee542593916b8",
+    "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_dr6/dr6_lensing_release.tar.gz"
+  },
   "mask": {
     "bytes": 1783298880,
     "first_utc": "2026-12-12T15:16:44.747054+00:00",
