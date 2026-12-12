@@ -11,7 +11,7 @@ def audit():
         paid[r['key']]+=r['bytes']
     known={}
     groups={}
-    for name in ['checksums','ancillary_checksums','tile_checksums','xray_images']:
+    for name in ['checksums','ancillary_checksums','tile_checksums','xray_images','range_checksums']:
         records=json.loads((DATA/(name+'.json')).read_text())
         assert not (records.keys()&known.keys())
         known.update(records)

@@ -748,3 +748,7 @@ An unexpected feature is that the same weights on red galaxies give **−0.00834
 ## 23:27 · A diagnostic correction and a new map test
 
 Updated velocity_pairing to omit dimensionally meaningless temperature-minus-y differences. Keep their correlations. The grouped reference p now consistently gives a two-sided tail plus a separate upper tail. Primary quantities unchanged. See [Z2](ilc_transfer_plan.md) for a three-map check on the signed responses. The whole Z1 sample lies at −19.45° to +19.14°, making an exact acquisition of the ±20° belt possible within budget.
+
+## 23:28 · Exact partial ACT temperature data
+
+Z2 acquisition via the DR6.02 NILC download page. The full blackbody_T product would exceed the remaining manager budget. All selected positions are inside the ±20° CAR belt, so exact ranges of the original FITS file suffice. 2,880 header bytes, then bytes 891650880–1721090879 inclusive (zero-based rows 5160–9959, all longitudes). HTTP 206, exact Content-Range, source ETag and lengths checked, both SHA-256 reverified. The WCS is identical to tsznull. On reading the belt subtract the first row index from CRPIX2 and change NAXIS2, leaving the original data and header intact. See ranges.json and range_checksums.json. The budget ledger charges 48,804,518,850 bytes with 195,481,150 left under the stricter 49 GB cap, 47,179,883,842 distinct bytes in 1,408 files. No further transfers planned.

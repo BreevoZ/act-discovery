@@ -1,0 +1,22 @@
+{
+  "bb_equator": {
+    "bytes": 829440000,
+    "etag": "\"6a4afb40-62fadc4592794\"",
+    "filename": "blackbody_T.rows_5160_9959",
+    "first_utc": "2026-12-12T23:28:00.363020+00:00",
+    "sha256": "1e9f1a0683ccb05533ff16ec9a4dda6da54c71b4348a0c276eb935ae221fd59e",
+    "start": 891650880,
+    "total": 1783298880,
+    "url": "https://lambda.gsfc.nasa.gov/data/act/nilc/published/act-planck_dr6.02_nilc_blackbody_T.fits"
+  },
+  "bb_header": {
+    "bytes": 2880,
+    "etag": "\"6a4afb40-62fadc4592794\"",
+    "filename": "blackbody_T.header",
+    "first_utc": "2026-12-12T23:26:01.107792+00:00",
+    "sha256": "0e3857f2259d08c9e47d7a2ec60c9704c8a38ea330f6108a455cf185e1a478d8",
+    "start": 0,
+    "total": 1783298880,
+    "url": "https://lambda.gsfc.nasa.gov/data/act/nilc/published/act-planck_dr6.02_nilc_blackbody_T.fits"
+  }
+}
