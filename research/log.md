@@ -83,3 +83,7 @@ Before looking at more temperature sky, check the dipole at 50–95 arcmin using
 ## 16:51–16:53 · temperature check
 
 On the original targets the faster 32 by 64 quadrature has 0.090% RMS difference in T dipoles. The initial displaced dipole does not recur at the specified positions. The real products are 0.00915 ± 0.01021 (local), 0.00794 ± 0.00701 (250–340 arcmin) and −0.00190 ± 0.00440 (400–500 arcmin). Minimum Holm p = 0.9285. These displacements do not supply independent samples of primary CMB fluctuations. See temperature_control.csv.
+
+## 16:53–16:55 · resampling the calibration
+
+Recomputed the two real regression gains per angular order and training fold in 19,999 resamples of geographic blocks. The fitted monopole profile, geometric folds and buffer membership remain fixed. The m=3 and m=4 residuals span zero. The D unit equation spans zero under the original normalization, and stays negative under the post-hoc conditional normalization. Their crowded-minus-isolated contrasts differ in strength. Reported all three method investigations in reports/findings.md.

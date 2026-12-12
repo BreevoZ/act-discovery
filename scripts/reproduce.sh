@@ -58,6 +58,7 @@ reproduce_stage() {
             run_actx_module crowding
             run_actx_module projection_tests
             run_actx_module superposition
+            run_actx_module refit
             run_actx_module null_sim
             run_actx_module null_sky
             run_actx_module photon_controls
