@@ -235,8 +235,11 @@ reproduce_stage() {
             ;;
         tracers)
             run_actx_module trace_counts
+            run_actx_module trace_validate
             run_actx_module trace_analysis
             run_actx_module trace_checks
+            run_actx_module trace_local
+            run_actx_module trace_distance
             ;;
         plots)
             run_actx_module figures
