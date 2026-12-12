@@ -29,6 +29,54 @@
     "sha256": "810ad887fd15c58eaba1d57c3cc6519f6e8377775a1d1e639eba2f8e1683c6f9",
     "url": "https://lambda.gsfc.nasa.gov/data/act/nilc/published/act-planck_dr6.02_nilc_ComptonY_deproj_cib_1.4_24.0.fits"
   },
+  "cmass_ngc": {
+    "bytes": 138873951,
+    "first_utc": "2026-12-12T21:20:46.961428+00:00",
+    "sha256": "ee2d5a11c9a046f59e96cdb67d7dcb026d07f9f3119d4cf34deaf6e2908a7294",
+    "url": "https://data.sdss.org/sas/dr12/boss/lss/galaxy_DR12v5_CMASS_North.fits.gz"
+  },
+  "cmass_sgc": {
+    "bytes": 51580500,
+    "first_utc": "2026-12-12T21:20:51.179486+00:00",
+    "sha256": "6bc9e5c698f03c8217058e42add904892aa88bb83cc414383249a8278be835a3",
+    "url": "https://data.sdss.org/sas/dr12/boss/lss/galaxy_DR12v5_CMASS_South.fits.gz"
+  },
+  "dr16elg_ngc": {
+    "bytes": 6624000,
+    "first_utc": "2026-12-12T21:20:55.094176+00:00",
+    "sha256": "f6fd50b19548a9e1b5361eec00402551d2e00036f666fef16142db75ac311d8a",
+    "url": "https://data.sdss.org/sas/dr17/eboss/lss/catalogs/DR16/eBOSS_ELG_clustering_data-NGC-vDR16.fits"
+  },
+  "dr16elg_sgc": {
+    "bytes": 7113600,
+    "first_utc": "2026-12-12T21:21:14.465743+00:00",
+    "sha256": "0ec867d5152c80b3529d68d55c8b3a55517cb0197d35e0b74cc6b8d99d929a87",
+    "url": "https://data.sdss.org/sas/dr17/eboss/lss/catalogs/DR16/eBOSS_ELG_clustering_data-SGC-vDR16.fits"
+  },
+  "dr16lrg_ngc": {
+    "bytes": 26095680,
+    "first_utc": "2026-12-12T21:20:53.350569+00:00",
+    "sha256": "4059343f572f10d831ac6d524ebc53e0150f9d8772df41e64a664f89ddf990ff",
+    "url": "https://data.sdss.org/sas/dr17/eboss/lss/catalogs/DR16/eBOSS_LRGpCMASS_clustering_data-NGC-vDR16.fits"
+  },
+  "dr16lrg_sgc": {
+    "bytes": 12424320,
+    "first_utc": "2026-12-12T21:21:13.630704+00:00",
+    "sha256": "ff2398f3d963124b8685c58249c01af48f42d28c62759d680778f3851891c94e",
+    "url": "https://data.sdss.org/sas/dr17/eboss/lss/catalogs/DR16/eBOSS_LRGpCMASS_clustering_data-SGC-vDR16.fits"
+  },
+  "elg_ngc": {
+    "bytes": 205819200,
+    "first_utc": "2026-12-12T21:21:12.756158+00:00",
+    "sha256": "3c5cf1bc18867d63d11390ad7a375fa84ddeaa7323d75bb573fe999dba1221d5",
+    "url": "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/ELG_LOPnotqso_NGC_clustering.dat.fits"
+  },
+  "elg_sgc": {
+    "bytes": 69024960,
+    "first_utc": "2026-12-12T21:21:20.982871+00:00",
+    "sha256": "0314f6ffb8a13e68b43dcfaf96c23fd5f8cfac611977cd6a87aae9f2d87a1c9f",
+    "url": "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/ELG_LOPnotqso_SGC_clustering.dat.fits"
+  },
   "inpaint": {
     "bytes": 3566594880,
     "first_utc": "2026-12-12T15:24:14.102224+00:00",

@@ -102,5 +102,37 @@
   "lrg_sgc_random": [
     520781760,
     "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/LRG_SGC_0_clustering.ran.fits"
+  ],
+  "cmass_ngc": [
+    138873951,
+    "https://data.sdss.org/sas/dr12/boss/lss/galaxy_DR12v5_CMASS_North.fits.gz"
+  ],
+  "cmass_sgc": [
+    51580500,
+    "https://data.sdss.org/sas/dr12/boss/lss/galaxy_DR12v5_CMASS_South.fits.gz"
+  ],
+  "dr16lrg_ngc": [
+    26095680,
+    "https://data.sdss.org/sas/dr17/eboss/lss/catalogs/DR16/eBOSS_LRGpCMASS_clustering_data-NGC-vDR16.fits"
+  ],
+  "dr16elg_ngc": [
+    6624000,
+    "https://data.sdss.org/sas/dr17/eboss/lss/catalogs/DR16/eBOSS_ELG_clustering_data-NGC-vDR16.fits"
+  ],
+  "elg_ngc": [
+    205819200,
+    "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/ELG_LOPnotqso_NGC_clustering.dat.fits"
+  ],
+  "dr16lrg_sgc": [
+    12424320,
+    "https://data.sdss.org/sas/dr17/eboss/lss/catalogs/DR16/eBOSS_LRGpCMASS_clustering_data-SGC-vDR16.fits"
+  ],
+  "dr16elg_sgc": [
+    7113600,
+    "https://data.sdss.org/sas/dr17/eboss/lss/catalogs/DR16/eBOSS_ELG_clustering_data-SGC-vDR16.fits"
+  ],
+  "elg_sgc": [
+    69024960,
+    "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/ELG_LOPnotqso_SGC_clustering.dat.fits"
   ]
 }
