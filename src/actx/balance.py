@@ -74,7 +74,7 @@ def fit_tilt(w,D,eps=2.e-11,limit=80):
 
 class Design:
     """A fitted tilt and geographic scores. Observed variables enter only after fitting."""
-    def __init__(self,block,i,j,w,basis,*,averages=False):
+    def __init__(self,block,i,j,w,basis,*,averages=False,retain=False):
         b=np.asarray(block)
         np.testing.assert_equal(b[i],b[j])
         self.blocks,k=np.unique(b[i],return_inverse=True)
@@ -98,10 +98,13 @@ class Design:
         self.net=left-right
         self.degree=left+right
         self.mid_moments=None
+        self.pair_moments=None
         # Fast scores for many h. Collapse each signed term on the endpoint before multiplying.
         r=z.shape[1]
         if r:
             UZ=z*u[:,None]
+            if retain:
+                self.pair_moments=UZ
             gram=z.T@UZ
             self.condition=np.linalg.cond(gram)
             self.first=add(k,UZ,B)
@@ -123,6 +126,8 @@ class Design:
             self.adjust=self.first.copy()
             if averages:
                 self.mid_moments=self.moments
+            if retain:
+                self.pair_moments=z
         ratio=u*w.sum()/w
         self.meta=dict(n=self.n,pairs=len(i),support=(self.degree>0.).sum(),blocks=B,steps=steps,
             terms=r,condition=self.condition,max_bias=np.max(abs(h),initial=0.),
@@ -154,8 +159,24 @@ class Design:
         return Estimate(m,scores,cov,np.sqrt(cov.diagonal()),self.blocks,list(y.columns),self.total,
                         abs(weighted).max(axis=0))
 
+    def evaluate_pairs(self,y):
+        """Evaluate nonlinear functions of the two endpoints. Rows must track i,j exactly."""
+        if self.pair_moments is None:
+            raise ValueError('Build with retain=True first')
+        v=y.to_numpy(dtype=float)
+        if not (np.isfinite(v).all() and len(v)==len(self.i)):
+            raise ValueError('Bad pair outcomes')
+        m=self.u@v
+        v=v-m
+        weighted=self.u[:,None]*v
+        B=len(self.blocks)
+        scores=add(self.k,weighted,B)-self.adjust@(self.pair_moments.T@v)
+        cov=scores.T@scores*(B/(B-1))
+        return Estimate(m,scores,cov,np.sqrt(cov.diagonal()),self.blocks,list(y.columns),
+                        self.total,abs(weighted).max(axis=0))
 
-def build(a,ordering,style='spline',extra=None,restriction=None,positions=None,*,averages=False):
+
+def build(a,ordering,style='spline',extra=None,restriction=None,positions=None,*,averages=False,retain=False):
     if ordering not in ['logM','bcg']:
         raise ValueError('Unknown ordering variable')
     ctrl='logM' if ordering=='bcg' else 'bcg'
@@ -165,7 +186,7 @@ def build(a,ordering,style='spline',extra=None,restriction=None,positions=None,*
         use=restriction(i,j)
         i,j,w=i[use],j[use],w[use]
     X,cols=features(a,ctrl,style,extra)
-    t=Design(sky_blocks(a.ra.values,a.dec.values),i,j,w,X,averages=averages)
+    t=Design(sky_blocks(a.ra.values,a.dec.values),i,j,w,X,averages=averages,retain=retain)
     t.names=cols
     t.ordering=ordering
     return t

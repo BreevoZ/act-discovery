@@ -102,3 +102,52 @@ def test_normalized_score_derivative():
     c=np.array([7.,14.])
     p=score(a*np.exp(1.e-8),c,a,c)
     np.testing.assert_allclose(p['d']/p['ex'],1.e-8,atol=1.e-15)
+
+
+def test_pair_table_symmetry_and_information():
+    from actx.conditional_margin import statistic,anchors
+    z=np.array([.6,.6124,.6199,.62,.6399])
+    np.testing.assert_allclose(anchors(z),[.61,.61,.61,.63,.63])
+    i=np.array([0,1,2])
+    j=i+3
+    a=np.array([4.,2.,0.,1.,0.,0.])
+    r=np.array([6.,7.,0.,1.5,4.,0.])
+    d,v=statistic(a,r,i,j)
+    h,w=statistic(a,r,j,i)
+    np.testing.assert_allclose(d,[0.,8./13.,0.])
+    np.testing.assert_allclose(h,-d)
+    np.testing.assert_allclose(v,w)
+    np.testing.assert_allclose(v[0],.48)
+    a[0]*=np.exp(1.e-7)
+    p,t=statistic(a,r,i,j)
+    np.testing.assert_allclose(p[0]/t[0],1.e-7,atol=1.e-14)
+
+
+def test_nonlinear_derivative():
+    from actx.conditional_margin import statistic,ratio_fit
+    rng=np.random.default_rng(2079)
+    n=2000
+    b=np.arange(n)//40
+    i=np.arange(0,n,2)
+    j=i+1
+    X=rng.uniform(size=(n,4))
+    w=rng.uniform(.1,2.,size=len(i))
+    a=rng.poisson(3,size=n).astype(float)
+    r=rng.poisson(17,size=n).astype(float)
+    u,v=statistic(a,r,i,j)
+    y=pd.DataFrame(dict(val=u,info=v))
+    def eval_at(eps):
+        d=Design(b,i,j,w*(1.+eps*(b[i]==7)),X,averages=True,retain=True)
+        return ratio_fit(d,y)
+    f,g=eval_at(0.)
+    h=1.e-4
+    deriv=(eval_at(h)[0].norm.val-eval_at(-h)[0].norm.val)/(2.*h)
+    np.testing.assert_allclose(deriv,g.loc[7,'val'],atol=1.e-8)
+    d=Design(b,i,j,w,X,averages=True,retain=True)
+    x=pd.DataFrame(dict(x=a,z=r))
+    for average in [True,False]:
+        res=d.evaluate(x,average=average)
+        G=((x.values[i]+x.values[j])*.5 if average else x.values[i]-x.values[j])
+        ref=d.evaluate_pairs(pd.DataFrame(G))
+        np.testing.assert_allclose(ref.mean,res.mean,atol=1.e-11)
+        np.testing.assert_allclose(ref.scores,res.scores,atol=1.e-11)

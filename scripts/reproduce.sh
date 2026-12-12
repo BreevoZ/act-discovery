@@ -268,6 +268,7 @@ reproduce_stage() {
             run_actx_module conditional_data
             run_actx_module conditional_counts
             run_actx_module conditional_analysis
+            run_actx_module conditional_margin
             ;;
         plots)
             run_actx_module figures

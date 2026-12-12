@@ -14,7 +14,7 @@ RINGS={'center':(0.,.2),'inner':(.2,3.),'outer':(3.,8.),'first':(8.,15.),
 BASE=(.01,.05,.065,np.inf)
 
 
-def design(q,ordering='logM',style='spline',extra=None,restriction=None,condition=True):
+def design(q,ordering='logM',style='spline',extra=None,restriction=None,condition=True,retain=False):
     q=q.reset_index(drop=True)
     if extra is None:
         extra=['sz','sb' if ordering=='logM' else 'sm']
@@ -23,7 +23,8 @@ def design(q,ordering='logM',style='spline',extra=None,restriction=None,conditio
     p=direct_pairs(key,condition)
     for col in ['spec','source','region']+(['Ngal'] if condition else []):
         np.testing.assert_equal(q[col].values[p[0]],q[col].values[p[1]])
-    return build(q,ordering,style=style,extra=extra,positions=p,restriction=restriction,averages=True)
+    return build(q,ordering,style=style,extra=extra,positions=p,restriction=restriction,
+                 averages=True,retain=retain)
 
 
 def window(thresholds,left,right):
