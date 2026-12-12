@@ -14,7 +14,7 @@ reproduce_stage() {
     local stage=$1
     case "$stage" in
         fetch)
-            run_actx_module fetch act xray morph opt y mask beam calibration cib cib2 sources inpaint mask4 y4 tsznull cib4 wh pointsrc lensing
+            run_actx_module fetch act xray morph opt y mask beam calibration cib cib2 sources inpaint mask4 y4 tsznull cib4 wh pointsrc lensing triple
             run_actx_module measure --sample
             run_actx_module xray_data Image
             run_actx_module xray_data ExposureMap
@@ -139,6 +139,10 @@ reproduce_stage() {
             run_actx_module index_mock
             run_actx_module index_analysis
             ;;
+        angular)
+            run_actx_module angular_fields
+            run_actx_module angular_analysis
+            ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
@@ -147,7 +151,7 @@ reproduce_stage() {
             run_actx_module window_figures
             ;;
         offline)
-            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members optical_index plots; do reproduce_stage "$s"; done
+            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members optical_index angular plots; do reproduce_stage "$s"; done
             ;;
         *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
     esac

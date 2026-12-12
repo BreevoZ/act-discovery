@@ -74,5 +74,9 @@
   "lensing": [
     1371472486,
     "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_dr6/dr6_lensing_release.tar.gz"
+  ],
+  "triple": [
+    1783298880,
+    "https://lambda.gsfc.nasa.gov/data/act/nilc/published/act-planck_dr6.02_nilc_ComptonY_deproj_cib_cibdBeta_cibdT_1.7_10.7.fits"
   ]
 }

@@ -71,6 +71,12 @@
     "sha256": "49dd1a306e1292d53945f51fba48a760248bc6fa8a1604804c40387bc11204e4",
     "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/masks/mask_subtracted_sources.fits"
   },
+  "triple": {
+    "bytes": 1783298880,
+    "first_utc": "2026-12-12T18:56:53.050742+00:00",
+    "sha256": "b248a2984ed5d82ab2a26dd55455944551e81523cf32499158c5ea590f97675d",
+    "url": "https://lambda.gsfc.nasa.gov/data/act/nilc/published/act-planck_dr6.02_nilc_ComptonY_deproj_cib_cibdBeta_cibdT_1.7_10.7.fits"
+  },
   "tsznull": {
     "bytes": 1783298880,
     "first_utc": "2026-12-12T15:49:33.624124+00:00",
