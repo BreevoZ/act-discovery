@@ -202,6 +202,9 @@ reproduce_stage() {
             ;;
         constrained)
             run_actx_module response_analysis
+            run_actx_module response_checks
+            run_actx_module response_calibration
+            run_actx_module response_mock
             ;;
         plots)
             run_actx_module figures
