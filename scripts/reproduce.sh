@@ -271,6 +271,7 @@ reproduce_stage() {
             run_actx_module window_figures
             run_actx_module edge_figures
             run_actx_module aperture_figures
+            run_actx_module rank_figures
             ;;
         offline)
             for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members optical_index angular source_masks redshift line_of_sight background membership_edge edge_marks joint_thresholds first_aperture redistribution constrained transferred spectral exact_count balance tracers scales tomography zframe plots; do reproduce_stage "$s"; done
