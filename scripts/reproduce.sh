@@ -190,6 +190,7 @@ reproduce_stage() {
         first_aperture)
             run_actx_module initial_pairs
             run_actx_module initial_analysis
+            run_actx_module published
             ;;
         plots)
             run_actx_module figures
