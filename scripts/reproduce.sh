@@ -310,6 +310,10 @@ reproduce_stage() {
             run_actx_module tracer_compare
             run_actx_module tracer_nulls
             run_actx_module tracer_ladder
+            run_actx_module tracer_sky
+            run_actx_module tracer_response
+            run_actx_module tracer_bias
+            run_actx_module tracer_mock
             ;;
         plots)
             run_actx_module figures
