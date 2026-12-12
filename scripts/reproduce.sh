@@ -132,6 +132,8 @@ reproduce_stage() {
             run_actx_module member_analysis
             run_actx_module member_local
             run_actx_module member_shifts
+            run_actx_module member_environment
+            run_actx_module member_checks
             ;;
         plots)
             run_actx_module figures
