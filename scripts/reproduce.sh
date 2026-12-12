@@ -135,6 +135,10 @@ reproduce_stage() {
             run_actx_module member_environment
             run_actx_module member_checks
             ;;
+        optical_index)
+            run_actx_module index_mock
+            run_actx_module index_analysis
+            ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
@@ -143,7 +147,7 @@ reproduce_stage() {
             run_actx_module window_figures
             ;;
         offline)
-            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members plots; do reproduce_stage "$s"; done
+            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members optical_index plots; do reproduce_stage "$s"; done
             ;;
         *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
     esac
