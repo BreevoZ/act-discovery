@@ -50,3 +50,23 @@ def test_area_gain_and_derivatives():
     assert .7<f.values[0]<.9
     np.testing.assert_allclose(f.scores.sum(axis=0),0.,atol=1.e-11)
 
+
+
+def test_split_calibration():
+    from actx.transfer_refits import split_beta,training_uncertainty,estimates
+    rng=np.random.default_rng(477)
+    b=np.repeat(15000+np.arange(60),50)
+    X=rng.normal(size=(len(b),3))
+    y=X@np.array([-3.,10.,1.])
+    c=calibrate(b,X,y)
+    train=c.train.astype(float)
+    w=rng.integers(0,2,size=(90,1,len(c.blocks)))
+    x,z=split_beta(c,train,w)
+    np.testing.assert_allclose(x,z,atol=1.e-11)
+    np.testing.assert_allclose(x[0],c.beta,atol=1.e-11)
+    V=training_uncertainty(c.delta,train,c.blocks)
+    item=np.repeat(np.eye(3)[None,:,:],12,axis=0)
+    v=estimates(item,c.beta,(c.beta**2).sum(),len(y),c.beta,V,x,z)
+    np.testing.assert_allclose(v[[0,1,2,6,7,9,10]],1.,atol=1.e-12)
+    np.testing.assert_allclose(v[[5,8]],0.,atol=1.e-12)
+

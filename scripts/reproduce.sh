@@ -303,6 +303,7 @@ reproduce_stage() {
             run_actx_module transfer_checks
             run_actx_module transfer_grid
             run_actx_module transfer_area
+            run_actx_module transfer_refits
             ;;
         plots)
             run_actx_module figures
