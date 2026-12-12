@@ -8,7 +8,7 @@ struct Point {
 };
 
 extern "C" int proximity(int n,int m,int same,int bins,int cuts,const Point *a,
-     const Point *b,const double *theta,const double *delta,
+     const Point *b,const double *theta,const double *delta,double min_z,
      int64_t *degree,double *other,double *hist) {
     if(n<4 || m<4 || (same && n!=m) || bins<1 || cuts<1) return 1;
     // A broad radial band can include almost all of a large sky cell. Compensate
@@ -33,6 +33,13 @@ extern "C" int proximity(int n,int m,int same,int bins,int cuts,const Point *a,
             other[(s+t)*2]+=p.u;
             other[(s+t)*2+1]+=p.v;
             const double gap=std::abs(q.logz-p.logz);
+            if(min_z>0. && gap>=min_z) {
+                double *restrict_sum=other+int64_t(same ? n : n+m)*bins*2;
+                restrict_sum[(r+t)*2]+=q.u;
+                restrict_sum[(r+t)*2+1]+=q.v;
+                restrict_sum[(s+t)*2]+=p.u;
+                restrict_sum[(s+t)*2+1]+=p.v;
+            }
             int h=int(std::upper_bound(delta,delta+cuts,gap)-delta);
             const int64_t k=2*(int64_t(t)*(cuts+1)+h);
             const double du=p.u*q.u-error[k],dv=p.v*q.v-error[k+1];

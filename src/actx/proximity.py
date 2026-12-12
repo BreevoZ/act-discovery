@@ -14,7 +14,7 @@ INTERVALS=[(0.,k) for k in CUTS]+[(.01,.025),(.025,.05),(.05,.08),(.08,.13)]
 def native():
     i=ct.c_int
     f=compile_local('proximity').proximity
-    f.argtypes=[i]*5+[F64]*4+[I64,F64,F64]
+    f.argtypes=[i]*5+[F64]*4+[ct.c_double,I64,F64,F64]
     f.restype=i
     return f
 
@@ -26,7 +26,7 @@ def points(d):
                                                  np.log1p(d.z.values),w)),float)
 
 
-def accumulate(a,b=None,edges=EDGES,cuts=CUTS):
+def accumulate(a,b=None,edges=EDGES,cuts=CUTS,min_z=0.):
     within=b is None
     y=a if within else b
     n,m=len(a),len(y)
@@ -36,22 +36,24 @@ def accumulate(a,b=None,edges=EDGES,cuts=CUTS):
         raise ValueError('Invalid limits or mark data')
     chord=np.ascontiguousarray((2.*np.sin(.5*ARCMIN*edges[:-1]))**2,float)
     D=np.zeros((n if within else n+m,len(chord)),dtype=np.int64)
-    U=np.zeros((*D.shape,2))
+    partner=np.zeros((2 if min_z>0. else 1,*D.shape,2))
+    U=partner[0]
     hist=np.zeros((len(chord),len(cuts)+1,2))
     status=native()(n,m,int(within),len(chord),len(cuts),np.ascontiguousarray(a,float),
-                    np.ascontiguousarray(y,float),chord,np.ascontiguousarray(cuts,float),D,U,hist)
+                    np.ascontiguousarray(y,float),chord,np.ascontiguousarray(cuts,float),min_z,D,partner,hist)
     if status:
         raise ValueError(f'Pair sweep failed ({status})')
     u=a[:,4:] if within else np.vstack((a[:,4:],b[:,4:]))
     np.testing.assert_allclose(np.einsum('ijk,ik->jk',U,u),2.*hist.sum(axis=1),atol=1.e-7,rtol=1.e-9)
+    if min_z>0.:
+        return D,U,hist,partner[1]
     return D,U,hist
 
 
-def radial_sums(a,b,weights,cuts):
-    """Weighted neighbor totals for symmetric bands. Match |a-b| < cut, including ties."""
+def radial_indices(a,b,cuts):
+    """End indices for the strict condition |a-b| < cut, including floating-point ties."""
     index=np.argsort(b)
     t=b[index]
-    prefix=np.r_[0.,np.cumsum(weights[index],dtype=np.longdouble)]
     z=a[:,None]
     # Directly compare rounded differences with the same strict cuts as the native code.
     # This also handles a repeated value exactly on one of the two boundaries.
@@ -70,6 +72,13 @@ def radial_sums(a,b,weights,cuts):
             raise ValueError('Nonmonotone separation boundaries')
         return h
     lo,hi=boundary(True),boundary(False)
+    return index,lo,hi
+
+
+def radial_sums(a,b,weights,cuts):
+    """Weighted neighbor totals for symmetric bands."""
+    index,lo,hi=radial_indices(a,b,cuts)
+    prefix=np.r_[0.,np.cumsum(weights[index],dtype=np.longdouble)]
     return np.asarray(prefix[hi]-prefix[lo],float)
 
 
