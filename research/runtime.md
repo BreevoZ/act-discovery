@@ -17,3 +17,7 @@ On 2026-12-12 the approved `python -m actx.gpu_gram` run reported the RTX 5070 T
 ## CMB lensing transforms
 
 Added ducc0 0.42.0 to act-research via the CPython 3.12 manylinux wheel only, pinned in requirements.txt used by environment.yml. The 15.4 MB x86_64 wheel was verified against the [PyPI record](https://pypi.org/project/ducc0/0.42.0/) with SHA-256 f892474cdced956a63699dd85aeaec4c03f0d3d48f3922caaf99b6b7557f86d3. No new CUDA packages. The CPU implementation uses five transform or OpenMP workers at most per process, and no HEALPix map of reconstructed convergence is necessary. Native C++ integration of six ACT maps around 374,960 positions took about 10 s and ten band/variant transforms plus mask evaluations took about 5 s in this configuration.
+
+## V4b · Geographic score covariance calculation
+
+The standard offline scales driver uses CPU. The approved GPU variant used source scripts/env.sh and the existing cuBLAS ABI as above, followed by python -m actx.scale_cov --gpu early_photo early_spec late_photo. Three sets of position-weight windows per population were propagated in bounded 8,192-complex-mode tiles. The script identified the same act-research interpreter, RTX 5070 Ti Laptop and cuBLAS 130101. It checks a CPU submatrix including tilt moments. A separate CPU recomputation of all early_photo matrices for all orders and spectra showed maximum relative Frobenius difference 2.14×10⁻¹⁶. Main cohort covariance matrices and subsequent error simulations all ran on CPU. No software changes.

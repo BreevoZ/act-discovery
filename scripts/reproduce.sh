@@ -244,6 +244,8 @@ reproduce_stage() {
         scales)
             run_actx_module scale_fields
             run_actx_module scale_analysis
+            run_actx_module scale_cov
+            run_actx_module scale_mock
             ;;
         plots)
             run_actx_module figures
