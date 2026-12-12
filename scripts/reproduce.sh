@@ -270,6 +270,8 @@ reproduce_stage() {
             run_actx_module conditional_analysis
             run_actx_module conditional_margin
             run_actx_module conditional_checks
+            run_actx_module conditional_guard
+            run_actx_module conditional_unique
             ;;
         plots)
             run_actx_module figures
