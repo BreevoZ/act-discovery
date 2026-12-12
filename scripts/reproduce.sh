@@ -216,6 +216,8 @@ reproduce_stage() {
             run_actx_module spectral_maps
             run_actx_module spectral_analysis
             run_actx_module spectral_score
+            run_actx_module spectral_trial
+            run_actx_module spectral_mock
             ;;
         plots)
             run_actx_module figures
