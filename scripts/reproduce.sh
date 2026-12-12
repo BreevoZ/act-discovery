@@ -305,6 +305,12 @@ reproduce_stage() {
             run_actx_module transfer_area
             run_actx_module transfer_refits
             ;;
+        tracer_ratio)
+            run_actx_module tracer_pair
+            run_actx_module tracer_compare
+            run_actx_module tracer_nulls
+            run_actx_module tracer_ladder
+            ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
@@ -317,7 +323,7 @@ reproduce_stage() {
             run_actx_module planck_figures
             ;;
         offline)
-            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members optical_index angular source_masks redshift line_of_sight background membership_edge edge_marks joint_thresholds first_aperture redistribution constrained transferred spectral exact_count balance tracers scales tomography zframe conditional planck transfer_sky plots; do reproduce_stage "$s"; done
+            for s in tests maps primary closure pairs photons higher bridges catalog_model window outer neighbors radius mark_maps mark_tests members optical_index angular source_masks redshift line_of_sight background membership_edge edge_marks joint_thresholds first_aperture redistribution constrained transferred spectral exact_count balance tracers scales tomography zframe conditional planck transfer_sky tracer_ratio plots; do reproduce_stage "$s"; done
             ;;
         *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
     esac
