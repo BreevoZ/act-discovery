@@ -1,0 +1,39 @@
+import numpy as np
+import pandas as pd
+from actx.transfer_score import moments,summary,pair_risk,build,check,sky_blocks
+from actx.transfer_validate import Perturbation,finite
+from actx.tomo_fit import calibrate
+
+
+def test_moments_perfect_fit():
+    x=np.arange(8.)
+    h=moments(x,x).mean(axis=0)
+    np.testing.assert_allclose(summary(h)[:8],[3.5,3.5,0.,1.,1.,1.,1.,1.])
+    h=moments(x,-x).mean(axis=0)
+    np.testing.assert_allclose(summary(h)[:8],[3.5,-3.5,-7.,-3.,-1.,-1.,-3.,-1.])
+
+
+def test_forecast_refits():
+    rng=np.random.default_rng(502)
+    n=1100
+    q=pd.DataFrame(dict(ra=3.+rng.integers(0,60,n)*6.,dec=3.,source=1,Ngal=rng.integers(6,8,n),
+                        z=rng.choice([.904,.906,.908],n),logM=rng.normal(size=n),bcg=rng.normal(11.4,.2,n)))
+    x=rng.normal(size=(n,3))
+    y=x@np.array([2.,3.,-.5])+rng.normal(size=n)
+    X=rng.normal(size=(n,3))
+    Y=X@np.array([2.,3.,-.5])+rng.normal(size=n)
+    cal=calibrate(sky_blocks(q.ra.values,q.dec.values),X,Y)
+    d=build(q,'logM',retain=True)
+    f=pair_risk(cal,d,q,x,y)
+    check(cal,d,q,x,y,f)
+    r=Perturbation(cal,q,x,y)
+    finite('toy',f,r)
+    assert f.values[3]>.82
+    h=0
+    ok=sky_blocks(q.ra.values,q.dec.values)!=f.blocks[h]
+    q0=q[ok].reset_index(drop=True)
+    b=build(q0,'logM',retain=True)
+    c=calibrate(sky_blocks(q0.ra.values,q0.dec.values),X[ok],Y[ok])
+    g=pair_risk(c,b,q0,x[ok],y[ok])
+    np.testing.assert_allclose(g.values,r([f.blocks[h]],-1.),atol=1.e-11)
+
