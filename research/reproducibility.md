@@ -36,3 +36,7 @@ Archive 4c3efb9 under .local/replay07, extending the CPU replay with tests, bala
 ## 12 December 2026 · ACT scales, sky covariance and V5 forecast
 
 Replayed archive 8204e67 under .local/replay08 extending replay07. Ran tests (177 passed in 8.83 s), scales and tomography through tomo_validate with the portable CPU path. All 19 additional result files were identical, including the V4b null simulation summaries whose reference used GPU for two of the cohorts. Of 309 total result files 295 were byte-identical, and all 46 earlier figure files also matched byte for byte. The previous 14 tables again agreed element by element within the recorded tolerances and labels, missing values and shapes agreed. No stage required resumption.
+
+## 12 December 2026 · complete V5–V6 and graphics
+
+Replayed 9c36458 under .local/replay09, extending replay08 with tests, tomo_project, tomo_parts, tomo_ratios, tomo_shifts, zframe and rank_figures. Used the regenerated CPU intermediates and local act-research environment. 183 tests passed in 7.96 s. 308/322 tables and 58/58 figure files were identical, including all new tables and figures. The same 14 tables listed above agree in dimensions, missingness, labels and numerical tolerances. No interruptions.
