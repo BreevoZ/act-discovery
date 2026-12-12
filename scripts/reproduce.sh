@@ -172,6 +172,9 @@ reproduce_stage() {
         membership_edge)
             run_actx_module pivotal_pairs
             run_actx_module pivotal_analysis
+            run_actx_module pivotal_recheck
+            run_actx_module pivotal_spectra
+            run_actx_module pivotal_scan
             ;;
         plots)
             run_actx_module figures
