@@ -78,5 +78,13 @@
   "triple": [
     1783298880,
     "https://lambda.gsfc.nasa.gov/data/act/nilc/published/act-planck_dr6.02_nilc_ComptonY_deproj_cib_cibdBeta_cibdT_1.7_10.7.fits"
+  ],
+  "inpaint4": [
+    445826880,
+    "https://lambda.gsfc.nasa.gov/data/act/nilc/published/ilc_inpaint_mask.fits"
+  ],
+  "sources4": [
+    445826880,
+    "https://lambda.gsfc.nasa.gov/data/act/nilc/published/ilc_subtracted_mask.fits"
   ]
 }

@@ -35,6 +35,12 @@
     "sha256": "0d416734b877ab45095b5446078d090506988415047707811a2a2be936b03aaa",
     "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/masks/inpainted_regions_mask.fits"
   },
+  "inpaint4": {
+    "bytes": 445826880,
+    "first_utc": "2026-12-12T19:00:18.001994+00:00",
+    "sha256": "ed7395cba5a536693258292b62f9378d567f71e18cb8d4d4485e49799c357e10",
+    "url": "https://lambda.gsfc.nasa.gov/data/act/nilc/published/ilc_inpaint_mask.fits"
+  },
   "lensing": {
     "bytes": 1371472486,
     "first_utc": "2026-12-12T18:28:42.527964+00:00",
@@ -70,6 +76,12 @@
     "first_utc": "2026-12-12T15:33:37.899284+00:00",
     "sha256": "49dd1a306e1292d53945f51fba48a760248bc6fa8a1604804c40387bc11204e4",
     "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/masks/mask_subtracted_sources.fits"
+  },
+  "sources4": {
+    "bytes": 445826880,
+    "first_utc": "2026-12-12T19:01:23.826495+00:00",
+    "sha256": "20816346774725ee5aea0f83dd1eb76cfe9a5b6f1e6dcca9b1d274662e87fabe",
+    "url": "https://lambda.gsfc.nasa.gov/data/act/nilc/published/ilc_subtracted_mask.fits"
   },
   "triple": {
     "bytes": 1783298880,
