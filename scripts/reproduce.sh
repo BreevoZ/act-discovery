@@ -300,6 +300,7 @@ reproduce_stage() {
             run_actx_module transfer_sky
             run_actx_module transfer_score
             run_actx_module transfer_validate
+            run_actx_module transfer_checks
             ;;
         plots)
             run_actx_module figures

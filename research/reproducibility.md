@@ -48,3 +48,7 @@ Replayed fad0cc2 under .local/replay10 extending replay09 with tests, conditiona
 ## 12 December 2026 · common-sky residual tests
 
 Archive 090f769 in .local/replay11 extended replay10. Ran tests (206 passed in 9.64 s) and all eight new Planck modules from planck_gap through planck_response. The extra 18 tables all agree byte-for-byte, including both the sign and mode simulations. Of 365 accumulated tables 351 are identical, the prior 14 match in dimensions, labels, missingness and numerical tolerances. All 58 figures are identical. No interruptions.
+
+## 12 December 2026 · mask and lag controls through X4
+
+Replayed b2b22ae in .local/replay12 by extension of replay11. Ran 211 tests in 8.97 s, repeated planck_scan and planck_response after generalizing those routines, and ran planck_checks through planck_dual. All twelve additional tables are identical and the two amended methods reproduced their outputs. 363 of 377 accumulated tables are byte-identical and the 14 earlier tables match in dimensions, labels, missingness and numeric tolerances. 58 of 58 graphics unchanged. No interruptions.
