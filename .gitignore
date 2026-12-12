@@ -1,0 +1,9 @@
+.venv/
+.local/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+data/raw/
+data/derived/
+data/*partial*
+*.tmp
