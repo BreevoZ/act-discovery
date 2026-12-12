@@ -85,3 +85,26 @@ def test_prewhiten():
     u[~valid]=1.e10
     np.testing.assert_equal(prewhiten(u[None],w,15.),prewhiten(v[None],w,15.))
 
+
+
+def test_mixture():
+    from actx.ilc_mixture import kernel,replicate,CASES,COLUMNS,counterexample,cov,ilc,a,b
+    rng=np.random.default_rng(678)
+    y=kernel(np.linspace(-1.,1.,128))
+    np.testing.assert_allclose(y.sum(axis=1),1.)
+    x=rng.normal(size=(5,128,5))
+    C=cov(x,y)
+    for i in range(len(x)):
+        for h in range(2):
+            np.testing.assert_allclose(C[i,h],(x[i].T*y[:,h])@x[i]/y[:,h].sum(),atol=2.e-15)
+    w=ilc(C)
+    np.testing.assert_allclose(w[...,0,:]@b,1.)
+    np.testing.assert_allclose(w[...,1,:]@a,1.)
+    np.testing.assert_allclose(w[...,2,:]@b,1.)
+    np.testing.assert_allclose(w[...,2,:]@a,0.,atol=2.e-14)
+    v=dict(zip(COLUMNS,replicate(CASES[0],rng)))
+    np.testing.assert_allclose(v['q_fit'],v['q_injected'],atol=2.e-10)
+    np.testing.assert_allclose(v['p_fit'],v['p_injected'],atol=2.e-10)
+    d=counterexample().iloc[-1]
+    assert d.q_true==0. and d.q<-.29 and d.residual<1.e-8 and d.R_zero>1.e7
+
