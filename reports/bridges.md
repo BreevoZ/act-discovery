@@ -94,3 +94,7 @@ A [joint fit](../results/sky_shape.csv) to the residuals gives $χ^2=5.88$ for s
 ## Audit trail
 
 The [analysis log](../research/log.md), [input manifests](../data/acquisition.json), [runtime checks](../research/runtime.md) and [CPU reproduction](../research/reproducibility.md) track data and computations. The repository includes all code, result tables and figure generators. Run the offline stages listed in the [README](../README.md). No raw survey data are distributed here.
+
+## Follow-up on optical selection
+
+The [catalog audit and outer-aperture study](selection.md) locates a sharp window in the public WH24 pair counts and tests both the optical and pressure measurements with two excluded disks. It includes a farther control sample and an independent geometric audit. The main optical excess survives the specified exclusion test. The pressure outside the endpoint regions remains compatible with the catalog prediction.

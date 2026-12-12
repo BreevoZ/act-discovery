@@ -107,6 +107,7 @@ reproduce_stage() {
             run_actx_module stress_figures
             run_actx_module photon_figures
             run_actx_module bridge_figures
+            run_actx_module window_figures
             ;;
         offline)
             for s in tests maps primary closure pairs photons higher bridges catalog_model window outer plots; do reproduce_stage "$s"; done
