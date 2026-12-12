@@ -192,3 +192,17 @@ def test_multifield_propagation():
     np.testing.assert_allclose(w@w.T,s,atol=1.e-10)
     assert w.shape==(30,24)
 
+
+
+def test_conditional_sky():
+    from actx.planck_condition import residual
+    rng=np.random.default_rng(16)
+    x=rng.normal(size=(6,17))
+    a=rng.normal(size=(12,6))
+    w=rng.normal(size=(12,22))
+    u=x@x.T
+    v=a@u@a.T+w@w.T
+    h,q=residual(v,u,a@u)
+    np.testing.assert_allclose(h,a,atol=1.e-12)
+    np.testing.assert_allclose(q,w@w.T,atol=1.e-12)
+
