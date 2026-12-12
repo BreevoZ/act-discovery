@@ -61,6 +61,7 @@ reproduce_stage() {
             run_actx_module null_sim
             run_actx_module null_sky
             run_actx_module photon_controls
+            run_actx_module temperature_control
             ;;
         plots)
             run_actx_module figures
