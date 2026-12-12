@@ -74,6 +74,7 @@ reproduce_stage() {
             run_actx_module bridge_stats
             run_actx_module bridge_neighbors
             run_actx_module bridge_checks
+            run_actx_module third_field
             ;;
         plots)
             run_actx_module figures
