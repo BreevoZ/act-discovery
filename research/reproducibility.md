@@ -28,3 +28,7 @@ All **32** figure files and **189 of 203** result files matched byte for byte. N
 ## 12 December 2026 · through exact-count comparisons V1
 
 The 657b830 archive in .local/replay06 used linked intermediates and copied outputs from the full CPU replay through S3, plus the same verified environment and raw inputs. Ran tests (151 passed), projected, stages first_aperture, redistribution, constrained, transferred, spectral and exact_count, then regenerated edge_figures and aperture_figures. All 264 result tables and 46 figure files in this archive were accounted for. All additional tables and figures matched byte for byte. The overall elementwise checks including older outputs were as above, with the same 14 numerical differences. No interruptions in these stages. This concerns repeatability of the calculation on the same inputs.
+
+## 12 December 2026 · V2 and V3
+
+Archive 4c3efb9 under .local/replay07, extending the CPU replay with tests, balance and tracers. Reused only previous regenerated intermediates and outputs, the named local Conda environment and verified raw inputs. All 167 tests passed in 7.76 s, and all 26 additional tables matched byte for byte. 276 of 290 result files identical and all 46 figures identical including earlier stages. The same 14 numeric tables passed label, shape, missing value and tolerance checks as before. No resume required.
