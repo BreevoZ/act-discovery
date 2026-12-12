@@ -287,6 +287,7 @@ reproduce_stage() {
             run_actx_module planck_gaussian
             run_actx_module planck_condition
             run_actx_module planck_response
+            run_actx_module planck_checks
             ;;
         plots)
             run_actx_module figures

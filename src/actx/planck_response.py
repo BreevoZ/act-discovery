@@ -75,7 +75,7 @@ def combine(effects,w):
     w=np.asarray(w)/np.sum(w)
     b=np.unique(np.concatenate([e.b for e in effects]))
     m=sum(k*e.m for k,e in zip(w,effects))
-    z=np.zeros((len(b),2,2))
+    z=np.zeros((len(b),)+m.shape)
     for k,e in zip(w,effects):
         z[np.searchsorted(b,e.b)]+=k*e.z
     return Effect(m,z,b)
