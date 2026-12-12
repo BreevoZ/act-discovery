@@ -24,3 +24,7 @@ Snapshot 8f464a1 ran from an isolated Git archive under .local/replay05 with an 
 
 All **32** figure files and **189 of 203** result files matched byte for byte. No missing or extra files. The remaining 14 tables are precisely the six and eight listed in the previous two sections. Rechecked shape, labels, non-numerical columns, NaNs, infinities and all numerical values with rtol=5×10⁻⁷ and atol=5×10⁻¹⁰. All passed. Largest absolute difference 4.58×10⁻⁸ in index_coefficients.csv. This independently exercises the CPU sky model where the original catalog pipeline used cuBLAS. Many later analyses share products of this model.
 
+
+## 12 December 2026 · through exact-count comparisons V1
+
+The 657b830 archive in .local/replay06 used linked intermediates and copied outputs from the full CPU replay through S3, plus the same verified environment and raw inputs. Ran tests (151 passed), projected, stages first_aperture, redistribution, constrained, transferred, spectral and exact_count, then regenerated edge_figures and aperture_figures. All 264 result tables and 46 figure files in this archive were accounted for. All additional tables and figures matched byte for byte. The overall elementwise checks including older outputs were as above, with the same 14 numerical differences. No interruptions in these stages. This concerns repeatability of the calculation on the same inputs.
