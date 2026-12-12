@@ -38,6 +38,10 @@ We measured the same filters at 24 randomized positions per cluster, 50–95 arc
 
 ## Which features survive changes of map and center?
 
+![Paired changes in the dipole, quadrupole and centering statistic](../figures/sensitivity.png)
+
+Changes are alternative minus baseline on identical hosts, with one standard error. Blue marks centering changes. Green marks map or interpolation changes.
+
 The [sensitivity table](../results/robustness.csv) and [paired differences](../results/paired.csv) use the same sky regions on both sides of each comparison. These are exploratory checks. Differences account for covariance between maps.
 
 | Analysis | Hosts | Dipole | Quadrupole |
@@ -77,6 +81,10 @@ A statistically suggestive first-order translation residual therefore cannot by 
 
 ## A shift-canceling Fourier test and the limits of a finite field
 
+![Displaced symmetric mixtures and predicted closure](../figures/degeneracy.png)
+
+Left, two restricted fits with a maximum amplitude multiplier of three. Right, closure predicted from fits that exclude closure itself. Lines connect separate stress tests and the shaded band gives one measured standard error.
+
 [Protocol E](../research/closure_plan.md) uses the same data. It follows the known [closure-phase symmetry](https://www.jmmc.fr/mirrors/www.vlti.org/events/assets/1/proceedings/1.5_Monnier.pdf) of translated images. The phase of F(k)² F(2k)* is independent of an overall shift of the image. We use the first angular harmonic of the imaginary part, projected along the X-ray direction. We taper the finite cluster field, subtract a local background, estimate the cubic noise terms from displaced skies, and weight by injection response and control variance. These choices and k=3 radians per R500 were fixed after simulations, prior to evaluating the target statistic. The test remains exploratory due to prior use of the same cluster images.
 
 The [full measurement](../results/closure.csv) is 1.015 ± 0.332 in units of the moving-component mock, with quadrature −0.340 ± 0.235. The geographic random-sign p-value is 0.00077 (nominal), with a 95% block bootstrap interval of 0.422–1.727. A unit response is a normalization convention. It cannot establish that a specific displacement occurred. The raw value is 0.957 ± 0.325. Replacing the center with an optical position gives 1.182 ± 0.351 on 1,691 accepted hosts. The raw DR6.02 result is 0.874 ± 0.297. The original high-variance weighting gives 3.30 ± 2.91 after sky correction, and the uniform-weight control component is −0.86 ± 0.29. The weight matters.
@@ -86,6 +94,10 @@ The largest [influence](../results/closure_influence.csv) is 1eRASS J065829.9−
 The observed signal is consistent with residual odd structure in the cutouts, but the taper and background subtraction break exact shift invariance. The earlier restricted mixture with maximum amplitude 3 and shift 0.45 predicts 0.383. Refitting to the original 18 statistics plus J, its quadrature, and two adjacent frequencies gives maximum standardized discrepancy 1.41. Relaxing the shift limit to 0.8 brings that below one even with RMS ≤0.15. See [closure bounds](../results/closure_bounds.csv). This test is sensitive to extreme tails and covariance between shape, brightness and displacement. A drift in radial gas centers remains an interpretation rather than a measurement.
 
 ## Reversing the question with optical hosts
+
+![Optical group directions and reflected pressure test](../figures/environment.png)
+
+Dark annuli in the diagram show the inner measurement. Light annuli show the outer subtraction. The arrows indicate the local directions toward the same companion. Panels a and b summarize different selections, with one standard error.
 
 For [protocol F](../research/pair_plan.md) we switched to 17,510 WH24 hosts selected using optical properties and ACT coverage. In each ordered pair, we measured the pressure anisotropy toward the companion and subtracted the result at a reflected location the same distance beyond the companion. A purely radial profile about the companion cancels at equal angular separation under isotropic response. We also subtracted an outer ring times a geometric factor to reject a smooth linear gradient or traceless curvature. Empty hosts remain in the denominator. We summed 19,204 nearby pairs and subtracted half the contribution of 18,402 sideband pairs. The optical sample overlaps the original sky and host list.
 

@@ -52,9 +52,16 @@ reproduce_stage() {
             run_actx_module empirical
             run_actx_module response_ratio
             ;;
-        plots) run_actx_module figures ;;
+        higher)
+            run_actx_module higher_photons baseline no_mask larger_mask opt detect
+            run_actx_module higher_analysis
+            ;;
+        plots)
+            run_actx_module figures
+            run_actx_module stress_figures
+            ;;
         offline)
-            for s in tests maps primary closure pairs photons plots; do reproduce_stage "$s"; done
+            for s in tests maps primary closure pairs photons higher plots; do reproduce_stage "$s"; done
             ;;
         *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
     esac
