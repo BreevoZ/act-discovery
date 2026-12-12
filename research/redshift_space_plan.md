@@ -1,0 +1,20 @@
+# W4a · Is the distant signal the expected anisotropy of clustering?
+
+After W3f. We saw a negative red × red and red × ELG signal in DESI, at the middle angular scale with a remote radial window. A negative line-of-sight correlation around 50–90 $h^{-1}$ Mpc is expected from coherent velocities and has been discussed for previous samples, e.g. [Gaztañaga, Cabré & Hui](https://arxiv.org/abs/0807.3551). A sign agreement alone would be weak evidence. Predict the scale and shape at the actual W3f windows, including their broad reference fields. The new question concerns the response of the graph estimator and whether any discrepancy warrants further study. Neither a redshift-space distortion detection nor a test of the standard cosmology is the objective.
+
+## Approximation and prediction
+
+Use the public [AbacusSummit](https://abacussummit.readthedocs.io/en/latest/cosmologies.html) [CLASS power table](https://github.com/abacusorg/AbacusSummit/blob/055537cb7236eb23cba0348d0d5c8ccf648a68f5/Cosmologies/abacus_cosm000/CLASS_power) at z=1 for their baseline flat ΛCDM, h=0.6736, physical densities 0.02237, 0.12 and 0.0006442 in baryons, cold matter and neutrinos. Treat growth as scale independent and all matter as pressureless at the redshifts tested. Take $b_r=2$, $b_e=1.2$ from the assumptions in [the DESI multiple tracer study](https://arxiv.org/abs/2508.05467), also as a heuristic in eBOSS. Apply the [linear Kaiser formula in configuration space](https://arxiv.org/abs/astro-ph/9807137) to the angle bisector as line of sight. For the two samples a,b at redshifts i,j and wavevector cosine ν, take
+
+$$
+P^s_{ab}(k,\nu)=D_iD_j\,(b_a+f_i\nu^2)(b_b+f_j\nu^2)\,P(k,1)\exp[-(k\sigma)^2/2].
+$$
+
+Here D(1)=1, $f=d\ln D/d\ln a$. At unequal redshifts with different tracers, preserve identities in the radial integral or state the small-angle symmetrization used. Use an isotropic high-k regulator of σ=2 $h^{-1}$ Mpc, check σ=1 and 5, effect of ±20% bias and zero f. Integrate the Legendre expansion with $i^\ell j_\ell(ks)$, $\ell=0,2,4$. Verify sign and normalization with an independent quadrature and checks of growth and variance. No adjustment to fit the observed amplitude.
+
+Use the W3f local response formula on the finite sample. Contract angular h and radial l against this theoretical interaction on *all combinations* of sky pairs and redshift pairs. Compute signed histograms separately in each survey region and multiply before combining regions. Subdivide the angular bins, including the zero-total >120′ tail. Retain the individual radial bins, their internal distribution and the pair redshifts. Verify the numerical window against exact small graphs, signed target masses, and coarser quadrature. The resulting prediction is exact for infinitesimal tilts and piecewise-constant templates. For an actual redshift survey it is only a benchmark. Observed angles and measured redshifts are both clustered, and the conditioned sky, detection, redshift and population weights are random. Finite-amplitude conditioning, evolution, pair completeness, nonlinearities, peculiar velocities, magnification and higher-point functions may matter.
+
+## Comparisons
+
+Show measured, isotropic, anisotropic and residual values and the two angular windows from W3f, both surveys and all tracer combinations. Compare the 12 previously selected residuals with the same regional error model and Holm adjustment, acknowledging prior selection. Also report global goodness of fit using the four disjoint angular contrasts × three tracers per survey, the weighted projection on the fixed velocity response about the no-velocity model, and variants with unit weights. Angular ranges have a common reference and can covary. Reuse the geographic scores. Sensitivity studies are diagnostic. A fresh test should then use additional, previously unused redshift ranges for this statistic. Investigate any discrepancy with finite-clustering simulations and data controls before giving a physical interpretation.
+

@@ -17,7 +17,7 @@ reproduce_stage() {
             run_actx_module fetch act xray morph opt y mask beam calibration cib cib2 sources inpaint mask4 y4 tsznull cib4 wh pointsrc lensing triple inpaint4 sources4
             run_actx_module fetch lrg_sgc lrg_ngc lrg_sgc_random lrg_ngc_random
             run_actx_module fetch cmass_ngc cmass_sgc dr16lrg_ngc dr16lrg_sgc dr16elg_ngc dr16elg_sgc elg_ngc elg_sgc
-            run_actx_module fetch pr4
+            run_actx_module fetch pr4 cosm000
             run_actx_module measure --sample
             run_actx_module xray_data Image
             run_actx_module xray_data ExposureMap

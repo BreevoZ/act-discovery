@@ -41,6 +41,12 @@
     "sha256": "6bc9e5c698f03c8217058e42add904892aa88bb83cc414383249a8278be835a3",
     "url": "https://data.sdss.org/sas/dr12/boss/lss/galaxy_DR12v5_CMASS_South.fits.gz"
   },
+  "cosm000": {
+    "bytes": 381229,
+    "first_utc": "2026-12-12T22:57:50.328631+00:00",
+    "sha256": "cf6354d9827f7c396e364ec755503648ac841630e713e2d5f052de4dbfb3abe4",
+    "url": "https://raw.githubusercontent.com/abacusorg/AbacusSummit/055537cb7236eb23cba0348d0d5c8ccf648a68f5/Cosmologies/abacus_cosm000/CLASS_power"
+  },
   "dr16elg_ngc": {
     "bytes": 6624000,
     "first_utc": "2026-12-12T21:20:55.094176+00:00",

@@ -135,6 +135,10 @@
     69024960,
     "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/ELG_LOPnotqso_SGC_clustering.dat.fits"
   ],
+  "cosm000": [
+    381229,
+    "https://raw.githubusercontent.com/abacusorg/AbacusSummit/055537cb7236eb23cba0348d0d5c8ccf648a68f5/Cosmologies/abacus_cosm000/CLASS_power"
+  ],
   "pr4": [
     252317696,
     "https://github.com/carronj/planck_PR4_lensing/releases/download/Data/PR42018like_maps.tar"
