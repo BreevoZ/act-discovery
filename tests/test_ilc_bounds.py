@@ -66,3 +66,22 @@ def test_flat_cmb_amplitude():
     finally:
         amplitude.cache_clear()
 
+
+
+def test_prewhiten():
+    from actx.ilc_window import laplace,inverse,prewhiten
+    from actx.ilc_cov import taper
+    from scipy.ndimage import binary_erosion
+    n=96
+    assert not laplace(np.ones((n,n)),15.).any()
+    y,x=np.indices((n,n))
+    v=np.cos(2*np.pi*(8*x+6*y)/n)
+    D=inverse(n,15.).reshape(n,-1)
+    np.testing.assert_allclose(laplace(v,15.)*D[6,8],v,atol=2.e-13)
+    valid=np.ones((n,n),bool)
+    valid[31:38,46:49]=False
+    w=taper(binary_erosion(valid))
+    u=v.copy()
+    u[~valid]=1.e10
+    np.testing.assert_equal(prewhiten(u[None],w,15.),prewhiten(v[None],w,15.))
+

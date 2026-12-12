@@ -28,3 +28,13 @@ Z3a at 4750 requires R≈553 for q=0 given equal blackbody gains of B and T. Thi
 
 P and the two temperature projections are not known. Use the [P-ACT ΛCDM CMB prediction](https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_pspipe_best_fits_info.html), simulate the footprint window and 1.6′ beam, and vary P by reducing it to 80%, 50% and 20%. Examine temperature inputs near (1,1) and the projection necessary to allow q=0. Include a common-gain sweep and the full ±5% and ±20% boxes. Interpret the results conditionally, especially on small scales with dominant noise where even small sky correlations matter. Lensed fluctuations are non-Gaussian and differ across the sky. A Gaussian simulation is a transfer calibration, not an accurate sampling likelihood. Distinguish the sky-projection result, map-efficiency restriction and inferred kSZ response.
 
+
+## Z3a window stress
+
+The source masks weaken the CMB projection bounds near 3750, with P rising from 0.52 to 0.92 μK². Test prewhitening of all maps as in [Das, Hajian & Spergel](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.79.083008). Use a five-point negative Laplacian on the CAR chart, touching only clear pixels with four clear neighbors. Divide by the known stencil response after taper and Fourier transform on the scales of interest. Compare to no prewhitening using identical patches and masks. Inject a constant and plane wave. In CMB simulations separately measure contribution from input ℓ<2000. Repeat map conditional projections under ±20% temperature error with both methods. Do not use the deconvolution to assign exact unbiased sky power, particularly near zero.
+
+
+## Z3a finite-channel tests
+
+Use controlled synthetic mixtures to contrast map prediction, projections on a realized signal and response to an injection, including derivative through empirical covariance estimation. Use two overlapping bands and varying spatial noise on independent patches. Vary fixed and re-estimated weights, training-sample size, frequency response errors, additional signal and preferential weighting of sky with a different depth. Calibrate the released-map relation on the other half of patches. Compare with measured response from symmetric injections. Include an extreme but explicit non-identification example. These are toy stress tests, not a simulation of the ACT pipeline. Record deterministic seeds, all scenarios and summary metrics. 
+
