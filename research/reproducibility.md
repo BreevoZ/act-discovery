@@ -40,3 +40,7 @@ Replayed archive 8204e67 under .local/replay08 extending replay07. Ran tests (17
 ## 12 December 2026 · complete V5–V6 and graphics
 
 Replayed 9c36458 under .local/replay09, extending replay08 with tests, tomo_project, tomo_parts, tomo_ratios, tomo_shifts, zframe and rank_figures. Used the regenerated CPU intermediates and local act-research environment. 183 tests passed in 7.96 s. 308/322 tables and 58/58 figure files were identical, including all new tables and figures. The same 14 tables listed above agree in dimensions, missingness, labels and numerical tolerances. No interruptions.
+
+## 12 December 2026 · five spectroscopic surveys and Planck
+
+Replayed fad0cc2 under .local/replay10 extending replay09 with tests, conditional and planck. 194 tests passed in 9.76 s. All new tables were identical. The accumulated results agree in 347/347 files, 333 byte-for-byte, the other 14 in the prior tolerances, and all 58 figure files are byte-identical. No resumption needed.

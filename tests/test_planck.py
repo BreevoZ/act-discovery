@@ -65,3 +65,40 @@ def test_multivariate_gap():
     with pytest.raises(ValueError):
         summarize(y,np.column_stack([z[:,0],z[:,:5]]),437,499)
 
+
+
+def test_raw_matches_reaggregate():
+    import pandas as pd
+    from actx.planck_signs import raw
+    from actx.planck_analysis import designs
+    n=1800
+    rng=np.random.default_rng(118)
+    q=pd.DataFrame(dict(ra=3.+rng.integers(0,30,n)*6.,dec=3.,z=rng.uniform(.9,.919,n),
+                        source=1,Ngal=rng.integers(6,12,n),logM=rng.normal(size=n),bcg=rng.normal(11.4,.2,n)))
+    f=pd.DataFrame(rng.normal(size=(n,3)))
+    for _,d in designs(q):
+        z=raw(q,f,d)
+        np.testing.assert_allclose(z.sum(axis=0),d.evaluate(f).mean,atol=1.e-12)
+
+
+def test_sign_calibration():
+    import itertools
+    from actx.planck_signs import whiten,simulations,calibrate
+    rng=np.random.default_rng(118)
+    n=9
+    v=rng.normal(size=(n,4))
+    z,_=whiten(v)
+    u,_=whiten(np.column_stack([v,-v[:,1]]))
+    w,_=whiten(v[:,:2])
+    flips=np.array(list(itertools.product([1,-1],repeat=n)))
+    t=np.column_stack([np.sum((flips@a)**2,axis=1) for a in (z,u,w)])
+    np.testing.assert_allclose(t[:,0],t[:,1],atol=1.e-12)
+    np.testing.assert_allclose(t.mean(axis=0),[4,4,2])
+    q=simulations([z,u,w],499,745)
+    np.testing.assert_allclose(q[0],t[0])
+    prob=calibrate(t)
+    assert prob['p'][0]==prob['p'][1]
+    assert (prob['p']<=prob['min_p']).all()
+    assert (prob['p']>=2./len(t)).all()
+    np.testing.assert_allclose(calibrate(t[:,:2])['p'],calibrate(t[:,:2])['min_p'])
+
