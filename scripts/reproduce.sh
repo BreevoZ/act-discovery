@@ -64,13 +64,22 @@ reproduce_stage() {
             run_actx_module photon_controls
             run_actx_module temperature_control
             ;;
+        bridges)
+            run_actx_module cap_mask
+            run_actx_module bridge_pairs
+            run_actx_module bridge_mock
+            run_actx_module bridge_measure cib4 y4 y cib cib2 tsznull
+            run_actx_module bridge_measure --factor 1.5 cib4 y4
+            run_actx_module bridge_measure --factor 1.0 cib4 y4
+            run_actx_module bridge_stats
+            ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
             run_actx_module photon_figures
             ;;
         offline)
-            for s in tests maps primary closure pairs photons higher plots; do reproduce_stage "$s"; done
+            for s in tests maps primary closure pairs photons higher bridges plots; do reproduce_stage "$s"; done
             ;;
         *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
     esac
