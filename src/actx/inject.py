@@ -31,7 +31,7 @@ def fit(a,c):
     return f,x,b@f
 
 
-def gaussian_mix(a,amplitude,ell,delta,outer_delta=0,orient=None,width=1.):
+def gaussian_mix(a,amplitude,ell,delta,outer_delta=0,orient=None,width=1.,maximum=4):
     """Exact circular Gaussian blur of shifted, sheared radial Gaussian components.
 
     ell = (a-b)/(a+b). Shifts in units of R500. outer_delta adds a separate
@@ -59,7 +59,7 @@ def gaussian_mix(a,amplitude,ell,delta,outer_delta=0,orient=None,width=1.):
             x=grid-rel[k,None,None]-(out[k,None,None] if r>=.35 else 0)
             gain=h*norm[k]*np.sqrt(u2*v2/(x2*y2))
             im+=gain[:,None,None]*np.exp(-.5*(x.real**2/x2[:,None,None]+x.imag**2/y2[:,None,None]))
-        result.append(modes(im,4))
+        result.append(modes(im,maximum))
     return np.concatenate(result)
 
 
