@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import time
+import signal
 from pathlib import Path
 
 import requests
@@ -22,6 +23,14 @@ LEDGER = RAW / "ledger.jsonl"
 # Leave a 1 GB margin for documentation, failed requests and environment setup.
 LIMIT = 49_000_000_000
 CHUNK = 2**20
+
+
+def group(key):
+    if key in TILES:
+        return 'tile_'
+    if key in ('wh','pointsrc'):
+        return 'ancillary_'
+    return ''
 
 
 def raw(key):
@@ -57,7 +66,7 @@ def append(**record):
 def fetch(key, record=False):
     n, url = SOURCES[key]
     path = raw(key)
-    manifest = DATA / ("tile_checksums.json" if key in TILES else "checksums.json")
+    manifest = DATA / (group(key)+"checksums.json")
     checks = json.loads(manifest.read_text()) if manifest.exists() else {}
     if key not in checks and not record:
         raise ValueError(f"No checksum for {key}. First acquisition requires --record.")
@@ -111,7 +120,12 @@ def fetch(key, record=False):
     print(now(), key, digest, "cumulative bytes", spent(), flush=True)
 
 
+def interrupt(signum, frame):
+    raise KeyboardInterrupt(f"Received signal {signum}, retaining partial file")
+
+
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, interrupt)
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("keys", nargs="+", choices=sorted(SOURCES)+["calibration"])
     p.add_argument("--record", action="store_true", help="Record new hashes on first use only")
@@ -120,7 +134,7 @@ if __name__ == "__main__":
     DERIVED.mkdir(parents=True, exist_ok=True)
     for key in args.keys:
         for k in (CAL_TILES if key == 'calibration' else [key]):
-            name = "tile_transfer.lock" if k in TILES else "transfer.lock"
+            name = group(k)+"transfer.lock"
             with (RAW / name).open("a") as f:
                 fcntl.flock(f, fcntl.LOCK_EX)
                 for trial in range(4):

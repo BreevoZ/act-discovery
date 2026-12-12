@@ -17,6 +17,12 @@
     "sha256": "d29420da69caffaff70d0987df2a26dda3d32c721194d3bcdcc9373261f965b8",
     "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/deprojections/cib/ilc_actplanck_ymap_deproj_cib_1.7_10.7.fits"
   },
+  "cib2": {
+    "bytes": 1783298880,
+    "first_utc": "2026-12-12T15:41:02.506513+00:00",
+    "sha256": "7a09c0251d174d2fe891dfb1f5f3ae11972189ab3da86b0a0c87369cf67d635c",
+    "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/deprojections/cib_cibdBeta/ilc_actplanck_ymap_deproj_cib_cibdBeta_1.7_10.7.fits"
+  },
   "inpaint": {
     "bytes": 3566594880,
     "first_utc": "2026-12-12T15:24:14.102224+00:00",
@@ -41,6 +47,18 @@
     "sha256": "25ecc6a6a231c32f37cb084d1754bc95e80e910da3cf2210ed727e6e6eda7cf7",
     "url": "https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/SandersJ_DR1/erass1_cluster_morphology_v1.0.fits.tgz"
   },
+  "opt": {
+    "bytes": 1633062,
+    "first_utc": "2026-12-12T15:34:49.542265+00:00",
+    "sha256": "b09a94314a56ad4906970a1e3c5234c329df8a975cc04add58925c60c8962c18",
+    "url": "https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/KlugeM_DR1/eRASS1_clusters_optical.fits.tgz"
+  },
+  "sources": {
+    "bytes": 3566594880,
+    "first_utc": "2026-12-12T15:33:37.899284+00:00",
+    "sha256": "49dd1a306e1292d53945f51fba48a760248bc6fa8a1604804c40387bc11204e4",
+    "url": "https://portal.nersc.gov/project/act/dr6_nilc/ymaps_20230220/masks/mask_subtracted_sources.fits"
+  },
   "xray": {
     "bytes": 23764095,
     "first_utc": "2026-12-12T15:06:05.347886+00:00",
@@ -52,5 +70,11 @@
     "first_utc": "2026-12-12T15:11:56.041218+00:00",
     "sha256": "0f47b211d98a09ad67b60cbfe5f76c08366393db96903722a8a3caf67171f423",
     "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_adv/Compton_y_maps/ilc_actplanck_ymap.fits"
+  },
+  "y4": {
+    "bytes": 1783298880,
+    "first_utc": "2026-12-12T15:41:45.434218+00:00",
+    "sha256": "eb6b60aeee984012e2c8f0007664571af83d106a0c1e73cd487e7bb0fa93c995",
+    "url": "https://lambda.gsfc.nasa.gov/data/act/nilc/published/act-planck_dr6.02_nilc_ComptonY.fits"
   }
 }

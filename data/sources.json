@@ -66,5 +66,9 @@
   "wh": [
     210300107,
     "https://content.cld.iop.org/journals/0067-0049/272/2/39/revision1/apjsad409dt2_mrt.txt"
+  ],
+  "pointsrc": [
+    906886597,
+    "https://heasarc.gsfc.nasa.gov/FTP/heasarc/dbase/tdat_files/heasarc_erass1main.tdat.gz"
   ]
 }

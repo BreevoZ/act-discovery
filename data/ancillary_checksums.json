@@ -1,0 +1,14 @@
+{
+  "pointsrc": {
+    "bytes": 906886597,
+    "first_utc": "2026-12-12T15:41:57.318190+00:00",
+    "sha256": "ce927b6f0704d4673fca1a380f9f3f383ff05b48daa66f0cea4103b985d44bf7",
+    "url": "https://heasarc.gsfc.nasa.gov/FTP/heasarc/dbase/tdat_files/heasarc_erass1main.tdat.gz"
+  },
+  "wh": {
+    "bytes": 210300107,
+    "first_utc": "2026-12-12T15:35:55.275020+00:00",
+    "sha256": "91419ce9ada64fa14576c86332ddc4ff8583d9e76c8394a695922f7e7a0296d7",
+    "url": "https://content.cld.iop.org/journals/0067-0049/272/2/39/revision1/apjsad409dt2_mrt.txt"
+  }
+}

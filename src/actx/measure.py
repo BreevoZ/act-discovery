@@ -97,7 +97,7 @@ def read_sample():
 
 
 def ring_data(key,ra,dec,scale,r=R,angular=128,cubic=False,batch=40,maximum=6):
-    """Return ring coefficients in 10⁻⁶ Compton-y units for each (ra, dec, θ500)."""
+    """Return ring coefficients in 10⁻⁶ Compton-y units or µK for the tSZ-nulled T map."""
     phi=np.arange(angular)*(2*np.pi/angular)
     results=[]
     ra,dec,scale=map(np.asarray,(ra,dec,scale))
@@ -108,7 +108,7 @@ def ring_data(key,ra,dec,scale,r=R,angular=128,cubic=False,batch=40,maximum=6):
             a,d=destination(ra[j,None,None],dec[j,None,None],scale[j,None,None]*r[:,None],phi)
             x,y=car_xy(h,a,d)
             values=sample(im,x,y,cubic=cubic)
-            results.append(modes(values,maximum)*1.e6)
+            results.append(modes(values,maximum)*(1. if key=="tsznull" else 1.e6))
     return np.concatenate(results)
 
 
