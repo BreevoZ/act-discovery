@@ -57,6 +57,7 @@ reproduce_stage() {
             run_actx_module higher_analysis
             run_actx_module crowding
             run_actx_module projection_tests
+            run_actx_module superposition
             ;;
         plots)
             run_actx_module figures
