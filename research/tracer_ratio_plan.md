@@ -1,0 +1,22 @@
+# W3 · Does an apparent red-galaxy excess in the deficit survive identical optical comparisons?
+
+## Motivation
+
+[W1 and W2](conditional_spectra_plan.md) showed a larger negative normalized contrast with red galaxies than with emission-line tracers. Comparison of those numbers mixes target selection, redshift, sampling and tracer response. [Zhao et al.](https://arxiv.org/abs/2007.09010) analyze overlapping eBOSS tracers, [the DESI combined-tracer work](https://arxiv.org/abs/2508.05467) uses their different clustering biases and [DESI small-scale studies](https://academic.oup.com/mnras/article/538/2/1216/8046438) caution against treating emission-line galaxies as an interchangeable random subset. The target here is the *contrast in the conditional redshift composition* of a ring around selected WH24 systems. A tracer difference can be expected even if the same underlying density fluctuation drives both observations.
+
+### W3a · Common composition scale and common weights
+
+At 22:14 UTC before measuring the equal-target comparisons. The outcome for each tracer separately on wider z ranges is known and motivated this test. Two comparisons with different spectroscopic surveys
+
+- DESI DR1, red vs emission line restricted to $0.80<z<1.10$
+- eBOSS DR16 LRG+CMASS vs emission line restricted to $0.60<z<1.00$.
+
+Require at least 500 positive-weight entries **of each** in the same redshift range and 6° cell. Use all W optical targets trimmed 0.02 in redshift at each end, including both WH24 spectroscopic flags, and the exact W2 common anchor from the 0.02 z bin. Use the 8–30′ ring in the same cell, $0.01\le u<0.05$ for A and $u\ge0.065$ for R. The two spectroscopic populations need not sample the same radial distribution. For every sky cell intersect the 0.02 z grid with all boundaries of the A and R intervals for all allowed anchors. In each resulting bin let $n_1,n_2$ be the weighted totals. Multiply survey t weights by $2n_1 n_2/[(n_1+n_2)n_t]$ where defined and zero otherwise. This balances each bin exactly, hence the cell proportions p for A vs A+R agree at each anchor. Reweighting is local to one sky cell. Keep the original W weights as a sensitivity analysis. Check equality, edge conventions, empty windows and variance due to sparse bins.
+
+For a target with positive ring exposure to both tracers, define $q_t=a_t/(a_t+r_t)$ with the local weights above. Retain only such targets and require both A and R possible within the cell for both tracers. Apply the W2 design to this single sample including exact match on count, cell, imaging, z bin and spectroscopic flag, with the same tilt balancing B. Let $D_t=\sum w_{ij}(q_{it}-q_{jt})$ be the common high-minus-low $m$ contrast, i the higher endpoint and normalized weights summing to 1. Both tracers have identical target and pair weights.
+
+Test $D_1-D_2=0$ two-sided in each survey, adjusting these two p-values by Holm. Use the W geographic covariance and estimate the ratio by Fieller inversion, allowing unbounded sets. Also report the contrast divided by the common pair-weighted $p(1-p)$ for approximate log-odds units, and the W2 odds statistic with its own tracer-specific weights and margins. A difference is anticipated in the negative direction but is uncertain. The primary test is the difference of fractions. It will generally differ from comparing published linear biases. Inspect 30–60′, 3–8′, cut sensitivity, redshift and optical splits, minimum count, tile coverage and alternate weights. Check with random directions and exchanged marks. Common angular masks may fail, especially on eBOSS. Testing ratios only where one tracer has a significant deficit would bias the result.
+
+### W3b · Distinguishing selection from differential clustering
+
+Estimate the ratio of red to emission-line response to structure in the same spectra and angular apertures without using the WH24 ordering. Use an external calibration or independent directions chosen without the target signal. Account for shot noise by using disjoint spectroscopic samples. Preserve the sign, amplitude and uncertainties in both maps. Avoid assuming one unmeasured absolute bias. Test any proposed common-structure response against the same pair results with covariance and propagate training errors. Check scale, redshift and orientation of the signal and the effects of sparse sidebands. An observed difference could result from true differential halo occupation, spectroscopy failure, optical selection or a common projected density field with different biases.
