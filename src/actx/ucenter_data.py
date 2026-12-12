@@ -7,8 +7,10 @@ from .tracer_sky import points,neighbors,window,RINGS
 from .ucenter_kernel import responses,normalize
 
 
-def setup(a,tag):
+def setup(a,tag,decorate=None):
     q,c,grid,z0=domain(a,tag)
+    if decorate is not None:
+        decorate(c,tag)
     index=Earlier()
     index.add('red',c[0])
     keep,_=index.match(c[1])
