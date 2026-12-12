@@ -58,3 +58,12 @@ def test_spectroscopic_split():
     assert (w[rows[:,5]==2]==0).all()
     assert (w[rows[:,5]==1]<0.).all()
     assert (w[rows[:,5]==0]>0.).all()
+
+
+def test_legendre_azimuthal_means():
+    from scipy.special import eval_legendre
+    from actx.tomo_shifts import ringfilters,DISTANCES
+    h=ringfilters(DISTANCES,600)
+    for l in [0,7,49,180,600]:
+        np.testing.assert_allclose(h[:,l],eval_legendre(l,np.cos(np.deg2rad(DISTANCES))),atol=3.e-11)
+    np.testing.assert_allclose(h[0],1.)

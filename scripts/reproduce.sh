@@ -256,6 +256,7 @@ reproduce_stage() {
             run_actx_module tomo_project
             run_actx_module tomo_parts
             run_actx_module tomo_ratios
+            run_actx_module tomo_shifts
             ;;
         plots)
             run_actx_module figures
