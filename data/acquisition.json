@@ -1,5 +1,5 @@
 {
-  "distinct_bytes": 46097742037,
+  "distinct_bytes": 46350059733,
   "first": "2026-12-12T15:04:54.776048+00:00",
   "groups": {
     "ancillary_checksums": {
@@ -8,9 +8,9 @@
       "ledger_bytes": 1117186704
     },
     "checksums": {
-      "content_bytes": 27735471993,
-      "entries": 31,
-      "ledger_bytes": 29360107001
+      "content_bytes": 27987789689,
+      "entries": 32,
+      "ledger_bytes": 29612424697
     },
     "tile_checksums": {
       "content_bytes": 1209120399,
@@ -23,8 +23,8 @@
       "ledger_bytes": 16035962941
     }
   },
-  "latest": "2026-12-12T21:21:20.959342+00:00",
-  "ledger_bytes": 47722377045,
+  "latest": "2026-12-12T21:35:28.932029+00:00",
+  "ledger_bytes": 47974694741,
   "limit_download_manager": 49000000000,
   "surplus_reservations": {
     "tsznull": 1370159936,

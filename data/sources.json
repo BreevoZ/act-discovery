@@ -134,5 +134,9 @@
   "elg_sgc": [
     69024960,
     "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/ELG_LOPnotqso_SGC_clustering.dat.fits"
+  ],
+  "pr4": [
+    252317696,
+    "https://github.com/carronj/planck_PR4_lensing/releases/download/Data/PR42018like_maps.tar"
   ]
 }

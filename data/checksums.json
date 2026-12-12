@@ -143,6 +143,12 @@
     "sha256": "b09a94314a56ad4906970a1e3c5234c329df8a975cc04add58925c60c8962c18",
     "url": "https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/KlugeM_DR1/eRASS1_clusters_optical.fits.tgz"
   },
+  "pr4": {
+    "bytes": 252317696,
+    "first_utc": "2026-12-12T21:35:29.002958+00:00",
+    "sha256": "9add81d4e5a1c4d8b0a76bfc6eb65097d39265be98ec7a22ab5c864f05b2057a",
+    "url": "https://github.com/carronj/planck_PR4_lensing/releases/download/Data/PR42018like_maps.tar"
+  },
   "sources": {
     "bytes": 3566594880,
     "first_utc": "2026-12-12T15:33:37.899284+00:00",
