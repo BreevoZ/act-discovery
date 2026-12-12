@@ -78,13 +78,20 @@ reproduce_stage() {
             run_actx_module bridge_measure --axis cib4 y4 y cib cib2 tsznull
             run_actx_module axis_field
             ;;
+        catalog_model)
+            run_actx_module sky_gram
+            run_actx_module sky_projection
+            run_actx_module sky_fit
+            run_actx_module sky_predict
+            run_actx_module sky_jack
+            ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
             run_actx_module photon_figures
             ;;
         offline)
-            for s in tests maps primary closure pairs photons higher bridges plots; do reproduce_stage "$s"; done
+            for s in tests maps primary closure pairs photons higher bridges catalog_model plots; do reproduce_stage "$s"; done
             ;;
         *) printf 'Unknown stage %s\n' "$stage" >&2; return 2 ;;
     esac
