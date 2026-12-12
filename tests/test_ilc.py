@@ -57,3 +57,62 @@ def test_common_covariance_ilc():
         np.testing.assert_allclose([g['p'],g['q']],[p,q],atol=1.e-11)
         assert abs(g['q_cov']-q)>1.e-5
 
+
+
+def test_products():
+    from actx.ilc_adjoint import products,GRID
+    rng=np.random.default_rng(642)
+    for n in (64,65):
+        a=rng.standard_normal((3,4,n,n))
+        b=rng.standard_normal((5,n,n))
+        c=products(a,b,13.)
+        np.testing.assert_allclose(c.sum(axis=-1),np.einsum('ijkl,mkl->ijm',a,b),atol=3.e-12)
+    # Exact response for one oriented plane wave.
+    v=np.broadcast_to(np.sin(2.*np.pi*7*np.arange(96)/96),(1,96,96))
+    m=products(v,v,0.)[0,0]
+    np.testing.assert_allclose(m@GRID/m.sum(),7*43200/96,atol=1.e-10)
+
+
+def test_scatter():
+    from actx.ilc_adjoint import scatter
+    from actx.velocity_aperture import integrate
+    rng=np.random.default_rng(153)
+    ny,nx=96,43200
+    for dec0 in (0.,17.):
+        hdr=dict(CTYPE1='RA---CAR',CTYPE2='DEC--CAR',CRVAL2=0.,CRVAL1=0.,NAXIS1=nx,
+                 NAXIS2=ny,CDELT1=-1./120.,CDELT2=1./120.,CRPIX1=1.,CRPIX2=1.-120.*dec0)
+        v=np.zeros((ny,nx),dtype='>f4')
+        v[:,:ny]=rng.standard_normal((ny,ny))
+        xy=rng.uniform(26.,70.,(23,2))
+        ra,dec=-xy[:,0]/120.,dec0+xy[:,1]/120.
+        w=rng.standard_normal((len(xy),3))
+        q,e=integrate(hdr,[v],ra,dec)
+        a=scatter(np.c_[xy,np.deg2rad(dec)],w,ny)
+        np.testing.assert_allclose(a.sum(axis=(2,3)),0.,atol=4.e-14)
+        np.testing.assert_allclose(w.T@q[:,:,0],(a*v[:,:ny]).sum(axis=(-2,-1)),atol=2.e-12)
+
+
+
+def test_transfer_influence():
+    from actx.ilc_stack import interpolate,influence,fields,RESIDUALS,BANDS,GRID
+    rng=np.random.default_rng(901)
+    n=np.array([201.,300.,400.,113.])
+    w=rng.uniform(size=(len(n),9))
+    w[w<.2]=0.
+    w/=w.sum(axis=1,keepdims=True)
+    t=rng.normal(size=(9,len(BANDS),5,26))
+    t[:,:,0]=t[:,:,2]*.3-t[:,:,1]*2.7+.08*t[:,:,0]
+    v=t@t.swapaxes(-2,-1)
+    m=np.tensordot(w,v,axes=1)
+    s=rng.normal(size=(len(n),5,len(GRID)))
+    dh=rng.normal(size=9)
+    a=influence(dict(w=w,v=v,m=m),interpolate(m),s,n)
+    def level(factor):
+        u=w*np.exp(factor*dh)
+        u/=u.sum(axis=1,keepdims=True)
+        f=interpolate(np.tensordot(u,v,axes=1))
+        ans=fields(s[:,None,None],f)
+        return np.array([ans[k].sum() for k in RESIDUALS])/n.sum()
+    h=1.e-4
+    np.testing.assert_allclose(dh@a,(level(h)-level(-h))/(2*h),rtol=1.e-7,atol=1.e-11)
+
