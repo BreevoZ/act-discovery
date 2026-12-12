@@ -60,10 +60,12 @@ reproduce_stage() {
             run_actx_module superposition
             run_actx_module null_sim
             run_actx_module null_sky
+            run_actx_module photon_controls
             ;;
         plots)
             run_actx_module figures
             run_actx_module stress_figures
+            run_actx_module photon_figures
             ;;
         offline)
             for s in tests maps primary closure pairs photons higher plots; do reproduce_stage "$s"; done
