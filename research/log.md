@@ -43,3 +43,7 @@ A flexible ensemble of shifted, inversion-symmetric profiles can reproduce all t
 ## 16:00–16:04 · finite-aperture skewness
 
 Evaluated closure transforms only on simulated images and translated controls. Polar Bessel transforms agree with direct integration. A single host's control intersecting ACT-CL J0658.5−5556 accounts for 99.37% of the estimated k=3 cubic variance under the B tensor weights. A frequency and stabilized weight for target evaluation are fixed in closure_plan.md. Retain both weighted and unstabilized results. No use of a background object as an independent confirmation.
+
+## 16:04–16:09 · closure result and a failed control
+
+Protocol E design and simulation calibration committed in 2e6539f. Result J=1.015 ± 0.332 in units of the model response, nominal p=0.00077. The Bullet Cluster accounts for 23% of the total. Uniform weighting produces a substantial *quadrature* signal. The original reference skies also have a small positive control signal (0.023 ± 0.009). Therefore obtained fresh controls at larger offsets (150–225 arcmin, 32 each). Their positive mean of 0.049 ± 0.024 becomes 0.006 ± 0.009 when rejecting those near ACT objects with fixed S/N ≥15. These are checks selected after the result. Heterogeneous rigid-offset simulations again mimic the signals if large offsets are allowed. The estimator is useful as a stress test, and a finite field does not eliminate centering as an explanation.

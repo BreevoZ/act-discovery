@@ -8,7 +8,7 @@ from .geometry import destination
 from .fetch import DERIVED,ROOT
 
 
-def positions(df,n=24,seed=72013):
+def positions(df,n=24,seed=72013,lo=50,hi=95):
     """Offset in a local annulus, with no rejection based on map signal."""
     rng=np.random.default_rng(seed)
     a=df.RA_XFIT.to_numpy()
@@ -16,7 +16,7 @@ def positions(df,n=24,seed=72013):
     r=df.theta.to_numpy()
     # The closest target is at least two full cutout radii away.
     phi=(np.arange(n)[:,None]+rng.random(len(a)))*2*np.pi/n
-    dist=np.sqrt(rng.uniform(50**2,95**2,size=phi.shape))
+    dist=np.sqrt(rng.uniform(lo**2,hi**2,size=phi.shape))
     ra,dec=destination(a,d,dist,phi)
     mask=mask_extrema('mask',ra.ravel(),dec.ravel(),np.tile(2*r,n))[:,0].reshape(phi.shape)
     return ra,dec,mask>.99

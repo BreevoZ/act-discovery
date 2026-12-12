@@ -30,7 +30,7 @@ def simulated(a,amp,delta,outer=0,width=1.,ell=.055):
     return plane(a0)
 
 
-def noise_prediction(a,f,g,ok):
+def noise_prediction(a,f,g,ok,save=True):
     """Leave each injected sky out of that object's estimate of noise contractions."""
     w,p=terms(a)
     _,j,t=weights()
@@ -56,7 +56,10 @@ def noise_prediction(a,f,g,ok):
         var=np.nanvar(h,axis=0,ddof=1)
         results['sigma_'+name]=np.sqrt((w**2)@var)/w.sum()
         # For a specified three-frequency average include cross-frequency covariance.
-        np.savez(DERIVED/('closure_cal_'+name+'.npz'),v=h,w=w)
+        if save:
+            np.savez(DERIVED/('closure_cal_'+name+'.npz'),v=h,w=w)
+        else:
+            results['variances_'+name]=var
     return results
 
 

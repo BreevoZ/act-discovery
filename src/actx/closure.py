@@ -72,9 +72,9 @@ def corrected(f,g,ok,k=tuple(K)):
     return spin1((x*x*y-y*avg(a*a)-2*x*avg(a*b)-avg(a*a*b)).imag)
 
 
-def sky():
+def sky(independent=False):
     a=read_sample()
-    old=np.load(DERIVED/'offsets.npz')
+    old=np.load(DERIVED/('independent_positions.npz' if independent else 'offsets.npz'))
     assert np.array_equal(old['detuid'],a.DETUID)
     nfreq=weights()[0].shape[1]
     g=np.zeros((*old['ok'].shape,nfreq,NPHI),np.complex64)
@@ -87,7 +87,8 @@ def sky():
             g[j,idx]=plane(c)
         if (j+1)%4==0:
             print(j+1,'of',len(g),'offsets',flush=True)
-    np.savez(DERIVED/'closure_sky.npz',detuid=old['detuid'],g=g,ok=old['ok'],k=K)
+    np.savez(DERIVED/('independent_sky.npz' if independent else 'closure_sky.npz'),
+             detuid=old['detuid'],g=g,ok=old['ok'],k=K)
 
 
 if __name__=='__main__':
