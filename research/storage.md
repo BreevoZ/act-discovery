@@ -120,3 +120,11 @@ python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.s
 ```
 
 The measurements reuse the LRG plate in memory. The extra compact summaries occupy 10,878,976 allocated bytes. Each tracer, model group and mask uses existing data or a new atomic summary. No full-sky intermediates or displaced plates are produced. The simulation and offset sign tests process small batches in memory.
+
+For [Z19](../reports/shell_motion.md) and [Z20–21b](../reports/shell_selection.md), retain the Z1 and Z2 catalog, proxy and map products, the full raw DESI and BOSS inputs and the intact LRG sky plate. With both readers running, use
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh shell_data shell_optics shell_sky shell_displaced shell_offset shell_sensitivity shell_balance_data shell_balance_optics shell_balance_sky shell_pair_data shell_pair_stats shell_condition_data shell_condition_stats shell_poisson shell_injection shell_figures
+```
+
+The cached replay validates and reuses region signatures. With the original inputs available, building new compact measurements streams map strips for ELG and CMASS and saves only the scores. Leave the old truncated ELG plate untouched. The extra shell_motion directory, including balance, pair forecast and target permutations, uses 68,562,944 allocated bytes. Native reassignment buffers are bounded by the in-memory number of candidates. The largest observed cell had 122,732,871. No output scales with the full list of galaxy triples. On 13 December at 17:13:35 UTC, the project used 80,854,061,056 bytes including 286,732,288 in compact summaries, 9,070,419,968 in prior replays, and 172,032 in temporary files. D and C had 96,548,880,384 and 119,418,847,232 bytes free. The transfer ledger remains 48,812,006,195.
