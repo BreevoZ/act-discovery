@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**What survives subtraction of ordinary galaxy associations?** [A three-point measurement with DESI pairs and ACT](reports/pair_field.md) finds a broad excess localized in redshift space, weaker results with stricter coverage and a spectral discrepancy. [The estimator and counterexamples](reports/pair_field_method.md) explain how individual members of clustered pairs can generate such a signal.
+
 **Is a central galaxy necessary?** [At synthetic sky positions](reports/random_radius.md) the microwave profile still follows the spectroscopic aperture. [Matching neighbor counts](reports/radius_balance.md) removes most of the extra broad response at galaxy centers. [Continuous weighting](reports/radius_depth.md) separates this change from matching the line-of-sight geometry and bounds the remaining difference.
 
 **Which distances carry the microwave association?** [An exact split into radial layers](reports/radius_layers.md) quantifies the contribution of neighbor counts and mean positions and tests the remaining variation within each layer.

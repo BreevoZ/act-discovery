@@ -230,3 +230,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.s
 ```
 
 These reuse the validated random masks and previous optical inputs. A fresh calculation checks prior environment responses before accepting each batch. Compact allocation 926,875,648 bytes (2,465,792 additional). All five tables and four graphics reproduced bytewise from the saved regional summaries. The 710 tests passed.
+
+## Z31 · Pair-density field and ACT
+
+[Estimator](../reports/pair_field_method.md) and [measurement](../reports/pair_field.md). Use both host readers and the existing project environment. Requires earlier Z1 centers, Z16 and Z30 random masks and Z28 maps.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 224 -- bash scripts/reproduce.sh pair_field_catalog pair_field pair_field_simulation pair_field_stats pair_field_checks pair_field_figures
+```
+
+The preflight checks source hashes and reconstructs the angular and radial index (851,432,884 bytes in memory). A fresh measurement rebuilds the index for workers sharing input data, limits map operations to 12,000 anchors at a time and stores regional sums in four-area files with version and digest checks. No list of pairs or map copies. The 54 compact files allocated 52,428,800 bytes (compact total 979,304,448). Replay from the validated summaries gave 11 tables and six graphics bytewise. All 740 tests passed. No new public transfers.
