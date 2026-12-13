@@ -260,3 +260,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.s
 ```
 
 The first projection used three areas at a time, with 48-row strips of galaxy counts in memory. The 72 groups used 35,397,632 allocated bytes. No uncompressed map or large simulation files were saved. The compact tree reached 1,073,434,624 bytes. Verified all 12 tables and six graphics by SHA-256 and ran 803 tests. The public-input ledger remained 48,812,006,195 bytes.
+
+## Z34 · Selection mark profiles and the missing-source experiment
+
+[Results](../reports/member_marks.md), [method](../reports/member_marks_method.md), [calculation](../reports/member_selection.md). Keep both Windows readers and the dedicated project Conda prefix. Requires Z33 and its parent inputs.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 352 -- bash scripts/reproduce.sh member_marks member_mark_projection member_selection member_mark_stats member_mark_validation member_share member_mark_figures
+```
+
+Compact additions were 158,961,664 allocated bytes using 72 groups of three patches. Each used 24-row stripes in memory, 284 model columns and triangular storage for the normal equations. Compact project total reached 1,232,396,288 bytes. Repeated all seven stages, including source checks, from the stored sky moments with 14 tables and eight figures identical by SHA-256. 814 tests. No bulk replay or science transfers.

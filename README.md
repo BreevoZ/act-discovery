@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Why can survey weights help predict the ACT map?** [Local completeness and close companions](reports/member_marks.md) raise the predicted fraction of a signed pair signal to 63% [47%, 93%]. [Two decompositions](reports/member_marks_method.md) locate the gain. A [missing-source calculation](reports/member_selection.md) shows why a pair residual can have either sign even at equal brightness.
+
 **Can single galaxies predict the pair signal?** [A geographic transfer test](reports/member_profile.md) predicts 27% from common profiles and 45% if survey weights affect their amplitudes. The [derivation and simulations](reports/member_profile_method.md) show why a residual does not identify intergalactic gas.
 
 **Why do two microwave products disagree?** A [spatial and angular test](reports/pair_spectrum.md) predicts most of the low-redshift difference from a shared temperature fluctuation. [Exact pixel weights](reports/pair_spectrum_method.md) reproduce the galaxy-pair signal and show why a subtraction can also remove real associations.
