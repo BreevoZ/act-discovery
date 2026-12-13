@@ -572,6 +572,9 @@ reproduce_stage() {
         shell_balance_optics)
             run_actx_module shell_balance_optics
             ;;
+        shell_balance_sky)
+            run_actx_module shell_balance_sky
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
