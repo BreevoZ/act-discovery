@@ -1,5 +1,6 @@
 """Z3b. Paired dipole measurements and the spectrally predicted nulls."""
 from itertools import combinations
+from .compact import write_csv
 import numpy as np
 import pandas as pd
 from scipy.stats import t as student
@@ -155,7 +156,7 @@ def main():
         assert k.sum()==num
         f.loc[k,'holm']=holm(f.loc[k,'tail'].values)
     for name,frame in frames.items():
-        frame.to_csv(OUT/f'gradient_{name}.csv',index=False,float_format='%.12g')
+        write_csv(OUT/f'gradient_{name}.csv',frame)
     print(f[f.family.notna()][['survey','n','parity','field','value','se','t','tail','holm']].round(7).to_string(index=False))
 
 

@@ -4,6 +4,7 @@ import pandas as pd
 from scipy.stats import t as student
 from .gradient_stats import table,moments,groups,OUT,PRIMARY,PIVOT,FEATURES
 from .ratios import fieller
+from .compact import write_csv
 from .edge_profile import covariance
 
 COMPARE=[('Y','B'),('Y','T'),('qB','B'),('qT','T'),('Y','qB'),('Y','qT'),('B','T'),
@@ -51,17 +52,17 @@ def charts(fine,cells):
                        difference_se=shift,shift_sigma=y[i]/e,scatter=shift/e)
 
 
-def main():
+def main(fine=None):
     cells=pd.read_csv(OUT/'gradient_cells.csv')
     out={}
     for tag in [*PIVOT,'joint']:
         f=cells if tag=='joint' else cells[cells.survey==tag]
         for name,row in spectral(f):
             out.setdefault(name,[]).append(dict(survey=tag,**row))
-    out['charts']=list(charts(table('fine'),cells))
+    out['charts']=list(charts(table('fine') if fine is None else fine,cells))
     for name,values in out.items():
         z=pd.DataFrame(values)
-        z.to_csv(OUT/f'gradient_{name}.csv',index=False,float_format='%.12g')
+        write_csv(OUT/f'gradient_{name}.csv',z)
         if name=='union':
             print(z[(z.survey=='joint')&(z.width==6.)].round(6).to_string(index=False))
         if name=='charts':
