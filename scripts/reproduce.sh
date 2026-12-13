@@ -848,6 +848,12 @@ reproduce_stage() {
         random_centers_complement)
             run_actx_module random_centers complement
             ;;
+        random_radius_pilot)
+            run_actx_module random_radius pilot
+            ;;
+        random_radius_complement)
+            run_actx_module random_radius complement
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
