@@ -72,3 +72,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.s
 ```
 
 The analysis stages validate the compact signatures before use and can construct missing Z12 summaries from the earlier inputs. They added less than 6 MiB of compact data. At 07:22 UTC the host D reading was 96,544,190,464 bytes free.
+
+The [four-spectrum analysis](../reports/quartets.md) uses the Z1 tables, original masks, maps and spectroscopic catalogs. The damaged historical ELG cube is not used. With the host watcher verified, the guarded named stages are
+
+```bash
+source scripts/env.sh
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh quartet_data quartet quartet_simulation quartet_bound bound_simulation bound_coverage
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh quartet_exception exception_simulation elg_quartet_data elg_quartet quartet_figures
+```
+
+The quartet_data and elg_quartet_data stages validate small membership and aperture archives or build them in place from checked input files. Together these add 51,277,824 bytes to compact storage. Numerical tables, the native cache, tests, Git and illustrations also count in the project ledger. No sky-sized output arrays or new reproduction trees. Whole project 80,723,451,904 bytes at 08:03:50.

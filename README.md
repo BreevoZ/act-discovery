@@ -4,6 +4,8 @@
 
 **New analysis.** [Local DESI completeness weights and CMB lensing](reports/completeness.md) includes the recovered gradient experiment, polarization checks, a Planck prediction on separate sky and tests with spectroscopic tracers.
 
+**Four spectra at a time.** [Quartet shape and angular pairing](reports/quartets.md) tests how often nearby sky positions agree with redshift pairs, bounds departures from a Gaussian model and reports which optical predictions transfer. Conditional ACT pressure tests are inconclusive.
+
 **Width of galaxy associations.** [Pressure and cluster incidence at fixed companion counts](reports/width.md) includes an unsuccessful northern X-ray test and the effect of adding spectra from a second survey.
 
 **Galaxy companions.** [Conditional pressure and lensing measurements](reports/companions.md) hold projected galaxy counts fixed and test the added information in redshift associations using CMASS and two DESI samples.
