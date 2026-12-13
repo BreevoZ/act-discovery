@@ -413,6 +413,9 @@ reproduce_stage() {
         alias_pairs)
             run_actx_module alias_stats
             ;;
+        coherence)
+            run_actx_module coherence_stats
+            ;;
         thinning)
             run_actx_module thin_stats
             run_actx_module thin_figure
