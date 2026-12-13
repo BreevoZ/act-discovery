@@ -98,3 +98,9 @@ python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.s
 ```
 
 The signature-checked regional summaries add 2,179,072 allocated bytes. The northern and simulation stages need only in-memory intermediates. As of 08:22:39 UTC, D free 96,543,981,568 bytes and whole project 80,729,014,272 bytes.
+
+For the ACT depth transfer after the local pair stages, use the following guarded command under the monitors. All eight new compact files together used 245,760 allocated bytes on this machine. The table stage verifies the original full-sample values, errors and t statistics before writing.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.sh pair_depth pair_depth_figure
+```

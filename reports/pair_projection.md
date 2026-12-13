@@ -1,6 +1,6 @@
 # How much redshift agreement is expected from two superposed pairs?
 
-**Checkpoint of Z16a–d, 13 December 2026.** The telescope footprint here defines a sample of spectra. The primary sign statistic uses those spectra. The separate gas test uses ACT+Planck.
+**Checkpoint of Z16a–e, 13 December 2026.** The telescope footprint here defines a sample of spectra. The primary sign statistic uses those spectra. The separate gas test uses ACT+Planck.
 
 A model built from **independent galaxy pairs** predicts 56% of the centered redshift sign score on high-redshift luminous red galaxies in the ACT area. The 95% Fieller set is 45–74% conditional on that model. The remaining optical excess is stable to changing the grid and to several geographic checks there. Evidence for transfer to a separate northern area is sensitive to unusually deep patches. We find **no clear additional ACT pressure association**. This work does not establish a physical four-body effect or a new population of objects.
 
@@ -47,9 +47,27 @@ The local estimator reduced the simulated bias from varying pair fractions acros
 
 For the near band the pressure residual was +2.49 ± 5.35 billionths of y at high redshift and −0.38 ± 11.27 at low redshift. Neither far pressure residual was significant. Different CIB constraints in the pooled prediction did not resolve a signal. The [component maps](https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_nilc_info.html) share inputs and differ in filtering. Optical evidence cannot on its own be taken as evidence of gas pressure.
 
+## Does the northern result predict the ACT depth dependence?
+
+**Both optical predictions fail.** We [fixed the rule](../research/pair_depth_plan.md) after seeing the north and before these fits on the ACT area. In each redshift sample, 61 of 216 cells had at least half of their galaxies covered by three or more tiles. At high redshift these cells supplied 48% of the spectra and 81% of near grid exposure. The corresponding figures at low redshift were 47% and 79%. We refitted the redshift and pressure marginals in every arm.
+
+![Sign and pressure residuals by survey depth and with capped and density weights](../figures/pair_depth.png)
+
+*Each point shows the near residual after subtracting the local two-pair estimate. Bars are individual 95% regional t intervals. Deep and other cells have disjoint positions in each sample. The remaining rows use overlapping data. The north supplied the split rule. There is no northern microwave measurement here. [Vector figure](../figures/pair_depth.pdf).*
+
+| Deep minus other, ACT | Sign residual | One-sided adjusted p | Pressure residual in $10^{-9}y$ | Two-sided adjusted p |
+|---|---:|---:|---:|---:|
+| High | −0.00890 ± 0.01272 | 1 | +0.53 ± 12.60 | 0.966 |
+| Low | −0.01337 ± 0.02627 | 1 | −41.39 ± 21.83 | 0.119 |
+
+The uncertainties combine disjoint regional influences with Welch degrees of freedom. Holm correction is separate for sign and pressure. The low-redshift pressure contrast has t from −2.47 to −1.76 across the original and eight coarser geographic checks. We retain its planned result. Two diagnostic variations also deserve caution. The high-redshift **far** sign difference was −0.0451 ± 0.0217. Capping exposure changed the low-redshift near pressure residual by +8.26 ± 3.65 billionths of y. There were many diagnostics.
+
+At high redshift the deep and remaining ACT-area optical residuals were +0.02040 ± 0.00716 and +0.02930 ± 0.01051. Capping near exposure at the regional 90th percentile or weighting by inverse fourth power of local galaxy-to-random density gave +0.02263 ± 0.00588 or +0.02284 ± 0.00673. Their paired changes were +0.00052 ± 0.00133 and +0.00073 ± 0.00411. The latter weighting increased the effective number of regions from 65.6 to 113.1. **The excess in the ACT footprint survives this check.** A concentration in deep regions like that seen in the north is a poor empirical description here. The samples differ in many respects beyond depth. None of these tests validates the independent-pair model as a complete physical null.
+
 ## Audit trail
 
 - [Pooled results](../results/pair_projection_values.csv), [sensitivity](../results/pair_sensitivity_values.csv), [mocks](../results/pair_simulation.csv).
 - [Local results](../results/local_pair_values.csv), [ratios](../results/local_pair_fraction.csv), [second simulations](../results/local_pair_simulation.csv).
 - [Transfer tests](../results/pair_transfer_values.csv), [geographic errors](../results/pair_transfer_geography.csv), [inverted intervals](../results/regional_sign.csv), [depth](../results/north_leverage_depth.csv), [refits](../results/north_leverage_cuts.csv), [imaging](../results/north_leverage_photometry.csv).
-- [Research log](../research/log.md), [continuation and safety stop](../research/CONTINUE.md), [protected operation](../research/storage.md). This checkpoint records completed tests. A transfer of the northern depth rule to the ACT area remains unmeasured.
+- [ACT depth contrasts](../results/pair_depth_values.csv), [geography](../results/pair_depth_geography.csv), [exposures](../results/pair_depth_support.csv) and [scores](../results/pair_depth_regions.csv).
+- [Research log](../research/log.md), [continuation](../research/CONTINUE.md), [protected operation](../research/storage.md).

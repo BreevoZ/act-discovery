@@ -491,6 +491,9 @@ reproduce_stage() {
         pair_depth)
             run_actx_module pair_depth
             ;;
+        pair_depth_figure)
+            run_actx_module pair_depth_figure
+            ;;
         projection_figures)
             run_actx_module projection_figures
             ;;
