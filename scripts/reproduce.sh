@@ -413,6 +413,9 @@ reproduce_stage() {
         alias_pairs)
             run_actx_module alias_stats
             ;;
+        cluster_partition)
+            run_actx_module cluster_contributions
+            ;;
         coherence_figures)
             run_actx_module coherence_figures
             ;;
