@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Is a central galaxy necessary?** [At synthetic sky positions](reports/random_radius.md) the microwave profile still follows the spectroscopic aperture. [Matching neighbor counts](reports/radius_balance.md) removes most of the extra broad response at galaxy centers. The line-of-sight geometry remains different.
+
 **Which distances carry the microwave association?** [An exact split into radial layers](reports/radius_layers.md) quantifies the contribution of neighbor counts and mean positions and tests the remaining variation within each layer.
 
 **Does the signal follow a radius chosen by the observer?** [Moving the optical boundary](reports/moving_radius.md) tests three spectroscopic radii against three microwave radii at fixed galaxy centers. [A test across all scale contrasts](reports/moving_direction.md) checks whether a single radial shape can explain the change and where uncertainty estimates fail.

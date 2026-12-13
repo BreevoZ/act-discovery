@@ -210,3 +210,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 96 -- bash scripts/reproduce.sh
 ```
 
 The calculation reconstructs disjoint optical layers from cumulative statistics in memory. It keeps the small matrix sums every six areas after checking the original estimates. Compact allocation at this checkpoint was 909,144,064 bytes (9,093,120 additional). Replaying from validated summaries gave five tables and six figure files bytewise. The full suite passed, 681 tests. No new science transfers or copies of maps.
+
+## Z30a–b · Synthetic centers and balanced environments
+
+[Random positions](../reports/random_radius.md) and [optical balance](../reports/radius_balance.md). Requires the earlier Z16 pilot coverage and Z28 LRG stages. Use both Windows readers and the existing project environment.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.sh random_centers_pilot random_centers_complement random_radius_pilot random_radius_stats_pilot random_radius_complement random_radius_stats_replication random_radius_figures radius_balance radius_balance_stats radius_balance_figures
+```
+
+The first two stages check both caps of realization 0. The complementary mask is bit packed. The next two measure and summarize the pilot. The complementary analysis uses the remainder, then combines the two at regional level. Balance refits using the combined sample and verifies the original galaxy matrices in each area. The new stages store only sufficient statistics in six-area batches. Replaying these ten stages from validated summaries gave all 13 tables and eight graphics bytewise. The full suite passed, 692 tests. Compact allocation 924,409,856 bytes (15,265,792 additional). No new public transfers, full sky or replay products.

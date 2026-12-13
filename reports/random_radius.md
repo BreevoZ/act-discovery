@@ -1,0 +1,55 @@
+# Does the microwave pattern need a galaxy at its center?
+
+**Z30 · DESI DR1 random positions against ACT DR6 · 13 December 2026**
+
+**A selected central luminous red galaxy is unnecessary for the same-radius signal.** The apparent feature follows the observer's chosen optical aperture even around synthetic positions populated by real spectroscopic neighbors. This holds when the central 3′ contains no catalog LRG in the radial window. Excluding LRGs there at *every* catalog redshift removes most of the sample and the result then misses the planned correction. These comparisons do not imply that empty space emits a microwave signal.
+
+There is a second question. Does the response increase around actual LRGs? After matching only the area weights we find an excess in the broad filter and little evidence in the narrow one. Real and synthetic locations have different surroundings. [The optical balance check](radius_balance.md) tests that difference. Even a complete match in a few observed variables would not separate three-point clustering from lower-order correlations.
+
+## A test with synthetic positions
+
+[Z28](moving_radius.md) measured whether a microwave feature changes radius when we change the aperture used to define the optical geometry. [Z29](radius_layers.md) placed much of this association in differences among the populations of three projected layers. Suppose galaxies near the outer optical boundary carry y signal. A real center may then be dispensable. This is a concern in interpreting higher-order statistics of galaxies and projected fields, including [mass around galaxy pairs](https://arxiv.org/abs/1301.1863), [SZ measurements of pairs](https://arxiv.org/abs/1709.05024) and [gas in oriented structures](https://arxiv.org/abs/2409.04535).
+
+We retain the original ACT temperature and Compton-y maps, ACT cluster list, projected geometry, redshift cuts and masks. We change only the list of center positions and their redshifts. [DESI DR1 random catalogs](https://arxiv.org/html/2405.16593v2#S7.SS2) sample the survey selection. Their assigned redshifts come from real objects. The neighbors are real LRGs from the same selection as in Z28. The random positions are independent of observed map values by design, but the selection of positions with sufficient neighbors, radius assignment, spectral incompleteness and sky coverage can all couple the final sample to real structures.
+
+1. Use realization 0 in both caps, positive weights and $0.40<z<1.10$. Use the original 200 native 6° areas and the original center, radial and declination clearance cuts. Split pilot and remainder by the earlier seed before selection. The [protocol](../research/random_radius_plan.md) was recorded in a2459af and the pilot was committed in 712001e before measuring the remaining microwave profiles.
+2. For each of $R=8,12,16$ comoving $h^{-1}$ Mpc, count real galaxies with radial separation below 24 in the same units, projected chord distance $b<R$, and angle at least 3′. Require three or more in each aperture. The score $U_R$ measures the spread of $u=(b^2-a^2)/(R^2-a^2)$ for inner chord radius $a$, conditional on count and mean under the [reference model](slice_shape.md). Project off the Z28 joint controls in the area, including indicators for count paired with central count, other moments, redshift and observing terms. Denote the unscaled residual by $r_R$.
+3. In the same area coordinate, use microwave band edges 0, .2, .6, .8, 1 and 1.2. Require at least 80% usable in all 15 bands. The edge contrast is band 4 less the mean of 3 and 5. The broad contrast is the mean of 1 and 4 less the area-weighted mean of 2 and 3. Compare each optical residual with each filtered field $C$ using $B_{ij}=\langle r_i C_j\rangle$. The mean alignment is mean diagonal less mean off-diagonal. The [stronger test](moving_direction.md) requires a positive quadratic form for **every** nonzero contrast summing to zero across radii.
+4. Use at least 120 retained positions per area for each fit in each portion. Combine the pilot and remainder by adding the fitted sums, allowing their own optical coefficients. For a paired comparison in an area with d and r observations, weight both means by $dr/(d+r)$. Use conditional regional t errors, with one-sided Holm correction over two y products, two filters and two tests for the main random comparison. Use the separate planned families for pairs, controls, core exclusions and differences. The nine geographies are alternative covariance checks. No combination across them or across stages.
+
+The random geometry passed on 7,267,172 centers. Optical selection left 2,438,001. Map coverage left 2,349,865 and the per-fit area floor left 2,348,754. There were 280,792 pilot and 2,067,962 complementary positions. The fits share real neighbors and maps. Agreement assesses Monte Carlo sensitivity and uses **no independent second sky**. The source galaxy identified by TARGETID_DATA matched the assigned redshift exactly throughout. Of the fitted positions 721 have their donor within the full measured aperture, including seven inside 3′. Removing donor overlaps changes ordinary y edge alignment from 1.570 to 1.562 in the units below. For 68 direct checks, maximum differences from brute force were below $6\times10^{-14}$ in the optical statistics and $8\times10^{-16}$ for the map disk integrals. Direct cluster counts agreed exactly.
+
+## Results
+
+Mean alignments in $10^{-9}$ in y with one regional standard error. Use the [table of signed comparisons](../results/random_radius_replication_tests.csv) for deletion ranges, directional tests, all controls and unrounded probabilities. The paired rows have their own geographic weights.
+
+| Centers | Edge y | Edge CIB deprojected | Broad y | Broad CIB deprojected |
+|---|---:|---:|---:|---:|
+| 639,514 galaxies | 2.076 ± .410 | 2.353 ± .455 | 6.162 ± .813 | 6.234 ± .822 |
+| Pilot randoms | 1.573 ± .582 | 1.271 ± .647 | 3.950 ± .916 | 3.950 ± .947 |
+| Complement randoms | 1.570 ± .213 | 1.707 ± .227 | 3.444 ± .458 | 3.593 ± .460 |
+| Combined randoms | 1.570 ± .196 | 1.655 ± .211 | 3.505 ± .450 | 3.636 ± .453 |
+| Galaxies less combined | .481 ± .432 | .674 ± .482 | 2.593 ± .749 | 2.528 ± .763 |
+| Pilot less complement | −.002 ± .634 | −.437 ± .696 | .447 ± .885 | .299 ± .914 |
+
+![Mean alignment at random and real centers with paired differences](../figures/random_radius.png)
+
+The plot shows pointwise 95% t intervals. The pilot missed three of eight planned y cases, including both all-direction edge checks. All eight pass in the complement (largest adjusted p .00000583) and combined analysis (.00000113 upper bound). For the latter the largest is .0042 over nine geographic choices. Dropping any one native area leaves ordinary edge alignment between 1.521 and 1.622 and broad alignment between 3.411 and 3.601. The CIB-deprojected map uses shared data. Map agreement does not give independent significance.
+
+The real-minus-random edge differences both give adjusted p .327. The broad excesses give .00263 and .00327 and remain below .016 across partitions. The contrast between those two outcomes does not itself establish a significant difference between filters. The real sample has on average 6.85, 12.92 and 20.37 neighbors at the three radii, compared with 5.41, 10.46 and 16.88 for random centers. Different occupation or dispersion could alter the response without a direct effect of central galaxies.
+
+## What survives the exclusions?
+
+![Controls for proximity, weighting and coverage](../figures/random_radius_checks.png)
+
+* Requiring no spectroscopic LRG inside 3′ in the radial window retains 2,002,409 centers. Ordinary y gives 1.312 ± .211 and 2.968 ± .436. Both maps and both filters pass the eight-test core family, including under all geographical checks. An unsampled galaxy, halo or distant emitter can still lie at the center.
+* Requiring no catalog LRG in that angle at any redshift leaves 190,534 centers in 194 areas. Ordinary y gives .589 ± .712 and 2.220 ± 1.216. All four y tests miss (adjusted p .086 to .246). The all-redshift cut changes the redshift and neighbor distributions too. This result cannot determine whether a projected source is necessary.
+* Masking 5′ around ACT cluster detections and refitting leaves an ordinary association of 1.111 ± .199 and 2.240 ± .449. Catalog weighting changes the original estimates to 1.558 ± .227 and 3.403 ± .506. Simultaneous optical adjustment at all radii leaves only .282 ± .123 and .703 ± .252. The residual score RMS then drops to .352 and .234 at radii 12 and 16, echoing the [layer result](radius_layers.md).
+* Compatible ACT cluster counts (redshift tolerance .03 times one plus assigned redshift) give mean alignments .001677 ± .000089 and .002822 ± .000125 in count units. All four planned comparisons pass. Neither incompatible counts nor temperature after thermal SZ deprojection show clear residuals. The detection list is derived from ACT data and should not be treated as an independent validation.
+* **Coverage warning.** The usable area fraction gives −.0000216 ± .0000085 and −.0000410 ± .0000167. Native corrected p is .070 and .076, and some coarser geographic choices yield .014 and .034. It is unsafe to assume that masking is everywhere independent of these optical scores. [The follow-up](radius_balance.md) includes new 95% and 99.9% coverage variants after observing this issue.
+
+The real neighbor field selects the synthetic locations and forms the score. In particular, ordinary galaxy–y correlations contribute to a nonzero expectation. This test rules out the requirement that the *chosen central target* be a real LRG for such a pattern to occur. It provides no direct measurement of a filament pressure, a universal gas radius, or a connected three-point function. The field has been searched extensively. Regional boundaries, radial constraints in random construction, noise shared across centers, redshift failures, dust and residual source selection remain material limitations.
+
+## Audit trail
+
+The two [pilot](../results/random_centers_pilot.csv) and [remainder](../results/random_centers_complement.csv) geometry checks use the same [catalog code](../src/actx/random_centers.py). [Regional measurements](../src/actx/random_radius.py) retain signed sufficient statistics and [aggregation](../src/actx/random_radius_stats.py) recovers the original galaxy comparison including deletion checks. See [pilot tests](../results/random_radius_pilot_tests.csv), [support](../results/random_radius_replication_support.csv), [count and redshift histograms](../results/random_radius_replication_counts.csv), [response matrices](../results/random_radius_replication_matrix.csv), [paired results](../results/random_radius_replication_tests.csv) and [bounded reproduction](../research/storage.md). CSV units are $10^{-6}$ for y, microkelvin for temperature, counts per normalized band for pairs and fractions for area. For the all-directions test the reported value and standard error refer to the least significant direction, while deletion extrema refer to the least eigenvalue. Those need not coincide.
