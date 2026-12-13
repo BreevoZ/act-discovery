@@ -854,6 +854,12 @@ reproduce_stage() {
         random_radius_complement)
             run_actx_module random_radius complement
             ;;
+        random_radius_stats_pilot)
+            run_actx_module random_radius_stats pilot
+            ;;
+        random_radius_stats_replication)
+            run_actx_module random_radius_stats replication
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
