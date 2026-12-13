@@ -136,3 +136,11 @@ python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.s
 ```
 
 The 220 regional designs, combined moments and responses to continuous angular modes use 25,079,808 compact bytes. The calculations use the existing sky samples with no new map extracts. A cached replay checks every input signature and the baseline match. The 17:29:54 UTC project inventory recorded 80,881,754,112 allocated bytes with 96,548,880,384 free on D.
+
+For [Z23](../reports/angular_pair.md) keep the Z1–2 LRG and velocity_shape assets. The graph fits operate within single sky areas and persist 36 signed batches of six regions plus a noise summary (13,905,920 bytes). With both foreground monitors and the project environment use
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.sh angular_pair_data angular_pair_stats angular_pair_noise angular_pair_density angular_pair_figures
+```
+
+The 17:46:03 UTC project inventory gave 80,897,196,032 allocated bytes with 96,540,663,808 free on D.

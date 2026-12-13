@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Local angular comparisons.** [Nearby sky, distant redshifts](reports/angular_pair.md) tests a microwave temperature slope with 3.87 million LRG pairs. It shows how shared galaxies can produce five times the nominal family error rate and where short angular waves survive.
+
 **Angular foreground sensitivity.** [How local can a contaminant be?](reports/patch_velocity.md) gives a minimum-amplitude angular explanation for three initial measurements and shows that the full LRG slope survives exact local subtraction. Short angular waves remain a vulnerability.
 
 **Distant structure and ACT temperature.** [Exchanging the density and temperature tracers](reports/shell_motion.md) gives positive small-aperture slopes that share information with the original motion proxy. [A quadratic correction for redshift imbalance](reports/shell_selection.md) succeeds on two northern samples and fails on high-redshift red targets even after reassigning their distances.
