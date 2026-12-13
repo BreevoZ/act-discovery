@@ -623,6 +623,9 @@ reproduce_stage() {
         angular_pair_figures)
             run_actx_module angular_pair_figures
             ;;
+        even_bound_data)
+            run_actx_module even_bound_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
