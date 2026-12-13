@@ -12,10 +12,10 @@ extern "C" int sign_cdf(int n,const std::int64_t* w,int m,const double* pi,
     int threshold=0;
     std::vector<int> steps;
     for (int i=0;i<n;++i) {
-        if (w[i]<-2100000 || w[i]>2100000) return 3;
+        if (w[i]<-4200000 || w[i]>4200000) return 3;
         if (!w[i]) continue;
         if (w[i]<0) threshold-=int(w[i]);
-        if (threshold>2100000) return 4;
+        if (threshold>4200000) return 4;
         steps.push_back(std::abs(int(w[i])));
     }
     std::sort(steps.begin(),steps.end());

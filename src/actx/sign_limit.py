@@ -81,7 +81,7 @@ def convolve(w,p,threads=3):
 def bracket(x,p,bits=BITS):
     """Return [lower, upper], using a power of two to avoid scaling error."""
     x,p=check(x,p)
-    if not 6<=bits<=20:
+    if not 6<=bits<=22:
         raise ValueError('resolution')
     total=abs(x).sum()
     if not np.isfinite(total):
