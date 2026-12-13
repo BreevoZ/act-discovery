@@ -692,6 +692,15 @@ reproduce_stage() {
         regional_floor_figures)
             run_actx_module regional_floor_figures
             ;;
+        velocity_square_lrg)
+            run_actx_module velocity_square lrg
+            ;;
+        velocity_square_elg)
+            run_actx_module velocity_square elg
+            ;;
+        velocity_square_cmass)
+            run_actx_module velocity_square cmass
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
