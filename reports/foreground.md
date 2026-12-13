@@ -1,6 +1,6 @@
 # A low-redshift component of the DESI completeness–CMB lensing covariance
 
-**Working analysis · 13 December 2026 · Z8–Z9**
+**Working analysis · 13 December 2026 · Z8–Z10**
 
 How much of the lensing change associated with a DESI galaxy's completeness weight can be described by a density field well in front of it? We tested two ways of asking that question. First we calibrated an optical predictor on one part of the sky and used it on another. Then we split the completeness weights using only the optical data and measured each part against the CMB maps.
 
@@ -91,8 +91,33 @@ With no shared offset, the corresponding central projections in ACT are 53.5 ± 
 
 Dropping all CMASS pairs within 3,000 km/s of any of the four line ratios leaves the 3–10′ completeness effect at +0.340 ± 0.037 percentage points, originally +0.353 ± 0.037. The removed share is 3.79% (0.66–7.19% at 95% confidence). It includes chance associations. Neither this share nor the narrow contrast is an estimate of how many redshifts are wrong. These tests disfavor the four specific simple aliases as a complete explanation. They cannot exclude blends, broad failures or untested lines. [Exclusions](../results/line_exclusion.csv) and [joint intervals](../results/line_fractions.csv).
 
+## How sensitive is the projection to the number of spectra?
+
+An optical reference sample with finite density samples only part of the foreground structure. We can measure how the projection changes if we discard a random fraction of the available spectra. This experiment conditions on the observed catalog. Inferring what would happen with more spectra would require assumptions about [galaxy stochasticity](https://arxiv.org/abs/1710.05162) and [exclusion](https://arxiv.org/abs/1305.2917).
+
+With the center-only geometry, let $X_j$ be the four columns of annular counts that one CMASS spectrum contributes across all DESI positions, including weights, outer subtraction and removal of stratum means. Write $X=\sum_j X_j$, $G=X^\mathsf{T}X$ and $D=\sum_j X_j^\mathsf{T}X_j$. Retain each spectrum independently with probability $p$, scaling retained weights by $1/p$. The expected matrix of second moments becomes $G+(1/p-1)D$. This produces a [quadratic penalty related to dropout](https://arxiv.org/abs/1307.1493). Here the penalty accounts for a spectrum being shared by many overlapping apertures. For the fit minimizing the expected squared error of the completeness mark $m$, the mean projection on measured convergence $K$ is
+
+$$
+A_p=\frac{(X^\mathsf{T}m)^\mathsf{T}[G+(1/p-1)D]^{-1}X^\mathsf{T}K}{N}.
+$$
+
+![ACT density response and the repeated spectrum correction](../figures/cmass_thinning.png)
+
+*Left, the expected-loss fit at five densities. Dashes show linear scaling with the number of spectra. Each small point displaced horizontally for visibility is the mean of two separately refitted complementary half-catalogs. Open diamonds show their averages. Right, the fraction of variance contributed by each spectrum paired with itself along the direction that predicts the completeness mark. The grey alternative neglects stratum means when computing D. Bars are individual 95% intervals. [Vector figure](../figures/cmass_thinning.pdf).*
+
+| Sky | Mark | Half-density projection in $10^{-6}$ | Share retained (95% interval) |
+|---|---|---:|---:|
+| ACT | ELG | 33.6 ± 6.4 | 62.7% (61.4–64.0) |
+| ACT | LRG | 40.2 ± 7.9 | 62.7% (61.3–64.4) |
+| External Planck | ELG | 33.8 ± 9.0 | 62.6% (60.3–65.6) |
+| External Planck | LRG | 33.6 ± 11.9 | 62.9% (58.4–72.3) |
+
+The shares are tightly constrained because the same objects and maps enter both terms. All four contrasts $2A_{1/2}-A_1$ are positive with adjusted two-sided p ≤ 0.00495. These tests describe the density dependence of an association already selected for study. We also compared the analytic curve with the mean from 32 complementary random splits. Refitting on each half places the random matrix inside the inverse, so the two answers could differ. They agreed here to within 1.30 Monte Carlo standard errors for these four comparisons. Those errors only measure the randomness of the split. [Analytic estimates](../results/thinning_path.csv), [ratios](../results/thinning_ratios.csv), [random splits](../results/thinning_draws.csv) and [checks](../results/thinning_check.csv).
+
+The grey construction raises the estimated variance share by 9–15 percentage points. Removing D from G entirely as a proxy for infinite density can make the fit unstable. The overlapping-redshift LRG control on external sky failed the [specified conditioning check](../research/thinning_plan.md), with smallest relative eigenvalue 0.035. Neither the stable half-density response nor a formal extrapolation determines the mass fraction traced by CMASS or corrects for nonrandom targeting. [Matrix diagnostics](../results/thinning_rank.csv).
+
 ## Scope of inference and reproduction
 
 Uncertainties are clustered by 6° sky region, accounting for the ratio of sums, template fits and shared data between reported contrasts. We differentiate the fitted coefficients and combine all contributions in the same geographic cell before forming outer products. For a comparison involving calibration sky and measurement sky we use the smaller participating region count minus one for t tails. The ratio sets invert t tests allowing numerator and denominator covariance. Delete-one fits, wider geographic groupings, null channels and simulation checks complement the regional approximation. They cannot test all possible long-wavelength correlations, errors in the common angular selection, or systematics in both reconstructions. All adjustments are within the explicitly defined families. The sequence is adaptive. The p values are not corrected across the entire project.
 
-The [log](../research/log.md) records the chronology and [public inputs](../data/sources.json) are pinned by [checksums](../data/checksums.json). Use [host disk protection](../research/storage.md) and run the individual stages of the [driver](../scripts/reproduce.sh) in order after Z6. The stages are `cmass_prediction`, `cmass_projection`, `cmass_sky`, `alias_slice`, `alias_pairs` and `cmass_figures`. The local checkpoints preserve small regional moments. The original ACT archive stays compressed on disk. The new statistics use no newly downloaded survey data.
+The [log](../research/log.md) records the chronology and [public inputs](../data/sources.json) are pinned by [checksums](../data/checksums.json). Use [host disk protection](../research/storage.md) and run the individual stages of the [driver](../scripts/reproduce.sh) in order after Z6. The stages are `cmass_prediction`, `cmass_projection`, `cmass_sky`, `alias_slice`, `alias_pairs`, `cmass_figures` and `thinning`. The local checkpoints preserve small regional moments. The original ACT archive stays compressed on disk. The new statistics use no newly downloaded survey data.

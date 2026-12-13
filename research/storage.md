@@ -48,7 +48,7 @@ Further compact stages on retained checkpoints, also under the verified live Win
 
 ```bash
 source scripts/env.sh
-python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh depth_contrast weight_transfer cmass_prediction cmass_projection cmass_sky alias_slice alias_pairs cmass_figures
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh depth_contrast weight_transfer cmass_prediction cmass_projection cmass_sky alias_slice alias_pairs cmass_figures thinning
 ```
 
-These expect the Z6 products listed above. They reuse grouped catalog sums, ACT and PR4 inputs, the recovered Conda prefix and the local C++ compiler setup. The position and line calculations verify the original selections and manifests. Use the same file versions as the corresponding Git checkpoint. Never change the code to bypass a digest mismatch. The Z8 and Z9 results are in [the foreground analysis](../reports/foreground.md).
+These expect the Z6 products listed above. They reuse grouped catalog sums, ACT and PR4 inputs, the recovered Conda prefix and the local C++ compiler setup. The position and line calculations verify the original selections and manifests. Use the same file versions as the corresponding Git checkpoint. Never change the code to bypass a digest mismatch. The Z8–Z10 results are in [the foreground analysis](../reports/foreground.md).

@@ -415,6 +415,7 @@ reproduce_stage() {
             ;;
         thinning)
             run_actx_module thin_stats
+            run_actx_module thin_figure
             ;;
         alias_slice)
             run_actx_module alias_slice
