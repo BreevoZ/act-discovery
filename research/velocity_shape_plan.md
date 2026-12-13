@@ -1,0 +1,28 @@
+# Z17 · Velocity weighting and the shape of ACT temperature profiles
+
+13 December 2026, 15:28 UTC. After 02dd8af. A new analysis of the [Z1](velocity_plan.md) and [Z2](ilc_transfer_plan.md) sky. The five aperture results for the primary proxy and the ordinary means are known, as are the separate Gaussian velocity scales on thermal-deprojected T and three y maps. B by separate velocity scale and the joint shape tests below have yet to be calculated here. Treat every result as exploratory. The LRG focus follows its high signal in B.
+
+## Physical motivation
+
+The [DESI DR2 LRG study](https://arxiv.org/html/2604.19744v1) discusses uncertain correlation of reconstructed with actual velocity, including its dependence on satellite fractions and spectroscopic assignment. The [FLAMINGO study by Ondaro-Mallea et al.](https://arxiv.org/html/2607.23339v1) shows that reconstruction retaining nonlinear information, or affected by redshift-space distortions, can even change a velocity-weighted gas profile's shape. See also [reconstruction tests](https://arxiv.org/abs/2312.12435), [DR1 pairwise velocities](https://arxiv.org/abs/2511.23417), [machine learning reconstruction](https://arxiv.org/abs/2609.36355) and the [component separation](https://arxiv.org/abs/2307.01258). Our projected signed pair filters are deliberately different from calibrated three-dimensional reconstructions. The smoothing lengths do not translate directly, and the estimated amplitudes have no absolute optical-depth calibration.
+
+For a common profile with a different scalar gain for each proxy, the matrix of stacked signals by velocity weighting and aperture must have rank at most one. The test below permits arbitrary gains, weak signals and even a vanishing row. Failure has several possible causes. The velocity weights may select galaxies with different gas profiles. Correlated structures, foregrounds or survey geometry may enter. Spectral changes can help diagnose a failure. Agreement cannot rule out nonlinear corrections proportional to the bulk profile.
+
+## Protocol
+
+Use the original Z1 DR1 LRG, ELG and DR12 CMASS positions, scores and 1.5′, 2.1′, 3′, 4.5′ and 6′ compensated mean contrasts in μK on ACT DR6.02+Planck. Use the 6° regional covariance, with every aperture and all proxies summed jointly for each map at each position. The main score is the original unit-RMS residualized mixture of 12, 24 and 48 $h^{-1}$ Mpc kernels. The short and long scores are the corresponding individually residualized 12 and 48 kernels. Both use all galaxies. Kernel weighting still overlaps in separation. Use all Z1 centers for the main tests and the strict 9.5′ clearance as a control, with the original weights. Larger apertures may include masked sources in the main analysis.
+
+Four adaptive LRG questions, familywise Holm at 0.05. All use the five original radii.
+
+1. Can one scalar relate the short and long signed B profiles?
+2. Does the same restriction hold in the joint ten-dimensional vector of B and thermal-deprojected T?
+3. Can a scalar multiple of the **ordinary unweighted** B and T profiles account for the joint primary signed profiles? The alternative is motivated by Z2 and is expected. This tests one narrow model of residual selection. Different mixtures across foreground components are a serious loophole.
+4. Is the primary signed B minus T profile consistent with zero jointly? An equality test across maps with unit blackbody response. Correlated leakage is possible.
+
+Diagnostics include area grouping, survey and mask transfer, adjacent and extreme scale pairs, per-scale amplitude-only fits to ordinary stacks, consistency with zero of the two temperature profiles, and a grid of relative responses. Reproduce all prior temperature means and errors. Keep exclusions explicit and report negative or weak constraints. Do not use y maps as clean thermal templates, given Z2–3.
+
+## Inference and checks
+
+For two profile estimates $u,v$ and their stacked joint scores $G_u,G_v$, test each direction on the projective line with $z=u\cos\phi-v\sin\phi$ and $H=G_u\cos\phi-G_v\sin\phi$. A compatible direction represents $u/v=\tan\phi$ in a common-gain model. Write $V=n H^TH/(n-1)$ over n regions and $Q=z^TV^{-1}z$. Use a Hotelling reference $(n-p)Q/[p(n-1)]$ against F with p and n−p degrees of freedom for p apertures or channels. This finite-sample reference would be exact under independent equal-weight multivariate normal region means. Our heterogeneous ratio scores are approximate. Require a positive definite projected covariance and report conditioning. The minimum over the full circle modulo π cannot exceed the statistic at any true direction. Retain p dimensions for a conservative test even at weak identification. Invert the pointwise 95% tests to show all compatible directions, including disjoint or unbounded components. A smaller p−1 reference is diagnostic only. This extends the project's [earlier common-index check](index_plan.md) with many apertures, an angle confidence set and new controls.
+
+Check against one-variable Fieller limits, direct calculations, global search and invariance to rescaling, row exchange, and nonsingular aperture transformations. Validate null size and power in independent simulations including true rank zero, a strong row and unequal empirical influence by region. Use sign perturbations or resampling to examine the geographic approximation. Pay attention to limited power at 10–20% shape changes. A non-rejection is not an equivalence claim. The [host guard](storage.md) remains active. Keep only compact signed moments and small analysis products. No transfers.
