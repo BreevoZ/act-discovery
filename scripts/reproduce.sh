@@ -413,6 +413,9 @@ reproduce_stage() {
         alias_pairs)
             run_actx_module alias_stats
             ;;
+        companion_width)
+            run_actx_module width_stats
+            ;;
         cluster_partition)
             run_actx_module cluster_contributions
             run_actx_module cluster_partition_figure
