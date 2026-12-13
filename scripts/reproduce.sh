@@ -587,6 +587,9 @@ reproduce_stage() {
         shell_condition_stats)
             run_actx_module shell_condition_stats
             ;;
+        shell_poisson)
+            run_actx_module shell_poisson
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
