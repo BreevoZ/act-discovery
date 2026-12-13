@@ -809,6 +809,9 @@ reproduce_stage() {
         radial_figures)
             run_actx_module radial_figures
             ;;
+        moving_radius)
+            run_actx_module moving_radius
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
