@@ -407,6 +407,9 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        depth_contrast)
+            run_actx_module depth_contrast
+            ;;
         random_lensing)
             run_actx_module random_lensing_stats
             ;;
