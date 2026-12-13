@@ -413,6 +413,9 @@ reproduce_stage() {
         alias_pairs)
             run_actx_module alias_stats
             ;;
+        width_union)
+            run_actx_module width_union_stats
+            ;;
         width_xray)
             run_actx_module width_xray_stats
             ;;
