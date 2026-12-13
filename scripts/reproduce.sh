@@ -821,6 +821,9 @@ reproduce_stage() {
         moving_mask_stats)
             run_actx_module moving_mask_stats
             ;;
+        moving_sign)
+            run_actx_module moving_sign
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
