@@ -407,6 +407,10 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        cmass_projection)
+            run_actx_module cmass_projection_sim
+            run_actx_module cmass_projection_stats
+            ;;
         cmass_prediction)
             run_actx_module cmass_stats
             ;;
