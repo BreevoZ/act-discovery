@@ -479,6 +479,9 @@ reproduce_stage() {
         local_pair_simulation)
             run_actx_module local_pair_simulation
             ;;
+        pair_transfer)
+            run_actx_module pair_transfer
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
