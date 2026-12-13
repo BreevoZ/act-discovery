@@ -1,0 +1,22 @@
+# Z30b · Compare synthetic and galaxy centers with similar surroundings
+
+13 December 2026. This is the follow-up [proposed before Z30](random_radius_plan.md). The pilot random sample has mean counts 5.41, 10.46 and 16.91, below 6.85, 12.92 and 20.37 around actual galaxies. Both populations show positive edge and broad traces in ordinary y. The complementary sample and the full results through 0291b3d have now been measured. A paired broad excess around galaxy centers motivates this exploratory way to evaluate the role of differences in environment. The center label denotes a sampled location, with no causal interpretation.
+
+## Comparison
+
+Use the Z28 LRG sample and Z30 randoms on their original support. Pool both random portions before optical projection for this comparison. Retain all donor overlaps in the main test, as in Z30. Define strata within each 6° area.
+
+* Use overlap weights in a saturated stratum model, a discrete application of [Li, Morgan and Zaslavsky](https://arxiv.org/abs/1404.1785). If counts are d and r, each galaxy gets r/(d+r) and each synthetic center d/(d+r). Hence each side contributes dr/(d+r) exactly, dropping strata without overlap. First use an area alone to recover the Z30 geographic contrast up to refitting the pooled randoms.
+* Environment adds center z bins at .55, .70, .85, central neighbors inside 3′ in the redshift slice (0, 1, ≥2), exact 8-radius counts up to 11 (then ≥12), and separate counts added from 8 to 12 and 12 to 16 with breaks 3, 6 and 10. Fine further splits on mean u at 8 (below .4, .4 to .6, above), and on NTILE ≥3. Audit the remaining mean differences against the geographically matched scale of variation. Keep also a zero central count variant of environment, with real self excluded as usual.
+* For each overlap weighting, independently refit the joint controls per population, radius and area with those weights. Require at least 120 positive rows on both sides for each area. Report both area support and Kish effective size. Keep the unscaled response but check differences in residual scale. As a check on differential loss of degrees of freedom, deterministically subsample min(d,r) on each side without replacement for environment using seed 930171 and area. Compare the ranks and refit the sample under equal weights.
+* Also compare the paired responses of the **same raw U** using within-stratum sample covariance with denominator n − 1 separately on each side, keeping only strata with at least two on each side. Average over the same harmonic weights of those strata. This changes the adjustment and avoids differential variance suppression for i.i.d. samples within a cell. Clustering and shared neighbors still affect the covariance.
+
+## Coverage sensitivity added after the initial Z30 results
+
+The usable-pixel alignment in the complete random sample, while below the nominal threshold in the native t comparison (absolute t below 2.55, adjusted p above .069), passes .05 under some coarser partitions. Include additional area and environment refits at 95% coverage in every band, and one area-only fit requiring at least 99.9% in every band, with the same 120-center limit. Report these as sensitivity checks, including any loss of area support. No inference that the strictest subset is representative.
+
+## Checks
+
+The main questions are the signed difference in alignment in the two y maps with the two filters on the environment strata, and how that difference changes relative to the area-only comparison on common geographic support. Use both signs and Holm within these eight tests. For the latter, keep only areas passing both designs and renormalize each design on those areas. Report matched ACT pairs, controls, additional designs and other sky and footprint fields as diagnostics. Include uncertainty across areas, leave-out sensitivity and the nine partitions as before. Verify unweighted scores against Z28 and check balance identities and the sample covariance estimator against direct toy pair differences. Recompute temporary annuli in memory from Z28 inputs. Preserve earlier results and keep only small regional summaries.
+
+These are observed associations at different sampling locations. An exactly balanced histogram cannot ensure equality of galaxy content, pressure, redshift or instrumental conditions within a stratum. Neighbor locations form part of the signal under study. Conditioning on additional counts can attenuate it by construction as in [Z29](../reports/radius_layers.md). Retain that limitation even if the response changes.

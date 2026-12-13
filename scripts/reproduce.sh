@@ -860,6 +860,15 @@ reproduce_stage() {
         random_radius_stats_replication)
             run_actx_module random_radius_stats replication
             ;;
+        random_radius_figures)
+            run_actx_module random_radius_figures
+            ;;
+        radius_balance)
+            run_actx_module radius_balance
+            ;;
+        radius_balance_stats)
+            run_actx_module radius_balance_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
