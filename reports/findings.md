@@ -2,6 +2,8 @@
 
 **Working analysis, 12 December 2026.** All quantities here are observational. They do not establish a gas velocity, identify a merger, prove equilibrium or locate dark matter. The project is local and unpublished. The [analysis plan](../research/protocol.md) and [follow-up plan](../research/dipole_plan.md) distinguish choices made before examining the microwave sky from subsequent tests.
 
+The [new working note on DESI completeness and ACT lensing](completeness.md) covers a separate investigation of spectroscopic selection and local mass tracers.
+
 ## Initial result
 
 Across 1,809 eRASS1 clusters selected independently of the ACT signal, both an X-ray direction and an X-ray axis predict the structure of the ACT DR6 + Planck Compton-y map. At projected 0.30–0.80 R500 the fitted X-ray extended side predicts a dipole of **6.15 ± 1.01%** of the background-subtracted monopole. The X-ray major axis predicts a quadrupole of **6.46 ± 0.67%**. These are Fourier amplitudes, not pressure fractions in a hemisphere. There is no convincing third or fourth harmonic in this test. Data and block uncertainties are in [primary_all.csv](../results/primary_all.csv). The nominal stacked monopole after subtracting 1.5–2 R500 is 5.722 × 10⁻⁶.

@@ -32,3 +32,14 @@ At 04:52 UTC on 13 December the project allocated 80,513,630,208 bytes including
 ## Recovery products
 
 The `dipole_resume` stage uses Z1 samples, the sky-shift flags, original aperture tables and scores, calibration, and 212 existing main charts. For a fresh build, after the velocity, blackbody and ILC stages first run the sky_shifts, gradients (main), and gradient_inject modules. Never overwrite a damaged sky cube with a new one. The two compact modules compute region sums in memory from intact checkpoints where present. Each small file has input signatures. A stale key or a corrupt array is an error. Investigate before ever replacing a checkpoint. Temporary and destination files are on the same filesystem and the containing directory is synced. Output tables are independent of the source choice apart from the source column of the provenance table. No second full-resolution chart or displacement cube is required.
+
+## Reusing the recovered products
+
+On this machine the following command reads compact checkpoints, verifies their signatures against the expected inputs, and regenerates the Z3b through Z6 summaries and illustrations. Use a fresh live reader and a healthy admission before executing. The reservation includes plotting, output staging, logs and cache overhead. A fresh end-to-end computation from raw files has different requirements.
+
+```bash
+source scripts/env.sh
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh dipole_resume dipole_diagnostics selection_planck selection_optical foreground_pairs random_lensing completeness_figures
+```
+
+Data dependencies include the original ACT lensing archive, N lensing and mark tables, X Planck products, and the existing public DESI and SDSS catalogs. See [the results note](../reports/completeness.md) and the corresponding protocols. On 13 December at 05:37 UTC this replay and the environment and test checks ended with 80,573,849,600 allocated bytes across the project, including 59,379,712 compact bytes. D was 96,545,341,440 bytes free. These values describe that run only. Check the active Windows readings and use the host accounting script for new work.

@@ -407,6 +407,12 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        random_lensing)
+            run_actx_module random_lensing_stats
+            ;;
+        completeness_figures)
+            run_actx_module completeness_figures
+            ;;
         foreground_pairs)
             run_actx_module foreground_stats
             run_actx_module foreground_depth

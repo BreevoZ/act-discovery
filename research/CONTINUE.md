@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**05:38 UTC, 13 December.** The [host guard and bounded stages](storage.md) are mandatory on this WSL host. Previous project and space instructions below are historical. Through 3c44605, Z3b–Z6 were recovered, tested, and checked on disk. See [the working paper](../reports/completeness.md) for the within-group lensing change, external footprint prediction, optical tests, matched controls and their limitations. The next step is paired depth contrasts. No new science downloads or broad replays. Avoid the existing damaged ELG cube and damaged fine charts. Use validated compact summaries and retain all old results. No push.
+
 **05:06 UTC, 13 December.** Read [disk constraints](storage.md) before use. Check actual Windows D and the reader, not guest df. Z1 and Z3b are recovered through 06aef1f. Named bounded stages dipole_resume and dipole_diagnostics use the local inputs. The latter needs the ACT archive, original N marks.csv and marks_lensing.npz and the Planck X coefficients. New finding and caveats in [log](log.md) Z4. See [Z5](selection_lensing_plan.md) for the frozen replication. No new downloads.
 
 
