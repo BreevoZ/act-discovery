@@ -407,6 +407,10 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        weight_transfer)
+            run_actx_module transfer_stats
+            run_actx_module transfer_figure
+            ;;
         depth_contrast)
             run_actx_module depth_contrast
             ;;

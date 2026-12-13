@@ -1,6 +1,6 @@
 # Local DESI completeness weights trace projected mass in ACT and Planck
 
-**Working note · 13 December 2026 · Z3b–Z6**
+**Working note · 13 December 2026 · Z3b–Z7**
 
 A DESI galaxy's local completeness weight contains information about the surrounding CMB lensing field. Increasing the share of galaxies with high weights raises the filtered convergence at their positions even when the total weight in each redshift bin, observing class and 6° sky cell is held fixed. The sign repeats in ACT polarization and in a second footprint observed by Planck. Optical counts across wide redshift gaps show that some of the information in the weight concerns structure far from the observed galaxy's nominal redshift. Inferring a change in its host mass from this statistic would require an explicit selection model.
 
@@ -84,6 +84,27 @@ We then measured the signed convergence at the random positions themselves, allo
 
 For an additional diagnostic we subtract the random measurement using the galaxy distribution over common sky cells and tile classes. The within-group change, after subtracting its analog on randoms, is +1.089 ± 0.074 for ACT ELG, +1.186 ± 0.168 in polarization alone, and +0.792 ± 0.175 for external Planck ELG. For LRG the ACT and Planck values are +0.668 ± 0.074 and +0.719 ± 0.127. This step uses the **LRG** random catalog even for ELG, where it is only approximate. [Protocol](../research/random_lensing_plan.md), [direct stacks](../results/random_lensing.csv) and [differences](../results/random_subtracted.csv).
 
+## Comparing sky with one and many DESI tiles
+
+![Weight moved, change in lensing, and contrast per unit transferred](../figures/completeness_depth.png)
+
+*Within each of the two footprints compare one-tile and ≥3-tile positions, matching the sample distribution across 6° cells, Galactic caps and two redshift intervals. Bars give individual 95% geographic intervals. [Vector figure](../figures/completeness_depth.pdf).*
+
+The [depth tests](../research/depth_plan.md) use the wider footprints defined for the random measurements. In each eligible matched pair of samples with counts $n_A,n_B$, use the same weight $n_A n_B/(n_A+n_B)$ for both arms. This emphasizes regions with substantial support for both. One- and many-tile positions can still differ within a region. For **LRG**, the local completeness change is larger in the one-tile sky. One minus deep gives +0.627 ± 0.191 on ACT and +1.425 ± 0.380 on external Planck in $10^{-3}$ convergence. The adjusted one-sided p values are 0.0048 and 0.0017 among eight predictions. Recomputing the maximum statistic over shared geographic sign flips gives p of 0.0077 and 0.0018. The Planck mean field alone gives −0.069 ± 0.023, a nonzero survey diagnostic to keep in view. Adding or subtracting it shifts the result by about 5%. In ACT polarization the difference is +0.529 ± 0.398.
+
+**ELG** gives −0.012 ± 0.278 and +0.869 ± 0.507. None of the predicted negative depth differences in random-subtracted unweighted stacks pass adjustment. The fully weighted differences also remain uncertain. This comparison gives no evidence that a unit-weight difference would have been precisely canceled by a completeness adjustment. [Tests](../results/depth_tests.csv), [diagnostics](../results/depth_contrasts.csv) and [counts](../results/depth_support.csv).
+
+How much probability did the local reweighting move? For $m_i=C_i/\bar C_h-1$, define $Q=E[\max(m,0)]=E[|m|]/2$ with the matched distribution in each arm. Then $\Delta_C/Q$ is the convergence contrast between gaining and losing positions, weighting by the respective amounts gained and lost. $Q$ measures redistribution across the catalog. It cannot measure the missing target fraction.
+
+| Sample | One tile $Q$ | Deep $Q$ | One minus deep, $10^3\Delta_C/Q$ |
+|---|---:|---:|---:|
+| ACT ELG | 20.13% | 21.15% | +0.24 ± 1.35 |
+| ACT LRG | 20.30% | 9.11% | +1.42 ± 1.38 |
+| Planck ELG | 20.01% | 21.44% | +4.46 ± 2.44 |
+| Planck LRG | 19.97% | 9.00% | +7.40 ± 3.25 |
+
+For LRG the depth difference splits algebraically into the difference in $Q$ times the mean contrast per unit moved and the difference in that contrast times mean $Q$. In the table's convergence units, the first component gives +0.419 ± 0.096 for ACT and +0.353 ± 0.186 for Planck. The second gives +0.208 ± 0.203 and +1.072 ± 0.473. Errors are correlated. None of the four ratio differences passes Holm adjustment (minimum p = 0.107). Intervals are wide, especially in the exterior footprint. A real depth dependence of the association per unit weight remains possible. [Transfer fractions](../results/transfer_support.csv), [decompositions and standardized contrasts](../results/transfer_effects.csv).
+
 ## Uncertainties and displaced controls
 
 Use geographic scores $s_b=(T_b-n_b\hat\mu)/\sum n_b$ for a ratio of totals $\hat\mu$. For catalog-weighted means $n_b$ denotes weight. Combine the scores before computing errors for differences on the same sky. For $B$ regions the covariance is $B/(B-1)\sum_b s_b s_b^\mathsf{T}$. The optical density ratios include derivatives of the denominators. We use regional t approximations and examine larger geographic units. The exact ELG completeness change has baseline t of at least 7.81 across ACT partitions from 6° to 36° and at least 5.26 on the external Planck partitions. A few coarse partitions have very few groups. Leakage between cells, survey-wide modes and common calibration systematics are potential sources of error beyond this calculation.
@@ -96,6 +117,6 @@ The [earlier velocity-score check](../research/velocity_plan.md) held the signed
 
 ## Reproduction and scope
 
-The experiment order, protocols, initial failures and subsequent choices are in the [research log](../research/log.md). The [source manifest](../data/sources.json) and [digests](../data/checksums.json) identify the public files. Use the existing project-local Conda environment and the [host storage procedure](../research/storage.md). The named stages in [the driver](../scripts/reproduce.sh) are dipole_resume, dipole_diagnostics, selection_planck, selection_optical, foreground_pairs, random_lensing and completeness_figures. They can be run separately. The first stages use validated pre-interruption products. The large array stages reduce by region and do not require duplicate map archives. The measurements and comparison tables in this note are local working results.
+The experiment order, protocols, initial failures and subsequent choices are in the [research log](../research/log.md). The [source manifest](../data/sources.json) and [digests](../data/checksums.json) identify the public files. Use the existing project-local Conda environment and the [host storage procedure](../research/storage.md). The named stages in [the driver](../scripts/reproduce.sh) are dipole_resume, dipole_diagnostics, selection_planck, selection_optical, foreground_pairs, random_lensing, completeness_figures, depth_contrast and weight_transfer. They can be run separately. The first stages use validated pre-interruption products. The large array stages reduce by region and do not require duplicate map archives. The measurements and comparison tables in this note are local working results.
 
 A useful next question is whether the effect on projected convergence can be localized along the line of sight and how much it depends on local targeting opportunity. The present tests establish sensitivity to the observed weights. A correction to a physical mass estimate would additionally require a parent population, an assignment model, and calibration of the reconstruction and the angular windows.
