@@ -608,6 +608,12 @@ reproduce_stage() {
         patch_figures)
             run_actx_module patch_figures
             ;;
+        angular_pair_data)
+            run_actx_module angular_pair_data
+            ;;
+        angular_pair_stats)
+            run_actx_module angular_pair_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
