@@ -659,6 +659,9 @@ reproduce_stage() {
         even_sign_direct)
             run_actx_module even_sign_direct
             ;;
+        even_gaussian)
+            run_actx_module even_gaussian
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
