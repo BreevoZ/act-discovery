@@ -830,6 +830,9 @@ reproduce_stage() {
         moving_figures)
             run_actx_module moving_figures
             ;;
+        radius_layer_sim)
+            run_actx_module radius_layer_sim
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
