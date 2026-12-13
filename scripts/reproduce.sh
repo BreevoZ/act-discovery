@@ -470,6 +470,9 @@ reproduce_stage() {
         pair_sensitivity)
             run_actx_module pair_sensitivity
             ;;
+        pair_simulation)
+            run_actx_module pair_simulation
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
