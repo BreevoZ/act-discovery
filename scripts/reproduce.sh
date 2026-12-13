@@ -638,6 +638,9 @@ reproduce_stage() {
         even_offset_stats)
             run_actx_module even_offset_stats
             ;;
+        even_sign)
+            run_actx_module even_sign
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
