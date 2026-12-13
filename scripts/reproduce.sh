@@ -590,6 +590,9 @@ reproduce_stage() {
         shell_poisson)
             run_actx_module shell_poisson
             ;;
+        shell_injection)
+            run_actx_module shell_injection
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
