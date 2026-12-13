@@ -112,3 +112,11 @@ python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.s
 ```
 
 The moments are stored separately by tracer and simulations by design in the compact velocity_shape directory. These used 2,281,472 additional allocated bytes before Git, tables and figures. Sign draws and sky arrays are processed in memory.
+
+For [Z18](../reports/velocity_magnitude.md) also retain the valid Z1 offsky_lrg and mask_offsets_lrg archives plus the original DESI LRG catalogs. The driver verifies inputs and the compact cache signatures. With both readers attached and the project environment activated, run
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh velocity_magnitude_data velocity_magnitude magnitude_shift_data magnitude_shift magnitude_selection_data magnitude_selection magnitude_simulation magnitude_galaxy_data magnitude_galaxy_stats magnitude_figures
+```
+
+The measurements reuse the LRG plate in memory. The extra compact summaries occupy 10,878,976 allocated bytes. Each tracer, model group and mask uses existing data or a new atomic summary. No full-sky intermediates or displaced plates are produced. The simulation and offset sign tests process small batches in memory.

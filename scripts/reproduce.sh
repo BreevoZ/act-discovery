@@ -545,6 +545,9 @@ reproduce_stage() {
         magnitude_galaxy_stats)
             run_actx_module magnitude_galaxy_stats
             ;;
+        magnitude_figures)
+            run_actx_module magnitude_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

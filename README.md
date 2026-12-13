@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Direction and strength.** [Does galaxy temperature follow the strength of a signed velocity estimate?](reports/velocity_magnitude.md) includes common-support displacement controls, individual-galaxy adjustment for survey selection, and simulations of coherent sky errors.
+
 **Velocity and temperature.** [Do velocity weights change the shape of the ACT temperature profile?](reports/velocity_shape.md) tests the response across five apertures and two maps, quantifies limited power, and constructs a foreground counterexample.
 
 **New analysis.** [Local DESI completeness weights and CMB lensing](reports/completeness.md) includes the recovered gradient experiment, polarization checks, a Planck prediction on separate sky and tests with spectroscopic tracers.
