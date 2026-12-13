@@ -632,6 +632,12 @@ reproduce_stage() {
         even_bound_stats)
             run_actx_module even_bound_stats
             ;;
+        even_offsets)
+            run_actx_module even_offsets
+            ;;
+        even_offset_stats)
+            run_actx_module even_offset_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
