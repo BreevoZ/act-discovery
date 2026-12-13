@@ -824,6 +824,9 @@ reproduce_stage() {
         moving_sign)
             run_actx_module moving_sign
             ;;
+        moving_sign_sim)
+            run_actx_module moving_sign_sim
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
