@@ -407,6 +407,9 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        selection_planck)
+            run_actx_module selection_planck_stats
+            ;;
         dipole_diagnostics)
             run_actx_module dipole_diagnostics
             run_actx_module dipole_mass_stats
