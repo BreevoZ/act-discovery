@@ -431,6 +431,9 @@ reproduce_stage() {
         bound_coverage)
             run_actx_module bound_coverage
             ;;
+        quartet_exception)
+            run_actx_module exception_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
