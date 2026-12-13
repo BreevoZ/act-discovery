@@ -497,6 +497,9 @@ reproduce_stage() {
         projection_figures)
             run_actx_module projection_figures
             ;;
+        velocity_shape_data)
+            run_actx_module velocity_shape_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
