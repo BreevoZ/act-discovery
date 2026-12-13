@@ -413,6 +413,9 @@ reproduce_stage() {
         alias_pairs)
             run_actx_module alias_stats
             ;;
+        quartet_data)
+            run_actx_module quartet_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
