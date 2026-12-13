@@ -917,6 +917,12 @@ reproduce_stage() {
         pair_fine)
             run_actx_module pair_fine
             ;;
+        pair_fine_cal)
+            run_actx_module pair_fine_cal
+            ;;
+        pair_fine_stats)
+            run_actx_module pair_fine_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
