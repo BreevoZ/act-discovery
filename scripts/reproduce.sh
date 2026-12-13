@@ -434,6 +434,9 @@ reproduce_stage() {
         quartet_exception)
             run_actx_module exception_stats
             ;;
+        exception_simulation)
+            run_actx_module exception_simulation
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
