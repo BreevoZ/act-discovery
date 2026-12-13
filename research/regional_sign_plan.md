@@ -1,0 +1,13 @@
+# Z16d · Regional leverage and the northern sign test
+
+13 December 2026, 09:06 UTC. Post hoc investigation of the forecast in [Z16c](pair_transfer_plan.md) at 2655147. Its original northern t was +2.370, one-sided p = 0.00964, two-sided sign resampling p = 0.0822. The three most exposed cells (IDs 20030, 20031, 20032) are adjacent and carry 32.2% of the support and about 68% of the inferred null score. The two lower-redshift forecasts failed. The new work is diagnostic and cannot replace the original tests.
+
+## Invert the regional signs
+
+Write w for fractional grid exposure by region, r for the local residual ratio estimate and g for its first-order contributions (mean zero in the sense of sum). Then $h=g+rw$ is the score contribution under a zero residual and sums to r. It includes the effect of estimating the marginal. Evaluate two-sided sign tails at zero and invert them for a hypothesis t on the near-band residual. A random sign vector a produces a statistic at least as extreme as the observed one when
+
+$$|a^T h-t a^T w|\ge |r-t|.$$
+
+If $|a^T w|<1$, the accepted interval for this sign draw lies between $(r-a^T h)/(1-a^T w)$ and $(r+a^T h)/(1+a^T w)$. The sign-specific interval always contains r. Consequently interval endpoints for the inverted test can be read from order statistics of these endpoints. Include the exceptional constant-sign cases explicitly. Verify by exhaustive enumeration. Use the observed trial plus 262,143 random draws or full enumeration when feasible. Check original and merged cells. Compare with t and with a one-sided positive-direction tail. Under independent symmetric contributions sign flipping is a genuine randomization inference. Estimated marginals and area dependence here mean this check is approximate. See [score sign flipping](https://arxiv.org/abs/1909.03796) and [unequal cluster sizes](https://doi.org/10.1002/jae.2508).
+
+Treat adjacent areas jointly as a check. Refit the local projection outside the three most exposed high-redshift northern cells, outside their declination strip and outside high-depth cells. Report their spectra, tile counts, angular exposures, normalized data-to-random ratios and crowding. Check sky coverage near the [DR9 imaging boundary](https://www.legacysurvey.org/dr9/files/) and the [DESI assignment of samples](https://arxiv.org/html/2405.16593v2). Assess the contribution of each imaging system with the actual PHOTSYS indicator. Quantify sensitivity to capping contributions when terms are abundant. Recompute after the geographic cuts including the marginal. A single area is not an independent physical sample. Consider synthetic coverage with concentrated weights. Continue the [host safeguards](storage.md) and standard preservation of data.
