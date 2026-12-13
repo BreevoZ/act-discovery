@@ -938,6 +938,9 @@ reproduce_stage() {
         member_injection)
             run_actx_module member_injection
             ;;
+        member_partition)
+            run_actx_module member_partition
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
