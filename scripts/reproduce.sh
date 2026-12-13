@@ -725,6 +725,12 @@ reproduce_stage() {
         square_gain_mock)
             run_actx_module square_gain_mock
             ;;
+        square_cluster)
+            run_actx_module square_cluster
+            ;;
+        square_cluster_stats)
+            run_actx_module square_cluster_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
