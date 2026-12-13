@@ -1,0 +1,5 @@
+# Z34c · Fractions and survey depth
+
+**Descriptive follow-up after the Z34 fit.** The ratio of predicted to observed response approached .63 in the ordinary y map. Most of the gain from the survey weight was allocated to restoring local completeness. Close companions mattered more for the deep-anchor comparison than the primary one. These are observations from the initial tables.
+
+Compute paired Fieller sets for the prediction as a fraction of the measurement, the fraction of the joint gain attributable to each orthogonalized column, the local share by both allocations, and the share for held-out pixel power. Keep weak denominators explicit, including under strict coverage. Contrast the changes for the deep subset and all anchors. Contrast the pre- and post-mask results with and without refitting away from cluster disks. Repeat with larger areas. Give special attention to the discrepancy between full-sky and masked results and the conditional nature of the predictions. No further map processing or model selection is needed.
