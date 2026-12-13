@@ -650,6 +650,9 @@ reproduce_stage() {
         even_bound_noise)
             run_actx_module even_bound_noise
             ;;
+        even_sign_transfer)
+            run_actx_module even_sign_transfer
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
