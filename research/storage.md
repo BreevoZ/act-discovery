@@ -190,3 +190,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.s
 ```
 
 The rotation calculation evaluates all 48 directions within each area and stores only regional sums and audits. The compact tree grew to 879,005,696 bytes. No map copies, downloads or replay trees. A repeat from the verified summaries matched all 12 tables and eight plot files by SHA-256. The full test suite passed, 614 tests. The 128 MiB reservation applies to these stages with the existing inputs.
+
+## Z28 · Moving optical boundaries and microwave annuli
+
+[ACT experiment](../reports/moving_radius.md) and [directional method](../reports/moving_direction.md). Use the same guarded Conda environment, two attached host readers, original DR6.02 products, masks, B belt and verified Z26 optical inputs. This sequence uses the local map checksums even when starting from compact summaries.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh moving_radius moving_stats moving_mask moving_mask_stats moving_sign moving_sign_sim moving_figures
+```
+
+Use at most three concurrent area patches for the native and refined runs. The row prefixes, per-center profiles and pair indices stay in RAM. Every six native areas share an atomic compact checkpoint. The compact tree grew by 21,045,248 bytes from Z27 to 900,050,944. Repeating the seven stages from validated records reproduced all 11 tables and eight plot files bytewise. 661 tests passed at this checkpoint. No new sky products, replay trees or transfers.
