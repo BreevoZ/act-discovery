@@ -719,6 +719,12 @@ reproduce_stage() {
         velocity_square_stats_elg)
             run_actx_module velocity_square_stats elg
             ;;
+        square_gain)
+            run_actx_module square_gain
+            ;;
+        square_gain_mock)
+            run_actx_module square_gain_mock
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
