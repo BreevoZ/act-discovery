@@ -806,6 +806,9 @@ reproduce_stage() {
         bearing_mask_stats)
             run_actx_module bearing_mask_stats
             ;;
+        radial_figures)
+            run_actx_module radial_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
