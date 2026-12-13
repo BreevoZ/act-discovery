@@ -758,6 +758,9 @@ reproduce_stage() {
         cylinder_stats)
             run_actx_module cylinder_stats
             ;;
+        cylinder_xray)
+            run_actx_module cylinder_xray
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
