@@ -536,6 +536,9 @@ reproduce_stage() {
         magnitude_selection)
             run_actx_module magnitude_selection
             ;;
+        magnitude_simulation)
+            run_actx_module magnitude_simulation
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
