@@ -746,6 +746,9 @@ reproduce_stage() {
         square_figures)
             run_actx_module square_figures
             ;;
+        slice_validate)
+            run_actx_module slice_validate
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
