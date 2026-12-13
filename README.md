@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Which neighbors carry an ACT signal?** [A spectroscopic label split](reports/velocity_square.md) finds a concentrated same-neighbor association with Compton y. [An optical interaction](reports/square_gain.md) explains why the distinct-neighbor estimate depends on the treatment of sky areas.
+
 **Regional inference.** [A failure of fixed-error sign maxima](reports/regional_errors.md) gives an exhaustive counterexample on ACT sky controls, rechecks the earlier families and measures sensitivity to skewness and shared sky. [A prospective error check](reports/regional_floor.md) predicts a minimum false alert rate under stated noise models from the survey weights.
 
 **Magnitude and mask selection.** [A continuous foreground bound](reports/even_bound.md) tests whether a signed association can come from a smooth dependence on the size of the motion estimate. [Rotated masks](reports/mask_orientation.md) check how eligibility for displaced controls affects even the central measurements.

@@ -160,3 +160,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.s
 ```
 
 At 19:08:52 UTC the project used 80,980,312,064 allocated bytes. Compact velocity summaries were 400,433,152 bytes, 74,715,136 more than at 17:46:03. Windows D reported 96,499,593,216 free. The public science data ledger was unchanged at 48,812,006,195 bytes. No additional sky transfers or replay directories were used.
+
+## Z25 · Label identity, regional gains, cluster and direct weights
+
+Use the [Z25 report](../reports/velocity_square.md) and [gain derivation](../reports/square_gain.md). Keep the original Z1 catalogs, proxies, center aperture arrays, mask flags, the intact LRG displaced sky plate, ACT and eRASS1 catalogs and the original local component maps including the B range data. Leave the partial ELG cube untouched. Never create another sky cube. Check both foreground readers and activate the guarded project Conda environment as above. The commands below assume existing local science inputs. Split into named stages if interrupted.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 448 -- bash scripts/reproduce.sh velocity_square_lrg velocity_square_sky_lrg velocity_square_stats_lrg velocity_square_cmass velocity_square_sky_cmass velocity_square_stats_cmass velocity_square_elg velocity_square_sky_elg velocity_square_stats_elg square_gain square_gain_mock square_cluster square_cluster_stats square_offset square_offset_stats square_local square_local_stats square_figures
+```
+
+The first three sample sequences retain only compact optical columns and regional moments. Maximum combined budget for dense edge matrices and row tiles is 7 GiB RAM in addition to other arrays and Python. There are no such matrices on disk. Gain tests use signed scores. Cluster fits retain Boolean membership and small sums. Offset stages stream ELG and CMASS in fresh per-area chunks if the derived checkpoints are missing, verify central values and write summaries only. The direct regressions are reduced by QR and verified against direct residuals. Signature or digest failures halt the batch. From the existing Z24 state to the end of Z25 the compact allocation grew from 400,433,152 to 656,027,648 bytes. The 448 MiB reservation covers that growth and room for tables, plots and staging in this configuration. Actual live readings govern admission. On 13 December all 18 stages replayed from validated local checkpoints with a 192 MiB reservation. All 25 tables and eight plot files matched the earlier checksums. Full tests passed, 540.
