@@ -929,6 +929,15 @@ reproduce_stage() {
         member_projection)
             run_actx_module member_projection
             ;;
+        member_simulation)
+            run_actx_module member_simulation
+            ;;
+        member_stats)
+            run_actx_module member_stats
+            ;;
+        member_injection)
+            run_actx_module member_injection
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
