@@ -28,3 +28,10 @@ def test_draw_and_summary():
     t=np.stack([a,s.draw('four',1)])
     rows=s.summary('mixed_test',t)
     assert len(rows)==18 and rows[0]['draws']==2
+
+
+def test_patches_remain_distinct():
+    a=s.sample(np.random.default_rng(81532),'independent')
+    b=a.sky.block
+    assert len(b)==s.REGIONS
+    np.testing.assert_array_equal(s.f.cm.merge_blocks(b,6.,0.),b)

@@ -20,7 +20,7 @@ BDR=6.
 NPER=165.
 NRAND=215.
 CHUNK=16
-BASE=r.BASE/'poisson'
+BASE=r.BASE/'poisson32'
 
 
 def children(rng,counts,size,depth):
@@ -69,7 +69,8 @@ def sample(rng,model,n=REGIONS):
     a=np.vstack([children(rng,per*(1.-frac),1,depth),children(rng,per*frac,size,depth)])
     b=a[:,0].astype(int)
     p=r.d.q.points(2.*b+a[:,1]/60.,(a[:,2]-SPAN/2.)/60.)
-    return f.prepare(p,a[:,3],a[:,4],b,0.,nb=g.DEFAULT)
+    # Synthetic patches are independent. Use valid distinct equatorial labels.
+    return f.prepare(p,a[:,3],a[:,4],15000+b,0.,nb=g.DEFAULT)
 
 
 def random_reference(rng,a,depth):
@@ -98,7 +99,10 @@ def draw(model,index):
     estimates=f.fit(a,fold,0,ref,k=g.DEFAULT)
     def value(e):
         t=e.subset(f.CORE)
-        cov,_,_=f.cm.covariance(t)
+        cov,n,df=f.cm.covariance(t)
+        if n!=REGIONS or df!=REGIONS-1:
+            raise ValueError('region collision')
+        np.testing.assert_allclose(cov,t.score.T@t.score*n/(n-1),atol=1.e-16)
         return np.stack([t.value,np.sqrt(np.diag(cov))])
     return np.stack([value(estimates[k]) for k in REFS])
 
