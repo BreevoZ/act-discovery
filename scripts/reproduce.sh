@@ -482,6 +482,9 @@ reproduce_stage() {
         pair_transfer)
             run_actx_module pair_transfer
             ;;
+        regional_sign)
+            run_actx_module regional_sign
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
