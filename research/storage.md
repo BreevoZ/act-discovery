@@ -57,7 +57,9 @@ After the Z8 grid and the verified Z11 regional summaries are in place, check th
 
 ```bash
 source scripts/env.sh
-python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh coherence companion coherence_figures
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh coherence companion coherence_figures cluster_partition
 ```
 
 These stages verify the stored checksums or create compact per-area summaries from the original CMASS and DESI catalogs, lensing archive, Planck products and DR6.02 maps. Z11 used about 34 MB of additional compact summaries in total. D had 96,544,542,720 bytes free and C had 113,433,165,824 free at 06:43:08 UTC.
+
+The Z11c cluster partition adds 2.5 MB of compact products, including four bit maps in the order of the fixed grid. It requires the two existing DR6 and eRASS1 catalogs and reproduces the ten earlier full and strict mask scatter matrices before reduction on a fresh run.

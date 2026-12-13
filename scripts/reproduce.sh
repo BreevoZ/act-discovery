@@ -415,6 +415,7 @@ reproduce_stage() {
             ;;
         cluster_partition)
             run_actx_module cluster_contributions
+            run_actx_module cluster_partition_figure
             ;;
         coherence_figures)
             run_actx_module coherence_figures

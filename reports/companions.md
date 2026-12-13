@@ -64,6 +64,32 @@ At lower and higher redshift, $G$ is $254\pm193$ and $28\pm178$ in units of $(10
 
 **Pressure depends on how it is measured.** In CMASS, 3′ and 6′ compensated apertures return −2.3 ± 6.4 and 9.5 ± 4.7 in units of $10^{-9}$ per companion. The galaxies defining the score may lie anywhere in the original 10′ disk, including the negative lobes of these smaller filters. The trend cannot be interpreted directly as a gas profile. With the 10′ aperture, clearing the entire disk and background ring of inpainted and subtracted pixel centers gives 25.97 ± 6.10. Removing one CIB spectrum raises y by 1.54 ± 0.55 in the original sample, but only by 0.23 ± 1.06 with strict clearance. The triple-deprojected result is 3.35 ± 16.65 or 19.56 ± 24.86 with strict clearance. These variants share observations and have different noise and bandwidth, as noted in the [ACT map documentation](https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_nilc_info.html). The thermal-deprojected temperature slope of 0.207 ± 0.113 μK also warrants caution. Common foregrounds and blackbody leakage remain possible.
 
+## How much of the association is near known clusters?
+
+About **27% of CMASS positions account for 60% of the measured slope** in one spatial partition. These positions are within 20′ of a cluster in the [ACT DR6 catalog](https://arxiv.org/abs/2507.21459). The individual 95% Fieller interval for the share is 42–85%. This is a partition of a covariance, with no direct interpretation as a fraction of gas, pressure or thermal energy.
+
+![Partition of the CMASS slope and sensitivity to removing cluster-adjacent positions](../figures/cluster_partition.png)
+
+*Left, the first three rows sum to the full CMASS measurement. The fourth row combines the first two. Percentages give the fraction of retained field positions. Right, new fits after removing directions near ACT clusters. The last row applies the 20′ cut only for clusters of fixed-scale signal-to-noise at least eight. The shaded row is the primary exclusion. Bars are individual 95% intervals. [Vector figure](../figures/cluster_partition.pdf).*
+
+### Partition the original measurement
+
+Let $T$ be the map residual obtained with the same controls as the companion residual $R$. For a group of positions J, compute $B_J=\sum_{i\in J}R_i T_i/\sum_{\rm all} R_i^2$. Residualizing both variables makes each term insensitive to any additive map pattern in the control basis. The terms add exactly to the full slope for any disjoint partition, including after refitting on each geographic deletion. Their shares can be negative or exceed one. Using the original y values in place of T gives the same sum and a different split.
+
+For the directions within 20′ of an ACT cluster, $10^9 B_J=15.30\pm2.74$, or 16.19 ± 2.80 with the original y. This set has 30.6% of the squared companion residuals. Positions with a nearby cluster at $0.41<z<0.72$ account for 11.6% of positions and contribute 11.79 ± 2.11. Clusters at other redshifts alone contribute 3.51 ± 1.78. The largest absolute y contrasts above four millionths occur at 0.15% of positions and contribute 2.64 ± 1.10. Clipping all contrasts to ±2 millionths gives 21.80 ± 4.03 for the full fit. A positive association remains after this clipping. [Components and position shares](../results/cluster_partition_parts.csv) and [ratio sets](../results/cluster_partition_ratios.csv).
+
+### Remove positions and refit
+
+The [specified sensitivity test](../research/cluster_partition_plan.md) refits all count intercepts, angular controls and one-galaxy redshift terms after a 20′ exclusion, larger than the aperture and background ring combined. The positions and denominator change, so this is a different question.
+
+| Sample | Positions left | $10^9 b_y$ after removal | Change from original | Adjusted p for positive residual |
+|---|---:|---:|---:|---:|
+| CMASS | 91,676 | 14.27 ± 5.47 | −11.28 ± 3.48 | 0.0155 |
+| DESI low, separate sky | 36,309 | 11.02 ± 9.30 | −12.07 ± 5.13 | 0.133 |
+| DESI high, separate sky | 38,793 | 12.29 ± 8.07 | −1.58 ± 4.03 | 0.133 |
+
+Only CMASS passes the one-sided Holm test across three samples. The t statistic falls to 1.80 with one grouping of the sky into eight large areas. ACT selected these clusters using related microwave observations, so removal can itself change the conditional distribution. On nominal western Galactic sky with $|b|>20^\circ$, CMASS gives 25.75 ± 6.10 before removal and 21.47 ± 8.15 after removing positions within 20′ of an [eRASS1 X-ray cluster](https://arxiv.org/abs/2402.08452). Removing both catalog neighborhoods leaves 7.08 ± 9.88. Incomplete catalog coverage, undetected systems and halo outskirts all preclude an inference about diffuse gas. [Fits](../results/cluster_partition_fits.csv), [paired changes](../results/cluster_partition_differences.csv), [influences](../results/cluster_partition_regions.csv) and [wider areas](../results/cluster_partition_geography.csv).
+
 ## Measurement and validation
 
 1. **Field positions.** Start with the [same Fibonacci grid](foreground.md) as in the CMASS lensing analysis. Require cells with at least 300 eligible directions and a mean of at least 30 reference galaxies within 36′. CMASS uses the original 161,473 ACT and 216,183 exterior Planck grid positions. Retaining disks with at least two spectra gives 142,735 and 197,066. The ACT pressure positions require the additional DR6.02 cuts. DESI uses DR6.02 coverage directly and applies the cell cuts separately by redshift and sky.
@@ -73,4 +99,4 @@ At lower and higher redshift, $G$ is $254\pm193$ and $28\pm178$ in units of $(10
 
 [CMASS sample](../results/coherence_sample.csv), [all estimates](../results/coherence_values.csv), [alternative regions](../results/coherence_geography.csv), [influences and deletions](../results/coherence_regions.csv). Tests include independent spherical-distance enumeration, direct least squares including intercepts, an artificial additive signal, exact injected changes and finite-difference checks of training and test uncertainties.
 
-Use the [host disk guard](../research/storage.md) and existing Z8 grid checkpoints. The bounded stages in order are `coherence`, `companion` and `coherence_figures`. [Input URLs](../data/sources.json), [digests](../data/checksums.json), [research history](../research/log.md). The map files stay in place. All new computations use existing public inputs.
+Use the [host disk guard](../research/storage.md) and existing Z8 grid checkpoints. The bounded stages in order are `coherence`, `companion`, `coherence_figures` and `cluster_partition`. [Input URLs](../data/sources.json), [digests](../data/checksums.json), [research history](../research/log.md). The map files stay in place. All new computations use existing public inputs.
