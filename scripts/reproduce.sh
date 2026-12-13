@@ -422,6 +422,9 @@ reproduce_stage() {
         quartet_simulation)
             run_actx_module quartet_simulation
             ;;
+        quartet_bound)
+            run_actx_module quartet_bound
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
