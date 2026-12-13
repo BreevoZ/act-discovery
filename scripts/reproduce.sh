@@ -407,6 +407,9 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        cmass_prediction)
+            run_actx_module cmass_stats
+            ;;
         weight_transfer)
             run_actx_module transfer_stats
             run_actx_module transfer_figure
