@@ -428,6 +428,9 @@ reproduce_stage() {
         bound_simulation)
             run_actx_module bound_simulation
             ;;
+        bound_coverage)
+            run_actx_module bound_coverage
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
