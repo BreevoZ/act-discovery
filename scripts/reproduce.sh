@@ -647,6 +647,9 @@ reproduce_stage() {
         even_curve)
             run_actx_module even_curve
             ;;
+        even_bound_noise)
+            run_actx_module even_bound_noise
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
