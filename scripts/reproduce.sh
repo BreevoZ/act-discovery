@@ -461,6 +461,9 @@ reproduce_stage() {
         disjoint_figures)
             run_actx_module disjoint_figures
             ;;
+        pair_reference)
+            run_actx_module pair_reference
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
