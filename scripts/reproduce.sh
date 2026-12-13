@@ -593,6 +593,9 @@ reproduce_stage() {
         shell_injection)
             run_actx_module shell_injection
             ;;
+        shell_figures)
+            run_actx_module shell_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
