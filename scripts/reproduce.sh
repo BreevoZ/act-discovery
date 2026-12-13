@@ -752,6 +752,12 @@ reproduce_stage() {
         cylinder)
             run_actx_module cylinder
             ;;
+        cylinder_sky)
+            run_actx_module cylinder_sky
+            ;;
+        cylinder_stats)
+            run_actx_module cylinder_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
