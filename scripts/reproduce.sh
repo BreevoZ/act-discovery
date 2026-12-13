@@ -887,6 +887,9 @@ reproduce_stage() {
         pair_field_catalog)
             run_actx_module pair_field_catalog
             ;;
+        pair_field)
+            run_actx_module pair_field
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
