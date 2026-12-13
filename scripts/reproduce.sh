@@ -872,6 +872,9 @@ reproduce_stage() {
         radius_balance_figures)
             run_actx_module radius_balance_figures
             ;;
+        radius_depth)
+            run_actx_module radius_depth
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
