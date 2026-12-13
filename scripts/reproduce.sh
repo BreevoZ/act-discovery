@@ -581,6 +581,12 @@ reproduce_stage() {
         shell_pair_stats)
             run_actx_module shell_pair_stats
             ;;
+        shell_condition_data)
+            run_actx_module shell_condition_data
+            ;;
+        shell_condition_stats)
+            run_actx_module shell_condition_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

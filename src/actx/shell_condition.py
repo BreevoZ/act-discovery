@@ -56,7 +56,7 @@ def calculate(t,s,labels,perms,mu,broad=BROAD,workers=5):
                 abs(np.sum(x[:,:3]**2,axis=1)-1.).max()>1.e-9):
             raise ValueError('coordinates')
     r=perms.shape[1]
-    if n*len(s)>110_000_000 or n*r>1_500_000 or n*h>150_000:
+    if n*len(s)>130_000_000 or n*r>1_500_000 or n*h>150_000:
         raise ValueError('memory bound')
     order=np.argsort(labels,kind='stable')
     offset=np.r_[0,sizes.cumsum()].astype(np.int64)
