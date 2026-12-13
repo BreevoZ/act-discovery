@@ -785,6 +785,12 @@ reproduce_stage() {
         slice_response_repeat)
             run_actx_module slice_response_repeat
             ;;
+        cylinder_bands)
+            run_actx_module cylinder_bands
+            ;;
+        cylinder_band_stats)
+            run_actx_module cylinder_band_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
