@@ -764,6 +764,12 @@ reproduce_stage() {
         cylinder_controls)
             run_actx_module cylinder_controls
             ;;
+        cylinder_offset)
+            run_actx_module cylinder_offset
+            ;;
+        cylinder_offset_stats)
+            run_actx_module cylinder_offset_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
