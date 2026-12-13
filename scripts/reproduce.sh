@@ -941,6 +941,9 @@ reproduce_stage() {
         member_partition)
             run_actx_module member_partition
             ;;
+        member_figures)
+            run_actx_module member_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
