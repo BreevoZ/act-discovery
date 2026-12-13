@@ -22,3 +22,22 @@ Use the Z6 expanded ACT and exterior Planck masks and exactly its center minus v
 For a given set of weights the measured K separates exactly into the fitted optical predictor and the residual. The latter need not be independent of actual foreground mass because CMASS samples it incompletely. Magnification, survey geometry, dust, errors in redshift and foregrounds in the reconstruction can all contribute to these covariances. Overlap of the lensing kernels is expected. This exercise measures a component associated with a specified *predictor* in convergence units. Its amplitude is neither an upper nor a lower bound on the physical foreground, and is not an estimate of residual bias in a cosmological likelihood.
 
 All inputs already present. Use small atomic, hashed cell-summary checkpoints. No per-center cubes or extracted full map archives. Make a validated compact in-memory reference pass and limit CPU workers. Monitor the Windows host throughout.
+
+## Z8b · Projection of the mark itself
+
+05:55 UTC, after Z8a. Motivated by a positive optical forecast, check the actual convergence at the relevant positions directly. Will the grid calibration also describe the conditional covariance in the galaxy samples? Fitting or removing templates can bias clustering statistics, as discussed in [Elsner, Leistedt & Peiris](https://arxiv.org/abs/1509.08933). Here the target is an explicit finite-sample decomposition of a conditional covariance.
+
+Let m be the N-vector of Z4 completeness coefficients on the Z8a sample. Let X have the four CMASS count columns from Z8a after applying the same mask and offset weights and subtracting each column's mean inside every **exact** stratum used to normalize m. Thus all columns and m have zero sums in each stratum. Let K be the observed lensing contrast on the same rows. Use
+
+$$
+m_\parallel=X(X^\mathsf{T}X)^{-1}X^\mathsf{T}m,\qquad
+m_\perp=m-m_\parallel,\qquad
+\Delta_\parallel=m_\parallel^\mathsf{T}K/N.
+$$
+
+The projection uses **no convergence data**. The remaining mark is orthogonal to all four columns. The two mark components each conserve counts by stratum, but can in principle imply negative total weights after adding one. Report the fraction of squared mark norm captured. Verify closure, conditioning and invariance to arbitrary per-stratum offsets. Compare to the grid estimate $F=(m^\mathsf{T}X/N)\hat\beta_{\rm other}$. The grid is a calibration on different sky, while this identity probes the relation specific to the galaxy sightlines and their exact strata. Orthogonality is linear, conditional on measured templates and spatial windows. In particular it cannot eliminate unobserved foregrounds.
+
+- Use the same two high-redshift samples, overlap control, masks, minimum counts, nominal CMASS coverage and four nominal annuli as Z8a. Primary comparisons $\Delta_\parallel > 0$ in MV for both samples and footprints, and $\Delta_\parallel>0$ for both ACT polarization stacks. Holm over six one-sided tests. Separately test $\Delta_\parallel-F=0$ in four MV cases, two-sided Holm. Four ACT nulls (two tracers × curl, 150−90) in their own two-sided family. These are conditional follow-ups to the grid result.
+- Report residuals, controls and longer scales, remove 0–5′ features, compare plain counts, tighter coverage and Planck mean field. Include 95% Fieller sets. Include derivatives of every fitted quantity, keep training and galaxy cells jointly in the comparison. Check exact deletion of one cell versus derivatives and compare coarser blocks.
+- A fitted projection on the same positions could become nonzero from overfitting and chance covariance. Cross-fit the mark using all **other** 6° cells when evaluating its convergence in each cell, and all other 18° regions as a stronger check. Also cross-fit in the reverse direction, learning the conditional K relation elsewhere in the galaxy sample and applying to each cell's mark. Compute the full refitted delete-one error for each definition. These additional diagnostics need not give the exact algebraic decomposition. Compare with simulated correlated pairs with unrelated features and a synthetic population with a known parallel component.
+- Preserve Z8a. Re-evaluate just the needed masked galaxy rows in contiguous blocks, keep only small centered cross products by geographic cell and verify every original mark sum and response. Do not create a per-galaxy archive.
