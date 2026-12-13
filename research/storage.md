@@ -200,3 +200,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.s
 ```
 
 Use at most three concurrent area patches for the native and refined runs. The row prefixes, per-center profiles and pair indices stay in RAM. Every six native areas share an atomic compact checkpoint. The compact tree grew by 21,045,248 bytes from Z27 to 900,050,944. Repeating the seven stages from validated records reproduced all 11 tables and eight plot files bytewise. 661 tests passed at this checkpoint. No new sky products, replay trees or transfers.
+
+## Z29 · Attribution of the optical radius response
+
+[Layer decomposition](../reports/radius_layers.md). With the Z28 and previous inputs in place, use the same two host readers and verified Conda environment.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 96 -- bash scripts/reproduce.sh radius_layer_sim radius_parts radius_layer_stats layer_figures
+```
+
+The calculation reconstructs disjoint optical layers from cumulative statistics in memory. It keeps the small matrix sums every six areas after checking the original estimates. Compact allocation at this checkpoint was 909,144,064 bytes (9,093,120 additional). Replaying from validated summaries gave five tables and six figure files bytewise. The full suite passed, 681 tests. No new science transfers or copies of maps.
