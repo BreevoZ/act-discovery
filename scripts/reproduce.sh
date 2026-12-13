@@ -599,6 +599,9 @@ reproduce_stage() {
         patch_data)
             run_actx_module patch_data
             ;;
+        patch_stats)
+            run_actx_module patch_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
