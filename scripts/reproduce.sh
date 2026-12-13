@@ -842,6 +842,12 @@ reproduce_stage() {
         layer_figures)
             run_actx_module layer_figures
             ;;
+        random_centers_pilot)
+            run_actx_module random_centers pilot
+            ;;
+        random_centers_complement)
+            run_actx_module random_centers complement
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
