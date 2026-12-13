@@ -1,0 +1,29 @@
+# Z22 · Local angular foregrounds in velocity-weighted ACT stacks
+
+After 9561c65. The [Z19 measurements](../reports/shell_motion.md) exceed several displaced controls but the displacements start at 18′ in RA. Localized emission can therefore survive them. We ask whether an arbitrary additive error shared by the **aperture values** of all targets in a small patch could generate the measured associations, and what is left when we forbid it. This differs from a constant sky temperature, which the compensated aperture already suppresses. Z1 and Z19 samples, maps, radii and primary slopes are known. Conditional follow-up, no independent validation.
+
+Related work includes [angular mode removal for clustering](https://arxiv.org/abs/2110.10184), [integral constraints from survey selection](https://arxiv.org/abs/1904.08851) and [thermal and infrared foregrounds in kSZ velocity reconstruction](https://arxiv.org/abs/2603.28746). The geometry of the test here concerns a stack of irregularly sampled compensated apertures. Standard least squares projection and its dual norm provide an interpretable sensitivity analysis without assuming a particular contaminant spectrum.
+
+## Estimands
+
+Test three existing normalized motion weights. Use the full original Z1 LRG sample, the Z19 LRG targets and the Z19 reverse targets (ELG plus CMASS). Do all fits separately in each 6° block and target class, then pool scores by galaxy with the common-slope normalizations below. Use original 3.7′ clearance. Also refit the nuisance columns on the 9.5′ subsample holding the original proxy scale. Use nominal patch width 15′ (24 divisions of each side of an original 6° cell, using the actual longitude bounds). Use 60′, 30′ and 7.5′ and a half-patch shift on both axes with boundary truncation as checks. Patch width denotes nominal size. A global equal-angle square tiling does not exist on the sphere.
+
+Let Z contain the Z1 columns used in each sample (intercept, local position trends, bins in comoving distance and observing classes). Let q be the reference velocity weight and $q_0=M_Z q$ on the current mask. On the ordinary mask it must reproduce the original normalized q. Let P take the patch mean on the current sample. The only required restriction on the additive residual is constancy within each patch, with free amplitude and sign per patch. Use Frisch–Waugh–Lovell residuals
+$$
+r = M_{(I-P)Z}(I-P)q_0,\qquad \ell=q_0-r .
+$$
+Thus r annihilates both Z and all patch means, handles singletons and satisfies $r^\top q_0=r^\top r$. Retain every target for the fit, giving zero weight where support vanishes. Pool unnormalized contributions into $\hat\beta(v)=\sum v_i T_i/\sum v_i^2$ with v equal to $q_0$, r or $\ell$. Let $f=\sum r_i^2/\sum q_{0i}^2$. The baseline slope equals $f\hat\beta(r)+(1-f)\hat\beta(\ell)$. Interpret f as fraction of information retained for a constant slope with independent, equal-variance noise only. Projection changes physical weighting and can remove real flows. Test against full dummy regressions, singular designs, injections, a patch-only contaminant, ordered refinement, and all previous full-sample values.
+
+## Sharp bound for a common contaminant
+
+A patch signal a with RMS A over the sample can produce a slope of at most $A\sqrt{N}\Vert Pq_0\Vert/\Vert q_0\Vert^2$. Equality is achieved along the patch mean. Include the distinction between this norm and the potentially larger lost information from joint projection on patch and Z. A stronger joint question asks about just one angular residual that reproduces **all three** baseline slopes. Count the full Z1 LRG sample once (Z19 red targets are a subset) and add all Z19 ELG and CMASS entries. This union counts measurements from different catalogs separately. For patch p, let $D_{pp}$ be its union count. Sum the three sets of baseline coefficients $q_0/\sum q_0^2$ by patch to form the columns of V. For desired slope vector b, obtain the minimum RMS over the union from
+$$
+S=N_\text{union}V^\top D^{-1}V,\qquad A_\min^2=b^\top S^{-1}b .
+$$
+Use occupied patches and check rank. The adversary $a=N_\text{union}D^{-1}V S^{-1}b$ attains the bound. Validate by direct calculation. Fit B and thermal-deprojected T separately. Report the smallest RMS consistent with a rectangular 95% Bonferroni set over six slopes as a conservative lower bound conditional on the regional approximations. This describes the size of a fitted confounder. It says nothing about the probability of such alignment or its origin. Confront also residuals continuous across patch boundaries, rapid angular variation and galaxy-associated emission through controlled injections. No exact robustness guarantee for those cases.
+
+## Questions fixed before measuring patch results
+
+* At 15′ on the ordinary mask, test whether **more than half the baseline slope remains**, with paired regional t tests of $\hat\beta(r)-\hat\beta(q_0)/2>0$ on B and T at 1.5′ in each of three samples, Holm over six. Separately test $\hat\beta(r)>0$ with the same six-way correction. No physical inference from a failure to reject or an imprecise ratio. We expect the original LRG B slope to pass both and the reverse T decision to be less stable.
+* Check sensitivity to geographic aggregation, common regional signs, alternate grids, strict clearance, 2.1′, B minus T and three Compton products. Compare lost and retained components, departures from equal slopes, exposure and concentration. For each grid the paired changes share targets and all measurement noise. Use common regions across samples for scores. Include both observed and deliberately adversarial simulations. Do not count subsequent choices as prespecified tests.
+* Keep catalog checks, sky arrays and all products inside the guarded existing environment. Save only regional statistics, codes, tables and figures. No new data or map resampling is needed.
