@@ -770,6 +770,9 @@ reproduce_stage() {
         cylinder_offset_stats)
             run_actx_module cylinder_offset_stats
             ;;
+        cylinder_scales)
+            run_actx_module cylinder_scales
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
