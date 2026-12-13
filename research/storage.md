@@ -144,3 +144,19 @@ python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.s
 ```
 
 The 17:46:03 UTC project inventory gave 80,897,196,032 allocated bytes with 96,540,663,808 free on D.
+
+For [Z24](../reports/even_bound.md) and its [regional](../reports/regional_errors.md) and [mask](../reports/mask_orientation.md) checks, retain Z1–2, the Z5 Planck shifts, Z18–19 displaced sky products, the Z23 region tables and the DR6.02 source, inpainting and footprint masks. After activating the project Conda environment and verifying both host readers use
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh even_bound_data even_bound_sky even_bound_stats even_offsets even_offset_stats even_sign even_sign_simulation even_curve even_bound_noise even_sign_transfer even_sign_central even_sign_direct even_gaussian even_strict even_sign_bias even_sky_checks even_mask even_mask_rotation even_mask_thin even_mask_stats even_figures
+```
+
+The final mask stages use even_mask_exact for the stable solver. A fresh run and a run resuming c9a13e0 use the same small-cell direct calculation. Earlier large cells from the interrupted sweep can be reused if their version, content and block identities pass. New mask bits, summaries, optical score arrays and small simulation checkpoints all live under the compact even_bound directory. The reproducibility run revalidates and reuses those units. It does not require a second survey or map copy.
+
+For the [prospective error check](../reports/regional_floor.md) reuse the same assets with
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh regional_trials regional_floor_figures
+```
+
+At 19:08:52 UTC the project used 80,980,312,064 allocated bytes. Compact velocity summaries were 400,433,152 bytes, 74,715,136 more than at 17:46:03. Windows D reported 96,499,593,216 free. The public science data ledger was unchanged at 48,812,006,195 bytes. No additional sky transfers or replay directories were used.

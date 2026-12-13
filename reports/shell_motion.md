@@ -71,6 +71,8 @@ We froze optical weights and compared the center with displaced apertures meetin
 | ELG + CMASS | B | 14.91 ± 8.36 | 0.0903 | 16.94 ± 8.19 | 0.0798 |
 | ELG + CMASS | T | 46.51 ± 20.88 | 0.0673 | 49.72 ± 19.51 | 0.0371 |
 
+**Calibration update.** The [regional error audit](regional_errors.md) obtains a 6° global p of .677 for the displaced-only family after re-estimating errors under joint sign symmetry. It also checks the four central slopes with alternative groupings. The original reference results follow for comparison.
+
 These are [paired positive contrasts](../results/shell_offset_profiles.csv) corrected together over eight. The shifted measurements alone give maximum $|t|=3.045$ over 512 combinations, [family p = 0.560](../results/shell_offset_max.csv) in 65,535 draws of common regional signs on centered influences. The 32 shifted aggregates have minimum adjusted two-sided p = 1. These checks disfavor some extended patterns. They allow foreground emission or survey selection tied to the actual targets. Shift ranks have no exchangeability guarantee.
 
 ### Spectral and tracer dependence

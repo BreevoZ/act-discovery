@@ -2,6 +2,10 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Regional inference.** [A failure of fixed-error sign maxima](reports/regional_errors.md) gives an exhaustive counterexample on ACT sky controls, rechecks the earlier families and measures sensitivity to skewness and shared sky. [A prospective error check](reports/regional_floor.md) predicts a minimum false alert rate under stated noise models from the survey weights.
+
+**Magnitude and mask selection.** [A continuous foreground bound](reports/even_bound.md) tests whether a signed association can come from a smooth dependence on the size of the motion estimate. [Rotated masks](reports/mask_orientation.md) check how eligibility for displaced controls affects even the central measurements.
+
 **Local angular comparisons.** [Nearby sky, distant redshifts](reports/angular_pair.md) tests a microwave temperature slope with 3.87 million LRG pairs. It shows how shared galaxies can produce five times the nominal family error rate and where short angular waves survive.
 
 **Angular foreground sensitivity.** [How local can a contaminant be?](reports/patch_velocity.md) gives a minimum-amplitude angular explanation for three initial measurements and shows that the full LRG slope survives exact local subtraction. Short angular waves remain a vulnerability.

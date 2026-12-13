@@ -84,6 +84,10 @@ For the [Gaussian simulations](../results/angular_pair_noise.csv), use observed 
 
 An even function poses a more subtle problem. A deliberately strong foreground of $-0.5\,\mu\mathrm K\,\min(q^2,9)$ gives **+6.34 and +8.95 nK** on the two observed designs despite no physical odd response. Any positive test passes in 13.31% of the regional simulations with that foreground. These are genuine slope projections under conditional imbalance. No estimate of the actual foreground amplitude follows. Simultaneous control of magnitude, sign and angular gradients is a useful next test.
 
+## Subsequent checks
+
+[Z24](even_bound.md) tests the joint angular and continuous magnitude restriction on these galaxies. The [regional audit](regional_errors.md) checks the four positive tests with signs on raw scores, recomputing standard errors under the sharp sign-symmetric null. The original centered-sign checks above are approximate, particularly with few groups.
+
 ## Reuse
 
 See the [guarded stages](../research/storage.md), [solver](../src/actx/angular_pair.py), [region builder](../src/actx/angular_pair_data.py), [inference](../src/actx/angular_pair_stats.py), [noise experiments](../src/actx/angular_pair_noise.py) and [density contrast](../src/actx/angular_pair_density.py). The data stage reuses existing aperture plates, checks original sky scores and stores only compact numerical summaries. The original fit agrees with the earlier table for B, T and B minus T at both radii. All angular graph variants use the original proxy normalization.
