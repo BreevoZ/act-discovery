@@ -947,6 +947,9 @@ reproduce_stage() {
         member_marks)
             run_actx_module member_marks
             ;;
+        member_mark_projection)
+            run_actx_module member_mark_projection
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
