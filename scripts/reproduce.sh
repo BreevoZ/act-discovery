@@ -815,6 +815,12 @@ reproduce_stage() {
         moving_stats)
             run_actx_module moving_stats
             ;;
+        moving_mask)
+            run_actx_module moving_mask
+            ;;
+        moving_mask_stats)
+            run_actx_module moving_mask_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
