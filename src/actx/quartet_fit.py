@@ -20,6 +20,10 @@ CONTROLS=[f'edge{j}' for j in range(6)]+['gap','center','R','m','N','mean_weight
 
 def observation(tag,data,catalog):
     a,ys=d.sample(tag,True)
+    return assemble(a,ys,d.w.LIMITS[tag],data,catalog)
+
+
+def assemble(a,ys,limits,data,catalog):
     row=data['row']
     x,v=q.sphere(a)
     y,edges,cost=q.geometry(x[row])
@@ -55,7 +59,7 @@ def observation(tag,data,catalog):
     t['central']=ys[row].mean(axis=1)
     t['cib_change']=t['cib4_4.5']-t[Y]
     t['triple_change']=t['triple_4.5']-t[Y]
-    lo,hi=q.C*np.log1p(d.w.LIMITS[tag])
+    lo,hi=q.C*np.log1p(limits)
     if (not np.isfinite(t.to_numpy(dtype=float)).all() or
         (edges<q.INNER).any() or (edges>=q.OUTER).any() or
         (r<=0.).any() or (r>=q.RMAX).any() or (mean<lo+q.RMAX).any() or
