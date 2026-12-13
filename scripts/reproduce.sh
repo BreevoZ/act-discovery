@@ -413,6 +413,9 @@ reproduce_stage() {
         alias_pairs)
             run_actx_module alias_stats
             ;;
+        thinning)
+            run_actx_module thin_stats
+            ;;
         alias_slice)
             run_actx_module alias_slice
             ;;
