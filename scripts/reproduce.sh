@@ -407,6 +407,9 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        cmass_figures)
+            run_actx_module cmass_figures
+            ;;
         alias_pairs)
             run_actx_module alias_stats
             ;;

@@ -4,6 +4,8 @@
 
 **New analysis.** [Local DESI completeness weights and CMB lensing](reports/completeness.md) includes the recovered gradient experiment, polarization checks, a Planck prediction on separate sky and tests with spectroscopic tracers.
 
+**Foreground test.** [Predicting lensing with lower-redshift galaxies](reports/foreground.md) compares spatially separated calibration and direct measurements at DESI positions. It includes spectroscopic line and position tests.
+
 Local investigation of thermal Sunyaev–Zel’dovich structure in ACT data using independent cluster tracers. Work in progress. The [research record](research/log.md) tracks decisions and limitations.
 
 ## Environment

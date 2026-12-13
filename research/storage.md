@@ -43,3 +43,12 @@ python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.s
 ```
 
 Data dependencies include the original ACT lensing archive, N lensing and mark tables, X Planck products, and the existing public DESI and SDSS catalogs. See [the results note](../reports/completeness.md) and the corresponding protocols. On 13 December at 05:37 UTC this replay and the environment and test checks ended with 80,573,849,600 allocated bytes across the project, including 59,379,712 compact bytes. D was 96,545,341,440 bytes free. These values describe that run only. Check the active Windows readings and use the host accounting script for new work.
+
+Further compact stages on retained checkpoints, also under the verified live Windows guard, are
+
+```bash
+source scripts/env.sh
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh depth_contrast weight_transfer cmass_prediction cmass_projection cmass_sky alias_slice alias_pairs cmass_figures
+```
+
+These expect the Z6 products listed above. They reuse grouped catalog sums, ACT and PR4 inputs, the recovered Conda prefix and the local C++ compiler setup. The position and line calculations verify the original selections and manifests. Use the same file versions as the corresponding Git checkpoint. Never change the code to bypass a digest mismatch. The Z8 and Z9 results are in [the foreground analysis](../reports/foreground.md).
