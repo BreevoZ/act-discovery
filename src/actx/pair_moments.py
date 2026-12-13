@@ -126,7 +126,7 @@ def joint_law(hist,w):
     return q,dq
 
 
-def contract(p,hist,fold,win,w=None):
+def contract(p,hist,fold,win,w=None,fixed=None):
     """Raw contraction and two derivatives per region.
 
     The raw leave-one-cell loss is exactly regional at fixed marginal, because
@@ -141,6 +141,9 @@ def contract(p,hist,fold,win,w=None):
         hist.shape!=(p.nreg,2,p.nvel) or not np.isfinite(hist).all()):
         raise ValueError('pair training')
     q,dq=joint_law(hist,w)
+    if fixed is not None:
+        q=fixed
+        dq.fill(0.)
     a,b=[p.select(fold,j) for j in range(2)]
     if not len(a.region) or not len(b.region):
         raise ValueError('empty fold')
