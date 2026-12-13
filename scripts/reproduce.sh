@@ -407,6 +407,9 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        cmass_sky)
+            run_actx_module cmass_sky
+            ;;
         cmass_projection)
             run_actx_module cmass_projection_sim
             run_actx_module cmass_projection_stats
