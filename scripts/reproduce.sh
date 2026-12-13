@@ -407,6 +407,9 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        selection_optical)
+            run_actx_module selection_optical
+            ;;
         selection_planck)
             run_actx_module selection_planck_stats
             ;;
