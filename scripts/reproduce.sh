@@ -548,6 +548,12 @@ reproduce_stage() {
         magnitude_figures)
             run_actx_module magnitude_figures
             ;;
+        shell_data)
+            run_actx_module shell_data
+            ;;
+        shell_optics)
+            run_actx_module shell_optics
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
