@@ -220,3 +220,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.s
 ```
 
 The first two stages check both caps of realization 0. The complementary mask is bit packed. The next two measure and summarize the pilot. The complementary analysis uses the remainder, then combines the two at regional level. Balance refits using the combined sample and verifies the original galaxy matrices in each area. The new stages store only sufficient statistics in six-area batches. Replaying these ten stages from validated summaries gave all 13 tables and eight graphics bytewise. The full suite passed, 692 tests. Compact allocation 924,409,856 bytes (15,265,792 additional). No new public transfers, full sky or replay products.
+
+## Z30c · Continuous optical calibration
+
+After Z30b, use the existing project environment and Windows readers for the [depth analysis](../reports/radius_depth.md).
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh radius_depth radius_depth_stats radius_depth_changes radius_depth_figures
+```
+
+These reuse the validated random masks and previous optical inputs. A fresh calculation checks prior environment responses before accepting each batch. Compact allocation 926,875,648 bytes (2,465,792 additional). All five tables and four graphics reproduced bytewise from the saved regional summaries. The 710 tests passed.
