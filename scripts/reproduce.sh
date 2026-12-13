@@ -539,6 +539,12 @@ reproduce_stage() {
         magnitude_simulation)
             run_actx_module magnitude_simulation
             ;;
+        magnitude_galaxy_data)
+            run_actx_module magnitude_galaxy_data
+            ;;
+        magnitude_galaxy_stats)
+            run_actx_module magnitude_galaxy_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
