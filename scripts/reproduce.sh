@@ -530,6 +530,12 @@ reproduce_stage() {
         magnitude_shift)
             run_actx_module magnitude_shift
             ;;
+        magnitude_selection_data)
+            run_actx_module magnitude_selection_data
+            ;;
+        magnitude_selection)
+            run_actx_module magnitude_selection
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
