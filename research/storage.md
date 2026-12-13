@@ -170,3 +170,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 448 -- bash scripts/reproduce.s
 ```
 
 The first three sample sequences retain only compact optical columns and regional moments. Maximum combined budget for dense edge matrices and row tiles is 7 GiB RAM in addition to other arrays and Python. There are no such matrices on disk. Gain tests use signed scores. Cluster fits retain Boolean membership and small sums. Offset stages stream ELG and CMASS in fresh per-area chunks if the derived checkpoints are missing, verify central values and write summaries only. The direct regressions are reduced by QR and verified against direct residuals. Signature or digest failures halt the batch. From the existing Z24 state to the end of Z25 the compact allocation grew from 400,433,152 to 656,027,648 bytes. The 448 MiB reservation covers that growth and room for tables, plots and staging in this configuration. Actual live readings govern admission. On 13 December all 18 stages replayed from validated local checkpoints with a 192 MiB reservation. All 25 tables and eight plot files matched the earlier checksums. Full tests passed, 540.
+
+## Z26 · Spectroscopic distance shape
+
+See the [ACT and X-ray analysis](../reports/cylinder_shape.md) and [conditional moments](../reports/slice_shape.md). Keep both host readers and use the activated, guarded Conda environment as above. Use the existing catalogs, ACT mask and aperture data and displaced LRG plate. The CMASS offset calculation uses verified local map strips if its regional summaries are missing. It leaves the partial ELG plate untouched. The following sequence assumes all original survey inputs, Z1 and mask products are available and have passed validation.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 384 -- bash scripts/reproduce.sh slice_validate cylinder cylinder_sky cylinder_stats cylinder_xray cylinder_controls cylinder_offset cylinder_offset_stats cylinder_scales slice_falsification cylinder_figures
+```
+
+The native cylinder code uses a three-dimensional cell index in RAM. Only a nine-column optical summary for the unperturbed angles and the smaller regional sufficient statistics are checkpointed. The perturbations share center rows and return no new lists of pairs or per-center archives. Compact allocation grew from 656,027,648 to 867,753,984 bytes. In a repeat starting from the signature-checked checkpoints a 192 MiB reservation sufficed. All 30 output files reproduced bytewise. The full suite passed, 584 tests. Keep the external guard and stricter local floor in force. A fresh build of the earlier sky inputs would have different storage requirements.

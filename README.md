@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Do neighbor distances add information?** [ACT and X-ray measurements](reports/cylinder_shape.md) show how much the microwave association depends on the inner 3′. [Finite-count geometry](reports/slice_shape.md) gives exact conditional moments and tests where the reference model fails.
+
 **Which neighbors carry an ACT signal?** [A spectroscopic label split](reports/velocity_square.md) finds a concentrated same-neighbor association with Compton y. [An optical interaction](reports/square_gain.md) explains why the distinct-neighbor estimate depends on the treatment of sky areas.
 
 **Regional inference.** [A failure of fixed-error sign maxima](reports/regional_errors.md) gives an exhaustive counterexample on ACT sky controls, rechecks the earlier families and measures sensitivity to skewness and shared sky. [A prospective error check](reports/regional_floor.md) predicts a minimum false alert rate under stated noise models from the survey weights.
