@@ -626,6 +626,12 @@ reproduce_stage() {
         even_bound_data)
             run_actx_module even_bound_data
             ;;
+        even_bound_sky)
+            run_actx_module even_bound_sky
+            ;;
+        even_bound_stats)
+            run_actx_module even_bound_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
