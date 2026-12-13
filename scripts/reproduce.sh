@@ -557,6 +557,15 @@ reproduce_stage() {
         shell_sky)
             run_actx_module shell_sky
             ;;
+        shell_displaced)
+            run_actx_module shell_displaced
+            ;;
+        shell_offset)
+            run_actx_module shell_offset
+            ;;
+        shell_sensitivity)
+            run_actx_module shell_sensitivity
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
