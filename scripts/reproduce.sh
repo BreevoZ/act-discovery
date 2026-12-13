@@ -554,6 +554,9 @@ reproduce_stage() {
         shell_optics)
             run_actx_module shell_optics
             ;;
+        shell_sky)
+            run_actx_module shell_sky
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
