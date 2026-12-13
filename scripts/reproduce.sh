@@ -773,6 +773,9 @@ reproduce_stage() {
         cylinder_scales)
             run_actx_module cylinder_scales
             ;;
+        slice_falsification)
+            run_actx_module slice_falsification
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
