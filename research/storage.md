@@ -104,3 +104,11 @@ For the ACT depth transfer after the local pair stages, use the following guarde
 ```bash
 python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.sh pair_depth pair_depth_figure
 ```
+
+With the original Z1 samples, score files, temperature and y aperture tables, Z2 blackbody apertures, manifests and matched earlier CSVs in place, the [Z17 profile tests](../reports/velocity_shape.md) run under the two readers with
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.sh velocity_shape_data velocity_shape velocity_shape_signs velocity_shape_simulation velocity_shape_coarse velocity_shape_spectral velocity_shape_figures
+```
+
+The moments are stored separately by tracer and simulations by design in the compact velocity_shape directory. These used 2,281,472 additional allocated bytes before Git, tables and figures. Sign draws and sky arrays are processed in memory.

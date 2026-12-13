@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Velocity and temperature.** [Do velocity weights change the shape of the ACT temperature profile?](reports/velocity_shape.md) tests the response across five apertures and two maps, quantifies limited power, and constructs a foreground counterexample.
+
 **New analysis.** [Local DESI completeness weights and CMB lensing](reports/completeness.md) includes the recovered gradient experiment, polarization checks, a Planck prediction on separate sky and tests with spectroscopic tracers.
 
 **Independent pair projection.** [How much redshift agreement is expected?](reports/pair_projection.md) compares the optical residual to a two-pair model, shows its sensitivity to northern depth and records the ACT pressure nulls. [Recovery and continuation state](research/CONTINUE.md).

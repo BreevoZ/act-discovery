@@ -515,6 +515,9 @@ reproduce_stage() {
         velocity_shape_spectral)
             run_actx_module velocity_shape_spectral
             ;;
+        velocity_shape_figures)
+            run_actx_module velocity_shape_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
