@@ -485,6 +485,9 @@ reproduce_stage() {
         regional_sign)
             run_actx_module regional_sign
             ;;
+        north_leverage)
+            run_actx_module north_leverage
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
