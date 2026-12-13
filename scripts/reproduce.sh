@@ -440,6 +440,9 @@ reproduce_stage() {
         elg_quartet_data)
             run_actx_module elg_quartet_data
             ;;
+        elg_quartet)
+            run_actx_module elg_quartet_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
