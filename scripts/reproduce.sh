@@ -794,6 +794,12 @@ reproduce_stage() {
         cylinder_north_bands)
             run_actx_module cylinder_north_bands
             ;;
+        cylinder_bearing)
+            run_actx_module cylinder_bearing
+            ;;
+        cylinder_bearing_stats)
+            run_actx_module cylinder_bearing_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
