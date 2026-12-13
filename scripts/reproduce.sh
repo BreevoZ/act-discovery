@@ -836,6 +836,9 @@ reproduce_stage() {
         radius_parts)
             run_actx_module radius_parts
             ;;
+        radius_layer_stats)
+            run_actx_module radius_layer_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
