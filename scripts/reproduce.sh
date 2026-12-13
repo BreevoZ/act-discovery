@@ -950,6 +950,15 @@ reproduce_stage() {
         member_mark_projection)
             run_actx_module member_mark_projection
             ;;
+        member_mark_stats)
+            run_actx_module member_mark_stats
+            ;;
+        member_mark_validation)
+            run_actx_module member_mark_validation
+            ;;
+        member_selection)
+            run_actx_module member_selection
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
