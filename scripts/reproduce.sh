@@ -407,6 +407,10 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        foreground_pairs)
+            run_actx_module foreground_stats
+            run_actx_module foreground_depth
+            ;;
         selection_optical)
             run_actx_module selection_optical
             ;;
