@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Angular foreground sensitivity.** [How local can a contaminant be?](reports/patch_velocity.md) gives a minimum-amplitude angular explanation for three initial measurements and shows that the full LRG slope survives exact local subtraction. Short angular waves remain a vulnerability.
+
 **Distant structure and ACT temperature.** [Exchanging the density and temperature tracers](reports/shell_motion.md) gives positive small-aperture slopes that share information with the original motion proxy. [A quadratic correction for redshift imbalance](reports/shell_selection.md) succeeds on two northern samples and fails on high-redshift red targets even after reassigning their distances.
 
 **Direction and strength.** [Does galaxy temperature follow the strength of a signed velocity estimate?](reports/velocity_magnitude.md) includes common-support displacement controls, individual-galaxy adjustment for survey selection, and simulations of coherent sky errors.

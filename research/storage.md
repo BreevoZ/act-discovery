@@ -128,3 +128,11 @@ python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.s
 ```
 
 The cached replay validates and reuses region signatures. With the original inputs available, building new compact measurements streams map strips for ELG and CMASS and saves only the scores. Leave the old truncated ELG plate untouched. The extra shell_motion directory, including balance, pair forecast and target permutations, uses 68,562,944 allocated bytes. Native reassignment buffers are bounded by the in-memory number of candidates. The largest observed cell had 122,732,871. No output scales with the full list of galaxy triples. On 13 December at 17:13:35 UTC, the project used 80,854,061,056 bytes including 286,732,288 in compact summaries, 9,070,419,968 in prior replays, and 172,032 in temporary files. D and C had 96,548,880,384 and 119,418,847,232 bytes free. The transfer ledger remains 48,812,006,195.
+
+For [Z22](../reports/patch_velocity.md), keep the Z1, Z2 and Z19 assets. With the foreground readers attached and environment active use
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.sh patch_data patch_stats patch_simulation patch_figures
+```
+
+The 220 regional designs, combined moments and responses to continuous angular modes use 25,079,808 compact bytes. The calculations use the existing sky samples with no new map extracts. A cached replay checks every input signature and the baseline match. The 17:29:54 UTC project inventory recorded 80,881,754,112 allocated bytes with 96,548,880,384 free on D.
