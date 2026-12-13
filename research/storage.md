@@ -82,3 +82,12 @@ python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.s
 ```
 
 The quartet_data and elg_quartet_data stages validate small membership and aperture archives or build them in place from checked input files. Together these add 51,277,824 bytes to compact storage. Numerical tables, the native cache, tests, Git and illustrations also count in the project ledger. No sky-sized output arrays or new reproduction trees. Whole project 80,723,451,904 bytes at 08:03:50.
+
+The [disjoint sign analysis](../reports/disjoint.md) uses archival Z1 spectra and apertures, six input spectroscopic catalogs and the ACT cluster catalog. With the live guard and all inputs present, use
+
+```bash
+source scripts/env.sh
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh disjoint_data disjoint disjoint_north disjoint_simulation disjoint_figures
+```
+
+The signature-checked regional summaries add 2,179,072 allocated bytes. The northern and simulation stages need only in-memory intermediates. As of 08:22:39 UTC, D free 96,543,981,568 bytes and whole project 80,729,014,272 bytes.
