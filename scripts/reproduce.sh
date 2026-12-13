@@ -701,6 +701,24 @@ reproduce_stage() {
         velocity_square_cmass)
             run_actx_module velocity_square cmass
             ;;
+        velocity_square_sky_lrg)
+            run_actx_module velocity_square_sky lrg
+            ;;
+        velocity_square_stats_lrg)
+            run_actx_module velocity_square_stats lrg
+            ;;
+        velocity_square_sky_cmass)
+            run_actx_module velocity_square_sky cmass
+            ;;
+        velocity_square_stats_cmass)
+            run_actx_module velocity_square_stats cmass
+            ;;
+        velocity_square_sky_elg)
+            run_actx_module velocity_square_sky elg
+            ;;
+        velocity_square_stats_elg)
+            run_actx_module velocity_square_stats elg
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
