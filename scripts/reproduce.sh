@@ -902,6 +902,9 @@ reproduce_stage() {
         pair_field_figures)
             run_actx_module pair_field_figures
             ;;
+        pair_displacement)
+            run_actx_module pair_displacement
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
