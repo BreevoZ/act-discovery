@@ -240,3 +240,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 224 -- bash scripts/reproduce.s
 ```
 
 The preflight checks source hashes and reconstructs the angular and radial index (851,432,884 bytes in memory). A fresh measurement rebuilds the index for workers sharing input data, limits map operations to 12,000 anchors at a time and stores regional sums in four-area files with version and digest checks. No list of pairs or map copies. The 54 compact files allocated 52,428,800 bytes (compact total 979,304,448). Replay from the validated summaries gave 11 tables and six graphics bytewise. All 740 tests passed. No new public transfers.
+
+## Z32 · Pixel transpose, transfer and displacements
+
+[Measurement](../reports/pair_spectrum.md) and [method](../reports/pair_spectrum_method.md). Requires the Z31 primary summaries and Z2b calibration charts. Keep both Windows readers and the existing Conda project environment.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 224 -- bash scripts/reproduce.sh pair_displacement pair_spectrum pair_angle pair_spectrum_simulation pair_fine pair_fine_cal pair_fine_stats pair_spectrum_figures
+```
+
+Template and map operations stay in memory in four-area batches on four workers. The two template runs saved 34,291,712 and 4,870,144 allocated bytes. Nine rows of overlapping 8° charts added 19,570,688 bytes. No uncompressed map or per-anchor product is written. The total compact allocation reached 1,038,036,992 bytes. All eight stages replayed from verified summaries with 17 tables and six graphics unchanged by hash. 776 tests passed. No science transfers.
