@@ -926,6 +926,9 @@ reproduce_stage() {
         pair_spectrum_figures)
             run_actx_module pair_spectrum_figures
             ;;
+        member_projection)
+            run_actx_module member_projection
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
