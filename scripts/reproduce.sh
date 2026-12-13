@@ -680,6 +680,12 @@ reproduce_stage() {
         even_mask_thin)
             run_actx_module even_mask_exact thin
             ;;
+        even_mask_stats)
+            run_actx_module even_mask_stats
+            ;;
+        even_figures)
+            run_actx_module even_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
