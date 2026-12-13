@@ -416,6 +416,12 @@ reproduce_stage() {
         quartet_data)
             run_actx_module quartet_data
             ;;
+        quartet)
+            run_actx_module quartet_stats
+            ;;
+        quartet_simulation)
+            run_actx_module quartet_simulation
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
