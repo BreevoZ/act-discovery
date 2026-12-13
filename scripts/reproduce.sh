@@ -962,6 +962,9 @@ reproduce_stage() {
         member_share)
             run_actx_module member_share
             ;;
+        member_mark_figures)
+            run_actx_module member_mark_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
