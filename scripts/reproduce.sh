@@ -566,6 +566,12 @@ reproduce_stage() {
         shell_sensitivity)
             run_actx_module shell_sensitivity
             ;;
+        shell_balance_data)
+            run_actx_module shell_balance_data
+            ;;
+        shell_balance_optics)
+            run_actx_module shell_balance_optics
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
