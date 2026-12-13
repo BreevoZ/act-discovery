@@ -524,6 +524,12 @@ reproduce_stage() {
         velocity_magnitude)
             run_actx_module velocity_magnitude
             ;;
+        magnitude_shift_data)
+            run_actx_module magnitude_shift_data
+            ;;
+        magnitude_shift)
+            run_actx_module magnitude_shift
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
