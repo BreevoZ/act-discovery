@@ -449,6 +449,9 @@ reproduce_stage() {
         disjoint_data)
             run_actx_module disjoint_data
             ;;
+        disjoint)
+            run_actx_module disjoint_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
