@@ -686,6 +686,12 @@ reproduce_stage() {
         even_figures)
             run_actx_module even_figures
             ;;
+        regional_trials)
+            run_actx_module regional_trials
+            ;;
+        regional_floor_figures)
+            run_actx_module regional_floor_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
