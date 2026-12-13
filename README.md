@@ -4,7 +4,7 @@
 
 **New analysis.** [Local DESI completeness weights and CMB lensing](reports/completeness.md) includes the recovered gradient experiment, polarization checks, a Planck prediction on separate sky and tests with spectroscopic tracers.
 
-**Independent pair projection.** [How much redshift agreement is expected?](reports/pair_projection.md) compares the optical residual to a two-pair model, shows its sensitivity to northern depth and records the ACT pressure nulls. [Safety stop and continuation state](research/CONTINUE.md).
+**Independent pair projection.** [How much redshift agreement is expected?](reports/pair_projection.md) compares the optical residual to a two-pair model, shows its sensitivity to northern depth and records the ACT pressure nulls. [Recovery and continuation state](research/CONTINUE.md).
 
 **A selection effect in redshift signs.** [Do two differences point the same way?](reports/disjoint.md) compares two sky areas, tests projection and joint cuts, and measures pressure at the four positions.
 
