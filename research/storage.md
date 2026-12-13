@@ -180,3 +180,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 384 -- bash scripts/reproduce.s
 ```
 
 The native cylinder code uses a three-dimensional cell index in RAM. Only a nine-column optical summary for the unperturbed angles and the smaller regional sufficient statistics are checkpointed. The perturbations share center rows and return no new lists of pairs or per-center archives. Compact allocation grew from 656,027,648 to 867,753,984 bytes. In a repeat starting from the signature-checked checkpoints a 192 MiB reservation sufficed. All 30 output files reproduced bytewise. The full suite passed, 584 tests. Keep the external guard and stricter local floor in force. A fresh build of the earlier sky inputs would have different storage requirements.
+
+## Z27 · Radial response and rotated controls
+
+Use [the conditional calculation](../reports/radial_method.md) and [the measurement report](../reports/radial_response.md) with the original verified spectroscopy, Z26 summaries, ACT and eRASS1 catalogs and the source and footprint masks. Keep the same two live readers and guarded Conda configuration. With the previous inputs available, reproduce the following stages.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh slice_response slice_response_repeat cylinder_bands cylinder_band_stats cylinder_north_bands cylinder_bearing cylinder_bearing_stats bearing_masks bearing_mask_stats radial_figures
+```
+
+The rotation calculation evaluates all 48 directions within each area and stores only regional sums and audits. The compact tree grew to 879,005,696 bytes. No map copies, downloads or replay trees. A repeat from the verified summaries matched all 12 tables and eight plot files by SHA-256. The full test suite passed, 614 tests. The 128 MiB reservation applies to these stages with the existing inputs.

@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**How does optical selection affect a radial profile?** [Galaxy and cluster measurements](reports/radial_response.md) show fewer redshift-compatible ACT cluster pairs at intermediate radii as the spread of neighbor distances rises. [An exact annular response](reports/radial_method.md) predicts the optical pattern. Fixed-direction controls have additional residuals.
+
 **Do neighbor distances add information?** [ACT and X-ray measurements](reports/cylinder_shape.md) show how much the microwave association depends on the inner 3′. [Finite-count geometry](reports/slice_shape.md) gives exact conditional moments and tests where the reference model fails.
 
 **Which neighbors carry an ACT signal?** [A spectroscopic label split](reports/velocity_square.md) finds a concentrated same-neighbor association with Compton y. [An optical interaction](reports/square_gain.md) explains why the distinct-neighbor estimate depends on the treatment of sky areas.
