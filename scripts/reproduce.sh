@@ -446,6 +446,9 @@ reproduce_stage() {
         quartet_figures)
             run_actx_module quartet_figures
             ;;
+        disjoint_data)
+            run_actx_module disjoint_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
