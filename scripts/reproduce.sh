@@ -812,6 +812,9 @@ reproduce_stage() {
         moving_radius)
             run_actx_module moving_radius
             ;;
+        moving_stats)
+            run_actx_module moving_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
