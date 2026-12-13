@@ -944,6 +944,9 @@ reproduce_stage() {
         member_figures)
             run_actx_module member_figures
             ;;
+        member_marks)
+            run_actx_module member_marks
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
