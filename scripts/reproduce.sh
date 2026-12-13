@@ -731,6 +731,12 @@ reproduce_stage() {
         square_cluster_stats)
             run_actx_module square_cluster_stats
             ;;
+        square_offset)
+            run_actx_module square_offset
+            ;;
+        square_offset_stats)
+            run_actx_module square_offset_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
