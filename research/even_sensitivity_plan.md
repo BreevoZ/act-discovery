@@ -1,0 +1,26 @@
+# Z24e · Finite sign uncertainty and diagnostics on the sky
+
+After ab8d4cd. The 6° raw numerator sign tests survive for the Z24 B slope, but the 36° result depends on partition and the [simulations](../results/even_gaussian_simulation.csv) fail under skewness and coherent error. Can modest sign imbalance or small blended foreground terms erase these results? This is sensitivity analysis conditional on known outcomes. The earlier [four temperature families](even_transfer_plan.md) and the Z24 displacement-only family are fixed.
+
+## Regional sign bias
+
+Use the idea of biased sign probabilities in [matched sensitivity analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC3416023/) and [signed rank statistics](https://arxiv.org/abs/1904.08895). In this application the sensitivity parameter describes uncertainty in the **noise sign of an area score**, with no treatment assignment interpretation. In a fixed ordering of groups, condition on all absolute null noise scores for one outcome. Assume the probability of a positive noise sign in each successive group even given previous signs is at most $\pi=\Gamma/(1+\Gamma)$ for $\Gamma\ge1$. This allows some dependencies and skewness. There is no measured bound on Γ. The assumption can fail for strongly shared sky, or even single heavy outliers. Symmetry conditional only on each region's own absolute value is insufficient.
+
+For raw scores Y, exposures D and region-specific maximum additive contribution C, test the null of common slope $\beta\le\beta_0$ with $X=Y-D\beta_0-C$. If each remaining non-noise term is nonpositive then X is coordinatewise bounded above by the null noise. Use
+$$
+p_\Gamma(X)=P\left\{\sum_g \epsilon_g |X_g|\ge\sum_g X_g\right\},\qquad
+P(\epsilon_g=+1)=\pi
+$$
+with independent comparison signs. This function decreases in each X coordinate, since $X_g-\epsilon_g|X_g|$ is nondecreasing. Sequentially couple every true noise sign from the same uniform as its comparison sign. The comparison signs dominate. Thus the probability of $p_\Gamma\le\alpha$ under the null is at most α even with arbitrary nonpositive deterministic shifts. This argument assumes the stated model at the level where signs are generated. We cannot infer it separately for merged groups from the fine resolution hypothesis.
+
+Use one-sided p and Holm for the four original positive tests within each of Z18, Z19, Z23, Z24 on the existing nine grids, plus the new 16 balanced groups for Z24. Use Γ = 1, 1.01, 1.02, 1.05, 1.10, 1.20, 1.5 and 2. For Z24 take $(L,K)=(0,0),(0.1,0),(0.3,0),(0,0.0005),(0.1,0.0005)$ in μK per magnitude and μK per arcmin. Subtract the regional Z24 sharp even and conservative angular bounds before aggregating signs. All nuisance functions must satisfy the model within every original region. Consider these nested sensitivity cases. No separate discovery claims across grid points.
+
+Evaluate biased signs by a convolution of positive integer weights using the equivalent event $\sum_{\epsilon=-}|X_g|\le \sum_{X_g<0}|X_g|$. Sandwich the exact p by rounding the signed X upward and downward on a common fine power-of-two grid. Exact comparisons on small examples and direct enumeration at the two largest spatial scales are important checks. Retain an upper and lower bracketing p for each calculation. Test ties, sign probability monotonicity, shift monotonicity, successive dependence with known caps and numerical convergence. Compare Γ = 1 against the earlier numerator p values within Monte Carlo precision.
+
+## Are there reasons for concern in the real controls?
+
+At 6° test the 160 Z24 offset columns for sign imbalance, extreme-score asymmetry, and geographic correlation. Use all offsets and masks, including the strict quadratic CIB-deprojected Compton maximum. These are model checks on real displaced scores, not checks on the centered physical signal itself. Nonzero means at displaced locations and violated noise assumptions are both possible causes for rejection.
+
+* Scale raw area scores by square root of exposure (zero for no exposure). Compute three odd summaries per column. First use signs. Then use signs in the upper quartile of absolute standardized scores. Finally use $z^3-3z$ with z divided by its zero-centered RMS. For each summary use the maximum across columns of the absolute sum divided by Euclidean norm. Also aggregate squared standardized sums across columns. Use the same sign for all controls within an area. 
+* For all unordered pairs of region centers with great-circle separation ≤10°, 10–20°, 20–40°, use products of signs and separately standardized scores. Use Euclidean edge normalization per coordinate and consider the maximum absolute sum and the sum of squared standardized sums. Compute common regional signs on these products, multiplying by both endpoint signs. Use 16,383 draws plus identity for all 18 resulting tests, Holm over 18. Preserve all failures. Failure to reject does not bound Γ or validate the sampled symmetry.
+* The strict center shift on adding strict background eligibility (−58.52 ± 19.66 nK versus the same central cut with ordinary background) will need a separate support analysis comparing temperature-blind alternative selections. Preserve the matched-weights change of offset and the paired estimates.
