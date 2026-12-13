@@ -905,6 +905,15 @@ reproduce_stage() {
         pair_displacement)
             run_actx_module pair_displacement
             ;;
+        pair_spectrum)
+            run_actx_module pair_spectrum
+            ;;
+        pair_angle)
+            run_actx_module pair_angle
+            ;;
+        pair_spectrum_simulation)
+            run_actx_module pair_spectrum_simulation
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
