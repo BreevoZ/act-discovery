@@ -52,3 +52,12 @@ python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.s
 ```
 
 These expect the Z6 products listed above. They reuse grouped catalog sums, ACT and PR4 inputs, the recovered Conda prefix and the local C++ compiler setup. The position and line calculations verify the original selections and manifests. Use the same file versions as the corresponding Git checkpoint. Never change the code to bypass a digest mismatch. The Z8–Z10 results are in [the foreground analysis](../reports/foreground.md).
+
+After the Z8 grid and the verified Z11 regional summaries are in place, check the [conditional pressure and lensing results](../reports/companions.md) with
+
+```bash
+source scripts/env.sh
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh coherence companion coherence_figures
+```
+
+These stages verify the stored checksums or create compact per-area summaries from the original CMASS and DESI catalogs, lensing archive, Planck products and DR6.02 maps. Z11 used about 34 MB of additional compact summaries in total. D had 96,544,542,720 bytes free and C had 113,433,165,824 free at 06:43:08 UTC.
