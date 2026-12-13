@@ -620,6 +620,9 @@ reproduce_stage() {
         angular_pair_density)
             run_actx_module angular_pair_density
             ;;
+        angular_pair_figures)
+            run_actx_module angular_pair_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
