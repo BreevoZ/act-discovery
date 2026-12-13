@@ -1,5 +1,10 @@
 # Continuation checkpoint
 
+## Active recovery checkpoint · 13 December 2026, 04:52 UTC
+
+Read [host safety and operation](storage.md) first. Older instructions and capacity figures below are historical. Use a live guarded foreground reader plus the launch wrapper on this WSL host. All public inputs are present. No full replay trees, bulk expansion, downloads or unguarded jobs. Last checked D 89.91 GiB, C 111.48 GiB. Use current Windows readings for decisions. The public ledger is 48,812,006,195 bytes. Recheck before any future transfers. The 50 GB user ceiling and the stricter 49 GB project ceiling both apply.
+
+
 **Scope** Autonomous local research in the existing repository, with a 50 decimal GB ceiling on public data transfers. No publication, pushing, system changes, unrelated personal files or executing third-party archive scripts. Preserve user files and work. Use a separate shell for Git and stage specific project paths. No automation or outside communications.
 
 ## Recovery at 19:21 UTC, 12 December 2026

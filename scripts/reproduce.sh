@@ -1,6 +1,21 @@
 #!/usr/bin/env bash
 # Run from the project root. The default is offline. Passing "fetch" explicitly enables downloads.
 set -eo pipefail
+# Large legacy replays can exhaust the host even with ample room inside WSL.
+if grep -qi microsoft /proc/sys/kernel/osrelease 2>/dev/null; then
+    if [[ ! "${ACTX_GUARD_PID:-}" =~ ^[0-9]+$ || ! "${ACTX_RESERVE_MIB:-}" =~ ^[0-9]+$ ]] ||
+       ! grep -q 'scripts/guarded.py' "/proc/$ACTX_GUARD_PID/cmdline"; then
+        printf 'WSL requires monitored execution. See research/storage.md\n' >&2
+        exit 75
+    fi
+    for stage in "${@:-offline}"; do
+        if [[ "$stage" == offline && "$ACTX_RESERVE_MIB" -lt 40960 ]] ||
+           [[ "$stage" == fetch && "$ACTX_RESERVE_MIB" -lt 47684 ]]; then
+            printf 'Insufficient reservation for full %s. See research/storage.md\n' "$stage" >&2
+            exit 75
+        fi
+    done
+fi
 source scripts/env.sh
 set -u
 mkdir -p results figures data/derived
@@ -391,6 +406,11 @@ reproduce_stage() {
             ;;
         ilc_inject)
             run_actx_module ilc_mixture
+            ;;
+        dipole_resume)
+            run_actx_module gradient_stats
+            run_actx_module gradient_resume --workers 4
+            run_actx_module shift_stream --workers 4
             ;;
         plots)
             run_actx_module figures

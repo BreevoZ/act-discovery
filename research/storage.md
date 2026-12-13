@@ -1,0 +1,34 @@
+# Disk-safe operation after WSL recovery
+
+On this installation the project and the cold archive both consume Windows D. WSL's reported filesystem headroom does not measure usable host space. Keep the Windows recovery tools and the cold archive unchanged. Do not repeat maintenance, extraction of the full lensing archive, or creation of another replay tree. The project has an existing Conda prefix and all necessary public inputs.
+
+## Two independent checks of Windows free space
+
+The launcher imports the reviewed recovery interlock only after matching its pinned SHA-256 and configured 80 GiB warning and 50 GiB stop thresholds. It also needs a live socket from a foreground reader of Windows DriveInfo on D and C. Start that reader once, at the root, in an approved WSL execution session with Windows interop. In each shell source the project activation file first. The reader exits after 24 hours. Keep the session attached and verify the first measurement. The local CSV retains readings and minimum free D in approximately one-minute windows, with immediate rows at D status changes. Stop the reader with Ctrl+C only after the last job exits.
+
+```bash
+source scripts/env.sh
+python -I -S -B scripts/guarded.py --watch
+```
+
+Run one bounded batch at a time in a second shell, for example
+
+```bash
+source scripts/env.sh
+python -I -S -B scripts/guarded.py --reserve-mib 32 -- python -I -S -B scripts/storage.py --record
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh dipole_resume
+```
+
+Set the reservation above the estimated peak incremental disk use including all temporary, cache, log and atomic staging files. It is an admission check, not a quota. A new batch needs the lower of the two D readings to exceed or equal 80 GiB plus this amount, and at least 8 GiB free on C. The direct query repeats after each second of work. Missing or invalid readings, stale data (6 s), insufficient C, or D below 50 GiB fail closed. A new launch is denied with exit 75. During a job the recovery monitor sends SIGSTOP to the whole group. Completed atomic checkpoints remain usable. Do not detach descendants or restart paused work automatically. If it triggers, stop the investigation, keep the monitor in place and report the condition and last durable unit. It takes a healthy reading above the warning level and an explicit manual request to continue. Documents in the original recovery folder describe operating the interlock. No changes to Windows, WSL settings or Conda base are needed.
+
+The WSL driver also checks the running wrapper. As conservative floors for bulk operations it requires 40 GiB reserved for a complete offline rerun (the cold archive alone represents 42,489,303,500 uncompressed bytes), and 47,684 MiB for a full fetch. A new full run may require substantially more. These floors do not authorize additional downloads. The transfer ledger includes past reservations and stays unchanged. Outside WSL the driver is unchanged except for new stages. The wrapper is specific to this Windows installation. For replication on another machine use the corresponding module invocations in the driver with storage checks appropriate to the real host.
+
+## Accounting
+
+The snapshot in `.local/disk/space.jsonl` measures all allocated project blocks with a sorted inode walk including hidden directories. Count hard-linked files once, charge the first path, never traverse symlinks. The compact summaries are separate from other velocity products. Existing replay01–22, including all files retained after cleanup, have a separate category. The tmp and cache trees include compiler, plotting and CUDA writes. The ledger, logical file lengths, original .gzpart input bytes, host archive totals and virtual disk length are additional diagnostics, never added to inode counts. Deleting Linux files does not guarantee that D space increases.
+
+At 04:52 UTC on 13 December the project allocated 80,513,630,208 bytes including 47,188,578,304 raw, 9,070,419,968 prior replays, 14,381,101,056 other derived, 8,509,841,408 velocity and 8,134,656 new compact. The archive external to the project on D measured 21,911,591,851 bytes. The two remaining core and session backups on C totaled 1,927,499,776 bytes. No backup contents needed. The WSL image length was 263,572,160,512 bytes. D had 96,542,179,328 bytes free. The 48,812,006,195 charged download bytes leave 187,993,805 under the stricter internal limit. No new science downloads.
+
+## Recovery products
+
+The `dipole_resume` stage uses Z1 samples, the sky-shift flags, original aperture tables and scores, calibration, and 212 existing main charts. For a fresh build, after the velocity, blackbody and ILC stages first run the sky_shifts, gradients (main), and gradient_inject modules. Never overwrite a damaged sky cube with a new one. The two compact modules compute region sums in memory from intact checkpoints where present. Each small file has input signatures. A stale key or a corrupt array is an error. Investigate before ever replacing a checkpoint. Temporary and destination files are on the same filesystem and the containing directory is synced. Output tables are independent of the source choice apart from the source column of the provenance table. No second full-resolution chart or displacement cube is required.
