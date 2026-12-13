@@ -413,6 +413,9 @@ reproduce_stage() {
         alias_pairs)
             run_actx_module alias_stats
             ;;
+        companion)
+            run_actx_module companion
+            ;;
         coherence)
             run_actx_module coherence_stats
             ;;
