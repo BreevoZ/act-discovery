@@ -896,6 +896,9 @@ reproduce_stage() {
         pair_field_stats)
             run_actx_module pair_field_stats
             ;;
+        pair_field_checks)
+            run_actx_module pair_field_checks
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
