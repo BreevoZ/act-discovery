@@ -452,6 +452,12 @@ reproduce_stage() {
         disjoint)
             run_actx_module disjoint_stats
             ;;
+        disjoint_north)
+            run_actx_module disjoint_north
+            ;;
+        disjoint_simulation)
+            run_actx_module disjoint_simulation
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
