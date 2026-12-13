@@ -914,6 +914,9 @@ reproduce_stage() {
         pair_spectrum_simulation)
             run_actx_module pair_spectrum_simulation
             ;;
+        pair_fine)
+            run_actx_module pair_fine
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
