@@ -743,6 +743,9 @@ reproduce_stage() {
         square_local_stats)
             run_actx_module square_local_stats
             ;;
+        square_figures)
+            run_actx_module square_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
