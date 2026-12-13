@@ -641,6 +641,9 @@ reproduce_stage() {
         even_sign)
             run_actx_module even_sign
             ;;
+        even_sign_simulation)
+            run_actx_module even_sign_simulation
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
