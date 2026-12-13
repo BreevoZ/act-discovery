@@ -617,6 +617,9 @@ reproduce_stage() {
         angular_pair_noise)
             run_actx_module angular_pair_noise
             ;;
+        angular_pair_density)
+            run_actx_module angular_pair_density
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
