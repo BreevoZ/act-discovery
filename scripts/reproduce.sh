@@ -668,6 +668,9 @@ reproduce_stage() {
         even_sign_bias)
             run_actx_module even_sign_bias
             ;;
+        even_sky_checks)
+            run_actx_module even_sky_checks
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
