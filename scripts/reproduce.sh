@@ -509,6 +509,9 @@ reproduce_stage() {
         velocity_shape_simulation)
             run_actx_module velocity_shape_simulation
             ;;
+        velocity_shape_coarse)
+            run_actx_module velocity_shape_coarse
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
