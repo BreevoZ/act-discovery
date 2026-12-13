@@ -407,6 +407,9 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        alias_slice)
+            run_actx_module alias_slice
+            ;;
         cmass_sky)
             run_actx_module cmass_sky
             ;;
