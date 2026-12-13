@@ -407,6 +407,11 @@ reproduce_stage() {
         ilc_inject)
             run_actx_module ilc_mixture
             ;;
+        dipole_diagnostics)
+            run_actx_module dipole_diagnostics
+            run_actx_module dipole_mass_stats
+            run_actx_module dipole_weights
+            ;;
         dipole_resume)
             run_actx_module gradient_stats
             run_actx_module gradient_resume --workers 4

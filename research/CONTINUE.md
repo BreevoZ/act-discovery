@@ -1,5 +1,8 @@
 # Continuation checkpoint
 
+**05:06 UTC, 13 December.** Read [disk constraints](storage.md) before use. Check actual Windows D and the reader, not guest df. Z1 and Z3b are recovered through 06aef1f. Named bounded stages dipole_resume and dipole_diagnostics use the local inputs. The latter needs the ACT archive, original N marks.csv and marks_lensing.npz and the Planck X coefficients. New finding and caveats in [log](log.md) Z4. See [Z5](selection_lensing_plan.md) for the frozen replication. No new downloads.
+
+
 ## Active recovery checkpoint · 13 December 2026, 04:52 UTC
 
 Read [host safety and operation](storage.md) first. Older instructions and capacity figures below are historical. Use a live guarded foreground reader plus the launch wrapper on this WSL host. All public inputs are present. No full replay trees, bulk expansion, downloads or unguarded jobs. Last checked D 89.91 GiB, C 111.48 GiB. Use current Windows readings for decisions. The public ledger is 48,812,006,195 bytes. Recheck before any future transfers. The 50 GB user ceiling and the stricter 49 GB project ceiling both apply.
