@@ -518,6 +518,12 @@ reproduce_stage() {
         velocity_shape_figures)
             run_actx_module velocity_shape_figures
             ;;
+        velocity_magnitude_data)
+            run_actx_module velocity_magnitude_data
+            ;;
+        velocity_magnitude)
+            run_actx_module velocity_magnitude
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
