@@ -488,6 +488,9 @@ reproduce_stage() {
         north_leverage)
             run_actx_module north_leverage
             ;;
+        pair_depth)
+            run_actx_module pair_depth
+            ;;
         projection_figures)
             run_actx_module projection_figures
             ;;
