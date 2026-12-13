@@ -791,6 +791,9 @@ reproduce_stage() {
         cylinder_band_stats)
             run_actx_module cylinder_band_stats
             ;;
+        cylinder_north_bands)
+            run_actx_module cylinder_north_bands
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
