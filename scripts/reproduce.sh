@@ -800,6 +800,12 @@ reproduce_stage() {
         cylinder_bearing_stats)
             run_actx_module cylinder_bearing_stats
             ;;
+        bearing_masks)
+            run_actx_module bearing_masks
+            ;;
+        bearing_mask_stats)
+            run_actx_module bearing_mask_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
