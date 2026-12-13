@@ -675,10 +675,10 @@ reproduce_stage() {
             run_actx_module even_mask
             ;;
         even_mask_rotation)
-            run_actx_module even_mask_data rotation
+            run_actx_module even_mask_exact rotation
             ;;
         even_mask_thin)
-            run_actx_module even_mask_data thin
+            run_actx_module even_mask_exact thin
             ;;
         width_figures)
             run_actx_module width_figures
