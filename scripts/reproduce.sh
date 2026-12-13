@@ -653,6 +653,9 @@ reproduce_stage() {
         even_sign_transfer)
             run_actx_module even_sign_transfer
             ;;
+        even_sign_central)
+            run_actx_module even_sign_central
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
