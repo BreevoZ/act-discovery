@@ -250,3 +250,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 224 -- bash scripts/reproduce.s
 ```
 
 Template and map operations stay in memory in four-area batches on four workers. The two template runs saved 34,291,712 and 4,870,144 allocated bytes. Nine rows of overlapping 8° charts added 19,570,688 bytes. No uncompressed map or per-anchor product is written. The total compact allocation reached 1,038,036,992 bytes. All eight stages replayed from verified summaries with 17 tables and six graphics unchanged by hash. 776 tests passed. No science transfers.
+
+## Z33 · Single-source profile transfer
+
+[Measurement](../reports/member_profile.md) and [method](../reports/member_profile_method.md). Use the existing ACT maps, Z31 and Z32 inputs and the same two active Windows readers and project Conda environment.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 160 -- bash scripts/reproduce.sh member_projection member_simulation member_stats member_injection member_partition member_figures
+```
+
+The first projection used three areas at a time, with 48-row strips of galaxy counts in memory. The 72 groups used 35,397,632 allocated bytes. No uncompressed map or large simulation files were saved. The compact tree reached 1,073,434,624 bytes. Verified all 12 tables and six graphics by SHA-256 and ran 803 tests. The public-input ledger remained 48,812,006,195 bytes.
