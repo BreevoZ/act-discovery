@@ -575,6 +575,12 @@ reproduce_stage() {
         shell_balance_sky)
             run_actx_module shell_balance_sky
             ;;
+        shell_pair_data)
+            run_actx_module shell_pair_data
+            ;;
+        shell_pair_stats)
+            run_actx_module shell_pair_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
