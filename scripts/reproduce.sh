@@ -671,6 +671,9 @@ reproduce_stage() {
         even_sky_checks)
             run_actx_module even_sky_checks
             ;;
+        even_mask)
+            run_actx_module even_mask
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
