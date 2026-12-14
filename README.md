@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**ACT mask selection varies with local aperture RMS.** A 25% RMS increase corresponds to a [3.56 percentage point rise](reports/radio_scatter.md) in bright relative to reference NVSS clearance. The change persists after two offset tests. [Predicting the surviving flux distribution](reports/radio_dilation.md) improves slightly on withheld sky. A simple shift overestimates bright-end clearance and the SUMSS exponent is poorly constrained.
+
 **Testing a radio calibration on withheld flux ranges.** [Matching faint and bright NVSS stacks](reports/radio_cost.md) reduces all six intermediate-flux point errors at a control RMS cost of 0.358 μK at 2.1′. No interval establishes accuracy within 0.10 μK. [Regional extrapolation](reports/radio_declination.md) changes the sign of the errors, with uncertainty sensitive to the sky partition.
 
 **A map change reverses the radio aperture mean.** At 16,048 bright NVSS components, the [paired ACT temperature](reports/radio_blackbody.md) at 2.1′ goes from +4.006 to −1.409 μK when switching to the tSZ-deprojected map. A [predictor using two standard maps](reports/radio_predict.md) halves the RMS error on control positions but still misses 1.189 ± 0.067 μK at these components.
