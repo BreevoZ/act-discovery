@@ -2183,6 +2183,9 @@ reproduce_stage() {
         act_filter_alias_power)
             run_actx_module act_filter_alias_power
             ;;
+        act_filter_translate)
+            run_actx_module act_filter_translate
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
