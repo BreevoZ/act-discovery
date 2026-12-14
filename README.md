@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Does the three-pixel signal appear in the radio sky?** The [external positions](reports/radio_external.md) show much weaker structure than the ACT labels. A [local flux contrast](reports/radio_flux.md) in NVSS depends on separation and lacks clear replication in SUMSS. Simulated contamination can mimic the contrast.
+
 **Which ACT subtraction holes trace radio sources?** [A three-pixel pattern](reports/lattice.md) splits single holes into groups with 1.76 and 1.79 times as many excess radio counterparts per hole in [two separated radio surveys](reports/radio.md). [The periodic part](reports/lattice_model.md) has a smaller positive response of its own. [Independent checks](reports/radio_validation.md) show why a simple two-population interpretation is risky.
 
 **Are adjacent subtraction disks independent?** [Absolute X-ray phases](reports/registration_phase.md) align with the separating pixel boundaries. A noisy two-measurement model reproduces the sign. [Geographic offsets](reports/registration_geography.md) help on withheld western X-ray regions but fail to improve eastern optical matches. A separate integer-period scan reveals a three-pixel pattern.
