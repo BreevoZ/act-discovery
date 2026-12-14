@@ -56,3 +56,13 @@ def test_derivative_and_deletion():
     sub['clean']=data['clean']&(data['det']!=meta['det'][j])
     delta=b.summary(sub,b.info(sub,'clean'))[0].sum(axis=0)-ref
     np.testing.assert_allclose(delta,(pred-obs)[j,:,0,0],atol=1.e-13)
+
+def test_object_fields():
+    from actx import detector_stats as a
+    data=sample()
+    meta=b.info(data,'clean')
+    res=b.detector(data,meta)
+    rows=list(a.objects(meta,*res,{}))
+    np.testing.assert_array_equal([line['strict_pairs'] for line in rows],meta['pairs'][:,2])
+    np.testing.assert_allclose([line['local'] for line in rows],
+                          [line['strict']-line['compose'] for line in rows],atol=2.e-13)

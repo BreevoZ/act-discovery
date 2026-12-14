@@ -82,7 +82,7 @@ def objects(meta,total,obs,pred,cat):
     mask=b.masks((obs-pred)[:,J,0,0])
     for i,j in enumerate(k):
         r=dict(det=int(j),**{col:v[j] for col,v in cat.items()},
-            cells=meta['counts'][i],pairs=meta['pairs'][i,0],strict=meta['pairs'][i,2])
+            cells=meta['counts'][i],pairs=meta['pairs'][i,0],strict_pairs=meta['pairs'][i,2])
         for label,idx in zip(['left','right'],PAIR):
             r[label+'_code']=int(meta['hit'][i,1,idx])+2*int(meta['hit'][i,2,idx])
         for l,name in enumerate(b.MASKS):
