@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**The local completeness response of an ACT stack.** [Upweighting crowded DESI sightlines](reports/radio_completeness.md) moves the compensated LRG minus random y mean from +21.37 to +30.85 in units of 10⁻⁹. The fractional increase is 44.4% with pointwise limits 35.5% to 55.6%. A cross-region radio forecast has the opposite sign.
+
 **A deficit of radio matches near DESI emission-line galaxies.** The [126″ hit rate](reports/radio_incidence.md) is 16.845% at observed positions and 17.720% at paired 12′ offsets with identical ACT cuts. Catalogue weights reduce the difference and leave a depth gradient. The local response at survey randoms also depends on depth.
 
 **Radio selection at two DESI galaxy populations.** On common ACT sky the forecast for the [difference of red and emission-line galaxy shifts](reports/radio_populations.md) is +8.27. The measurement is +3.95. The error is −4.32 ± 1.29 in units of 10⁻⁹ in y. Matching the narrower overlap in redshift leaves a less precise, inconclusive result.
