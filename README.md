@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Matched ACT y and lensing change at different completeness weights.** [At identical red galaxies](reports/tail_shape.md), the two successive increments from C=1 through C=3 are 9.22 and 78.19 in 10⁻⁹ in y, versus 3.04 and 0.38 in 10⁻³ in convergence. A projected test finds no constant scaling at 95%. Region, angular scale and map choice matter.
+
 **Failed prediction on external lensing sky.** [Planck convergence at northern LRGs](reports/tail_lensing.md) rises from completeness weight one to two and shows little further rise to three. The second difference is −3.53 ± 1.75 in 10⁻³ convergence, opposite the predicted sign. The test of the relative high-C contribution is sensitive to block size.
 
 **Rare large completeness weights dominate the ACT response.** [Removing 57,351 red galaxies with C≥3](reports/radio_tail.md) leaves 14.7% of the original shift at galaxy positions. On the same strata the C=3 to C=2 difference exceeds the C=2 to C=1 difference by 70.41 [28.55, 112.26] in 10⁻⁹ in y.
