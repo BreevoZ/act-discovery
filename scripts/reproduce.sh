@@ -965,6 +965,9 @@ reproduce_stage() {
         member_mark_figures)
             run_actx_module member_mark_figures
             ;;
+        thin_enumeration)
+            run_actx_module thin_enumeration
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
