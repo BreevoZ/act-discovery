@@ -1504,3 +1504,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z117 · Matching an aperture derivative in ACT
 
 [Report](../reports/act_filter.md). Specification 3c8133c, native measurements and rim amendment a093772, cross-fitted powers ed1155e, response and white comparison 507667e, figure 966aa8c. Matched local responses reduce background mean square at all four planned targets. Clear loss of response to broader profiles. Preserve the first mask abort and the extended-precision correction to nearly singular secondary estimates. All nine hashes and the native reconstruction agree. 1,543 tests pass. Next [finite angular bands](act_filter_band_plan.md).
+
+## 14 December 2026 · Z118 · Loss of angular support and response cancellation
+
+[Report](../reports/act_filter_band.md). Main plan b1f00c1, quadrature 45ebfa3, ratios 5f2397b, native spectra 2dbe328, diagnostic 1335e12 and 5aa8c7f, phase check 9c05b32 and bc47078, figure aec7164. At nominal limits four primary improvements persist. The triple nominal improvement reverses and has strong subpixel dependence. Replayed 12 outputs with identical digests. 1,552 tests pass. Next [explain the row variation](act_filter_alias_plan.md).

@@ -519,3 +519,7 @@ The [shape projection](racs_shape_input.md) used an additional 4,882,073 B after
 ## 14 December · Native ACT dual coefficients
 
 [Z117](../reports/act_filter.md#reproduction) used at most 192 MiB reserved. The signed offset coefficient checkpoint takes 18,021,198 B. No new map copies. Both host streams agreed with the probe at 19:10 and 19:20 UTC. At 19:16:03 UTC, project allocated 83,954,896,896 B, D free 96,480,923,648 B, C free 121,725,960,192 B, ledger 48,998,857,007 B.
+
+## 14 December · Bounded angular band tests and repository checkpoint
+
+[Z118](../reports/act_filter_band.md#reproduction) used ≤192 MiB reserved. Temporary moments stayed in memory. The requested Git snapshot through aec7164 advanced main by 755 commits, with an estimated thin pack of 67,413,933 B and a verified matching remote. At 19:36:06 UTC, project allocated 83,958,091,776 B, D free 96,481,112,064 B, C free 121,747,423,232 B, ledger 48,998,857,007 B.
