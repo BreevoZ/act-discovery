@@ -1097,6 +1097,9 @@ reproduce_stage() {
         bearing_figures)
             run_actx_module bearing_figures
             ;;
+        sweep_extract)
+            run_actx_module sweep_extract
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
