@@ -1211,6 +1211,9 @@ reproduce_stage() {
         registration_overlap)
             run_actx_module registration_overlap
             ;;
+        registration_phase)
+            run_actx_module registration_phase
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
