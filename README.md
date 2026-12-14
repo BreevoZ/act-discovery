@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**The signal in each DESI cap.** [The South Galactic Cap alone](reports/tail_regions.md) rejects proportional y and lensing responses to completeness weighting after coverage matching. The North passes the same check with larger errors. A direct test of the regional difference is inconclusive.
+
 **Matched ACT y and lensing change at different completeness weights.** [At identical red galaxies](reports/tail_shape.md), the two successive increments from C=1 through C=3 are 9.22 and 78.19 in 10⁻⁹ in y, versus 3.04 and 0.38 in 10⁻³ in convergence. A projected test finds no constant scaling at 95%. Region, angular scale and map choice matter.
 
 **Failed prediction on external lensing sky.** [Planck convergence at northern LRGs](reports/tail_lensing.md) rises from completeness weight one to two and shows little further rise to three. The second difference is −3.53 ± 1.75 in 10⁻³ convergence, opposite the predicted sign. The test of the relative high-C contribution is sensitive to block size.
