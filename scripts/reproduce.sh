@@ -1856,6 +1856,12 @@ reproduce_stage() {
         racs_field_moment_figures)
             run_actx_module racs_field_moment_figures
             ;;
+        racs_survivor_data)
+            run_actx_module racs_survivor_data
+            ;;
+        racs_survivor_rebuild)
+            run_actx_module racs_survivor_data --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
