@@ -1811,6 +1811,9 @@ reproduce_stage() {
         spt_release)
             run_actx_module spt_release
             ;;
+        racs_spt)
+            run_actx_module racs_spt
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
