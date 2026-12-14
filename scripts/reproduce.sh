@@ -1769,6 +1769,9 @@ reproduce_stage() {
         radio_act_phase)
             run_actx_module radio_act_phase
             ;;
+        radio_act_relabel)
+            run_actx_module radio_act_relabel
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
