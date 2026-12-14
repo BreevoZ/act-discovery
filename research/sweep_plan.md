@@ -1,0 +1,15 @@
+# Z41 · Do the surprising angular residuals follow new mask positions?
+
+**14 December 2026, after e3bf075.** The [Z40 search](../reports/circle_search.md) isolated western clean ACT residuals for a gate at zero and tags displaced in right ascension by ±2°, ±4° and ±6°. The strongest individual contributions to the within-stratum change come from both signs at 4°. A related strict-minus-main discrepancy yields a very large regional t value at one geographic partition. The direction for the next test is fixed by that search.
+
+## Fixed survey, new positions
+
+Hold the exact Z39 zero-shift centers, selection, weights, mean calculation and eligibility in the 171 full and 73 western regions fixed. Change **only** the mask used to tag detections. Reproduce the results at the seven original tag positions including zero. Use the [Z40 angular integral](../reports/circle_method.md) for the observed tag and geometric prediction at every new displacement, with the same 5′ proximity to the same source and inpainting failures. Continue to use the available belt of the masks. Include ACT redshift-compatible detections with or without the zero-flag cut.
+
+Around each of the six nonzero displacements v test both signs of increments from .05° through .95° at steps of .10°. There are 120 additional positions. Average the 60 positions at absolute increment .55° or more for a **fresh** comparison separated from the original choices. Average the 60 nearer ones separately. Also show the two directions separately and the dependence on distance from the selected positions. The coverage of the tagging sky can change with displacement. As a check, use mask footprint value alone to flag pairs with inadequate clearance anywhere around their circles over the full sweep. Quantify those losses and their influence. Keep the original selection as the common reference in this check.
+
+## Inference
+
+Use a new local family of four paired two-sided tests, adjusting with Holm. At zero selection shift in the western clean ACT sample test the mean residual (observed less predicted) on the fresh tags and its difference from the mean on the original six displaced tags, for the total coverage change (strict less main) and the within-stratum change (strict less composition). The differences are post-selection diagnostics because the original positions were singled out by their data. Even fresh displacements reuse all the same galaxies and detections. Evaluate stability under the nine spatial groupings, deletions, fixed-survey sign changes and alternative spacing. Check all flags and the full area descriptively. The number of displacements is not a sample size.
+
+Also plot ±1′ to ±60′ at one arcminute spacing around the original position. Look for effects at the scale of source holes before or after accounting for angular exposure. Use a simultaneous diagnostic over this curve for evidence of directional residuals. Any subsequent search for a feature is exploratory. Monitor true Windows free space and keep only small signed regional sums, with the [existing safeguards](storage.md).

@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**What if we hide the direction to each cluster?** [Averaging the mask over circles](reports/circle_bearing.md) predicts 0.948 [0.7995, 1.1659] of a measured selection effect. [Exact spherical arcs](reports/circle_method.md) reproduce its redshift dependence. An [audit of an extreme discrepancy](reports/circle_search.md) shows the influence of the geographic grid.
+
 **Can a selection effect pass two redshift checks?** [Moving ACT source masks](reports/mask_translation.md) recovers a loss of tagged cluster signal specific to close spectroscopic pairs. [Crossing 49 combinations](reports/translation_method.md) isolates a dependence on reusing the mask. An [aperture correction](reports/periodic_caps.md) has little impact on the audited tables.
 
 **Can a sky cut select which galaxy systems contribute?** [Raising coverage from 80% to 95%](reports/coverage_gate.md) cuts the ACT cluster response to spectroscopic pairs by 24% [11%, 38%] in common regions. The change is concentrated near source masks. [All orders of imposing the cuts](reports/coverage_method.md) and a population comparison expose a geometric ambiguity and sensitivity to region size.

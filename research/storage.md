@@ -331,3 +331,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.s
 ```
 
 The 54 four-region batches in compact/cylinder/pair_field/translated occupy 19,247,104 allocated bytes including the directory. The seam audit rebuilds the affected three regions in memory. Keep the [certified prefix](translation_resume.json) intact. No new transfers or reproduction trees. At 02:32 UTC the project accounted for 82,363,699,200 bytes including compact 1,702,711,296. D had 96,431,783,936 bytes free.
+
+## Z40 · Angular exposure at fixed separation
+
+[Results](../reports/circle_bearing.md). After the Z39 summaries and input checks, under both readers in act-research, use
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh bearing_extract bearing_stats bearing_checks bearing_residual bearing_sign bearing_student bearing_figures
+```
+
+The 57 three-region angular archives in data/derived/velocity/compact/cylinder/pair_field/bearing allocate 53,469,184 bytes including the directory. These are separate from the earlier rotation study one level above. Temporary pairs and angular arcs remain in memory. No new science transfers. At 02:55 UTC the project allocated 82,421,366,784 bytes including compact 1,756,180,480. D had 96,431,783,936 bytes free.
