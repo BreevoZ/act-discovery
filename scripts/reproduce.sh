@@ -1823,6 +1823,9 @@ reproduce_stage() {
         racs_ablation)
             run_actx_module racs_ablation
             ;;
+        racs_increment_figures)
+            run_actx_module racs_increment_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
