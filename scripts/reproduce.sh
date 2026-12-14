@@ -2129,6 +2129,9 @@ reproduce_stage() {
         racs_noise_figures)
             run_actx_module racs_noise_figures
             ;;
+        racs_affine_sample)
+            run_actx_module racs_affine_sample
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
