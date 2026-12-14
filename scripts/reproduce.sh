@@ -1049,6 +1049,9 @@ reproduce_stage() {
         coverage_stats)
             run_actx_module coverage_stats
             ;;
+        coverage_checks)
+            run_actx_module coverage_checks
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
