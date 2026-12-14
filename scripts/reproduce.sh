@@ -1844,6 +1844,9 @@ reproduce_stage() {
         racs_broadening_sim)
             run_actx_module racs_broadening_sim
             ;;
+        racs_broadening_figures)
+            run_actx_module racs_broadening_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
