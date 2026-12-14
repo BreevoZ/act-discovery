@@ -1468,3 +1468,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z107–108 · Local subtraction and its angular response
 
 [Measurement, proof and simulated skies](../reports/racs_axis_split.md). Plans e67b4d1 and 39af638. Method 8a2323e, errors dbb5184, windows 6248b47, injections ab15f59, figures 35f9d1e. Both reduction margins pass. A positive 0.00868 remains with one-degree smoothing, and its size depends strongly on the kernel width. Zero diagonal for split groups, predicted noise means 0.11261 for a shared group and 0.05165 for a pooled reference. Full-field injections reject a naive transfer calibration that only alters targets. Replayed 15 hashes with 1,478 tests. Next [Z109](racs_repeat_axes_plan.md).
+
+## 14 December 2026 · Z109 · Recurring radio directions
+
+[Cross-epoch study](../reports/racs_repeat_axes.md) after plan 1dec4c5. Verified public shape projection 83e8b4e, moments 859fd68, contrasts 592f570, exchanges f799ca9, figure b3d51fc. Resolved flat and steep excess alignment 0.22148 and 0.32880, both clear zero. A small imaginary term becomes inconclusive after the neighbor contrast. The resolved flat S subset alone has just 53 pairs. Unresolved groups show weak positive differences with negative nearby terms. Nine matching outputs, 1,485 tests. Next [Z110](racs_repeat_act_plan.md), link to ACT in a restricted radio group.

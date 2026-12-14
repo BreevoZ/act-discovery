@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Individual directions repeat across ASKAP epochs.** In [pairs of weakly elongated low1 sources](reports/racs_repeat_axes.md) classed as resolved at low2, cross-epoch alignment exceeds a nearby-object comparison by 0.221 [0.116, 0.327] for flat spectra and 0.329 [0.280, 0.377] for steep spectra. The second beam matters, and the flat result relies heavily on code M. Both observations use the same telescope.
+
 **Disjoint references remove a false correlation and suppress broad sky modes.** On [74,089 radio pairs](reports/racs_axis_split.md), local correction using separate sets of sources takes alignment from 0.46077 to 0.00868. Reusing references produces 0.11261 even for random directions. Only 0.52% of the uncorrected response to an additive ℓ = 20 signal remains when both targets and references see it.
 
 **Faint radio directions align across catalog tile boundaries.** In [12,977 disjoint radio sources](reports/racs_tile_axes.md), the mean alignment is 0.439 within tiles and 0.411 across. The difference narrowly fails the primary test. Shuffling within 1° bins reproduces most of both measurements. Catalog angles of barely resolved objects can carry strong local structure.
