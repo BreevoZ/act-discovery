@@ -1,0 +1,23 @@
+# Z55 · How much information about the within-corner label survives subtraction?
+
+14 December 2026 following f7727de. [Collapsing candidate positions](../reports/microwave_corner.md) to an identical corner suppresses one directional first moment. That leaves open the dependence between the image and the observed assignment. Use the common position to avoid giving a predictor the answer through the apertures or the choice of radio center. The question is conditional on knowing the grid corner of an eligible single B and the broad radio region. The local images are part of the same data products as the mask. Classification does not provide an independent source detection.
+
+## Train in one radio survey's footprint, test in the other
+
+Target the four combinations of signs s along the two axes (0 gives +, 2 gives −), in the **fixed count orientation o evaluated at the shared corner**. No choice of label changes this position. Assign radio status using the 40″ aperture at that corner, and use longitude, latitude and sky cells computed there. Exclude any corner with nonunique target assignments or resolve the issue before measuring performance. Document duplicate sites. Train separately for hit and miss. Primary tests use all B singles in the Z54 areas with NVSS training and SUMSS scoring, then SUMSS training and NVSS scoring. The two scores are dependent because the same two regions are used throughout.
+
+Use a four-way probability model. The baseline has intercepts for the four aligned classes. For each candidate k with native signs u and v add
+
+    Σ_m β_m [u cos(Dec) G_w,m + v G_n,m].
+
+Here the gradients at the fixed corner use a 2′ radius. The cos(Dec) encodes the physical separation in the west direction. Fit by maximizing the training conditional log likelihood. Standardize in fixed units 20 μK/arcmin in T and 2 × 10⁻⁶/arcmin in y. Use a unit quadratic penalty on the resulting map coefficients for numerical stability, no penalty on the intercepts. No centering or tuning on the test set. Compare T only and all four gradients. The map case and the use of count orientation were motivated by previous studies of both regions.
+
+* Primary endpoint is improvement in average log probability of the true class, measured in bits per field, for all four maps against the count baseline and against T only. Four hit × test area combinations, yielding **eight tests**. Keep them together for multiplicity. Report the training and scoring variations by 6° geographic deletion, with re-estimation on training deletions. Evaluate uncertainty also conditional on the fitted training model. Provide proper-score and top-choice diagnostics including reliability, Brier score, overall and class-balanced accuracy, confusion and the distribution of confidence. A score change can reflect baseline misspecification and does not estimate the total mutual information.
+* Check both swapped sign axes and perpendicular projections, displaced clean apertures, score sensitivities to probability clipping and high gradients, and random permutation of map vectors within the test region's sky cells. For each score apply the same nuisance baseline and class definition. Also consider a within-region geographic cross-fit and coarser uncertainty checks. Compare the map coefficients and inspect disagreements with simple radial profile predictions.
+* Validate pixels on a grid defined only by the corner. Confirm the image, sky orientation, evaluation footprint and radio status are invariant to any of the four possible labels. Test a stricter interior subset for which all possible positions pass footprint, radio coverage, Galactic cuts, inpainting and isolation requirements. Never use the subtraction mask raster itself as a predictor. Check matched displaced controls at ±30 coordinate arcminutes with strict mask exclusions independent of the candidate label.
+
+## What the test cannot establish
+
+Even a sky with **uniformly random subpixel positions** can yield predictive gradients if real sources remain near the measured coordinates, or if their subtracted models leave residuals centered on the original sites. Test small injected examples. [CMB mapmaking](https://arxiv.org/abs/1906.08030) and [filter leakage](https://arxiv.org/abs/2211.13870) provide motivation to check residuals. No assumption that a particular mechanism describes these [released NILC maps](https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_nilc_info.html). Avoid calling the probabilities astrophysical purities.
+
+The [storage interlock](storage.md) remains mandatory. Use local data and small summaries only.
