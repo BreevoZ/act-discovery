@@ -1247,6 +1247,12 @@ reproduce_stage() {
         radio_positions)
             run_actx_module radio_positions
             ;;
+        lattice_figures)
+            run_actx_module lattice_figures
+            ;;
+        radio_figures)
+            run_actx_module radio_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
