@@ -1853,6 +1853,9 @@ reproduce_stage() {
         racs_field_moment_sim)
             run_actx_module racs_field_moment_sim
             ;;
+        racs_field_moment_figures)
+            run_actx_module racs_field_moment_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
