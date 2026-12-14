@@ -503,3 +503,7 @@ The [shape projection](racs_shape_input.md) used an additional 4,882,073 B after
 ## 14 December · Band contributions and transfer
 
 [Five stages](../reports/racs_peak_bands.md#reproduction) with tests and digest checks reserved 224 MiB. The 289 training matrices and all refits stayed in memory with three workers. No new downloads. Both Windows streams and independent capacity agreed at 18:23 UTC. At 18:25:28 UTC, project allocated 83,926,446,080 B, D free 96,480,923,648 B, C free 121,700,356,096 B, ledger 48,998,857,007 B.
+
+## 14 December · Noise and beam tests
+
+[Five stages](../reports/racs_gaussian.md#reproduction) and full suite with a 164 MiB replay reservation. FFT grids and 43 × 43 cutouts generated in batches of 64 and retained only in memory. Two workers for independent noise cases. Both readers and direct probe agreed at 18:31 UTC. At 18:35:34 UTC, project allocated 83,928,969,216 B, D free 96,480,923,648 B, C free 121,701,482,496 B, ledger 48,998,857,007 B.

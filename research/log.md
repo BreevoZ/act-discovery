@@ -1488,3 +1488,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z113 · Which band and which baseline?
 
 [Analysis](../reports/racs_peak_bands.md). Plans 88ed844 and 24132b1. Band decomposition 5027018, surface 1f53418, earlier telescopes 5dae0bc, transfer 9ad0b32, figure 3a01c6d. The north cannot resolve the band difference. K has more predictive value with contemporary totals than earlier spectra on 5,832 identical sources. A grid edge prompted a northern transfer experiment, which failed to establish the benefit of extrapolation. All 23 digests match, 1,511 tests pass. Next [noise covariance](racs_gaussian_errors_plan.md).
+
+## 14 December 2026 · Z114 · Peak weight and correlated noise
+
+[Proof and image experiments](../reports/racs_gaussian.md). Plans f01cb70 and bdc6457. Analytic filters and discrete kernels d2cc2d6, nonlinear refits 9dbda5c, recovered fit a65ebb1, sharp stationary envelope 660d507, plots 2fae7c4. A Gaussian covariance bounds the variance-minimizing weight at 1.10355 but a narrow ring gives 1.85135. The joint envelope survives general stationary spectra. Coarse sampling breaks it. One of 61,440 initial fits ran out of iterations. Recovered at 29 with a second solver check. All 13 output hashes match, 1,522 tests pass. Next [prediction and flux error](racs_prediction_noise_plan.md).
