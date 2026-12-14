@@ -2390,6 +2390,9 @@ reproduce_stage() {
         tail_shape_sums)
             run_actx_module tail_shape_sums
             ;;
+        tail_shape_simulation)
+            run_actx_module tail_shape_simulation
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
