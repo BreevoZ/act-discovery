@@ -211,6 +211,8 @@ South & Aperture & 0.0081 [0.0076, 0.0085] & 0.0026 & 0.56039 & 0.06677 & 0.0670
 
 The normalized second cosine of power is 0.708 and 0.736, close to the native result. Fixing $d$ changes $f$ by less than 0.00014. Averaging phases roughly doubles sensitivity for this filter and band model but leaves it below half the aperture value. These fractions refer only to the mean square of these estimators across the translated layouts. They say nothing directly about the fraction of intrinsic sky power on any angular scale.
 
+\textbf{Could interpolation produce this effect?} Evaluating the same filters on just the even or just the odd rows changes $f$ by less than $6\times10^{-6}$. Even with independently adverse errors on every shifted output, reducing $f$ to one half for $M$ needs a maximum pixel error of at least $2.712\times10^{-9}$ in $y$ in the north and $2.338\times10^{-9}$ in the south. The largest error in 3.18 million withheld native pixel tests is $1.74\times10^{-10}$ or less. Native checks cannot constrain arbitrary structure between pixels (Appendix~\ref{app:tests}).
+
 \newpage
 \section{Limiting signal loss across a continuous band of cutoffs}
 \label{sec:limit}
@@ -340,12 +342,34 @@ In a local filter on an ACT product with three deprojections, the lowest raw pow
 
 \section{Data and reproducibility}\label{sec:repro}
 
-The ACT maps and masks are public at NASA LAMBDA \cite{lambda}. ASKAP data are from \href{https://casda.csiro.au/casda_vo_tools/tap}{CASDA}, project AS110, tables \texttt{racs\_dr1\_gaussians\_galacticcut\_v2021\_08\_v02} and \texttt{racs\_low2\_v02}. We use the second catalogue's corrected declination. The companion analysis contains exact selections, input manifests, checksums, test-fold coefficients, spatial deletions and scripts for all figures. The numerical sequence is fixed by the local analysis through Git revision \runid{e9133d3}. Protocols were recorded before their respective stages at \runid{3c8133c}, \runid{b1f00c1}, \runid{9f8edc5}, \runid{63a8ba7}, \runid{666ccf3}, \runid{a8360c6}, \runid{85b672a}, \runid{29c1238}, \runid{b7ad972} and \runid{fa4ea74}. All reported measurements use public inputs. The analyzed signals exclude the radio centers.
+The ACT maps and masks are public at NASA LAMBDA \cite{lambda}. ASKAP data are from \href{https://casda.csiro.au/casda_vo_tools/tap}{CASDA}, project AS110, tables \texttt{racs\_dr1\_gaussians\_galacticcut\_v2021\_08\_v02} and \texttt{racs\_low2\_v02}. We use the second catalogue's corrected declination. The companion analysis contains exact selections, input manifests, checksums, test-fold coefficients, spatial deletions and scripts for all figures. The local analysis runs through revision \runid{dd1680e}. Protocols were recorded before their respective stages at \runid{3c8133c}, \runid{b1f00c1}, \runid{9f8edc5}, \runid{63a8ba7}, \runid{666ccf3}, \runid{a8360c6}, \runid{85b672a}, \runid{29c1238}, \runid{b7ad972}, \runid{fa4ea74}, \runid{d04f360} and \runid{645fe6f}. All reported measurements use public inputs. The analyzed signals exclude the radio centers.
+
+\textbf{Numerical record.}
+Tests compare the rounded tables to files in the results directory. Names begin with \texttt{act\_filter\_} and end in \texttt{.csv}.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Comparison & Files\\
+\midrule
+Calibrated power & \texttt{band\_main}, \texttt{signed}\\
+Sampled least squares & \texttt{alias\_main}\\
+Translation of a fixed sky & \texttt{translate\_main}\\
+Response tolerance & \texttt{robust\_main}, \texttt{robust\_signal}\\
+Angular correlations & \texttt{stack\_main}, \texttt{stack\_delete}, \texttt{tail\_sharp}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\textbf{Interpolation tests.}
+For each native pixel predict its value from 16 or 24 surrounding rows excluding itself, or 12 rows of the opposite parity. Check both mask rows at each tap and count repeated uses separately. For the shifted grids use 12 even or 12 odd rows, or 24 consecutive samples. All sites survive. The 24-point estimate changes $f$ by less than $10^{-9}$. See \texttt{rowcheck\_pixels} and \texttt{interpolation\_main}. Holding out one pixel and using 12 neighbours on each side gives errors up to $2.04\times10^{-11}$ in $y$. This already exceeds the prediction for exact truncation at degree 4,000 and a full-circle bound of $10^{-3}$, including no allowance for storage errors.
 
 \section*{Acknowledgements}
 
 We thank ACT, Planck and NASA LAMBDA for the component maps and masks, and the RACS team, CSIRO, the Australia Telescope National Facility and CASDA for ASKAP data. We acknowledge the Wajarri Yamaji People, Traditional Owners of Inyarrimanha Ilgari Bundara, the site of the CSIRO Murchison Radio-astronomy Observatory. This independent analysis has no claimed endorsement by the survey teams.
 
+\newpage
 \appendix
 \section{Approximation and numerical checks}\label{app:tests}
 
@@ -361,6 +385,22 @@ Science and mask rows are displaced by $0.25\arcmin$. We check both neighboring 
 
 \textbf{Injection and interpolation.}
 Quadrature of Eq.~\eqref{eq:beam} uses 76 Gauss--Legendre nodes on each smooth segment and 32 Chebyshev coefficients in squared radius. Selected spherical sums differ by less than $10^{-8}$ in nominal units. On complex row modes with 117 shifts the 16-point interpolation error peaks at $4.28\times10^{-10}$ for multipole 4,000 and 0.183 at 17,000. We therefore limit translations to $\triple$. The native reconstruction agrees to $6\times10^{-13}$, and switching to a 12-point stencil changes the fitted coordinates by less than $2.2\times10^{-8}$ RMS.
+
+\textbf{Uniform row error.}
+If a sky has spherical degree at most $L$, its restriction to a meridian is a trigonometric polynomial of degree at most $L$. This follows by restricting monomials in the three Cartesian coordinates. On that complete great circle let the largest absolute value be bounded by $B$. Repeated application of Bernstein's trigonometric inequality \cite{trig} bounds the $2m$th derivative in pixel coordinates by $(Lh)^{2m}B$, $h=\pi/21600$. With samples $1-m,\ldots,m$, the interpolation remainder at $x\in[0,1]$ is bounded by
+\begin{equation}
+ \frac{(Lh)^{2m}B}{(2m)!}\prod_{k=0}^{m-1}(x+k)(1+k-x)
+ \ \leq\ E_L B,
+ \qquad E_L=\frac{(Lh)^{2m}}{(2m)!}\prod_{k=0}^{m-1}(k+1/2)^2 .
+\end{equation}
+Every factor is maximal at the midpoint. The sum of absolute Lagrange weights is also largest there. Pairing nodes $-j$ and $1+j$ gives the same product with factor $j$ omitted, times $(2j+1)/[(m-1-j)!(m+j)!]$. For 16 points $E_{4000}=5.16\times10^{-10}$. If the sky has a remaining term bounded by $r$ at sampled and shifted pixels, a sufficient uniform error allowance is $E_L B+(1+\Lambda)r$ with $\Lambda$ the maximum sum of absolute weights.
+
+\textbf{How much error changes the conclusion?}
+Let $e$ bound the error of each interpolated pixel, and $d_{i\phi}$ be the sum of absolute weights of the realized measurement kernel. Allow any corrected output $z_{i\phi}\in [Y_{i\phi}-e d_{i\phi},Y_{i\phi}+e d_{i\phi}]$ independently. To cross a fraction $g$ the weighted mean over sites of $(1-g)\overline{z^2}-\bar z^2$ must cross zero, with bars denoting phase averages. For a minimum, at each site minimize
+\begin{equation}
+ (1-g)\left[\overline{\operatorname{dist}(u,[Y-ed,Y+ed])^2}-g u^2\right]
+\end{equation}
+over real $u$. Completing the square in $u$ and interchanging minima gives the identity. Sorting 16 endpoints determines the quadratic pieces. For a maximum the objective in $z$ is convex in each coordinate at our targets, so we check all 256 vertices. We bisect in $e$ and verify a realizing set of outputs. This permits more freedom than an error field shared by all the measurements.
 
 \newpage
 \section{Enclosing the cutoff response}\label{app:poly}
@@ -478,6 +518,8 @@ Set $R$ to the degree count and $m=18$. Changing to $m=22$ and five-sixths as ma
 \href{https://doi.org/10.1017/pasa.2026.10225}{The Rapid ASKAP Continuum Survey VIII, 887.5\,MHz images and catalogues}. PASA.
 \bibitem{das} S. Das, A. Hajian and D.~N. Spergel (2009).
 \href{https://doi.org/10.1103/PhysRevD.79.083008}{Efficient power spectrum estimation for high resolution CMB maps}. Phys. Rev. D, 79, 083008.
+\bibitem{trig} H. Queff\'elec and R. Zarouf (2019).
+\href{https://arxiv.org/abs/1903.10801}{On Bernstein's inequality for polynomials}. arXiv:1903.10801.
 \bibitem{lorenz} R. Lorenz and S. Boyd (2005).
 \href{https://www.web.stanford.edu/~boyd/papers/rmvb.html}{Robust minimum variance beamforming}. IEEE Trans. Signal Process., 53, 1684.
 \bibitem{allen} L. Allen and R. C. Kirby (2021).
