@@ -2294,6 +2294,9 @@ reproduce_stage() {
         radio_central_sums)
             run_actx_module radio_central_sums
             ;;
+        radio_central)
+            run_actx_module radio_central
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
