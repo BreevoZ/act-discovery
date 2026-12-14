@@ -1220,6 +1220,9 @@ reproduce_stage() {
         lattice_raw)
             run_actx_module lattice_raw
             ;;
+        lattice_classes)
+            run_actx_module lattice_classes
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
