@@ -2210,6 +2210,9 @@ reproduce_stage() {
         radio_scales_audit)
             run_actx_module radio_scales_audit
             ;;
+        radio_veto_paper)
+            run_actx_module papers radio_veto_paper
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\input{reports/paper_style.tex}
+\newcommand{\shorttitle}{Radio selection in microwave stacks}
+\newcommand{\revision}{14 December 2026}
+\hypersetup{pdftitle={Radio-source selection changes the reference level of ACT Compton-y stacks},
+ pdfsubject={A paired analysis of DESI galaxy positions, survey randoms and disjoint southern sky}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\unit}{\ensuremath{10^{-9}}}
+\begin{document}
+\paperhead{OBSERVATIONS \enspace / \enspace GALAXIES AND THE MICROWAVE SKY}{Radio-source selection changes the reference level of ACT Compton-$y$ stacks}
+
+\begin{summary}
+Rejecting galaxy positions near radio sources also selects a different microwave background. We measure this effect on the ACT--Planck DR6.02 Compton-$y$ map using a compensated aperture. At $2.1\arcmin$, excluding NRAO VLA Sky Survey entries from the central disk increases the signal by $(21.61\pm1.51)\times10^{-9}$ at 693,092 matched DESI luminous red galaxies and by $(24.20\pm0.57)\times10^{-9}$ at 6,862,618 survey random positions. The difference in changes is $(-2.58\pm1.43)\times10^{-9}$. In disjoint southern sky, excluding Sydney University Molonglo Sky Survey entries raises the signal by $(17.77\pm0.49)\times10^{-9}$ at uniform locations. Moving the exclusion to the reference annulus reverses the sign. On fixed galaxy strata, changing the microwave aperture from $1.2\arcmin$ to $2.4\arcmin$ at fixed radio selection lowers the paired residual by $(9.05\pm1.72)\times10^{-9}$, averaged over two exclusion radii. The trend survives a correction for requiring radio survivors in small groups. A simple count covariance describes the shift closely on uniform sky but fails near selected clusters. We recommend measuring the conditional reference and varying the two radii independently before interpreting a shift as a change in galaxy gas or radio emission.
+\end{summary}
+
+\section{What is the appropriate null?}
+
+A mean microwave signal consistent with zero at random positions is a useful check on a stacking pipeline. It leaves a separate question open. What would the same pipeline measure at positions chosen to have no nearby radio source? If the external catalogue traces structure in the map, even a set of directions generated without reference to galaxies can acquire a signal after this selection.
+
+Low-frequency radio sources can coincide with hot gas and contribute to millimetre emission \cite{gralla}. Recent work has studied radio selection in ACT galaxy stacks, gas signatures in ACT and DESI, and foreground contributions to cross-correlations \cite{battaglia,moore,zhao}. Correlations between cosmological fields and source masks also affect other microwave observables \cite{fabbian,lembo}. Here the object of study is the change of the reference mean itself, measured directly on the released sky.
+
+We use identical additional geometric selections on galaxies and survey randoms. A second radio catalogue on disjoint sky tests the sign without any optical survey selection. We then separate the radius at which radio neighbours are removed from the aperture used to measure the field. A conditional sampling calculation quantifies how small matched groups change the comparison.
+
+\newpage
+\section{Apertures, catalogues and target populations}
+
+\subsection{The field and the radio selection}
+
+We use the publicly released ACT--Planck DR6.02 needlet internal linear combination maps \cite{coulton,lambda}. For angular radius $a$, define
+\begin{equation}
+ F_a = \frac{\sum_{r_i\leq a}y_i\cos\delta_i}{\sum_{r_i\leq a}\cos\delta_i}
+      -\frac{\sum_{a<r_i\leq \sqrt2a}y_i\cos\delta_i}
+             {\sum_{a<r_i\leq \sqrt2a}\cos\delta_i}.
+\end{equation}
+The radius $r_i$ is the great-circle separation of pixel center $i$ from the target direction and $\delta_i$ its declination. We use both regions' actual discrete areas on the $0.5\arcmin$ grid. The baseline requires $16\arcmin$ of footprint coverage and clearance of $3.7\arcmin$ from the source-subtraction and inpainting masks. We check both bracketing mask rows, displaced by $0.25\arcmin$ from a science row. The largest outer radius is $2.4\sqrt2\arcmin$, so these requirements cover the measured pixels at every radius.
+
+The additional veto uses all entries of the 1.4\,GHz NRAO VLA Sky Survey (NVSS) or the 843\,MHz Sydney University Molonglo Sky Survey (SUMSS) \cite{nvss,sumss}. We reject a position with an entry within $v$ (disk), between $v$ and $\sqrt2v$ (annulus), or anywhere within $\sqrt2v$ (joint). Boundaries enter the inner region. The number of catalogue components can differ from the number of physical hosts.
+
+Let $H=1$ if a position fails a specified veto. With nonzero retention, and the same parent weights in each expectation, the exact shift is
+\begin{equation}
+ \Delta=\E[F_a\mid H=0]-\E[F_a]=-\frac{\cov(H,F_a)}{1-\E H}.
+ \label{eq:shift}
+\end{equation}
+This identity holds within a stratum. We average the shifts with fixed pre-veto stratum weights. Define the paired residual $X(a,v)=\Delta_{\rm gal}-\Delta_{\rm ran}$. The two changes use the same map but different sets of directions.
+
+\subsection{Galaxy positions}
+
+The parent sample contains 2,138,627 distinct positive-weight luminous red galaxy (LRG) spectra at $0.4<z<1.1$ in the two DESI Data Release 1 clustering catalogues \cite{desi,ross}. We require $0.45\leq z<1.05$, $-34.5^\circ\leq\delta<23^\circ$, $|b|>20^\circ$ in Galactic latitude, and a second LRG at $4\arcmin\leq\theta<7\arcmin$ in the parent sample. With microwave coverage and source masks, 1,044,926 anchors qualify. This population was defined for a comparison of spectroscopic environments. Its selection matters for generalization to other LRG samples.
+
+For each anchor take the minimum $c|\ln(1+z_j)-\ln(1+z)|$ over these neighbours. The two arms used for matching have minima at most 1,500 or at least 5,000\,km\,s$^{-1}$. Intermediate cases enter a broader control sample only. The categories describe observed redshift separation and projection. Incomplete sampling of neighbours precludes a unique interpretation in terms of halo occupation.
+
+\newpage
+\subsection{Fixed masses and survey randoms}
+
+Within $6^\circ$ declination strips we use longitude cells approximately $6^\circ$ wide on the sky. We subdivide by redshift in bins of 0.05, exact observed neighbour count, nearest angular separation above or below $5.5\arcmin$, imaging system and whether at least three DESI tiles cover the position. For a stratum with $n,m$ galaxies in the two arms, set its mass to $h=nm/(n+m)$ before the radio cut. We require overlap and at least one survivor of the joint veto in both arms. Average the two arm means equally and combine the stratum means with weights $h$. Thus a cut changes the individuals contributing to a stratum while preserving its mass.
+
+We take both DESI LRG survey random catalogues with file index zero and apply the positive-weight, assigned-redshift, latitude, declination and ACT mask criteria. We impose no galaxy requirement on these positions. The cuts leave 6,865,780 out of 14,349,309 positions. For each combination of geographical cell and tile-depth class, we sum the contributing galaxy masses to obtain $H_b$. The reference is the average over these groups of the unweighted conditional mean of $F_a$ in group $b$, weighted by $H_b$. We use the same $H_b$ for every selection at fixed support. Matching depth and location in this way leaves possible differences in local radio density and environment.
+
+For the original $a=v=2.1\arcmin$ comparison, 693,092 parent galaxies and 6,862,618 reference locations contribute to 388 groups in 236 geographical cells. Every group retains at least 160 joint-veto randoms. A stricter support condition applies when crossing radii in Section~\ref{sec:cross}.
+
+\subsection{Spatial uncertainty and order of tests}
+
+Measurements overlap on the sky. We delete one geographical cell at a time, keeping all populations, filters and radii paired. If $T_{(-b)}$ is a statistic recomputed without cell $b$, our spatial standard error is
+\begin{equation}
+ \left[\frac{B-1}{B}\sum_{b=1}^B\left(T_{(-b)}-\overline{T}_{(-)}\right)^2\right]^{1/2}.
+\end{equation}
+We also resample $B$ cells with replacement 19,999 times for percentile intervals. For two-sided tests we reverse the signs of regional contrast numerators, using 99,999 random sign vectors shared within each family. We count ties and add one to the exceedance count and denominator. We apply the Holm procedure within each specified family. These calculations assume approximately independent regions and joint sign symmetry under the tested null. Larger groupings probe sensitivity to correlation across boundaries.
+
+We selected the radio geometries after earlier work on microwave source masks. The predictions on survey randoms followed inspection of galaxy measurements. We subsequently specified the southern tests, then a count approximation. The crossed-radius tests followed inspection of the equal-radius trend. Each stage had a separate recorded design. The resulting probabilities describe these conditional comparisons. They do not provide an experiment-wide discovery probability.
+
+\newpage
+\section{A stack induced by selection on the reference sky}
+
+Unless specified, all changes in $y$ below are in units of \unit. Error bars in the text denote one spatial standard error. The uncut mean at survey randoms is $-0.001\pm0.807$, consistent with zero. The disk veto increases it by $24.20\pm0.57$ (Table~\ref{tab:paired}). Excluding NVSS entries in the annulus instead produces a negative shift. The corresponding changes in the galaxy means have the same signs and similar amplitudes.
+
+\begin{center}
+\captionof{table}{\textbf{Paired selection at $2.1\arcmin$.} Changes are relative to the baseline with ACT masks only. The last column uses paired positions by sky cell. Values are in $\unit$ in $y$.}\label{tab:paired}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Radio cut & Galaxy shift & Reference shift & Difference of shifts\\
+\midrule
+Disk & $21.61\pm1.51$ & $24.20\pm0.57$ & $-2.58\pm1.43$\\
+Annulus & $-17.59\pm1.20$ & $-18.08\pm0.47$ & $0.49\pm1.17$\\
+Joint & $4.44\pm1.91$ & $6.17\pm0.77$ & $-1.73\pm1.88$\\
+Disk less annulus & $39.20\pm2.04$ & $42.28\pm0.73$ & $-3.08\pm1.96$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\fig{radio_random}{\textbf{Survey reference levels depend on the cut.} (a) Means at galaxies and DESI random positions, and their difference. (b) Shifts from the uncut value. (c) The disk cut with both radii varied together on separately matched samples. (d) Difference between radio geometries at random positions, changing weights, using each half of the catalogue or displacing only the radio query by $12\arcmin$. Bars span 1.96 spatial errors.}{fig:survey}
+
+Moving the radio query $12\arcmin$ west or east while leaving the microwave aperture fixed reduces the disk-minus-annulus difference at randoms to $-0.12\pm0.53$ and $0.31\pm0.67$. Splitting the survey randoms in half gives $42.04\pm0.82$ and $42.54\pm0.85$ at zero displacement. The two halves probe the same sky. These tests localize the association but do not identify which sky components cause it.
+
+\newpage
+\subsection{Which part of the aperture changes?}
+
+At galaxies the disk veto changes the mean $y$ in the central disk by $-0.13\pm2.78$ and in the reference annulus by $-21.75\pm2.09$. The positive shift in the compensated statistic arises almost entirely through the annulus. At random positions the central and annular means change by $6.70\pm1.67$ and $-17.49\pm1.40$. In the galaxy-minus-random comparison these become $-6.84\pm2.18$ and $-4.25\pm1.63$. The two terms have the same sign and partly cancel in the compensated measurement.
+
+\begin{center}
+\captionof{table}{\textbf{Six planned survey comparisons.} Intervals are pointwise 95\% paired block bootstrap limits. The last row uses blackbody temperature with the thermal Sunyaev--Zel'dovich (tSZ) signal deprojected and is in nK. Other rows are in $\unit$ in $y$. The smallest adjusted probabilities are limited by the number of sign trials.}\label{tab:tests}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Contrast & Change & 95\% interval & Holm $p$\\
+\midrule
+Random, disk & $24.20$ & $[23.08,25.29]$ & 0.00006\\
+Random, annulus & $-18.08$ & $[-19.03,-17.17]$ & 0.00006\\
+Random, joint & $6.17$ & $[4.64,7.69]$ & 0.00006\\
+Paired, disk & $-2.58$ & $[-5.35,0.23]$ & 0.147\\
+Paired, annulus & $0.49$ & $[-1.79,2.74]$ & 0.670\\
+Random, disk less annulus in $T$ & $-46.09$ & $[-56.12,-35.86]$ & 0.00006\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The disk and annulus residuals in Table~\ref{tab:tests} are compatible with zero. They also allow shifts relevant to a baseline galaxy signal of $34.16\pm2.56$. For example, a decrease of five units remains in the disk interval. The results do not establish equivalence. The random temperature signal and the variation of response across products make a universal additive correction particularly unlikely.
+
+\subsection{A simple source model as a sign check}
+
+Consider independent positive sources of common unit-integral Gaussian profile with uniform Poisson density $\lambda$. Let $G(r,d)$ be the fraction from a source at separation $d$ enclosed by radius $r$. This is the cumulative probability of a noncentral chi-square variate with two degrees of freedom, noncentrality $(d/\sigma)^2$ and upper limit $(r/\sigma)^2$. Its contribution to the continuous aperture is
+\begin{equation}
+ K_a(d)=\frac{2G(a,d)-G(\sqrt2a,d)}{\pi a^2}.
+\end{equation}
+Conditioning on no source in a region $V$ removes $\lambda\int_V K_a\,d\Omega$ from the expectation. For a $1.6\arcmin$ full width at half maximum and $a=v=2.1\arcmin$, the disk and annulus shifts per unit background intensity are $-0.526$ and $+0.235$. Simulating 8,192 sources in each zone per width with random pixel phases agrees within 0.002 in paired means across five widths. The signs for this positive-source example are opposite to the observed $y$ shifts. At a width of $4\arcmin$ the model annulus shift itself becomes negative. Component separation, beam response, real pressure and clustering can all affect this comparison.
+
+\newpage
+\section{A disjoint test in the southern sky}
+
+The same sky underlies both DESI samples. We therefore specified a further test on a disjoint declination range with a different radio survey. Use two independently scrambled Sobol sets, each with $2^{22}$ points uniform in right ascension and sine of declination, in each of $[-63^\circ,-35.5^\circ)$ and $[-34.5^\circ,23^\circ)$. Apply the same Galactic latitude and ACT cuts, with no optical requirement. The northern area overlaps the earlier DESI analysis. We use SUMSS in the south and NVSS in the north.
+
+We form $6^\circ$ cells as before and subdivide the southern ones at $-50^\circ$ and $-39.5^\circ$ to allow for depth and survey overlap. Each retained group has at least 200 eligible sites in each scramble. Use the total eligible count before radio selection as the group's fixed weight. The retained southern and northern calculations have 3,166,103 and 3,490,520 positions in 106 and 315 sky cells. These positions provide a numerical integration over available sky. The two nets do not provide independent observations of the same field.
+
+\fig{radio_uniform}{\textbf{Radio geometry and survey depth.} (a) Shifts in the two declination bands for $a=v=2.1\arcmin$. (b) Separate southern scrambles and displaced radio queries. (c) Changes of the disk-minus-annulus contrast with integrated flux threshold. (d) Direct catalogue comparison at the same sky positions. A common numerical threshold refers to different observing frequencies. Bars span 1.96 spatial errors.}{fig:uniform}
+
+All three specified southern signs replicate. The disk, annulus and joint shifts are $17.77\pm0.49$, $-11.17\pm0.35$ and $6.53\pm0.47$. The 95\% bootstrap limits are $[16.82,18.73]$, $[-11.86,-10.51]$ and $[5.60,7.43]$. All reach the adjusted probability floor of 0.00003. The disk-minus-annulus difference is $28.95\pm0.70$. The same difference averaged over two $12\arcmin$ query displacements falls to $0.05\pm0.31$. Uniform northern sky gives $44.61\pm0.72$ and $0.07\pm0.46$, respectively.
+
+\newpage
+\subsection{What carries over between catalogues?}
+
+The complete catalogues give disk-minus-annulus differences of $26.97\pm1.09$ for SUMSS and $43.56\pm1.82$ for NVSS at the same 561,615 locations with $-39.5^\circ\leq\delta<-35.5^\circ$. Requiring 20\,mJy in the respective catalogues gives $21.01\pm0.81$ and $17.24\pm0.77$. The paired SUMSS-minus-NVSS contrast changes from $-16.59\pm1.64$ to $+3.77\pm0.56$. Survey depth, component identification and spectral selection therefore matter even on a common sky.
+
+There are also limits to the numerical precision. The disk shifts obtained separately from the two southern scrambles are 18.13 and 17.42. Their paired difference is $0.71\pm0.48$. For the northern joint veto the scramble difference is $-2.89\pm1.19$. We retain this discrepancy as a caution about sub-unit comparisons between integrations. Results on the same matched locations generally provide more informative contrasts.
+
+\section{Separating selection from aperture size}\label{sec:cross}
+
+Varying the two radii together changes both the weights on microwave pixels and the objects retained. At $a=v=1.2\arcmin$ we found $X=6.72\pm1.20$ for the disk veto, compared with $-3.42\pm1.57$ at $2.4\arcmin$. These samples also had different eligible strata. To isolate the two operations we cross all three apertures with all three exclusion radii on a single set of strata.
+
+\subsection{Nine comparisons on common support}
+
+Require both arms to retain a galaxy with no NVSS entry out to $\sqrt2\times2.4\arcmin$. This leaves 677,964 galaxies in 38,798 strata and 6,860,668 reference directions in 384 sky and depth groups distributed over 234 geographical cells. The three disk vetoes retain 622,064, 545,978 and 514,358 galaxies. At fixed veto every aperture uses exactly the same individuals, weights and random positions. Changing the veto preserves strata and their masses but changes membership.
+
+For the endpoints $s=1.2\arcmin$ and $l=2.4\arcmin$, define
+\begin{align}
+ P &= \tfrac12\left[X(l,s)-X(s,s)+X(l,l)-X(s,l)\right],\\
+ V &= \tfrac12\left[X(s,l)-X(s,s)+X(l,l)-X(l,s)\right],\\
+ I &= X(l,l)-X(l,s)-X(s,l)+X(s,s).
+\end{align}
+The difference along the diagonal equals $P+V$. Here $P$ measures a change of aperture at fixed membership, averaged over the two endpoint vetoes. $V$ measures the corresponding veto change at fixed aperture. The interaction $I$ gives the difference between the two aperture paths. The same quantities can be formed separately from the galaxy and random shifts.
+
+A useful feature of this design is that a large interaction can be common to both populations. If so, a strong radius dependence of a raw shift need not persist in $X$. We test all three paired contrasts and also report the separate paths to avoid hiding a cancellation in either average.
+
+\newpage
+\subsection{The residual follows the measurement scale}
+
+\fig{radio_scales}{\textbf{The effect of a disk veto in $\unit$ in $y$.} Each column fixes the retained objects. In (a,b) blue spans 0 to 25. In (c) orange to blue spans $-8$ to 8. Cell uncertainties are one spatial standard error. Panel (d) shows $P$ with 1.96 spatial errors for the reference choices described in Section~\ref{sec:small}. The last row removes cluster neighbours from the galaxy sample only.}{fig:scales}
+
+\begin{center}
+\captionof{table}{\textbf{Two scales on fixed support.} All entries use the standard $y$ product and the disk veto. Contrasts in the last row account for covariance across selections and sky positions.}\label{tab:scales}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Sample & Aperture $P$ & Veto $V$ & Interaction $I$ & Total $P+V$\\
+\midrule
+Galaxies & $-0.97\pm1.68$ & $-2.35\pm1.21$ & $27.44\pm1.80$ & $-3.32\pm2.09$\\
+Randoms & $8.08\pm0.50$ & $-1.57\pm0.37$ & $29.15\pm0.76$ & $6.52\pm0.68$\\
+Paired & $-9.05\pm1.72$ & $-0.78\pm1.17$ & $-1.70\pm1.90$ & $-9.83\pm2.05$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Both raw interactions are large. At $a=1.2\arcmin$, increasing $v$ reduces the random shift by 16.14, whereas at $a=2.4\arcmin$ it increases it by 13.01. After pairing, the two aperture paths are $-8.20\pm1.42$ and $-9.90\pm2.39$. All three columns of Fig.~\ref{fig:scales}c have positive estimates at the smallest aperture and negative ones at the largest. The intervals for individual cells need not exclude zero.
+
+Paired 95\% bootstrap limits for $P,V,I$ are $[-12.42,-5.68]$, $[-3.09,1.45]$ and $[-5.39,2.04]$. The adjusted probabilities are 0.00003, 0.748 and 0.748. Regrouping the cells at $12^\circ$, $18^\circ$ and $24^\circ$, with and without half-width shifts, gives six negative intervals for $P$. The largest adjusted probability for $P$ is 0.00834. The coarsest comparisons have just 27 and 29 groups.
+
+\newpage
+\section{Conditioning on small groups}\label{sec:small}
+
+The galaxy and reference populations have very different group sizes. An arm containing a single galaxy can enter the matched sample only if that object survives the largest cut. Its change is then exactly zero, even when the corresponding population expectation is large. We quantify this effect under an explicit sampling model.
+
+\subsection{A conditional reference}
+
+Fix the observed group sizes, geographical memberships and list of retained strata. In each arm take $n$ independent draws with replacement from the corresponding empirical survey random population. Let $U$ denote survival under the largest joint veto, $S$ survival under the tested veto, with $U\subseteq S$ and probabilities $u,p$. Let $C$ be the event of at least one $U$ among the $n$ draws. Use $\mu$ for the original population mean and $\Delta_U,\Delta_S$ for the two population shifts. For $0<u<p\leq1$ define
+\begin{equation}
+ \alpha_n=\frac{u(1-u)^{n-1}}{1-(1-u)^n},\qquad
+ \beta_n=\frac{u[(1-u)^n-(1-p)^n]}{(p-u)[1-(1-u)^n]} .
+\end{equation}
+Then the expected change from the uncut arm mean $\overline F$ to the kept mean $\overline F_S$ is
+\begin{equation}
+ \E[\overline F_S-\overline F\mid C]
+     =(1-\beta_n)\Delta_S+(\beta_n-\alpha_n)\Delta_U.
+ \label{eq:finite}
+\end{equation}
+
+To see this, remove samples with no $U$ from the full expectation. Their probability is $(1-u)^n$ and their parent mean in expectation is $\mu-u\Delta_U/(1-u)$. The retained parent expectation is thus $\mu+\alpha_n\Delta_U$. For the kept mean, start with samples having at least one $S$. Remove the cases with $S$ but no $U$, which have probability $(1-u)^n-(1-p)^n$. Their selected mean in expectation is $[p(\mu+\Delta_S)-u(\mu+\Delta_U)]/(p-u)$. Dividing the remaining numerator by $\Pr(C)$ and subtracting the parent expectation gives Eq.~\eqref{eq:finite}. At $p=u$ the result is $(1-\alpha_n)\Delta_U$. It vanishes for $n=1$ and approaches $\Delta_S$ for fixed positive $u$ as $n$ grows.
+
+\subsection{Sensitivity to the conditioning model}
+
+With the original $2.1\arcmin$ support the expected paired residual under the sampling model is $-1.21\pm0.06$. Relative to this conditional reference the measured residual becomes $-1.37\pm1.43$. On common support the corresponding residual changes from $-2.73\pm1.43$ to $-1.42\pm1.44$. Its aperture term changes only from $-9.05\pm1.72$ to $-8.64\pm1.72$. The error on the model term reflects spatial variation conditional on the assumed sampling. Galaxy clustering, spectroscopic incompleteness and associations with radio objects can violate independence.
+
+Requiring five objects per arm before radio cuts leaves 482,133 matched galaxies and gives $P=-9.31\pm1.93$. Using pre-veto optical overlap weights and redistributing only within broad sky and depth groups gives $-9.48\pm1.69$. Giving all clear anchors equal parent weight gives $-9.46\pm1.24$ at 1,044,827 locations. These latter two comparisons require at least 20 parent galaxies and joint support in each broad group. They allow changes in optical composition.
+
+\newpage
+\section{How much can a count covariance predict?}
+
+A veto measures a probability of zero counts and so can depend on higher-order structure beyond conventional cross-correlations \cite{banerjee}. Suppose each radio entry independently activates a veto with probability $t$ and let $N$ count entries in the veto region. A random location survives with conditional probability $(1-t)^N$. The induced mean change and its derivative are
+\begin{equation}
+ \Delta(t)=\frac{\E[(1-t)^N(F_a-\E F_a)]}{\E[(1-t)^N]},\qquad
+ \Delta'(0)=-\cov(N,F_a).
+\end{equation}
+For Poisson $N$ of mean $\lambda$, weighting by $(1-t)^N$ changes its mean to $(1-t)\lambda$. If $\E[F_a\mid N]$ is affine, the derivative predicts $\Delta(1)$ exactly. This is a sufficient condition. Equality alone cannot demonstrate a Poisson process. With a general count distribution and the same affine relation, multiplying the slope by $\E N/\operatorname{Var}(N)$ gives the full change provided the variance is positive and zero counts occur.
+
+\fig{radio_count}{\textbf{Count approximation.} (a) Mean changes under thinning with the initial slope overlaid. (b) Error at full selection with and without a variance adjustment. (c) Stress tests near ACT clusters, including angular averages at fixed cluster radius and their residuals. (d) Contributions to the error from each count range under a common centering. Bars span 1.96 spatial errors.}{fig:count}
+
+At $a=v=2.1\arcmin$, the four disk and annular discrepancies from the initial slope have magnitudes below 0.2 in the uniform integrations. The same observations enter the measured and predicted changes, and we propagate their covariance. This agreement can involve cancellation. For the northern disk, writing $H=1_{\{N>0\}}$ and $p_H=\E H$, the exact error is
+\begin{equation}
+ \Delta(1)+\cov(N,F_a)=p_H\Delta(1)+\cov(N-H,F_a).
+\end{equation}
+The terms are $+5.51\pm0.12$ and $-5.49\pm0.22$. Ignoring multiplicity would miss one contribution.
+
+\newpage
+\subsection{A failure near cluster centers}
+
+\begin{center}
+\captionof{table}{\textbf{How far the count approximation transfers.} The upper rows use area samples at $2.1\arcmin$. The last three pool all eligible galaxy positions within $10\arcmin$ of an ACT cluster, irrespective of companion redshift. The last column gives measured change minus the initial slope and one paired spatial error. Values are in $\unit$ in $y$.}\label{tab:counts}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Positions & Cut & Measured & $-\cov(N,F_a)$ & Error\\
+\midrule
+SUMSS south & Disk & $17.772$ & $17.905$ & $-0.133\pm0.114$\\
+SUMSS south & Annulus & $-11.175$ & $-11.141$ & $-0.034\pm0.066$\\
+NVSS north & Disk & $26.070$ & $26.054$ & $0.016\pm0.172$\\
+NVSS north & Annulus & $-18.544$ & $-18.387$ & $-0.156\pm0.143$\\
+\midrule
+Cluster neighbours & Disk & $-81.8$ & $-88.9$ & $7.1\pm3.2$\\
+Cluster neighbours & Annulus & $-22.7$ & $-25.2$ & $2.6\pm1.6$\\
+Cluster neighbours & Joint & $-98.8$ & $-114.2$ & $15.4\pm5.4$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+We use the nearest projected center in version 1.0 of the ACT DR6 cluster catalogue \cite{actcluster}. Chance alignments are included. The 76,631 clear anchors within $10\arcmin$ are a different population from the matched arms. In this environment the disk shift is negative, and the count approximation overestimates the magnitude of the joint shift by $15.4\pm5.4$. We group by the cluster's sky cell, resample pooled means, and use centered block influences for sign trials. Among four planned tests of the disk, annulus and joint errors and their nonadditivity, only the joint error passes the 0.05 adjusted threshold ($p=0.014$, 95\% bootstrap interval $[4.7,25.8]$).
+
+This failure depends on a small tail. Of the 76,631 positions, 1,216 have at least three entries within $\sqrt2\times2.1\arcmin$. In the centered decomposition they contribute $24.4\pm4.0$ to the error, with partial cancellation elsewhere. Removing any single cluster leaves an error between 13.3 and 16.4. Restricting the center sample to fixed-filter signal-to-noise at most 12 reduces it to $3.3\pm4.5$. Truncation to two or fewer radio entries gives $-8.1\pm3.6$ and changes the quantity being tested. The association with high peaks is a material limitation of a linear prediction.
+
+For a geometric check we rotate the cluster-to-galaxy displacement by $11.25^\circ+22.5^\circ k$ for $k=0,\ldots,15$ on the sphere. We require at least eight directions passing the same geographic and microwave cuts. At 75,092 qualifying galaxy locations the disk-minus-annulus difference is $-61.8\pm8.7$. Holding each galaxy's actual veto fixed and replacing its field by the angular average gives $-101.1\pm7.4$. The paired remainder is $39.4\pm4.8$. Much of the sign reversal can therefore arise from selecting different projected radii around strong peaks. An angular average around a selected cluster can itself contain foregrounds and correlated structure.
+
+\newpage
+\section{Interpretation and recommendations}
+
+A large change in a microwave stack after a radio cut can be present on the reference sky alone. In the original $2.1\arcmin$ example the shift on the reference population slightly exceeds the shift at galaxies. The compensated galaxy signal rises even though the central disk barely changes. This example illustrates why a change in a compensated average does not identify a central source flux.
+
+The two-scale comparison gives an additional test. On fixed support the disk selection response at galaxies and randoms shows strong dependence on which angular region is empty. Much of that dependence cancels in the difference of shifts. A residual dependence on the microwave aperture survives both the finite-group model and changes in optical weighting. The exact level depends on the map. With a cosmic infrared background (CIB) spectrum deprojected, the aperture term is $-6.26\pm2.01$. With two CIB spectral derivatives also deprojected it is $-1.48\pm0.82$. The products have different angular support and CIB templates \cite{lambda}. In southern sky the annular shift itself changes sign in the most restricted product. This prevents a simple identification of the residual with a single spectral component.
+
+Cluster environment is another concern. In a control using all clear anchors, excluding galaxies within $10\arcmin$ of an ACT cluster gives a $2.1\arcmin$ residual of $6.59\pm1.02$ and $P=-7.05\pm1.27$. This cut was applied on the galaxy side only. It changes the sky represented by one term of the difference. An experiment applying a common cluster exclusion to reference and target positions would address that asymmetry.
+
+In applications we suggest publishing the two component means, the conditional reference mean and the difference of shifts. Hold the actual selected objects fixed when diagnosing an aperture effect. Match survey weights and sky exclusions wherever possible and check how many reference and target locations survive each cut. A reference estimated this way measures a conditional background. It cannot recover the counterfactual microwave signal of rejected objects. We do not attribute a bias to any published analysis with different radio matching, filter construction or frequency selection.
+
+\section{Data and reproducibility}
+
+The public map, survey and radio sources are given in the references. The companion analysis at local Git revision \runid{1093dbc} includes manifests, checksums, sky sums, figures and scripts. The chronological designs for galaxy stacks, survey randoms, disjoint sky, count response and the two-scale comparison are preserved in \runid{5dc94f0}, \runid{c0187f2}, \runid{2d62071}, \runid{2a6f312}, \runid{a9b88d5}, \runid{c0fadfb} and \runid{71355b6}. All nine radius combinations were regenerated on native maps and checked against the 20 disjoint chunks of survey positions. Independent sky-coordinate and radio-neighbour calculations at 468 positions validate the grouping across the two radii.
+
+\section*{Acknowledgements}
+
+We thank the ACT, Planck, DESI, NVSS and SUMSS teams, NASA LAMBDA and HEASARC for public data and documentation. This is an independent analysis of the released products.
+
+\newpage
+\paperrefs
+\bibitem{gralla} M.~B. Gralla et al. (2014).
+\href{https://doi.org/10.1093/mnras/stu1592}{Millimetre emission and the Sunyaev--Zel'dovich effect associated with low-frequency radio sources}. MNRAS.
+\bibitem{battaglia} N. Battaglia, J.-B. Melin, J.~C. Hill and J. Bartlett (2026).
+\href{https://arxiv.org/abs/2607.08721}{ACT DR6 measurements of locally bright galaxies, radio contamination and excess Compton-$y$ signal}. arXiv:2607.08721.
+\bibitem{moore} J.~E. Moore et al. (2026).
+\href{https://arxiv.org/abs/2609.08939}{Optical depths from ACT DR6 and DESI DR1 spectroscopic galaxies and optically selected clusters}. arXiv:2609.08939.
+\bibitem{zhao} G. Zhao, A. Krolewski and N. Afshordi (2026).
+\href{https://arxiv.org/abs/2606.28099}{Thermal SZ cross-correlations with unWISE galaxies, radio contamination, dust and electron pressure}. arXiv:2606.28099.
+\bibitem{fabbian} G. Fabbian, J. Carron, A. Lewis and M. Lembo (2021).
+\href{https://doi.org/10.1103/PhysRevD.103.043535}{Lensed CMB power spectrum biases from masking extragalactic sources}. Phys. Rev. D, 103, 043535.
+\bibitem{lembo} M. Lembo, G. Fabbian, J. Carron and A. Lewis (2022).
+\href{https://doi.org/10.1103/PhysRevD.106.023525}{CMB lensing reconstruction biases from masking extragalactic sources}. Phys. Rev. D, 106, 023525.
+\bibitem{coulton} W.~R. Coulton et al. (2024).
+\href{https://doi.org/10.1103/PhysRevD.109.063530}{High-resolution component-separated maps across one-third of the sky}. Phys. Rev. D, 109, 063530.
+\bibitem{lambda} ACT Collaboration. \href{https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_nilc_info.html}{DR6.02 needlet ILC maps and masks}. NASA LAMBDA.
+\bibitem{nvss} J.~J. Condon et al. (1998).
+\href{https://heasarc.gsfc.nasa.gov/W3Browse/radio-catalog/nvss.html}{NRAO VLA Sky Survey and HEASARC catalogue}. AJ, 115, 1693.
+\bibitem{sumss} T. Mauch et al. (2003).
+\href{https://heasarc.gsfc.nasa.gov/W3Browse/radio-catalog/sumss.html}{Sydney University Molonglo Sky Survey and HEASARC catalogue}. MNRAS, 342, 1117.
+\bibitem{desi} DESI Collaboration, M. Abdul Karim et al. (2025).
+\href{https://arxiv.org/abs/2503.14745}{Data Release 1 of the Dark Energy Spectroscopic Instrument}. arXiv:2503.14745.
+\bibitem{ross} A.~J. Ross et al. (2024).
+\href{https://arxiv.org/abs/2405.16593}{Construction of DESI large-scale structure catalogues}. arXiv:2405.16593.
+\href{https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/}{DR1 LSS v1.5 files}.
+\bibitem{banerjee} A. Banerjee and T. Abel (2023).
+\href{https://doi.org/10.1093/mnras/stac3813}{Tracer-field cross-correlations with nearest-neighbour distributions}. MNRAS.
+\bibitem{actcluster} ACT--DES--HSC Collaboration, M. Aguena et al. (2025).
+\href{https://arxiv.org/abs/2507.21459}{The ACT DR6 Sunyaev--Zel'dovich selected galaxy cluster catalogue}. arXiv:2507.21459.
+\end{thebibliography}
+\end{document}

@@ -70,3 +70,52 @@ def test_filter_paper():
                           *[fmt(x, "value", 5) for x in rows[2:]]])
     for key, expected in (("gain", gains), ("alias", cosine), ("trans", trans)):
         check_table("act_filter_paper", key, expected)
+
+
+def test_radio_paper():
+    def pm(rec, n=2):
+        return "$" + fmt(rec, "value", n, 1000) + r"\pm" + fmt(rec, "se", n, 1000) + "$"
+
+    def number(rec, n):
+        return "$" + fmt(rec, "value", n, 1000) + "$"
+
+    rows = []
+    for name, step in zip(("Disk", "Annulus", "Joint", "Disk less annulus"),
+                          ("D_change", "A_change", "joint_change", "exchange"), strict=True):
+        rows.append([name, *[pm(select("radio_random_profile", test="main", radius=2.1, sample=sample,
+                                       stage=step, map="y4", field="ap"))
+                             for sample in ("galaxy", "random", "residual")]])
+    check_table("radio_veto_paper", "paired", rows)
+    rows = []
+    for label, sample, stage in [("Random, disk", "random", "D_change"),
+                                 ("Random, annulus", "random", "A_change"),
+                                 ("Random, joint", "random", "joint_change"),
+                                 ("Paired, disk", "residual", "D_change"),
+                                 ("Paired, annulus", "residual", "A_change"),
+                                 ("Random, disk less annulus in $T$", "random", "exchange")]:
+        t = select("radio_random_test", sample=sample, stage=stage)
+        a, b = [fmt(t, k, 2, 1000) for k in ("lo95", "hi95")]
+        rows.append([label, number(t, 2), f"$[{a},{b}]$", fmt(t, "holm", 5 if float(t["holm"]) < .001 else 3)])
+    check_table("radio_veto_paper", "tests", rows)
+    rows = []
+    for label, name in [("Galaxies", "galaxy"), ("Randoms", "random"), ("Paired", "residual")]:
+        rows.append([label, *[pm(select("radio_scales_contrast", case="main", sample=name,
+                                        cut="D", layer="y4", field="ap", term=term))
+                              for term in ("aperture", "veto", "interaction", "total")]])
+    check_table("radio_veto_paper", "scales", rows)
+    rows = []
+    for name, area in [("SUMSS south", "south"), ("NVSS north", "north"), ("Cluster neighbours", None)]:
+        for label, region in [("Disk", "D"), ("Annulus", "A"), ("Joint", "joint")]:
+            meta = dict(radius=2.1, map="y4", region=region)
+            if area:
+                if region == "joint":
+                    continue
+                entries = [select("radio_count_series", area=area, rate=1, term=key, **meta)
+                           for key in ("delta", "term1", "res1")]
+                dp = 3
+            else:
+                entries = [select("radio_count_galaxy", sample="inside", kind="pooled", term=key, **meta)
+                           for key in ("delta", "linear", "res1")]
+                dp = 1
+            rows.append([name, label, number(entries[0], dp), number(entries[1], dp), pm(entries[2], dp)])
+    check_table("radio_veto_paper", "counts", rows)

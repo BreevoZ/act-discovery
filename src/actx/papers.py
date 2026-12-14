@@ -9,7 +9,7 @@ import tempfile
 
 from .compact import ROOT, staging
 
-TITLES = ("act_filter_paper",)
+TITLES = ("act_filter_paper", "radio_veto_paper")
 EPOCH = "1797206400"
 
 
