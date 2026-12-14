@@ -1,0 +1,10 @@
+column,n,unequal,max_error
+ra,4845,0,0
+dec,4845,0,0
+spectral_index_2,4845,0,0
+snr_95_ghz,4845,0,0
+raw_flux_95_ghz,4845,0,0
+snr_150_ghz,4845,0,0
+raw_flux_150_ghz,4845,0,0
+snr_220_ghz,4845,0,0
+raw_flux_220_ghz,4845,0,0

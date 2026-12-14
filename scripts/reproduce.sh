@@ -1805,6 +1805,12 @@ reproduce_stage() {
         racs_epochs_checks)
             run_actx_module racs_epochs_checks
             ;;
+        spt_inputs)
+            run_actx_module spt_inputs
+            ;;
+        spt_release)
+            run_actx_module spt_release
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
