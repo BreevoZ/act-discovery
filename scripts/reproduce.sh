@@ -1184,6 +1184,9 @@ reproduce_stage() {
         registration_stats)
             run_actx_module registration_stats
             ;;
+        registration_measure)
+            run_actx_module registration_measure
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
