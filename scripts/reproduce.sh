@@ -1904,6 +1904,9 @@ reproduce_stage() {
         racs_mode_transfer)
             run_actx_module racs_mode_transfer
             ;;
+        racs_mode_ratio)
+            run_actx_module racs_mode_ratio
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
