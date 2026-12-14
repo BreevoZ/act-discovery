@@ -1,0 +1,3 @@
+mask,candidates,mandatory,lower,upper,redundant,exact_components,private_count,smallest,covered,extra,missing,area_pixels,ambiguous
+S,71844,63103,63223,63234,8610,48372,5400424,1,6613878,0,0,445824000,72
+I,5070,1791,1792,1792,3278,1769,902316,11,905885,0,0,445824000,1
