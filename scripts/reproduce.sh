@@ -974,6 +974,12 @@ reproduce_stage() {
         thin_mean)
             run_actx_module thin_mean
             ;;
+        thin_measure)
+            run_actx_module thin_measure
+            ;;
+        thin_inject)
+            run_actx_module thin_inject
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
