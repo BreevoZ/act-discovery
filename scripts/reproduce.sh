@@ -1451,6 +1451,12 @@ reproduce_stage() {
         companion_mask_checks)
             run_actx_module companion_mask_checks
             ;;
+        companion_mask_audit)
+            run_actx_module companion_mask_audit
+            ;;
+        companion_mask_rebuild)
+            run_actx_module companion_mask_audit --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
