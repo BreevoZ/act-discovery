@@ -1775,6 +1775,9 @@ reproduce_stage() {
         radio_act_inverse)
             run_actx_module radio_act_inverse
             ;;
+        radio_act_identity)
+            run_actx_module radio_act_identity
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
