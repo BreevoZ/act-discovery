@@ -1055,6 +1055,9 @@ reproduce_stage() {
         coverage_figures)
             run_actx_module coverage_figures
             ;;
+        translation_extract)
+            run_actx_module translation_extract
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
