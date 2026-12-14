@@ -1367,6 +1367,9 @@ reproduce_stage() {
         microwave_geography_rebuild)
             run_actx_module microwave_geography_rebuild
             ;;
+        microwave_label_pixel)
+            run_actx_module microwave_label_pixel
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
