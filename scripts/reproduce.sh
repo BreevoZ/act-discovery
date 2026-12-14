@@ -2366,6 +2366,9 @@ reproduce_stage() {
         radio_redistribution_figures)
             run_actx_module radio_redistribution_figures
             ;;
+        radio_increment)
+            run_actx_module radio_increment
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
