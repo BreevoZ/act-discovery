@@ -1034,6 +1034,9 @@ reproduce_stage() {
         sensitivity_stats)
             run_actx_module sensitivity_stats
             ;;
+        sensitivity_refits)
+            run_actx_module sensitivity_refits
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
