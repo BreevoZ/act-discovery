@@ -2234,6 +2234,9 @@ reproduce_stage() {
         act_filter_robust_figures)
             run_actx_module act_filter_robust_figures
             ;;
+        act_filter_robust_gap)
+            run_actx_module act_filter_robust_gap
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
