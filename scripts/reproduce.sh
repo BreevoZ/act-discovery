@@ -2216,6 +2216,9 @@ reproduce_stage() {
         radio_symmetric_sums)
             run_actx_module radio_symmetric_sums
             ;;
+        radio_symmetric)
+            run_actx_module radio_symmetric
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
