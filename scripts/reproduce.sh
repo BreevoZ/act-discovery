@@ -2213,6 +2213,9 @@ reproduce_stage() {
         radio_veto_paper)
             run_actx_module papers radio_veto_paper
             ;;
+        radio_symmetric_sums)
+            run_actx_module radio_symmetric_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
