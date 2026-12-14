@@ -2126,6 +2126,9 @@ reproduce_stage() {
         racs_noise_gpu)
             run_actx_module racs_noise_gpu
             ;;
+        racs_noise_figures)
+            run_actx_module racs_noise_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
