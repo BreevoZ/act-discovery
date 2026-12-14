@@ -983,6 +983,12 @@ reproduce_stage() {
         thin_draw)
             run_actx_module thin_draw
             ;;
+        thin_mc)
+            run_actx_module thin_mc
+            ;;
+        thin_ratios)
+            run_actx_module thin_ratios
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
