@@ -92,4 +92,4 @@ In a fresh shell use `source scripts/env.sh` before every batch. This activates 
 
 ## Inputs
 
-Download names, byte sizes and primary URLs are in [data/sources.json](data/sources.json). The [SHA-256 manifest](data/checksums.json) records the file contents. Raw data are excluded from Git. A ledger counts reservations and actual transfers in `data/raw/ledger.jsonl`. Rerun the same fetch command to verify completed downloads or resume an interrupted one. Never run files from downloaded archives.
+Download names, byte sizes and primary URLs are in [data/sources.json](data/sources.json). The [SHA-256 manifest](data/checksums.json) records the file contents. The [two additional radio tables](research/radio_inputs.md) use a separate pinned reader and the same global transfer budget. Raw data are excluded from Git. A ledger counts reservations and actual transfers in `data/raw/ledger.jsonl`. Rerun the same fetch command to verify completed downloads or resume an interrupted one. Never run files from downloaded archives.
