@@ -1589,6 +1589,15 @@ reproduce_stage() {
         radio_shell)
             run_actx_module radio_shell
             ;;
+        radio_shell_audit)
+            run_actx_module radio_shell_audit
+            ;;
+        radio_shell_rebuild)
+            run_actx_module radio_shell_audit --rebuild
+            ;;
+        radio_shell_figures)
+            run_actx_module radio_shell_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

@@ -58,3 +58,22 @@ def test_layout_matches_all_six_direct_intervals():
     j,col,row,_,area=s.b.h.layout(ra,dec)
     for old,new in zip([j,col,row,area],[i,x,y,w],strict=True):
         np.testing.assert_equal(old,new[use])
+
+def test_independent_contrasts_and_aligned_block_sums():
+    from actx import radio_shell as h
+    rng=np.random.default_rng(7458)
+    n=180
+    v=rng.normal(size=(n,2,4,len(s.RANGES)))
+    x=dict(n=rng.integers(1,30,n),cell=rng.integers(0,17,n),values=v,
+           beam=rng.normal(size=(n,5)),residual=rng.normal(size=(n,4,5)))
+    use=np.arange(n)%3>0
+    k,m,t,b,r=h.aggregate(x,use)
+    z=h.pieces(t)
+    np.testing.assert_allclose(z[...,0]-z[...,1],z[...,4])
+    np.testing.assert_allclose(z[...,3:5],s.cap(t))
+    np.testing.assert_allclose(z[:,0]-z[:,1],z[:,2])
+    np.testing.assert_allclose(m.sum(),x['n'][use].sum())
+    for j,c in enumerate(k):
+        i=use&(x['cell']==c)
+        np.testing.assert_allclose(t[j,2],(v[i,0]-v[i,1]).sum(axis=0),atol=1.e-13)
+        np.testing.assert_allclose(r[j],x['residual'][i].sum(axis=0))
