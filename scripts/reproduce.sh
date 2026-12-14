@@ -1310,6 +1310,9 @@ reproduce_stage() {
         microwave_shift_validation)
             run_actx_module microwave_shift_validation
             ;;
+        microwave_shift_cross)
+            run_actx_module microwave_shift_cross
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
