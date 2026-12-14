@@ -119,3 +119,14 @@ def test_radio_paper():
                 dp = 1
             rows.append([name, label, number(entries[0], dp), number(entries[1], dp), pm(entries[2], dp)])
     check_table("radio_veto_paper", "counts", rows)
+
+
+def test_symmetric_cluster_table():
+    rows = []
+    for name, group in [("ACT, full area", "act"), ("ACT or X-ray, west", "west_both")]:
+        for symbol, effect in [("$X$", "center"), ("$P$", "aperture")]:
+            r = select("radio_symmetric_test", area=group, term=effect, width=6, offset=0)
+            est = "$" + fmt(r, "value", 2, 1000) + r"\pm" + fmt(r, "se", 2, 1000) + "$"
+            limits = "$[" + fmt(r, "lo", 2, 1000) + "," + fmt(r, "hi", 2, 1000) + "]$"
+            rows.append([name, symbol, est, limits, fmt(r, "holm", 5)])
+    check_table("radio_veto_paper", "symmetric", rows)

@@ -11,7 +11,7 @@
 \paperhead{OBSERVATIONS \enspace / \enspace GALAXIES AND THE MICROWAVE SKY}{Radio-source selection changes the reference level of ACT Compton-$y$ stacks}
 
 \begin{summary}
-Rejecting galaxy positions near radio sources also selects a different microwave background. We measure this effect on the ACT--Planck DR6.02 Compton-$y$ map using a compensated aperture. At $2.1\arcmin$, excluding NRAO VLA Sky Survey entries from the central disk increases the signal by $(21.61\pm1.51)\times10^{-9}$ at 693,092 matched DESI luminous red galaxies and by $(24.20\pm0.57)\times10^{-9}$ at 6,862,618 survey random positions. The difference in changes is $(-2.58\pm1.43)\times10^{-9}$. In disjoint southern sky, excluding Sydney University Molonglo Sky Survey entries raises the signal by $(17.77\pm0.49)\times10^{-9}$ at uniform locations. Moving the exclusion to the reference annulus reverses the sign. On fixed galaxy strata, changing the microwave aperture from $1.2\arcmin$ to $2.4\arcmin$ at fixed radio selection lowers the paired residual by $(9.05\pm1.72)\times10^{-9}$, averaged over two exclusion radii. The trend survives a correction for requiring radio survivors in small groups. A simple count covariance describes the shift closely on uniform sky but fails near selected clusters. We recommend measuring the conditional reference and varying the two radii independently before interpreting a shift as a change in galaxy gas or radio emission.
+Rejecting galaxy positions near radio sources also selects a different microwave background. We measure this effect on the ACT--Planck DR6.02 Compton-$y$ map using a compensated aperture. At $2.1\arcmin$, excluding NRAO VLA Sky Survey entries from the central disk increases the signal by $(21.61\pm1.51)\times10^{-9}$ at 693,092 matched DESI luminous red galaxies and by $(24.20\pm0.57)\times10^{-9}$ at 6,862,618 survey random positions. The difference in changes is $(-2.58\pm1.43)\times10^{-9}$. In disjoint southern sky, excluding Sydney University Molonglo Sky Survey entries raises the signal by $(17.77\pm0.49)\times10^{-9}$ at uniform locations. Moving the exclusion to the reference annulus reverses the sign. On fixed galaxy strata, changing the microwave aperture from $1.2\arcmin$ to $2.4\arcmin$ at fixed radio selection lowers the paired residual by $(9.05\pm1.72)\times10^{-9}$, averaged over two exclusion radii. The trend survives a conditional sampling calculation and symmetric exclusion of cluster neighbourhoods. A simple count covariance describes the shift closely on uniform sky but fails near selected clusters. We recommend measuring the conditional reference and varying the two radii independently before interpreting a shift as a change in galaxy gas or radio emission.
 \end{summary}
 
 \section{What is the appropriate null?}
@@ -257,6 +257,50 @@ This failure depends on a small tail. Of the 76,631 positions, 1,216 have at lea
 
 For a geometric check we rotate the cluster-to-galaxy displacement by $11.25^\circ+22.5^\circ k$ for $k=0,\ldots,15$ on the sphere. We require at least eight directions passing the same geographic and microwave cuts. At 75,092 qualifying galaxy locations the disk-minus-annulus difference is $-61.8\pm8.7$. Holding each galaxy's actual veto fixed and replacing its field by the angular average gives $-101.1\pm7.4$. The paired remainder is $39.4\pm4.8$. Much of the sign reversal can therefore arise from selecting different projected radii around strong peaks. An angular average around a selected cluster can itself contain foregrounds and correlated structure.
 
+
+\newpage
+\section{Apply the same cluster boundary to both populations}\label{sec:symmetric}
+
+In a broad-sample control we found $X(2.1\arcmin,2.1\arcmin)=6.59\pm1.02$ when only the galaxy sample excluded locations near ACT clusters. This changes one side of a paired comparison. We therefore repeat the entire measurement outside $10\arcmin$ of the 10,040 ACT cluster positions, applying the same condition to galaxies and survey randoms. In western sky, defined by Galactic longitude above $180^\circ$, we additionally require clearance from the 12,247 eRASS1 primary X-ray systems \cite{erass}. This region approximates X-ray coverage. Neither catalogue is complete and the catalogues overlap.
+
+Use all clear anchors with neighbours irrespective of velocity difference. Retain sky and depth groups with at least 20 galaxies outside the cluster boundary and joint radio survivors out to $\sqrt2\times2.4\arcmin$ in both outside populations. Weight groups by the eligible galaxy counts \emph{before} cluster exclusion for all comparisons. This leaves 1,044,781 galaxy anchors and 6,864,701 reference positions in the full-area comparison. Of these, 968,161 and 6,411,958 are outside the cluster boundary. In the western test 482,257 galaxies and 2,909,164 references remain outside both catalogues.
+
+\fig{radio_symmetric}{\textbf{A change on the reference side matters.} (a) Galaxy-minus-reference change as either or both populations exclude cluster neighbours. (b) Individual radio shifts before and after both exclusions. In (c,d), the first three rows use ACT centers. West, X-ray uses just X-ray positions, and West, both excludes the union. Teal marks the two specified samples. Bars span 1.96 paired spatial errors.}{fig:sym}
+
+At fixed weights, the $2.1\arcmin$ residual goes from $-1.68\pm1.04$ to $6.67\pm1.01$ with galaxy-only removal, then to $2.99\pm0.98$ with symmetric ACT removal. The last step comes from a $3.68\pm0.24$ increase in the reference shift. Even a spatial restriction motivated by the galaxy sample can affect a radio-selected stack of survey randoms.
+
+\newpage
+\subsection{Aperture effect and composition}
+
+\begin{center}
+\captionof{table}{\textbf{Four paired tests after symmetric cluster exclusion.} The level $X$ refers to $a=v=2.1\arcmin$. $P$ is the aperture contrast. The two geographic samples overlap. The intervals use joint draws of the union of cells with a separate normalization for each sample. All estimates are in $\unit$ in $y$.}\label{tab:symmetric}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Excluded centers & Term & Estimate & 95\% interval & Holm $p$\\
+\midrule
+ACT, full area & $X$ & $2.99\pm0.98$ & $[1.08,4.92]$ & 0.00508\\
+ACT, full area & $P$ & $-8.83\pm1.26$ & $[-11.31,-6.41]$ & 0.00004\\
+ACT or X-ray, west & $X$ & $2.13\pm1.40$ & $[-0.61,4.82]$ & 0.13288\\
+ACT or X-ray, west & $P$ & $-11.34\pm1.85$ & $[-14.98,-7.76]$ & 0.00004\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The negative aperture dependence persists in both regions while the western level is uncertain. In all six larger sky groupings both aperture intervals remain negative and their adjusted probabilities are at most 0.001. The two coarsest western analyses have only 15 contributing cells. The point estimates in the west use overlapping populations. Removing ACT centers alone gives $2.24\pm1.38$, and removing only X-ray centers gives $-1.37\pm1.44$. The catalogue choice affects the point estimate. A difference of nominal significance levels cannot establish different physical responses.
+
+\subsection{Which positions drive the change?}
+
+Within one sky and depth group, take either the galaxy population or the reference population. Let $q_0,q_1$ be the proportions within the cluster boundary before and after the radio cut, and let $d_0,d_1$ be the corresponding differences between mean fields inside and outside. The difference between the full radio shift and the shift outside the boundary is exactly
+\begin{equation}
+ q_1d_1-q_0d_0=q_1(d_1-d_0)+(q_1-q_0)d_0 .
+\end{equation}
+The first term is the difference of within-region shifts with final weights. The second reflects changing representation of the cluster neighbourhood at its initial mean contrast. If the inside group is initially empty both terms vanish. If it empties under the veto the first term vanishes. The split depends on this choice of initial and final weights.
+
+For the full-area $2.1\arcmin$ test, the weighted fraction near ACT centers falls from 7.33\% to 7.08\% for galaxies and from 6.68\% to 6.52\% for the reference. The difference between full and outside shifts is $-8.36\pm0.56$ at galaxies and $-3.68\pm0.24$ at reference locations. The resulting $-4.68\pm0.44$ paired difference splits into $-4.22\pm0.42$ and $-0.45\pm0.06$, up to rounding. Most of the difference thus arises within the two broad regions. Substantial changes in projected cluster radius inside the boundary can contribute to this term, consistent with the rotation experiment.
+
+By comparison the paired aperture effect changes by only $-0.65\pm0.34$ between full and outside measurements. Across symmetric ACT clearance radii of $2.1\arcmin$, $5\arcmin$, $10\arcmin$, $15\arcmin$ and $20\arcmin$, $P$ lies between $-8.84$ and $-8.27$. The retained cells vary slightly with radius. These diagnostics strengthen the evidence for a scale dependence and leave its physical origin open.
+
 \newpage
 \section{Interpretation and recommendations}
 
@@ -264,17 +308,17 @@ A large change in a microwave stack after a radio cut can be present on the refe
 
 The two-scale comparison gives an additional test. On fixed support the disk selection response at galaxies and randoms shows strong dependence on which angular region is empty. Much of that dependence cancels in the difference of shifts. A residual dependence on the microwave aperture survives both the finite-group model and changes in optical weighting. The exact level depends on the map. With a cosmic infrared background (CIB) spectrum deprojected, the aperture term is $-6.26\pm2.01$. With two CIB spectral derivatives also deprojected it is $-1.48\pm0.82$. The products have different angular support and CIB templates \cite{lambda}. In southern sky the annular shift itself changes sign in the most restricted product. This prevents a simple identification of the residual with a single spectral component.
 
-Cluster environment is another concern. In a control using all clear anchors, excluding galaxies within $10\arcmin$ of an ACT cluster gives a $2.1\arcmin$ residual of $6.59\pm1.02$ and $P=-7.05\pm1.27$. This cut was applied on the galaxy side only. It changes the sky represented by one term of the difference. An experiment applying a common cluster exclusion to reference and target positions would address that asymmetry.
+An exclusion applied on the reference side can change the residual even for a fixed galaxy sample. In our symmetric test, avoiding ACT clusters increases the disk-veto shift in both populations. The paired level depends appreciably on cluster proximity, but the change with aperture survives the symmetric restriction. This distinction is useful when test catalogues differ in their selection of hot gas.
 
 In applications we suggest publishing the two component means, the conditional reference mean and the difference of shifts. Hold the actual selected objects fixed when diagnosing an aperture effect. Match survey weights and sky exclusions wherever possible and check how many reference and target locations survive each cut. A reference estimated this way measures a conditional background. It cannot recover the counterfactual microwave signal of rejected objects. We do not attribute a bias to any published analysis with different radio matching, filter construction or frequency selection.
 
 \section{Data and reproducibility}
 
-The public map, survey and radio sources are given in the references. The companion analysis at local Git revision \runid{1093dbc} includes manifests, checksums, sky sums, figures and scripts. The chronological designs for galaxy stacks, survey randoms, disjoint sky, count response and the two-scale comparison are preserved in \runid{5dc94f0}, \runid{c0187f2}, \runid{2d62071}, \runid{2a6f312}, \runid{a9b88d5}, \runid{c0fadfb} and \runid{71355b6}. All nine radius combinations were regenerated on native maps and checked against the 20 disjoint chunks of survey positions. Independent sky-coordinate and radio-neighbour calculations at 468 positions validate the grouping across the two radii.
+The public map, survey and radio sources are given in the references. The companion analysis through local Git revision \runid{fb2f04b} includes manifests, checksums, sky sums, figures and scripts. The chronological designs for galaxy stacks, survey randoms, disjoint sky, count response and the two-scale comparison are preserved in \runid{5dc94f0}, \runid{c0187f2}, \runid{2d62071}, \runid{2a6f312}, \runid{a9b88d5}, \runid{c0fadfb} and \runid{71355b6}. The joint cluster-clearance tests were specified at \runid{003c580} after inspecting a galaxy-only exclusion. All nine radius combinations were regenerated on native maps and checked against the 20 disjoint chunks of survey positions. Independent sky-coordinate and radio-neighbour calculations at 468 positions validate the grouping across the two radii.
 
 \section*{Acknowledgements}
 
-We thank the ACT, Planck, DESI, NVSS and SUMSS teams, NASA LAMBDA and HEASARC for public data and documentation. This is an independent analysis of the released products.
+We thank the ACT, Planck, DESI, NVSS, SUMSS and eROSITA teams, NASA LAMBDA and HEASARC for public data and documentation. This is an independent analysis of the released products.
 
 \newpage
 \paperrefs
@@ -306,5 +350,8 @@ We thank the ACT, Planck, DESI, NVSS and SUMSS teams, NASA LAMBDA and HEASARC fo
 \href{https://doi.org/10.1093/mnras/stac3813}{Tracer-field cross-correlations with nearest-neighbour distributions}. MNRAS.
 \bibitem{actcluster} ACT--DES--HSC Collaboration, M. Aguena et al. (2025).
 \href{https://arxiv.org/abs/2507.21459}{The ACT DR6 Sunyaev--Zel'dovich selected galaxy cluster catalogue}. arXiv:2507.21459.
+\bibitem{erass} E. Bulbul et al. (2024).
+\href{https://arxiv.org/abs/2402.08452}{The first SRG/eROSITA catalogue of galaxy clusters and groups in the western Galactic hemisphere}. A\&A.
+\href{https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/BulbulE_DR1/erass1cl_primary_v3.2.html}{Primary v3.2 table}.
 \end{thebibliography}
 \end{document}
