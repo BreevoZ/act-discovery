@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Resolution and millimeter selection across instruments.** With a new radio spectrum, [ACT south and SPT-SZ](reports/racs_mid_replication.md) both give larger absolute match contrasts for flatter sources. [Common within-bin odds](reports/racs_mid_odds.md) can account for much of the difference. The same sources carry most of the signal, with 530 of 560 SPT matches also seen in the ACT mask on shared sky.
+
 **The mask difference concentrates in flat spectra.** Within [shared bins of brightness, spectrum and source code](reports/racs_resolution_cells.md), resolved sources have +17.31 pp more excess ACT center matches for flat spectra and +0.87 pp for steep spectra. The contrast between them is +16.43 [3.53, 29.34] pp. Using two older radio surveys gives a weaker, uncertain result.
 
 **Resolution and radio color change ACT selection together.** [4,880 additional matches](reports/racs_resolved.md) give an unexpected +2.36 [0.84, 3.89] pp excess at fixed measured color and brightness. The paired survivor y difference is small and uncertain. [Two-band predictions](reports/racs_resolved_transfer.md) carry over to a second group, with limited evidence for a benefit from separate fits.
