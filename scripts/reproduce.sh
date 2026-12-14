@@ -2096,6 +2096,9 @@ reproduce_stage() {
         racs_peak_band_figures)
             run_actx_module racs_peak_band_figures
             ;;
+        racs_gaussian)
+            run_actx_module racs_gaussian
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
