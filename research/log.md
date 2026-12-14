@@ -1520,3 +1520,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## Manuscripts · 14 December 2026
 
 Working drafts [7744619 and 0ae08ca](../reports/working_papers.md). The ten-page filter draft and thirteen-page radio draft both repeated byte for byte. Each typeset numerical table is checked against the result files, with clean TeX logs on the final pass. The initial draft stage fixed the installed TeX Gyre scaling key, a font dependency and grouped figure captions. Peer review, authorship, acknowledgements and release decisions remain open. Continue [symmetric cluster tests](radio_symmetric_plan.md) at 003c580.
+
+## Z121 · Same cluster clearance on the two sides
+
+At fixed weighting the reference itself [shifts by 3.68 ± 0.24](../reports/radio_symmetric.md) in units of 10⁻⁹ in y. Applying the 10′ removal also to reference positions weakens an apparent residual. In the west with both catalogs the 2.1′ level is consistent with zero. The effect of growing the aperture from 1.2′ to 2.4′ remains negative. [Radio draft](../reports/radio_veto_paper.pdf) updated at c670c17. Native arrays reconstructed for 20 chunks, nine SHA-256 matches and 1,579 tests. [Next experiment](act_filter_robust_plan.md) limits loss for a family of angular transfers.

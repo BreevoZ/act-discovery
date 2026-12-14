@@ -4,7 +4,7 @@
 
 ## Radio-source selection changes the reference level of ACT Compton-y stacks
 
-[Manuscript](radio_veto_paper.pdf) · [Source](radio_veto_paper.tex) · first draft 0ae08ca
+[Manuscript](radio_veto_paper.pdf) · [Source](radio_veto_paper.tex) · first draft 0ae08ca · [symmetric cluster exclusions](radio_symmetric.md) c670c17
 
 Start with the conditional reference in Table 1, then Figure 3 for the new measurement separating two radii. The response on survey randoms can be as large as the change at galaxies. At fixed selection an aperture effect remains in the paired residual. Its interpretation is sensitive to sky cuts and spectral transfer.
 
@@ -13,7 +13,7 @@ Start with the conditional reference in Table 1, then Figure 3 for the new measu
 |Paired selection at 2.1′|[Method](radio_veto_method.md), [stacks](radio_random.md), [profiles](../results/radio_random_profile.csv), [tests](../results/radio_random_test.csv)|
 |Uniform integrations and counts|[Method](radio_uniform_method.md), [separate sky](radio_uniform.md), [count limits](radio_count.md), [cluster rotation](radio_cluster.md)|
 |Independent radii and small groups|[Report and replay](radio_scales.md), [spatial contrasts](../results/radio_scales_test.csv), [conditional model](../src/actx/radio_retained.py)|
-|Testing the asymmetric cluster control|[Next design](../research/radio_symmetric_plan.md)|
+|Testing the asymmetric cluster control|[Paired results](radio_symmetric.md) · [Design](../research/radio_symmetric_plan.md)|
 
 ## Pixel phase and signal loss in compact-source filters for ACT maps
 
@@ -29,7 +29,7 @@ The first table is the comparison calibrated for plausible angular bands. The la
 
 ## Build and review
 
-The [builder](../src/actx/papers.py) uses local figures and the [shared style](paper_style.tex). No input data downloads are required for typesetting. The local build used pdfTeX 1.40.25 from TeX Live 2023, Latin Modern, Pazo, TeX Gyre Heros, standard LaTeX packages, and Poppler tools pdfinfo and pdftotext. These are external typesetting utilities. Python runs in the [pinned project environment](../environment.yml). The test suite compares the numeric rows of all seven tables against the tracked CSVs.
+The [builder](../src/actx/papers.py) uses local figures and the [shared style](paper_style.tex). No input data downloads are required for typesetting. The local build used pdfTeX 1.40.25 from TeX Live 2023, Latin Modern, Pazo, TeX Gyre Heros, standard LaTeX packages, and Poppler tools pdfinfo and pdftotext. These are external typesetting utilities. Python runs in the [pinned project environment](../environment.yml). The test suite compares the numeric rows of all eight tables against the tracked CSVs.
 
 Start from the repository root after checking the [disk interlocks and Windows monitors](../research/storage.md). Review sources before compiling any changed version. The builder uses three passes with shell escape disabled, temporary files inside the workspace and atomic replacement only after validation.
 

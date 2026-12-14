@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**20:35 UTC, 14 December 2026.** [Z121](../reports/radio_symmetric.md) and [revised local draft](../reports/radio_veto_paper.pdf) verified through c670c17. Next [Z122](act_filter_robust_plan.md), robust transfer constraints on displaced native sky. Reverify [readers](storage.md) and renew individually by 13:35 UTC on 15 December. No further pushes since aec7164. Keep all original data and [mid partial](racs_mid_inputs.md). Ledger 48,998,857,007 B.
+
 **20:22 UTC, 14 December 2026.** [Two working papers](../reports/working_papers.md) verified through 0ae08ca. Continue [Z121](radio_symmetric_plan.md) frozen at 003c580, then angular transfer tests and independent checks. Revalidate [Windows readers](storage.md) and renew individually by 13:35 UTC on 15 December. Last probe 20:20 UTC. Remote snapshot ends at aec7164. Preserve local work, original data and [mid partial](racs_mid_inputs.md). Ledger 48,998,857,007 B.
 
 **20:14 UTC, 14 December 2026.** Recheck [Windows readers](storage.md), renew individually by 13:35 UTC on 15 December. [Z120](../reports/radio_scales.md) complete through 1093dbc with all 20 native chunk comparisons, 11 outputs and 1,571 tests. Local [filter paper](../reports/act_filter_paper.pdf) at 7744619. Next prepare radio paper, check cluster support on both sides and pursue robust transfer constraints. Remote snapshot ends at aec7164, keep subsequent work local. Preserve all original files and the [mid partial](racs_mid_inputs.md). Ledger 48,998,857,007 B.

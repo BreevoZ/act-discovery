@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Match the cluster exclusions on the reference sky.** The [2.1′ radio residual](reports/radio_symmetric.md) changes from +6.67 ± 1.01 when only galaxies must avoid ACT clusters to +2.99 ± 0.98 when both populations must. In the west it is +2.13 ± 1.40 after also excluding X-ray clusters. The aperture effect survives both cuts. All values in 10⁻⁹ in y.
+
 **Two local working papers.** [Radio selection in ACT stacks](reports/radio_veto_paper.pdf) and [pixel phase in filters](reports/act_filter_paper.pdf). The [reader and build guide](reports/working_papers.md) connects each draft to its tables, code, sources and unresolved checks.
 
 **Separate the microwave aperture from the radio cut.** At fixed radio selection the [paired residual falls by 9.05 ± 1.72](reports/radio_scales.md) in units of 10⁻⁹ in y as the aperture grows from 1.2′ to 2.4′. Conditional sampling of small matched groups accounts for a part of the original 2.1′ residual.
