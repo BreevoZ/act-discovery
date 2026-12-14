@@ -2,7 +2,7 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
-**Can correcting for missing galaxies make a prediction worse?** [A measured test on the ACT footprint](reports/inverse.md) finds that a one-sided correction can be over ten times less accurate. Correcting [both training and projection](reports/inverse_method.md) improves ordinary-y accuracy under known independent losses. The direct 1% equivalence tests remain inconclusive.
+**Can correcting for missing galaxies make a prediction worse?** [A measured test on the ACT footprint](reports/inverse.md) finds that a one-sided correction can be over ten times less accurate. Correcting [both training and projection](reports/inverse_method.md) improves ordinary-y accuracy under known independent losses. The direct 1% equivalence tests remain inconclusive. [Checking which galaxies can enter each region](reports/inverse_overlap.md) improves a separate validation of numerical bias.
 
 **Can a stable prediction hide missing sources?** [Randomly keeping half the galaxies](reports/member_thinning.md) retains 97% of the predicted pair signal if both calculations use the same half, compared with 57% for independent samples. An [exact calculation](reports/member_thinning_method.md) explains the cancellation. [Changing only the fitted radius](reports/member_support.md) reverses its sign even for a sky made of identical disks.
 

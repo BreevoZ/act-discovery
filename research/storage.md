@@ -291,3 +291,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 256 -- bash scripts/reproduce.s
 ```
 
 The two compact directories `inverse_pairs` (10,117,120 bytes) and `inverse_mean` (10,031,104) add 20,148,224 allocated bytes. The 216 patch files in the first and 72 small batches of three in the second store signed contributions and their validation checks. The full array of optical contributions by source is used only in memory. Total compact storage 1,664,659,456 bytes. Verified all 15 local outputs by SHA-256 after rereading the checkpoints, and 857 tests passed. No new science transfers or copies of the maps.
+
+## Z36b · Input overlap and integration of test masks
+
+[Checks](../reports/inverse_overlap.md). Requires the Z36 compact records and mask tables. With both attached readers and the project Conda environment active, run
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh inverse_overlap inverse_local inverse_local_figure
+```
+
+The candidate incidence matrix is sparse and computed in memory. Only four diagnostic tables and one PDF/PNG pair are stored. Six artifacts replayed by SHA-256. No additional compact directory or science transfers.

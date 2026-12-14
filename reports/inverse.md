@@ -46,7 +46,7 @@ All [realized fits](../results/inverse_fits.csv) succeeded for all 127 distinct 
 
 All four direct point estimates are small. **None of the four direct intervals lies entirely within ±1%.** All four intervals after subtracting a known zero-mean term do. The latter [secondary test](inverse_method.md) uses the full catalog to measure a numerical error more precisely. The two results are consistent with a small bias. The primary criterion remains unmet.
 
-In the 60′ ordinary-y fit the [nonlinear remainder](../results/inverse_remainder.csv) is −0.0083 ± 0.0040 in the original units of billionths. It splits into −0.0086 ± 0.0042 from the product of changes in projection and coefficients, and +0.0003 ± 0.0005 from the inverse term alone. The two-sided Holm value for the sum is .224 over the four secondary tests. The source of the largest fluctuation is worth examining because the test and training areas are widely separated. Optical centering can still couple them.
+In the 60′ ordinary-y fit the [nonlinear remainder](../results/inverse_remainder.csv) is −0.0083 ± 0.0040 in the original units of billionths. It splits into −0.0086 ± 0.0042 from the product of changes in projection and coefficients, and +0.0003 ± 0.0005 from the inverse term alone. The two-sided Holm value for the sum is .224 over the four secondary tests. The source of the largest fluctuation is worth examining because the test and training areas are widely separated. Optical centering can still couple them. A [follow-up using actual support overlap](inverse_overlap.md) isolates this coupling and greatly improves the precision of the bias calculation.
 
 ## Where accuracy worsens
 
