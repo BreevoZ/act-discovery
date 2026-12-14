@@ -1160,6 +1160,9 @@ reproduce_stage() {
         exclusion_proof)
             run_actx_module exclusion_proof
             ;;
+        exclusion_injection)
+            run_actx_module exclusion_injection
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
