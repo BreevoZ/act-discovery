@@ -2009,6 +2009,9 @@ reproduce_stage() {
         racs_tile_axes_figures)
             run_actx_module racs_tile_axes_figures
             ;;
+        racs_axis_split)
+            run_actx_module racs_axis_split
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
