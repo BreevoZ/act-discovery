@@ -1388,6 +1388,9 @@ reproduce_stage() {
         microwave_label_rebuild)
             run_actx_module microwave_label_rebuild
             ;;
+        microwave_exterior_pixel)
+            run_actx_module microwave_exterior_pixel
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
