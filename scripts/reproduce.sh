@@ -1268,6 +1268,9 @@ reproduce_stage() {
         radio_flux_radial)
             run_actx_module radio_flux_radial
             ;;
+        radio_flux_figures)
+            run_actx_module radio_flux_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
