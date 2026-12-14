@@ -1259,6 +1259,9 @@ reproduce_stage() {
         radio_flow)
             run_actx_module radio_flow
             ;;
+        radio_flux)
+            run_actx_module radio_flux
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
