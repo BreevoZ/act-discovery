@@ -1,0 +1,24 @@
+# Z68–69 · Can the radio temperature trough be predicted from unconstrained maps?
+
+14 December 2026 after d7778c0. [The bright NVSS temperature profile](../reports/radio_shell.md) has a trough around 1–1.5′ in the tSZ-deprojected map. The [strength of the evidence](../reports/radio_envelope.md) depends on which angular correlations are allowed. A direct comparison with the unconstrained blackbody map is now possible on the exact [equatorial byte range](../data/range_checksums.json) obtained on 12 December. No new data transfer. Neither map is new to the project. The source selection, radial bins and expectations use the previous results. Freeze the comparison and training choices before extracting B at these positions.
+
+## Z68 · Change one map at fixed positions
+
+Use the same NVSS components as Z66, requiring |Dec| < 19.5° at the component before stack construction. All four 12′ directions and 5.5′ apertures therefore fit within the equatorial range. Apply the Z66 coverage requirements (6′ clearance, at least two control directions), reuse the same offsets and keep per-component normalization. Use native pixel centers for both T (tSZ-deprojected blackbody) and B (unconstrained blackbody), and measure standard y as Y in 10⁻⁶. Compare the same compensated apertures at 1.2′ and 2.1′. Define inner contrast I = 0–0.5′ less 0.5–1′, and outer contrast O = 2.5–3′ less 1–1.5′. O should increase if a central source profile with negative outskirts replaces a centrally peaked profile.
+
+* For bright NVSS (≥50 mJy) predict that changing from B to T lowers the 2.1′ compensated aperture and increases O. Also test the I change. At faint NVSS (<5 mJy) test the same three differences without a direction prediction. One family of six two-sided tests. Simultaneous sign intervals on the six Z67 geographic partitions (same estimator, interval hull). Include individual six-degree deletion errors and the Gaussian model bounds. Report both maps separately, including failures. Check S and I mask edges, the Z66 restricted sample and requiring all four controls. Compare individual target and reference terms and use WCS enumeration from the separate byte range.
+* The products share data, beam specifications, masks and sky. A difference measures sensitivity to map choice conditional on selection. It does not single out a non-blackbody physical component or the actual weights used by ACT.
+
+## Z69 · A prediction without fitting the target map
+
+If B and Y are minimum-variance maps for two linearly independent responses on the same vector of channels and with the same covariance, the doubly constrained blackbody T (unit blackbody and null Y response) can be written with only unconstrained maps and their covariance. For a vector of K angular features let C be block covariance and set
+
+    R = C_BY C_YY⁻¹
+    P = B − R Y
+    T* = C_BB (C_BB − R C_YB)⁻¹ P .
+
+This follows from the normal equations for a joint minimum-variance linear estimator. Verify the order of matrix multiplication on independent channel simulations. The reduction is generally approximate on released products. Sky-varying weights, mixing across needlet scales and imperfect sampling of the covariance all matter. The prior art includes [constrained ILC](https://arxiv.org/abs/1006.5599), [ACT component separation](https://arxiv.org/abs/2307.01258) and the [updated release](https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_nilc_info.html). Do not identify fitted coefficients with the true ACT weights.
+
+* Use six native contrasts. In order these are compensated 1.2′, compensated 2.1′, I, O, 3–4′ less 4–5.5′, and 0–2.1′ less 4–5.5′. Estimate the joint covariance using the **individual valid control apertures**, weighted equally, pooled over all fluxes of training components. Hold out whole 18° parents (origin 0) by the center's 6° cell. No holdout T or source temperatures enter the covariance. Controls can recur or extend across edges, so also test distant folds or guard regions.
+* Compare direct B, scalar (K = 1 for each feature), full K = 6, and supervised linear regression of T on (B,Y) using the same control-only training. Assess held-out control errors by sums of squares. In the two target classes test the **stacked residuals** T − T* for the three primary contrasts (six tests, same family size, two-sided). Expect improvement over direct B in predicting the change at bright sources. Improvement and absence of bias are different questions. Quantify input sensitivity, estimate variance by deleting 6° and larger regions and refitting, and check empirical normal-equation residuals. Diagnose direction of bias and failures. Allow separate exploratory refinements after recording results.
+* Record size and coverage of the input summaries and check reproducibility directly from local files. Preserve [storage guards](storage.md), all existing summaries and the data transfer ledger.
