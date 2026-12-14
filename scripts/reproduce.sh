@@ -1025,6 +1025,9 @@ reproduce_stage() {
         inverse_overlap)
             run_actx_module inverse_overlap
             ;;
+        inverse_local)
+            run_actx_module inverse_local
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
