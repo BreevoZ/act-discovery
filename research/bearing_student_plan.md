@@ -1,0 +1,7 @@
+# Z40d · Recompute the extreme t under region sign changes
+
+14 December 2026 after 864a8db. At 36° with seven western groups the largest t in [the full search](bearing_residual_plan.md) has magnitude 13.46 (key 909), compared with 2.48 when shifting the grid. The corresponding [self-normalized sum](bearing_sign_plan.md) has magnitude 2.09 and a marginal symmetry tail of .03125 on the original coarse grid. These magnitudes use different statistics. Directly calibrate the original fitted t under the same sign null.
+
+Keep the observed optical counts, reference weights and eligibility. Multiply the residual field by one sign per geographic area. Both the estimate and its regional score vector are linear in these signs, including the mean correction. Recompute the fitted standard error for every assignment. At the two 36° tilings enumerate every sign configuration up to a global sign reversal. Record the nominal tail and the conditional single-test and maximum tails for the leading region t and key 909. Repeat over the two 24° grids with Monte Carlo signs. Compare with extrema using the previous linear multipliers and check against direct complex perturbation of all moments under random signs. Record diagnostic power and any numerical failures. No exchangeability of these areas is asserted. All decisions in response to the outlier are exploratory.
+
+Use current summaries and [project safeguards](storage.md).
