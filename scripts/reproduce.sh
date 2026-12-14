@@ -1679,6 +1679,9 @@ reproduce_stage() {
         radio_dilation_cv)
             run_actx_module radio_dilation_cv
             ;;
+        radio_dilation_bound)
+            run_actx_module radio_dilation_bound
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
