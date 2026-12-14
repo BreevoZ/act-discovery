@@ -495,3 +495,7 @@ The [shape projection](racs_shape_input.md) used an additional 4,882,073 B after
 ## 14 December · Shape and radio resolution
 
 [Five stages](../reports/racs_anisotropy.md#reproduction) and tests used a 180 MiB allocation request, keeping the rotation grid and all bootstrap samples in memory. Both streams advancing with independent D agreement at 18:00 UTC. At 18:02:17 UTC, project allocated 83,921,293,312 B, D free 96,480,923,648 B, C free 121,945,567,232 B, ledger 48,998,857,007 B.
+
+## 14 December · Peak and total forecasts
+
+[Five stages](../reports/racs_peak.md#reproduction) and suite used 192 MiB reservation for the combined replay. No new data, no per-object predictions or fold arrays persisted. Both readers checked at 18:09 UTC. At 18:15:08 UTC, project allocated 83,923,886,080 B, D free 96,480,923,648 B, C free 121,935,015,936 B, ledger 48,998,857,007 B.

@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**18:15 UTC, 14 December 2026.** Revalidate both [Windows monitor streams](storage.md), renew separately by 13:35 UTC on 15 December. [Z112](../reports/racs_peak.md) through 1c6764b has 26 matching digests, 1,503 tests. Next [Z113](racs_peak_errors_plan.md), band attribution and older telescope baselines followed by shared measurement errors and ACT map tests. Retain [mid inputs](racs_mid_inputs.md). Ledger 48,998,857,007 B. Reuse existing data.
+
 **18:03 UTC, 14 December 2026.** Verify [Windows readers](storage.md), renew separately by 13:35 UTC on 15 December. [Z111](../reports/racs_anisotropy.md) complete through 3f1c9b4 with 11 matching digests and 1,498 tests. [Z112](racs_peak_plan.md) next, compare ACT forecasts using peak and integrated spectral indices from two 25″ radio catalogs. Reuse the [RACS-mid partial and tail](racs_mid_inputs.md) and all existing inputs. Ledger 48,998,857,007 B. Keep 1 GB external margin.
 
 **17:50 UTC, 14 December 2026.** Verify [host readers](storage.md), renew one at a time by 13:35 UTC on 15 December. [Z110](../reports/racs_repeat_act.md) complete through 9291764 with 11 matching outputs, 1,490 tests. Next [anisotropy and total size](racs_anisotropy_plan.md), then peak versus integrated spectra in RACS-low1 and RACS-mid. Preserve [the mid partial](racs_mid_inputs.md). Ledger 48,998,857,007 B. Reuse local data.

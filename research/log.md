@@ -1480,3 +1480,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z111 · Shape at fixed apparent size
 
 [Analysis and rotation diagnostics](../reports/racs_anisotropy.md). Protocols 627ac6e and b8d1a87. Recentring 52985ab, slopes 83f9b02, orientation probabilities 0418695, geometry f0d2f02, bootstrap 60a189b, figure 3f1c9b4. The first boundary unit test lacked width columns needed by the common cell code, fixed before data evaluation. The rotation control first accessed the pandas shift method, fixed by explicit column indexing before writing results. Both field-specific designs were singular. Dropping two exactly redundant controls after checking column span gives uncertain estimates. The steep ACT association is sensitive to support, and the flat and steep joint criterion fails. Eleven matching output digests, 1,498 tests. Next [Z112](racs_peak_plan.md).
+
+## 14 December 2026 · Z112 · Two kinds of spectral index
+
+[Peak color and integrated flux](../reports/racs_peak.md). Plans 59fef2f and cf1ff5e. Measurements 4c59512, predictions 1dfcc09, nuisance and external tests b41cfb2, cuts and offsets ef954d7, figure 1c6764b. The two primary limits are positive. Peaks alone are competitive. Changes in label, controls and spectrum matter in the south. Preserve the uncertain contrasts. All 26 output digests match on replay and 1,503 tests pass. Next [paired substitutions and alternative baselines](racs_peak_errors_plan.md).
