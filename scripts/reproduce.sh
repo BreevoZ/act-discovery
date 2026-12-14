@@ -1040,6 +1040,9 @@ reproduce_stage() {
         sensitivity_extreme)
             run_actx_module sensitivity_extreme
             ;;
+        sensitivity_figures)
+            run_actx_module sensitivity_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
