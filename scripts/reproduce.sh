@@ -1349,6 +1349,9 @@ reproduce_stage() {
         microwave_geography)
             run_actx_module microwave_geography
             ;;
+        microwave_corner)
+            run_actx_module microwave_corner
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
