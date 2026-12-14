@@ -479,3 +479,7 @@ The [Z103 replay](../reports/racs_width_transfer.md#reproduction) used 160 MiB r
 ## 14 December · Angular boundary tests
 
 The [tile experiment](../reports/racs_tile_axes.md#reproduction) used a 160 MiB reservation with no saved pair catalog. At 17:13:08 UTC, project allocated 83,905,097,728 B, D free 96,480,923,648 B and C free 122,298,286,080 B. Ledger 48,993,974,093 B. Both Windows streams verified advancing with independent D agreement at 17:06 UTC.
+
+## 14 December · Split references and additive sky tests
+
+The [five stages](../reports/racs_axis_split.md#reproduction) reused existing files with a 208 MiB reservation. Held the sparse matrices and synthetic skies in memory. At 17:26:57 UTC, allocated 83,910,778,880 B, D free 96,480,923,648 B, C free 122,161,582,080 B and ledger 48,993,974,093 B. A subsequent public field description query cost 841 B. No source shapes fetched before specifying Z109.

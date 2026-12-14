@@ -1464,3 +1464,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z106 · Nearby axes with and without a shared tile
 
 [Boundary experiment](../reports/racs_tile_axes.md) after d58a83a. Sample eb4c23b, contrast 11fc93a, simulations 24225ba, figure 836e530. 5,275 matched origins from 12,977 candidates. The primary difference of 0.02756 has a sky lower limit of 0.00077 and tile lower limit −0.00057, failing the two-part criterion. A bin-edge test exposed a floating-point ambiguity before the measurement, corrected and confirmed to affect zero real pairs. The 1° shuffles leave much of the signal intact. Thirteen matching hashes and 1,471 tests. Next [Z107](racs_axis_split_plan.md), test what a local correction can remove or distort.
+
+## 14 December 2026 · Z107–108 · Local subtraction and its angular response
+
+[Measurement, proof and simulated skies](../reports/racs_axis_split.md). Plans e67b4d1 and 39af638. Method 8a2323e, errors dbb5184, windows 6248b47, injections ab15f59, figures 35f9d1e. Both reduction margins pass. A positive 0.00868 remains with one-degree smoothing, and its size depends strongly on the kernel width. Zero diagonal for split groups, predicted noise means 0.11261 for a shared group and 0.05165 for a pooled reference. Full-field injections reject a naive transfer calibration that only alters targets. Replayed 15 hashes with 1,478 tests. Next [Z109](racs_repeat_axes_plan.md).

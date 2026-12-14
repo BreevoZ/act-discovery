@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Disjoint references remove a false correlation and suppress broad sky modes.** On [74,089 radio pairs](reports/racs_axis_split.md), local correction using separate sets of sources takes alignment from 0.46077 to 0.00868. Reusing references produces 0.11261 even for random directions. Only 0.52% of the uncorrected response to an additive ℓ = 20 signal remains when both targets and references see it.
+
 **Faint radio directions align across catalog tile boundaries.** In [12,977 disjoint radio sources](reports/racs_tile_axes.md), the mean alignment is 0.439 within tiles and 0.411 across. The difference narrowly fails the primary test. Shuffling within 1° bins reproduces most of both measurements. Catalog angles of barely resolved objects can carry strong local structure.
 
 **Nearby catalog axes share a direction.** In 200 sources with a compact 20 GHz counterpart, [disjoint pairs of radio positions](reports/racs_pair_geometry.md) give no preferential displacement along the measured major axis. The axis itself correlates with the ten nearest comparison sources at +0.338 [0.251, 0.425] in mean cosine of twice the angle difference. Survey systematics are a concern.
