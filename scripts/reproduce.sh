@@ -1883,6 +1883,9 @@ reproduce_stage() {
         racs_survivor_score_fields)
             run_actx_module racs_survivor_score_fields
             ;;
+        racs_survivor_predict_figures)
+            run_actx_module racs_survivor_predict_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
