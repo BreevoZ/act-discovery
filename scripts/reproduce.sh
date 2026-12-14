@@ -2291,6 +2291,9 @@ reproduce_stage() {
         act_filter_precision_figures)
             run_actx_module act_filter_precision_figures
             ;;
+        radio_central_sums)
+            run_actx_module radio_central_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
