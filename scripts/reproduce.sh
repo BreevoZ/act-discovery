@@ -1382,6 +1382,12 @@ reproduce_stage() {
         microwave_label_ablation)
             run_actx_module microwave_label_ablation
             ;;
+        microwave_label_figures)
+            run_actx_module microwave_label_figures
+            ;;
+        microwave_label_rebuild)
+            run_actx_module microwave_label_rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
