@@ -1865,6 +1865,9 @@ reproduce_stage() {
         racs_survivor)
             run_actx_module racs_survivor
             ;;
+        racs_survivor_spectrum)
+            run_actx_module racs_survivor_spectrum
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
