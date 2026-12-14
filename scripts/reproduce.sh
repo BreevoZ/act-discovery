@@ -1145,6 +1145,9 @@ reproduce_stage() {
         direction_figures)
             run_actx_module direction_figures
             ;;
+        exclusion_extract)
+            run_actx_module exclusion_extract
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
