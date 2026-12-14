@@ -2351,6 +2351,9 @@ reproduce_stage() {
         radio_completeness_sums)
             run_actx_module radio_completeness_sums
             ;;
+        radio_completeness)
+            run_actx_module radio_completeness
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
