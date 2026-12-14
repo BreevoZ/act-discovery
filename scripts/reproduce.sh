@@ -2195,6 +2195,9 @@ reproduce_stage() {
         act_filter_paper)
             run_actx_module papers act_filter_paper
             ;;
+        radio_scales_sums)
+            run_actx_module radio_scales_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
