@@ -1526,6 +1526,12 @@ reproduce_stage() {
         radio_rotation)
             run_actx_module radio_rotation
             ;;
+        radio_rotation_audit)
+            run_actx_module radio_rotation_audit
+            ;;
+        radio_rotation_rebuild)
+            run_actx_module radio_rotation_audit --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
