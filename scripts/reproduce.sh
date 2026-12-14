@@ -1952,6 +1952,9 @@ reproduce_stage() {
         racs_mid_odds_figures)
             run_actx_module racs_mid_odds_figures
             ;;
+        racs_boundary_radio)
+            run_actx_module racs_boundary_radio
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
