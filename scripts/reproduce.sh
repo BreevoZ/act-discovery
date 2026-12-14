@@ -1610,6 +1610,9 @@ reproduce_stage() {
         radio_parent)
             run_actx_module radio_parent
             ;;
+        radio_parent_calibration)
+            run_actx_module radio_parent_calibration
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
