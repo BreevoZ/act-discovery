@@ -2027,6 +2027,9 @@ reproduce_stage() {
         racs_shape_input)
             run_actx_module racs_shape_input
             ;;
+        racs_repeat_sample)
+            run_actx_module racs_repeat_sample
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
