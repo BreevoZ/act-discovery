@@ -1094,6 +1094,9 @@ reproduce_stage() {
         bearing_student)
             run_actx_module bearing_student
             ;;
+        bearing_figures)
+            run_actx_module bearing_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
