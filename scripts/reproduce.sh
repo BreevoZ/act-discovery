@@ -1112,6 +1112,9 @@ reproduce_stage() {
         sweep_figures)
             run_actx_module sweep_figures
             ;;
+        sweep_opposite)
+            run_actx_module sweep_opposite
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
