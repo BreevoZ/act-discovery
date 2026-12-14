@@ -467,3 +467,7 @@ The [Z100 commands](../reports/racs_boundary.md#reproduction) reuse the local pr
 ## 14 December · Transferred predictions and AT20G inputs
 
 The [Z103 replay](../reports/racs_width_transfer.md#reproduction) used 160 MiB reserved with no new map copy. Separate guarded acquisition for [Z104](racs_at20_plan.md) added 267,507 and 288,961 B for the compressed HEASARC catalogs. Ledger 48,993,974,093 B with 6,025,907 B to the internal limit. Both Windows readers were verified advancing with agreement from an independent probe at 16:38 UTC. At 16:39:46 UTC, D free 96,426,541,056 B, C free 122,325,266,432 B and workspace allocated 83,897,991,168 B. Preserve the required [RACS-mid partial](racs_mid_inputs.md).
+
+## 14 December · High-frequency overlap
+
+[AT20G analysis](../reports/racs_at20.md#reproduction) repeated with 176 MiB reservation. Both readers, Windows probe and mounted volume agreed at 16:48 UTC. At 16:50:10 UTC, D free 96,480,923,648 B, C free 122,311,667,712 B, project allocated 83,901,022,208 B. The ledger remains 48,993,974,093 B. Reuse both compressed [inputs](at20_inputs.md) and retain the [RACS-mid partial](racs_mid_inputs.md).

@@ -1452,3 +1452,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z103 · Negative predictive transfer test
 
 [Two unmodified forecasts](../reports/racs_width_transfer.md) give +18.43 [−2.42, 39.27] and +17.18 [−17.16, 51.51] in thousandths of a nat for the flat-spectrum comparisons. Each regional deletion keeps the sign, with broader spatial uncertainty allowing zero. The 752 shared nondetections account for +22.98 nats. No stable gain at fixed screening counts. The baseline and width models both overpredict. Plan e766098, measurements 226a5c1, graphics 7af2731. Nine matching digests, 1,451 tests. [Next](racs_at20_plan.md) use much higher frequency and resolution.
+
+## 14 December 2026 · Z104 · Compact 20 GHz counterparts and the larger residual
+
+[AT20G](at20_inputs.md) joined on 5,890 names, two conflicting positions and 11 blank main fluxes preserved. After protocol e766098, pinned inputs 9558c56, 430 reciprocal matches 437e1ea, inference 8d524de and figures 658c6e6. [Report](../reports/racs_at20.md). Both primary absolute differences in flat spectra are positive, +3.89 pp main and +3.58 pp documented compact. Lower endpoint for worst allocation of missing visibilities −0.26 pp. Adding beam and noise control lowers precision. Most of the microwave contrast occurs outside the shallow survey. Twelve digests reproduce and 1,458 tests pass. Next [Z105](racs_pair_geometry_plan.md) predicts preferential alignment in two disjoint pairs of position offsets.

@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**16:52 UTC, 14 December 2026.** Check [host safeguards](storage.md) first. Stagger both reader replacements by 13:35 UTC on 15 December. [AT20G](../reports/racs_at20.md) complete through 658c6e6 with twelve matching digests and 1,458 passing tests. Next [position displacements](racs_pair_geometry_plan.md), then address residual instrument calibration, flux fitting and independent microwave controls. Keep [RACS-mid partial](racs_mid_inputs.md). Only 6,025,907 B internal headroom.
+
 **16:40 UTC, 14 December 2026.** Verify [Windows protection](storage.md), readers due for sequential renewal by 13:35 UTC on 15 December. [Z103](../reports/racs_width_transfer.md) through 7af2731, nine exact digests and 1,451 tests. [Z104](racs_at20_plan.md) frozen in e766098, both compressed HEASARC files already local, joined data audit underway. Do not download again. Keep [RACS-mid partial](racs_mid_inputs.md). Only 6,025,907 B internal ledger headroom.
 
 **16:31 UTC, 14 December 2026.** Check [storage protection](storage.md). Replace the two readers in sequence by 13:35 UTC on 15 December if still running. [Z100](../reports/racs_boundary.md) verified through 83f44a3 with 14 exact digests and 1,449 tests. Next [Z103](racs_width_transfer_plan.md) cross-region and instrument predictions and [Z104](racs_at20_plan.md) higher-frequency tests. Only 6,582,375 B acquisition headroom. Preserve the [mid CSV partial](racs_mid_inputs.md), all user, historical and recovery material and the WH24 reserve. No full rerun or publication.
