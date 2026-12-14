@@ -1,0 +1,15 @@
+# Z135 · Do the nonlinear completeness contrasts predict lensing outside the ACT stack footprint?
+
+14 December 2026. [Z134](radio_tail_plan.md) found a direct, conditional second difference of +70.41 in units of $10^{-9}$ in compensated ACT y at DESI LRGs for local completeness weights C=1,2,3. It also found that contrasts involving C≥3 contribute 88.2% of the direct shift. Previous work here had found [a positive pooled linear covariance with filtered Planck convergence](../reports/completeness.md) in other sky. No independence from that earlier selection or from shared cosmological modes is assumed. The new conditional contrasts concern a different field on different sky from the y measurement.
+
+## Primary footprint and predictions
+
+Reuse the [Z5a inputs and cuts](selection_lensing_plan.md) for DESI DR1 LRGs, $0.4<z<1.1$, **north only by declination**, $25^\circ<\delta<75^\circ$. More than 2.5° from the positive ACT lensing mask, with a valid Planck lensing center, four valid equal-declination controls out of ten and at least 300 centers in a 6° cell. Every position is over 2° in declination from the A sample and that separation persists for the longitude controls. Retain both DESI Galactic cap catalogues. Use the Z5a Planck PR4 MV reconstruction and 100/200/600/800 filter. Use center less mean controls. Baseline object mass is uniform within this footprint.
+
+1. In the strata with all of C=1,2,3 and harmonic common counts, predict the convergence difference $K_3-K_2>0$.
+2. In the same strata predict positive curvature $K_3-2K_2+K_1>0$.
+3. With all strata and the exact unordered-pair decomposition from Z134, predict a greater contribution from pairs involving C≥3 than from those with maximum C=2. This is a test of a linear contrast of contributions and remains defined at zero net sensitivity. The initial C distribution and the absolute sensitivity can differ in these footprints.
+
+Test the three directed hypotheses as one Holm family at 5% on 6° geographic influences using the Z5a Student procedure. Use common geographic sign multipliers and the maximum directed statistic as a check, and aggregate on the established coarser grids. Retain deletion ranges. Report both signs, uncertainty and failure to reject. Results at the other tracers, scales, lower cut in declination of 30°, four-weight support, TT, PP, mean field, center and control separately, by depth, and displaced coordinates on comparable support are diagnostic. Check the first difference at C=2 and the relative sizes of the increments. Measure how often the large-C tail actually appears. Never convert these convergence contrasts to mass or infer redshift locality without independent evidence.
+
+Verify the original geographic summaries at shift zero before interpreting. Use fixed numeric precision and retain only compact results from the required low-degree harmonics. Repeat with a subset computed independently if feasible and check the sign tests on artificial data. Keep the [disk interlocks](storage.md) and raw and intermediate products intact.

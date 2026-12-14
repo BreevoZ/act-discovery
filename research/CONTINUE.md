@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**23:28 UTC, 14 December 2026.** [Z134](../reports/radio_tail.md) through a81ffff. Next [Z135](tail_lensing_plan.md) for the new completeness paper, then a scale-matched map test. [Current drafts](../reports/working_papers.md) are local after the aec7164 remote snapshot. Revalidate [Windows readers](storage.md), renew individually by 13:35 UTC 15 December. Preserve all data, [mid partial](racs_mid_inputs.md), previous logs and reserved WH24 pairs. Ledger 48,998,857,007 B. No new downloads.
+
 **23:22 UTC, 14 December 2026.** [Z133](../reports/radio_increment.md) through b0a27b3. Next [Z134](radio_tail_plan.md) and a matched comparison of spectral projections and coverage. [Existing drafts](../reports/working_papers.md) remain local after the requested aec7164 snapshot. Verify [Windows readers](storage.md) and renew individually by 13:35 UTC on 15 December. Preserve all data, [mid partial](racs_mid_inputs.md), earlier logs and WH24 reserved pairs. Ledger 48,998,857,007 B unchanged.
 
 **23:16 UTC, 14 December 2026.** [Z132](../reports/radio_redistribution.md) verified through 527d495. Next [Z133](radio_increment_plan.md), integer completeness and coverage for the proposed third paper. [Two drafts](../reports/working_papers.md) and work after the aec7164 requested snapshot remain local. Monitor [Windows readers](storage.md) and renew individually by 13:35 UTC 15 December. Preserve inputs, [mid partial](racs_mid_inputs.md), logs and reserved WH24 pairs. No new downloads. Ledger 48,998,857,007 B.

@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Rare large completeness weights dominate the ACT response.** [Removing 57,351 red galaxies with C≥3](reports/radio_tail.md) leaves 14.7% of the original shift at galaxy positions. On the same strata the C=3 to C=2 difference exceeds the C=2 to C=1 difference by 70.41 [28.55, 112.26] in 10⁻⁹ in y.
+
 **Which LRG weights carry the change?** [The direct response by DESI tile count](reports/radio_increment.md) declines from 19.68 in one-tile regions to 2.45 with at least four tiles, in 10⁻⁹ in y. Three groups of integer increments each contribute positively.
 
 **Survey depth and the geography of the weighting effect.** Equalizing the fraction of sites with one or two tiles reduces the [regional LRG response gap](reports/radio_redistribution.md) from +11.43 to +6.95 in units of 10⁻⁹ in y. The remaining difference per unit mass moved depends on the block grid.
