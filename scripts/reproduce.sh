@@ -1946,6 +1946,9 @@ reproduce_stage() {
         racs_mid_figures)
             run_actx_module racs_mid_figures
             ;;
+        racs_mid_odds)
+            run_actx_module racs_mid_odds
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
