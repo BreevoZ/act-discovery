@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Hiding pixels to test the grid result.** Withholding [3.18 million native pixel samples](reports/act_filter_interpolation.md) on the smoothest map gives errors below 7.5% of the smaller adverse threshold. Two disjoint row sets recover the same phase dependence. The [methods paper](reports/act_filter_paper.pdf) includes the tests in Appendix A.
+
 **Correlated weights in a stack.** On [28,273 fixed ACT backgrounds](reports/act_filter_stack.md), allow any mixture of independent marks and bands of constant angular power starting at degree 32 or higher, at least an octave wide. The [worst variance bound](reports/act_filter_tail.md) over arbitrarily high degrees is 0.7284 times the aperture value for the primary comparisons. Very large angular scales and narrow spectra under sky cuts give counterexamples.
 
 **A 5% limit on response change.** With a [continuous angular constraint](reports/act_filter_robust.md) at every observed position, spatial upper limits for calibrated power ratios are 0.661–0.730 on standard y and tSZ-deprojected temperature. Doubling the input width erases the gain in temperature. On the smoothest product the power advantage disappears when preserving the modeled response.
