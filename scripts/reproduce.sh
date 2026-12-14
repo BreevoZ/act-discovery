@@ -1955,6 +1955,9 @@ reproduce_stage() {
         racs_boundary_radio)
             run_actx_module racs_boundary_radio
             ;;
+        racs_boundary)
+            run_actx_module racs_boundary
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
