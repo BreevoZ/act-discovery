@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**A grid shift at fixed ACT sky position changes the result.** For the [fitted filter on the smoothest product](reports/act_filter_alias.md), 75–77% of the mean square across eight row shifts comes from variation with sampling phase. The disk and ring give about 1%. Fourier integrals of the sampled normalization matrix predict the oscillation for a modeled source.
+
 **A finite angular band reverses an apparent gain.** The [matched filter test](reports/act_filter_band.md) still favors the fitted estimator for standard y and tSZ-deprojected temperature. For the triple-deprojected map, the calibrated power ratio rises from about 0.001 to 25–31 in a sharp 4,000 model. The response can even change sign within a pixel.
 
 **ACT background power falls at a matched local beam response.** On [28,273 held-out offset positions](reports/act_filter.md) the new filter reduces mean square by 37–39% for y and 50–51% for tSZ-deprojected temperature relative to a 2.1′ aperture. Finite width changes can suppress signal as well. The nominal Gaussian test alone does not establish a photometric gain.

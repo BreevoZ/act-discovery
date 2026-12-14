@@ -523,3 +523,7 @@ The [shape projection](racs_shape_input.md) used an additional 4,882,073 B after
 ## 14 December · Bounded angular band tests and repository checkpoint
 
 [Z118](../reports/act_filter_band.md#reproduction) used ≤192 MiB reserved. Temporary moments stayed in memory. The requested Git snapshot through aec7164 advanced main by 755 commits, with an estimated thin pack of 67,413,933 B and a verified matching remote. At 19:36:06 UTC, project allocated 83,958,091,776 B, D free 96,481,112,064 B, C free 121,747,423,232 B, ledger 48,998,857,007 B.
+
+### 14 December 2026, 19:50 UTC · Z119
+
+Two live Windows readers and independent guard. No new public input. The new signed translation checkpoint occupies 21,858,550 B. Rebuilt from native rows with the same SHA-256 digest. The largest replay reservation was 192 MiB. Host free D 96,481,112,064 B and C 121,607,667,712 B. Workspace 83,982,618,624 B allocated, including .git, compact products, download cache and temporary space. Ledger 48,998,857,007 B. No changes to thresholds or exclusions.

@@ -1508,3 +1508,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z118 · Loss of angular support and response cancellation
 
 [Report](../reports/act_filter_band.md). Main plan b1f00c1, quadrature 45ebfa3, ratios 5f2397b, native spectra 2dbe328, diagnostic 1335e12 and 5aa8c7f, phase check 9c05b32 and bc47078, figure aec7164. At nominal limits four primary improvements persist. The triple nominal improvement reverses and has strong subpixel dependence. Replayed 12 outputs with identical digests. 1,552 tests pass. Next [explain the row variation](act_filter_alias_plan.md).
+
+## Z119 · 14 December 2026 · Sampled fits on smooth ACT inputs
+
+[Report](../reports/act_filter_alias.md). Through e315383, the leading Gram term predicts the 4,000 row harmonic to better than 0.04% on the technical grid. Retain the failure at 0.65′ and mean correction. The prespecified normalized second harmonic in actual displaced triple power is 0.695 and 0.753. A fixed-sky, variable-grid experiment gives within-position fractions of 0.766 and 0.745 at 15,977 cleared sites. These estimates describe our estimator. Phase averaging still underperforms the normalized disk at that model band edge. Native replay matches, 12 matching artifacts, 1,562 tests passed. Only the previously requested through-aec7164 snapshot was pushed. Continue with local writing and transfer tests.
