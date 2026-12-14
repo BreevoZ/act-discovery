@@ -1508,6 +1508,12 @@ reproduce_stage() {
         radio_random)
             run_actx_module radio_random
             ;;
+        radio_random_audit)
+            run_actx_module radio_random_audit
+            ;;
+        radio_random_rebuild)
+            run_actx_module radio_random_audit --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
