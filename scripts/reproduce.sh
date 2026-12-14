@@ -2303,6 +2303,9 @@ reproduce_stage() {
         radio_transport)
             run_actx_module radio_transport
             ;;
+        radio_transport_audit)
+            run_actx_module radio_transport_audit
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
