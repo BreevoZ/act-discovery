@@ -2378,6 +2378,9 @@ reproduce_stage() {
         radio_tail_figures)
             run_actx_module radio_tail_figures
             ;;
+        tail_lensing_sums)
+            run_actx_module tail_lensing_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
