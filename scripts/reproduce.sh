@@ -1631,6 +1631,15 @@ reproduce_stage() {
         radio_blackbody_data)
             run_actx_module radio_blackbody_data
             ;;
+        radio_blackbody)
+            run_actx_module radio_blackbody
+            ;;
+        radio_blackbody_audit)
+            run_actx_module radio_blackbody_audit
+            ;;
+        radio_blackbody_rebuild)
+            run_actx_module radio_blackbody_audit --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
