@@ -1691,6 +1691,9 @@ reproduce_stage() {
         radio_spectrum_rebuild)
             run_actx_module radio_spectrum_data --rebuild
             ;;
+        radio_spectrum)
+            run_actx_module radio_spectrum
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
