@@ -1100,6 +1100,9 @@ reproduce_stage() {
         sweep_extract)
             run_actx_module sweep_extract
             ;;
+        sweep_stats)
+            run_actx_module sweep_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
