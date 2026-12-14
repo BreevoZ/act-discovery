@@ -1733,6 +1733,9 @@ reproduce_stage() {
         radio_gradient_figures)
             run_actx_module radio_gradient_figures
             ;;
+        radio_mirror)
+            run_actx_module radio_mirror
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
