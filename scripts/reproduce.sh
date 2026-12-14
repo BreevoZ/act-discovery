@@ -2117,6 +2117,9 @@ reproduce_stage() {
         racs_noise_population)
             run_actx_module racs_noise_population
             ;;
+        racs_noise_forecast)
+            run_actx_module racs_noise_forecast
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
