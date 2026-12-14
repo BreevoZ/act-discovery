@@ -2000,6 +2000,9 @@ reproduce_stage() {
         racs_tile_sample)
             run_actx_module racs_tile_sample
             ;;
+        racs_tile_axes)
+            run_actx_module racs_tile_axes
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
