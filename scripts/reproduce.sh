@@ -1208,6 +1208,9 @@ reproduce_stage() {
         registration_crossfit)
             run_actx_module registration_crossfit
             ;;
+        registration_overlap)
+            run_actx_module registration_overlap
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
