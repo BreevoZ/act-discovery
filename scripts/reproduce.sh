@@ -1004,6 +1004,9 @@ reproduce_stage() {
         thin_audit_stats)
             run_actx_module thin_audit_stats
             ;;
+        inverse_enumeration)
+            run_actx_module inverse_enumeration
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
