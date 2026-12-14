@@ -1538,6 +1538,9 @@ reproduce_stage() {
         radio_cluster_figures)
             run_actx_module radio_cluster_figures
             ;;
+        radio_uniform_data)
+            run_actx_module radio_uniform_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
