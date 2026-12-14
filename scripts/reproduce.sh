@@ -2228,6 +2228,9 @@ reproduce_stage() {
         act_filter_robust)
             run_actx_module act_filter_robust
             ;;
+        act_filter_robust_signal)
+            run_actx_module act_filter_robust_signal
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
