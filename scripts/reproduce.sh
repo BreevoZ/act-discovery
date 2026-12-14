@@ -1718,6 +1718,9 @@ reproduce_stage() {
         radio_gradient_rebuild)
             run_actx_module radio_gradient_data --rebuild
             ;;
+        radio_gradient)
+            run_actx_module radio_gradient
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
