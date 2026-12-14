@@ -1493,6 +1493,15 @@ reproduce_stage() {
         radio_random_data)
             run_actx_module radio_random_data
             ;;
+        radio_aperture_audit)
+            run_actx_module radio_aperture_audit
+            ;;
+        radio_aperture_rebuild)
+            run_actx_module radio_aperture_audit --rebuild
+            ;;
+        radio_aperture_injection)
+            run_actx_module radio_aperture_injection
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
