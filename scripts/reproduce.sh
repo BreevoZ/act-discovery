@@ -2057,6 +2057,9 @@ reproduce_stage() {
         racs_rotation)
             run_actx_module racs_rotation
             ;;
+        racs_rotation_checks)
+            run_actx_module racs_rotation_checks
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
