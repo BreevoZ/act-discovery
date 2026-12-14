@@ -1826,6 +1826,9 @@ reproduce_stage() {
         racs_increment_figures)
             run_actx_module racs_increment_figures
             ;;
+        racs_dispersion)
+            run_actx_module racs_dispersion
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
