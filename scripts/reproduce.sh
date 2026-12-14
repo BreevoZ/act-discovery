@@ -1661,6 +1661,9 @@ reproduce_stage() {
         radio_scatter_rebuild)
             run_actx_module radio_scatter_data --rebuild
             ;;
+        radio_scatter)
+            run_actx_module radio_scatter
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
