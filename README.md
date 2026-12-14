@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Faint radio directions align across catalog tile boundaries.** In [12,977 disjoint radio sources](reports/racs_tile_axes.md), the mean alignment is 0.439 within tiles and 0.411 across. The difference narrowly fails the primary test. Shuffling within 1° bins reproduces most of both measurements. Catalog angles of barely resolved objects can carry strong local structure.
+
 **Nearby catalog axes share a direction.** In 200 sources with a compact 20 GHz counterpart, [disjoint pairs of radio positions](reports/racs_pair_geometry.md) give no preferential displacement along the measured major axis. The axis itself correlates with the ten nearest comparison sources at +0.338 [0.251, 0.425] in mean cosine of twice the angle difference. Survey systematics are a concern.
 
 **Low-frequency extension can mark a compact high-frequency counterpart.** Among flat spectra, [documented compact 20 GHz matches](reports/racs_at20.md) rise from 7.72% to 11.30% at comparable measured radio spectrum, brightness and code. The difference is +3.58 [0.58, 6.57] pp. Accounting for missing visibility data and finer beam controls weakens the inference. Most of the corresponding ACT and SPT differences occur outside AT20G.

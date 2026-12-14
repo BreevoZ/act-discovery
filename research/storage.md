@@ -475,3 +475,7 @@ The [Z103 replay](../reports/racs_width_transfer.md#reproduction) used 160 MiB r
 ## 14 December · Two-pair position study
 
 [Z105](../reports/racs_pair_geometry.md#reproduction) ran under 176 MiB reservation, using existing local inputs, with no large intermediate or new transfer. Both Windows readers advanced and matched the independent probe at 16:57 UTC. At 17:02:51 UTC, D free 96,480,923,648 B, C free 122,321,362,944 B, workspace allocation 83,903,578,112 B, ledger 48,993,974,093 B.
+
+## 14 December · Angular boundary tests
+
+The [tile experiment](../reports/racs_tile_axes.md#reproduction) used a 160 MiB reservation with no saved pair catalog. At 17:13:08 UTC, project allocated 83,905,097,728 B, D free 96,480,923,648 B and C free 122,298,286,080 B. Ledger 48,993,974,093 B. Both Windows streams verified advancing with independent D agreement at 17:06 UTC.

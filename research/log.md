@@ -1460,3 +1460,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z105 · Two pairs of radio positions
 
 [Geometry](../reports/racs_pair_geometry.md) plan 8762de1. Spherical checks and positions cff3ddb, null alignment 9734c9e, recovery protocol dc92080, conditional injections 1fa39cc, neighbor comparison bcc8e99, figure f8ed09f. Q = −0.0032 [−0.0899, 0.0836] arcsec². Synthetic sensitivity depends strongly on angles and affected fraction. More striking is the correlation of nearby fitted axes. Mean cos twice the difference 0.338 for 200 low2 flag-1 compact AT20G targets and ten neighbors, 0.336 for flag 0. Test [boundary dependence](racs_tile_axes_plan.md) in the 10–15 mJy disjoint sources. Thirteen repeat digests and 1,466 tests through f8ed09f.
+
+## 14 December 2026 · Z106 · Nearby axes with and without a shared tile
+
+[Boundary experiment](../reports/racs_tile_axes.md) after d58a83a. Sample eb4c23b, contrast 11fc93a, simulations 24225ba, figure 836e530. 5,275 matched origins from 12,977 candidates. The primary difference of 0.02756 has a sky lower limit of 0.00077 and tile lower limit −0.00057, failing the two-part criterion. A bin-edge test exposed a floating-point ambiguity before the measurement, corrected and confirmed to affect zero real pairs. The 1° shuffles leave much of the signal intact. Thirteen matching hashes and 1,471 tests. Next [Z107](racs_axis_split_plan.md), test what a local correction can remove or distort.
