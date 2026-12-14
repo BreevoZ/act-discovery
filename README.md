@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Radio brightness and compensated temperature.** In the [ACT DR6.02 tSZ-deprojected map](reports/radio_direct.md), the paired 2.1′ aperture at NVSS components changes from +0.391 ± 0.038 μK below 5 mJy to −1.437 ± 0.123 μK at ≥50 mJy. Southern SUMSS bright sources give −1.387 ± 0.146 μK. Both bright means are consistent with zero at 1.2′. Strong ACT selection limits the interpretation.
+
 **Southern sky replication.** On [uniform sky positions in SUMSS](reports/radio_uniform.md), a radio veto in the disk raises the ACT y stack by 17.77 ± 0.49 and moving it to the ring lowers it by 11.17 ± 0.35 (10⁻⁹). A [count covariance model](reports/radio_count.md) follows both changes. Its accuracy is [sensitive to strong peaks and rare source counts](reports/radio_uniform_method.md) near ACT clusters.
 
 **Why the sign changes near ACT clusters.** A disk veto relative to a ring veto gives −61.8 ± 8.7 at [75,092 nearby LRGs](reports/radio_cluster.md). The [same-center angular experiment](reports/radio_rotation_method.md) resolves a radial contribution of −101.1 ± 7.4 and a positive remainder of +39.4 ± 4.8, in units of 10⁻⁹. X-ray centers without ACT counterparts have a different response.
