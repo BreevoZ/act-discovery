@@ -1838,6 +1838,12 @@ reproduce_stage() {
         racs_broadening)
             run_actx_module racs_broadening
             ;;
+        racs_broadening_transfer)
+            run_actx_module racs_broadening_transfer
+            ;;
+        racs_broadening_sim)
+            run_actx_module racs_broadening_sim
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

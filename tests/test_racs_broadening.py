@@ -49,3 +49,39 @@ def test_unbiased_control_pairs():
         np.testing.assert_allclose(c['base'][0,j],cc,atol=1.e-14)
         assert c['real'][0,j]+1j*c['imag'][0,j]==pytest.approx(a.mean()*b.mean().conjugate())
         assert c['event'][0,j]==pytest.approx(np.cos((x[1]-x[0])*t))
+
+from actx import racs_broadening_sim as sim,racs_broadening_transfer as tr
+
+
+def test_clipped_and_tail_distances():
+    x=np.array([.0,.035,.12,.20,.33,.45])
+    a=np.array([.1,.1,.15,.25,.2,.2])
+    p=.61
+    s=.15
+    z=tr.predict((a,x),p,s)
+    rng=np.random.default_rng(90110)
+    draws=rng.choice(x,p=a,size=500000)
+    draws+=rng.normal(size=len(draws))*s*(rng.random(len(draws))<p)
+    d=abs(draws)
+    np.testing.assert_allclose(z,[d.mean(),(d>.2).mean(),np.minimum(d,.1).mean()],atol=.0012)
+    np.testing.assert_allclose(tr.predict((a,x),1.,0.),[a@x,a@(x>.2),a@np.minimum(x,.1)])
+    r=tr.predict((a,x),1.,s)[0]
+    assert tr.fit_mean((a,x),r)[1]==pytest.approx(s)
+
+
+def test_simulation_phase_agreement():
+    import pandas as pd
+    rng=np.random.default_rng(509)
+    n=90
+    a=np.arange(n)//9
+    w=pd.DataFrame(dict(ra=a*18.,p_field=a,tile=a,F=55.,lr=rng.normal(size=n)*.07,
+                   y=(np.arange(n)%3==0).astype(int),code=0))
+    z=f.b.build(w)
+    st=f.diagnostics(f.fold(f.phases(z),z.mass))[1]
+    pr=sim.calculate(z,w.lr.values[None,:])
+    np.testing.assert_allclose(pr[0],[st[k][0] for k in ['r8','r16','curvature']],atol=1.e-13)
+    for case in sim.CASES:
+        x=sim.simulate(z,.5,.10,311,case,79)
+        assert x.shape==(79,3)
+    with pytest.raises(ValueError):
+        sim.simulate(z,.5,.1,311,'missing',10)
