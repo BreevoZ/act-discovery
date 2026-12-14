@@ -1994,6 +1994,9 @@ reproduce_stage() {
         racs_pair_axes)
             run_actx_module racs_pair_axes
             ;;
+        racs_pair_geometry_figures)
+            run_actx_module racs_pair_geometry_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
