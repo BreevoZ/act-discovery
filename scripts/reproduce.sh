@@ -2300,6 +2300,9 @@ reproduce_stage() {
         radio_central_figures)
             run_actx_module radio_central_figures
             ;;
+        radio_transport)
+            run_actx_module radio_transport
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
