@@ -1958,6 +1958,9 @@ reproduce_stage() {
         racs_boundary)
             run_actx_module racs_boundary
             ;;
+        racs_boundary_forecast)
+            run_actx_module racs_boundary_forecast
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
