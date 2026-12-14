@@ -1889,6 +1889,12 @@ reproduce_stage() {
         racs_modes)
             run_actx_module racs_modes
             ;;
+        racs_modes_data)
+            run_actx_module racs_modes_data
+            ;;
+        racs_modes_rebuild)
+            run_actx_module racs_modes_data --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
