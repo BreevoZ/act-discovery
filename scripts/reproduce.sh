@@ -1652,6 +1652,9 @@ reproduce_stage() {
         radio_declination)
             run_actx_module radio_declination
             ;;
+        radio_cost_figures)
+            run_actx_module radio_cost_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
