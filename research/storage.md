@@ -435,3 +435,7 @@ Idle for the user's low-power request from 14:26:19 through 14:31:47 UTC after t
 ## 14 December · Z92–93
 
 Dual Windows readers, independent D and mounts confirmed at 15:09 UTC. Rebuilt the 4,776,238 B signed aperture measurements in memory using 192 MiB guard reservation. At 15:11:23 UTC D free 96,427,438,080 B, C free 122,453,843,968 B. Project 83,860,496,384 B including compact 2,904,973,312 B, Git 179,425,280 B, results 148,676,608 B and temporary 294,912 B. No new acquisitions, ledger 48,977,662,223 B.
+
+## 14 December · Z94–95
+
+Both Windows streams confirmed advancing with independent host and mount checks at 15:18 UTC. Five guarded stages, 192 MiB reserved, all calculations from local data. Snapshot at 15:20:01 UTC gives D 96,427,438,080 B, C 122,424,594,432 B free. Workspace 83,862,134,784 B including compact 2,904,973,312 B, Git 180,449,280 B, results 148,889,600 B and temporary 294,912 B. Ledger unchanged at 48,977,662,223 B.
