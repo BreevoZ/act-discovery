@@ -1628,6 +1628,9 @@ reproduce_stage() {
         radio_parent_figures)
             run_actx_module radio_parent_figures
             ;;
+        radio_blackbody_data)
+            run_actx_module radio_blackbody_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
