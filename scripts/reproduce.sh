@@ -2069,6 +2069,9 @@ reproduce_stage() {
         racs_peak_data)
             run_actx_module racs_peak_data
             ;;
+        racs_peak_forecast)
+            run_actx_module racs_peak_forecast
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
