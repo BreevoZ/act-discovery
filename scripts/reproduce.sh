@@ -1820,6 +1820,9 @@ reproduce_stage() {
         racs_increment)
             run_actx_module racs_increment
             ;;
+        racs_ablation)
+            run_actx_module racs_ablation
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
