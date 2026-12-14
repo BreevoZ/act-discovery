@@ -2174,6 +2174,9 @@ reproduce_stage() {
         act_filter_band_figures)
             run_actx_module act_filter_band_figures
             ;;
+        act_filter_alias)
+            run_actx_module act_filter_alias
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
