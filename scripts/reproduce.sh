@@ -1976,6 +1976,9 @@ reproduce_stage() {
         racs_at20_sample)
             run_actx_module racs_at20_sample
             ;;
+        racs_at20)
+            run_actx_module racs_at20
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
