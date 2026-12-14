@@ -1712,6 +1712,12 @@ reproduce_stage() {
         radio_spectrum_figures)
             run_actx_module radio_spectrum_figures
             ;;
+        radio_gradient_data)
+            run_actx_module radio_gradient_data
+            ;;
+        radio_gradient_rebuild)
+            run_actx_module radio_gradient_data --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
