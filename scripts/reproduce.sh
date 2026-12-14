@@ -1910,6 +1910,12 @@ reproduce_stage() {
         racs_mode_transfer_figures)
             run_actx_module racs_mode_transfer_figures
             ;;
+        racs_resolved_data)
+            run_actx_module racs_resolved_data
+            ;;
+        racs_resolved_rebuild)
+            run_actx_module racs_resolved_data --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
