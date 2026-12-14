@@ -1118,6 +1118,9 @@ reproduce_stage() {
         sweep_geography)
             run_actx_module sweep_geography
             ;;
+        detector_extract)
+            run_actx_module detector_extract
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
