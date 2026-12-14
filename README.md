@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Can a sky cut select which galaxy systems contribute?** [Raising coverage from 80% to 95%](reports/coverage_gate.md) cuts the ACT cluster response to spectroscopic pairs by 24% [11%, 38%] in common regions. The change is concentrated near source masks. [All orders of imposing the cuts](reports/coverage_method.md) and a population comparison expose a geometric ambiguity and sensitivity to region size.
+
 **How far can uniform incompleteness move the prediction?** [Correcting for up to half the galaxies missing at random](reports/sensitivity.md) moves the common-profile share of the ordinary ACT signal from 26.8% to at most 28.5%. [Bounding the response](reports/sensitivity_method.md) also exposes how a near-singular fit can reach a target for the wrong reasons. A stricter sky cut leaves the discrepancy inconclusive.
 
 **Can correcting for missing galaxies make a prediction worse?** [A measured test on the ACT footprint](reports/inverse.md) finds that a one-sided correction can be over ten times less accurate. Correcting [both training and projection](reports/inverse_method.md) improves ordinary-y accuracy under known independent losses. The direct 1% equivalence tests remain inconclusive. [Checking which galaxies can enter each region](reports/inverse_overlap.md) improves a separate validation of numerical bias.

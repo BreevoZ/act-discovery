@@ -311,3 +311,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.s
 ```
 
 The geographic fits and eigensystems are in memory. Eleven tables and three figures in two formats reproduced by hash. No new compact directory or science transfers. At 01:44 UTC the project allocated 82,319,171,584 bytes, compact data 1,664,659,456 bytes included. D had 96,431,906,816 bytes free.
+
+## Z38 · Footprint and source mask selection
+
+[Results](../reports/coverage_gate.md). After Z31 with the original maps and local eRASS1 and ACT catalogs, under the two verified readers in the project environment, use
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh coverage_extract coverage_stats coverage_checks coverage_figures
+```
+
+54 batches of four patches in compact/cylinder/pair_field/coverage add 18,804,736 allocated bytes including the directory. No new downloads or maps. With summaries available the four stages reproduce 16 tables and figures by SHA-256. At 02:02 UTC the project accounted for 82,340,630,528 bytes including 1,683,464,192 compact. D had 96,431,796,224 bytes free.
