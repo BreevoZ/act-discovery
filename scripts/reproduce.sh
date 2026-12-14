@@ -2132,6 +2132,9 @@ reproduce_stage() {
         racs_affine_sample)
             run_actx_module racs_affine_sample
             ;;
+        racs_affine)
+            run_actx_module racs_affine
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
