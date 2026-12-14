@@ -511,3 +511,7 @@ The [shape projection](racs_shape_input.md) used an additional 4,882,073 B after
 ## 14 December · Simulation weights on CPU and CUDA
 
 [Stages and checks](../reports/racs_prediction_noise.md#reproduction) with a 192 MiB reservation. The eight CPU and GPU checkpoint tables contain synthetic aggregates only. All compiler and driver caches stay under the workspace. CUDA cache allocation rose from 94,208 to 262,144 B. Both streams and probe agreed at 18:46 UTC. At 18:50:38 UTC, project allocated 83,932,090,368 B, D free 96,480,923,648 B, C free 121,705,398,272 B, ledger 48,998,857,007 B.
+
+## 14 December · Low2 positions and affine scores
+
+[Reproduction](../reports/racs_affine.md#reproduction) reserved 188 MiB including tests. The only new scientific cache is a 53,301 B signed coverage table. At 19:01:42 UTC, project allocated 83,934,490,624 B, D free 96,480,923,648 B, C free 121,704,771,584 B, ledger 48,998,857,007 B. Both streams and direct host query verified again at 19:02 UTC.

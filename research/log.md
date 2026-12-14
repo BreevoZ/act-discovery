@@ -1496,3 +1496,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z115 · Correlated errors and forecast gains
 
 [Derivation and simulations](../reports/racs_prediction_noise.md). Theory plan 13ee7b0 and simulation specification 7f858cd. Sharp affine derivative and adverse cut 6c8944a, synthetic sample 6b1ec9e, CV d9b7c3c, CPU d355563, GPU c3d994e, trial weights d98cf8a, paired figure 2f5019a. A coupled error model reaches the prior northern weight with both predictive gains in 2 of 64 realizations even with identical true peak and total flux. Keep rare outcomes and common draws visible. All 18 outputs match, 1,532 tests pass. Next [independent sample definition](racs_affine_plan.md).
+
+## 14 December 2026 · Z116 · Low2 selection and displaced forecasts
+
+[Results](../reports/racs_affine.md). Main design e66dc19, independent sample definition a3a88cc, primary failure ad0ff04, fitted models 630da4d, follow-up ab5853e, calibration comparison 25e6eae, figure 6180b86. Usable entries support a local gain. Ambiguous fits and the effective noise scale preclude a robust excess. A baseline rate mismatch matters for the displaced test. Matched 16 hashes and 51,775 raw coverage decisions. 1,538 tests pass. Next [a matched-response background test](act_filter_plan.md).
