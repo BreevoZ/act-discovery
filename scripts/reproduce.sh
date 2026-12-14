@@ -1772,6 +1772,9 @@ reproduce_stage() {
         radio_act_relabel)
             run_actx_module radio_act_relabel
             ;;
+        radio_act_inverse)
+            run_actx_module radio_act_inverse
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
