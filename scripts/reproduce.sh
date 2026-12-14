@@ -2381,6 +2381,9 @@ reproduce_stage() {
         tail_lensing_sums)
             run_actx_module tail_lensing_sums
             ;;
+        tail_lensing)
+            run_actx_module tail_lensing
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
