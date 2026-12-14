@@ -1,0 +1,7 @@
+# Z85b · Structure and brightness partitions
+
+Before any low2 positional joins or ACT measurements for this sample, after a7710ed, 14 December 2026. The [second epoch](racs_second.md) has 267 fields with some flag 0 and S entries in each. Of its entries with low2 total flux between 40 and 300 mJy, 3,339 have code S and flag 0, while 12,865 have code M and flag 0. The S selection disproportionately removes bright objects. Both codes belong to the public Stokes I table. M can represent several Gaussians and is more exposed to source decomposition. A low integrated-to-peak ratio need not mean a uniquely identified simple source.
+
+Keep the [Z85 protocol](racs_epochs_plan.md) unchanged. Add a separate test for the M and flag 0 subset **disjoint from S**, applying all other cuts, constructing the local offsets from M only, and using exactly the two 40–300 mJy geographic outcomes. Keep a distinct two-test envelope and report a four-outcome sensitivity check including Z85. The sectors and microwave maps are shared. The subsets are not independent sky realizations.
+
+As secondary tests, repeat on 20–40 mJy in the two structure groups with flux bins 20, 25, 30, 35, 40. The requirement of at least 15 mJy at both epochs truncates the accessible ratio near the lower end. Record signed slope, source vs offset, cell support, dependence on flux and structure, and local calibration radii. Keep all fits that have rank and label others unsupported. Do not change which outcomes are primary in response to small counts.
