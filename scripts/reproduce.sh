@@ -1199,6 +1199,9 @@ reproduce_stage() {
         astrometry_figures)
             run_actx_module astrometry_figures
             ;;
+        registration_transfer)
+            run_actx_module registration_transfer
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
