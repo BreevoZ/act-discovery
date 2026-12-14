@@ -1524,3 +1524,7 @@ Working drafts [7744619 and 0ae08ca](../reports/working_papers.md). The ten-page
 ## Z121 · Same cluster clearance on the two sides
 
 At fixed weighting the reference itself [shifts by 3.68 ± 0.24](../reports/radio_symmetric.md) in units of 10⁻⁹ in y. Applying the 10′ removal also to reference positions weakens an apparent residual. In the west with both catalogs the 2.1′ level is consistent with zero. The effect of growing the aperture from 1.2′ to 2.4′ remains negative. [Radio draft](../reports/radio_veto_paper.pdf) updated at c670c17. Native arrays reconstructed for 20 chunks, nine SHA-256 matches and 1,579 tests. [Next experiment](act_filter_robust_plan.md) limits loss for a family of angular transfers.
+
+## Z122 · Mean square with a continuous angular response bound
+
+[Results](../reports/act_filter_robust.md) and [first paper](../reports/act_filter_paper.pdf), revised through 20ffba6. The 5% relative envelope is feasible at every one of 56,305 native layouts and leaves a conservative gain in the four original y and T tests. Width and a spectral notch violate the assumptions. The constrained and scaled fits for triple y have little advantage at the modeled mean response. Absolute gains for radio sources remain unknown. Bound training suboptimality over the continuum by 0.256% across 4,020 fits. Fourteen replayed results match and 1,592 tests pass. [Next](act_filter_stack_plan.md) vary the covariance of stack weights on the actual output fields.

@@ -17,19 +17,20 @@ Start with the conditional reference in Table 1, then Figure 3 for the new measu
 
 ## Pixel phase and signal loss in compact-source filters for ACT maps
 
-[Manuscript](act_filter_paper.pdf) · [Source](act_filter_paper.tex) · first draft 7744619
+[Manuscript](act_filter_paper.pdf) · [Source](act_filter_paper.tex) · first draft 7744619 · [continuous response limits](act_filter_robust.md) 20ffba6
 
-The first table is the comparison calibrated for plausible angular bands. The last table measures what happens when the same sky is sampled at eight different phases. Response calculations use synthetic signals. The background measurements come from the released ACT and Planck products.
+The first table is the comparison calibrated for plausible angular bands. Table 3 measures what happens when the same sky is sampled at eight different phases. Table 4 shows the power cost of protecting the aperture response across a range of angular cutoffs. Response calculations use synthetic signals. The background measurements come from the released ACT and Planck products.
 
 |Evidence|Implementation and data|
 |---|---|
 |Local filter and cross-validation|[Derivation and checks](act_filter.md), [fold coefficients](../results/act_filter_fold.csv)|
 |Angular response and apparent gain|[Band models](act_filter_band.md), [calibration grid](../results/act_filter_band_main.csv), [signed sensitivity](../results/act_filter_signed.csv)|
 |Prediction and same-sky test|[Derivation and replay](act_filter_alias.md), [numerical comparison](../results/act_filter_alias_main.csv), [translation statistics](../results/act_filter_translate_main.csv)|
+|Response constrained over a continuum|[Model and replay](act_filter_robust.md), [comparisons](../results/act_filter_robust_main.csv), [numerical bounds](../results/act_filter_robust_gap.csv)|
 
 ## Build and review
 
-The [builder](../src/actx/papers.py) uses local figures and the [shared style](paper_style.tex). No input data downloads are required for typesetting. The local build used pdfTeX 1.40.25 from TeX Live 2023, Latin Modern, Pazo, TeX Gyre Heros, standard LaTeX packages, and Poppler tools pdfinfo and pdftotext. These are external typesetting utilities. Python runs in the [pinned project environment](../environment.yml). The test suite compares the numeric rows of all eight tables against the tracked CSVs.
+The [builder](../src/actx/papers.py) uses local figures and the [shared style](paper_style.tex). No input data downloads are required for typesetting. The local build used pdfTeX 1.40.25 from TeX Live 2023, Latin Modern, Pazo, TeX Gyre Heros, standard LaTeX packages, and Poppler tools pdfinfo and pdftotext. These are external typesetting utilities. Python runs in the [pinned project environment](../environment.yml). The test suite compares the numeric rows of all nine tables against the tracked CSVs.
 
 Start from the repository root after checking the [disk interlocks and Windows monitors](../research/storage.md). Review sources before compiling any changed version. The builder uses three passes with shell escape disabled, temporary files inside the workspace and atomic replacement only after validation.
 

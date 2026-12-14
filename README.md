@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**A 5% limit on response change.** With a [continuous angular constraint](reports/act_filter_robust.md) at every observed position, spatial upper limits for calibrated power ratios are 0.661–0.730 on standard y and tSZ-deprojected temperature. Doubling the input width erases the gain in temperature. On the smoothest product the power advantage disappears when preserving the modeled response.
+
 **Match the cluster exclusions on the reference sky.** The [2.1′ radio residual](reports/radio_symmetric.md) changes from +6.67 ± 1.01 when only galaxies must avoid ACT clusters to +2.99 ± 0.98 when both populations must. In the west it is +2.13 ± 1.40 after also excluding X-ray clusters. The aperture effect survives both cuts. All values in 10⁻⁹ in y.
 
 **Two local working papers.** [Radio selection in ACT stacks](reports/radio_veto_paper.pdf) and [pixel phase in filters](reports/act_filter_paper.pdf). The [reader and build guide](reports/working_papers.md) connects each draft to its tables, code, sources and unresolved checks.
