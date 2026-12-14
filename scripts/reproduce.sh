@@ -1640,6 +1640,9 @@ reproduce_stage() {
         radio_blackbody_rebuild)
             run_actx_module radio_blackbody_audit --rebuild
             ;;
+        radio_predict)
+            run_actx_module radio_predict
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
