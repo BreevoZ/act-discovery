@@ -443,3 +443,7 @@ Both Windows streams confirmed advancing with independent host and mount checks 
 ## 14 December · Z96
 
 At 15:28 UTC independent Windows probe and both fresh advancing channels agree with D mount, C safe. Snapshot 15:31:12 UTC. D 96,426,557,440 B and C 122,394,767,360 B free. Workspace 83,866,329,088 B including Git 181,608,448 B, results 149,274,624 B, compact 2,907,295,744 B and temporary 294,912 B. Signed cap checkpoint 2,320,447 B. Guarded replay with 192 MiB reserved verified all cap moments by exact reconstruction in memory. No additional transfer or raw data.
+
+## 14 December · Z97
+
+Fresh independent Windows D and mounted drives against both readers at 15:38 UTC. Local 160 MiB guarded verification, reusing Z92 and Z96 and computing the profiles in memory. D free 96,426,549,248 B, C free 122,459,549,696 B at 15:40:52 UTC. Workspace 83,867,541,504 B including Git 182,456,320 B, results 149,422,080 B, compact 2,907,295,744 B, temporary 294,912 B. No additional download.
