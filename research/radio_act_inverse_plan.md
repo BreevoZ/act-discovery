@@ -1,0 +1,16 @@
+# Z83 · An equivalent spectral bias inferred from ACT selection
+
+Recorded 14 December 2026 after 84fc497. [Z82](radio_act_phase_plan.md) found weak held-out log-score changes and a conspicuous conditional association of the signed pointing template Q with both microwave labels. We have seen the conditional slopes at five candidate calibrations and in subgroups. This is **informed estimation**, with no new discovery trial.
+
+## Target and limitations
+
+Estimate the amount of log flux shift per deg² that would suffice to explain the Q dependence at fixed radio spectral label. At each trial g replace $\alpha$ by $\alpha+gQ/\ln(1400/843)$, then fit the same within-cell linear probability models as Z82. Find the zero of the Q coefficient (presence of a center within 40″ and actual S rejection within 3.7′). Cells group by strip, 18° RA and nine NVSS bins. Include $D(0)$, log NVSS and its square plus the five spectral terms of the cross-strip model. Keep the sample and positions fixed. Report both estimates, their difference, the 24′ controls and the source-minus-control clearance. Compare with the separately measured radio slopes and with zero.
+
+This interpretation requires conditional independence at the correctly calibrated spectrum. Flux cuts, confusion, spatially varying noise or source mixtures, a direct dependence of ACT labels on position and errors shared between selection and α can all break it. There is no external calibration of the atmosphere or absolute flux scale. A zero could reflect cancellation. An equivalence value measures what shift *could* suffice.
+
+## Inversion and checks
+
+- Evaluate −0.20 through +0.12 in steps of 0.005 per deg². Retain all crossing counts. Interpolate only within a bracket and check principal roots by direct solution. Invert pointwise two-sided Student bands for the two responses together (each tail 0.0125) using the seven paired RA grids with complete refits. Use their union and expose boundary contact, multiple components or no solution. Compare with jackknife errors of unique roots, reporting any failed deletions. Use exploratory 95% bands for other outcomes and subsets, with 6° deletions for subsets.
+- Check both strips and brightness ranges, compact pairs, an unclipped and a simpler linear label, and a high 843 MHz threshold. Do the test again on consistent triples with mutual matches within 10″ to a single RACS Gaussian of at least 15 mJy, isolated by >90″ in RACS. Try the 1400/887.5 label at exactly those same positions, using its own frequency ratio. A similarly shifted root could implicate selection or sky structure instead of just SUMSS. The RACS comparison shares source selection and cannot serve as an independent sky realization.
+- Verify the inversion on controlled inputs, including a known injected bias, a zero, and a confounded example in which geometry enters an outcome directly. Validate rank, score sign and deletion calculations against independent solutions. Retain ambiguous controls and quantify when they fail to constrain a correction.
+- Use [existing local measurements](racs_inputs.md) and [protected storage](storage.md) only. Record interpretable failure modes and do not optimize a correction using ACT labels for use in independent validation.
