@@ -1,0 +1,14 @@
+# Z114 · Flux estimation under correlated image noise
+
+14 December 2026 after [Z113](../reports/racs_peak_bands.md) 3a01c6d. The northern forecast put mean weight 1.86 on the 887.5 MHz log peak when forming log inputs from total and peak. Its transfer gain over peaks alone was uncertain. We want to know how large a weight *fitting noise alone* might favor and whether the forecast number can constrain that explanation.
+
+## Theory and tests
+
+[Condon (1997)](https://adsabs.harvard.edu/pdf/1997PASP..109..166C) studies Gaussian fits and [Refregier & Brown (1998)](https://arxiv.org/abs/astro-ph/9803279) give general correlated-noise propagation. Begin from their framework for ordinary unweighted least squares in a well sampled image. Use the linearization in inverse peak signal to noise. For log total T and log peak P errors examine the weight λ minimizing the variance of $(1-\lambda)T+\lambda P$. In particular, preserve the covariance. Source width, shape, position and peak should all be fitted, with no artificial constraint to the beam.
+
+1. For an elliptical Gaussian image and a Gaussian covariance function, whiten by the fitted noiseless image axes. Derive the continuum result for noise with its own anisotropy and orientation. The working prediction is a maximum of $(3+\sqrt2)/4$ for λ, even for arbitrary nonnegative mixtures of Gaussian covariances. Check the extremum and critical cases independently with full six-parameter discrete normal equations. Include source rotation, shifted center, unequal axes and changing noise scale. Examine failures from truncation and coarse sampling.
+2. Try to break the upper bound with a valid stationary power spectrum beyond that family. For circular images, mode response should depend on squared dimensionless spatial frequency. Try an annulus near 0.63 in those units, which could amplify the weight if peak and total errors cancel. Evaluate its variance cost as well as the optimum. Keep the distinction between Gaussian field amplitudes and Gaussian *covariance shape*.
+3. Simulate noise images with known covariances and full nonlinear source refits. Compare with both the discrete linear predictions and continuum limit. Test high and moderate signal to noise, track bias, scatter and every convergence failure. Use independent draws or track dependence explicitly. Check controller memory with small batches and retain aggregate tables only.
+4. Quantify how weighting for minimum flux noise differs from a held-out logistic prediction problem using simulated detections. Test selection, instrumental residuals, nuisance errors and actual radio size trends. The numerical threshold is a reference within a model. Constraining the survey requires more than the forecast weight.
+
+Use only the [existing data and interlocks](storage.md). Separate conclusions about variance estimation from those about ACT, identifiability and intrinsic structure. Preserve all failed tests.

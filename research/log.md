@@ -1484,3 +1484,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z112 · Two kinds of spectral index
 
 [Peak color and integrated flux](../reports/racs_peak.md). Plans 59fef2f and cf1ff5e. Measurements 4c59512, predictions 1dfcc09, nuisance and external tests b41cfb2, cuts and offsets ef954d7, figure 1c6764b. The two primary limits are positive. Peaks alone are competitive. Changes in label, controls and spectrum matter in the south. Preserve the uncertain contrasts. All 26 output digests match on replay and 1,503 tests pass. Next [paired substitutions and alternative baselines](racs_peak_errors_plan.md).
+
+## 14 December 2026 · Z113 · Which band and which baseline?
+
+[Analysis](../reports/racs_peak_bands.md). Plans 88ed844 and 24132b1. Band decomposition 5027018, surface 1f53418, earlier telescopes 5dae0bc, transfer 9ad0b32, figure 3a01c6d. The north cannot resolve the band difference. K has more predictive value with contemporary totals than earlier spectra on 5,832 identical sources. A grid edge prompted a northern transfer experiment, which failed to establish the benefit of extrapolation. All 23 digests match, 1,511 tests pass. Next [noise covariance](racs_gaussian_errors_plan.md).

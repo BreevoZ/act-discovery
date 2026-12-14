@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Replacing low-band integrated flux with the peak helps ACT predictions.** [Paired band tests](reports/racs_peak_bands.md) give uncertain evidence for dominance over the upper band. The role of the peak versus integrated spectrum changes when using earlier telescopes for the baseline. Extrapolation learned from the north has no clear advantage over peaks in the south.
+
 **Radio peak color improves ACT mask forecasts.** Adding the [difference of peak and integrated spectra](reports/racs_peak.md) reduces held-out log loss by 2.42% and 1.52% on two ACT regions. Two peak measurements alone also beat two integrated fluxes in both regions. Additional gain over second-epoch controls is uncertain in the south. Shared flux errors are a competing explanation.
 
 **Anisotropy at fixed radio size gives mixed results.** Among [steep resolved sources](reports/racs_anisotropy.md), the ACT excess falls 0.61 [0.18, 1.04] pp per 0.02 increase in corrected radio shape amplitude. The flat test fails. Requiring nonnegative source shapes and a classification stable at all beam angles broadens both intervals to include zero.
