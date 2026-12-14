@@ -6,14 +6,18 @@ from . import radio_flow as f
 a,s,p,rp=f.a,f.s,f.ec.p,f.rp
 
 
-def pairs(tag,control=10.):
+def pairs(tag,control=10.,limit=60.):
+    if not 0.<limit<=90.:
+        raise ValueError('aperture support')
     t=rp.targets(tag)
     z=rp.data(t,tag,control)
     q=s.project(t,z,radius=control)
     anchor=z['center']
     eligible=(t['mask'].values=='S')&(t.group.values=='single')
     rad=np.hypot(q['west'],q['north'])
-    use=eligible[anchor]&(rad<=60.)
+    if np.hypot(15.,15.)+limit>p.LIMIT:
+        raise ValueError('outside support')
+    use=eligible[anchor]&(rad<=limit)
     k=anchor[use]
     obs=z['source'][use]
     pos=t.iloc[k]
