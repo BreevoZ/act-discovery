@@ -1328,6 +1328,9 @@ reproduce_stage() {
         microwave_balance_sim)
             run_actx_module microwave_balance_sim
             ;;
+        microwave_exchange)
+            run_actx_module microwave_exchange
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
