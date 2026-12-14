@@ -1,0 +1,7 @@
+# Z44d · Minimum cardinality among exact representations
+
+14 December 2026. After the [independent checks](exclusion_radius_plan.md), the greedy cover has size 63,234 for the subtraction mask, against the lower bound 63,223. The inpainting bounds coincide at 1,792. Six subtraction components account for the entire gap. Resolve only the finite optimization problem left by these discrepancies.
+
+Form a set-cover problem on the remaining uncovered pixels and non-mandatory candidate sites. Use only exact Boolean decisions for proof, including dominance, splitting disconnected constraints, lower bounds by disjoint supports, and finite branching over a chosen pixel's candidate sites. Cross-check on small instances against enumeration. Where practical also use an independent numerical optimizer or matching lower-bound certificate. Retain the original witnesses and cover. For each mask explicitly reconstruct the entire raster from the best new cover, using an independent row generation method. Record a compact deterministic representation and a decoder for reuse on the native grid without touching any archived files. Give a bracket with all unresolved cases listed if not closed within a bounded search.
+
+This exercise asks how much information on the positions of **digital exclusions** can be recovered given a model. Minimum covers need not be unique, and minimum size is not an estimate of the number of physical sources. Keep the [existing interlocks](storage.md).
