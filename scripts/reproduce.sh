@@ -1502,6 +1502,9 @@ reproduce_stage() {
         radio_aperture_injection)
             run_actx_module radio_aperture_injection
             ;;
+        radio_random_sums)
+            run_actx_module radio_random_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
