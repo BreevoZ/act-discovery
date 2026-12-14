@@ -563,3 +563,5 @@ For [Z121](../reports/radio_symmetric.md#reproduction) use radio_symmetric_sums,
 **23:22 UTC, 14 Dec 2026.** Z133 reused native apertures with no new position files. Eight hashes reproduced. 1,691 tests. Project allocation 84,107,571,200 B at 23:21:50. Both reader channels revalidated against direct Windows and WSL reports at 23:22. D 96,480,772,096 B, C 118,237,093,888 B free. Data ledger 48,998,857,007 B.
 
 **23:28 UTC, 14 Dec 2026.** Z134 used existing y apertures. Nine hashes repeated and 1,694 tests passed. Audit at 23:27:33 had D 96,480,759,808 B, C 118,234,693,632 B free. Total project allocation 84,108,820,480 B. Download ledger 48,998,857,007 B, no new data.
+
+**23:37 UTC, 14 Dec 2026.** Z135 saved 3,296,436 B of compact summaries for two surveys, with no new sightline catalogues. Native resynthesis compared all 18 tables, eight outputs exactly reproduced and 1,700 tests passed. Audit at 23:36:39 had D 96,480,759,808 B, C 118,220,771,328 B free. Project 84,113,911,808 B, ledger 48,998,857,007 B.
