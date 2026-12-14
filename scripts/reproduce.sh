@@ -2033,6 +2033,9 @@ reproduce_stage() {
         racs_repeat_axes)
             run_actx_module racs_repeat_axes
             ;;
+        racs_repeat_exchange)
+            run_actx_module racs_repeat_exchange
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
