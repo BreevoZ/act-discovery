@@ -1235,6 +1235,9 @@ reproduce_stage() {
         lattice_marks)
             run_actx_module lattice_marks
             ;;
+        radio_pairs)
+            run_actx_module radio_pairs
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
