@@ -1703,6 +1703,9 @@ reproduce_stage() {
         radio_spectral_sites)
             run_actx_module radio_spectral_sites
             ;;
+        radio_mask_overlap)
+            run_actx_module radio_mask_overlap
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

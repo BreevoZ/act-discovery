@@ -1,0 +1,5 @@
+area,band,case,n,slots,candidates,pixel_pairs,ambiguous,found,found_off,background,background_off,overlap,overlap_off,unique,unique_off,rest,rest_off,fail,fail_off
+south,original,main,2419,11797,2194,2091,6,386,15,248,942,37,3,349,12,211,939,597,954
+south,faint,main,1560,7590,1215,1161,4,82,7,181,630,13,4,69,3,168,626,250,633
+north,original,main,2816,13778,2462,2366,4,440,18,299,1054,44,7,396,11,255,1047,695,1065
+north,faint,main,1745,8520,1352,1303,4,103,6,183,713,18,1,85,5,165,712,268,718
