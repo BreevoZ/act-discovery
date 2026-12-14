@@ -1,0 +1,11 @@
+area,case,n,lost,hits,missed
+north,narrow,8204,1345,868,77
+north,clean_mid,8640,909,842,103
+north,regular,9530,19,944,1
+north,high_snr,7035,2514,800,145
+north,not_other,9370,179,773,172
+south,narrow,7316,1349,871,110
+south,clean_mid,7815,850,870,111
+south,regular,8652,13,981,0
+south,high_snr,6588,2077,839,142
+south,not_other,8077,588,423,558
