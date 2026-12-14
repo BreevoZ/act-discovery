@@ -1031,6 +1031,9 @@ reproduce_stage() {
         inverse_local_figure)
             run_actx_module inverse_local_figure
             ;;
+        sensitivity_stats)
+            run_actx_module sensitivity_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
