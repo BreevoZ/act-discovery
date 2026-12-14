@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**One Gaussian width fails to describe the excess radio scatter.** A [comparison using the empirical distribution of other radio sources](reports/racs_broadening.md) finds positive curvature in both ACT regions. Transferring a two-scale model reduces point errors over the separation curve but misses some individual metrics. [Independent-source and shared-field variance](reports/racs_field_moment.md) remain difficult to distinguish.
+
 **The radio excess survives arbitrary field-wide flux shifts at fixed membership.** [Comparing sources in the same pair of fields](reports/racs_dispersion.md) gives extra absolute log-ratio distances of 0.0494 [0.0302, 0.0686] and 0.0501 [0.0269, 0.0732] for ACT. A Gaussian model matches the mean distances but severely underpredicts large differences among controls.
 
 **An older frequency substitutes for part of the second-epoch information.** On the same 2,826 sources, adding 1400 MHz and related spectral terms to a model with 843 MHz reduces the [incremental ACT forecast gain from the size of the ASKAP difference](reports/racs_increment.md) from 19.90 to 3.74 thousandths of a nat per source. The planned two-region predictive replication fails in the north.
