@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Which ACT subtraction holes trace radio sources?** [A three-pixel pattern](reports/lattice.md) splits single holes into groups with 1.76 and 1.79 times as many excess radio counterparts per hole in [two separated radio surveys](reports/radio.md). [The periodic part](reports/lattice_model.md) has a smaller positive response of its own. [Independent checks](reports/radio_validation.md) show why a simple two-population interpretation is risky.
+
 **Are adjacent subtraction disks independent?** [Absolute X-ray phases](reports/registration_phase.md) align with the separating pixel boundaries. A noisy two-measurement model reproduces the sign. [Geographic offsets](reports/registration_geography.md) help on withheld western X-ray regions but fail to improve eastern optical matches. A separate integer-period scan reveals a three-pixel pattern.
 
 **Where should we look for a counterpart to an ACT exclusion?** A [two-axis half-step translation](reports/astrometry.md) increases a position-sensitive match score for red galaxies by a factor 1.90 [1.63, 2.28] on sky disjoint from the X-ray discovery area. [A separate WCS check](reports/astrometry_method.md) verifies the positions. The original directional narrowing prediction was inconclusive, and a single half step leaves geographic residuals.
