@@ -2084,6 +2084,9 @@ reproduce_stage() {
         racs_peak_bands)
             run_actx_module racs_peak_bands
             ;;
+        racs_peak_surface)
+            run_actx_module racs_peak_surface
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
