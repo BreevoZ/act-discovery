@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**A radio cut can produce an ACT y stack at random positions.** At 2.1′ the [change at survey randoms](reports/radio_random.md) is +24.2 ± 0.6 in units of 10⁻⁹, close to the [galaxy increase](reports/radio_aperture.md) of +21.6 ± 1.5. The [paired test](reports/radio_veto_method.md) leaves −2.6 ± 1.4. The residual varies with aperture radius.
+
 **How much radio flux survives the ACT aperture cut?** [Reciprocal optical matches](reports/companion_retention.md) remain more common in close-redshift environments. Both populations retain about 86% of their matches. Their retained share of 1.4 GHz flux is smaller and particularly [sensitive to bright sources](reports/companion_retention_method.md).
 
 **Does galaxy environment predict ACT mask loss?** In [838,707 matched DESI galaxies](reports/companion_mask.md), a neighbor close in redshift predicts more NVSS coincidences. The two tests of pixel and aperture loss are inconclusive. A small difference in associations with subtraction centers depends on the [size of sky regions](reports/companion_mask_method.md).
