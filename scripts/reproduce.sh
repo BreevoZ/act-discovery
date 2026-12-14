@@ -1007,6 +1007,12 @@ reproduce_stage() {
         inverse_enumeration)
             run_actx_module inverse_enumeration
             ;;
+        inverse_pairs)
+            run_actx_module inverse_pairs
+            ;;
+        inverse_mean)
+            run_actx_module inverse_mean
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
