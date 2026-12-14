@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Can a stable prediction hide missing sources?** [Randomly keeping half the galaxies](reports/member_thinning.md) retains 97% of the predicted pair signal if both calculations use the same half, compared with 57% for independent samples. An [exact calculation](reports/member_thinning_method.md) explains the cancellation. [Changing only the fitted radius](reports/member_support.md) reverses its sign even for a sky made of identical disks.
+
 **Why can survey weights help predict the ACT map?** [Local completeness and close companions](reports/member_marks.md) raise the predicted fraction of a signed pair signal to 63% [47%, 93%]. [Two decompositions](reports/member_marks_method.md) locate the gain. A [missing-source calculation](reports/member_selection.md) shows why a pair residual can have either sign even at equal brightness.
 
 **Can single galaxies predict the pair signal?** [A geographic transfer test](reports/member_profile.md) predicts 27% from common profiles and 45% if survey weights affect their amplitudes. The [derivation and simulations](reports/member_profile_method.md) show why a residual does not identify intergalactic gas.

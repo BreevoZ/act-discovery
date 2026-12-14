@@ -270,3 +270,14 @@ python -I -S -B scripts/guarded.py --reserve-mib 352 -- bash scripts/reproduce.s
 ```
 
 Compact additions were 158,961,664 allocated bytes using 72 groups of three patches. Each used 24-row stripes in memory, 284 model columns and triangular storage for the normal equations. Compact project total reached 1,232,396,288 bytes. Repeated all seven stages, including source checks, from the stored sky moments with 14 tables and eight figures identical by SHA-256. 814 tests. No bulk replay or science transfers.
+
+## Z35 · Controlled retention, angular support and independent temperature audit
+
+See [Z35](../reports/member_thinning.md), [Z35b](../reports/member_support.md) and [methods](../reports/member_thinning_method.md). Use the existing act-research interpreter with both Windows readers and intact Z33 and Z34 inputs. Run from the project root after sourcing the environment as above.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 640 -- bash scripts/reproduce.sh thin_enumeration thin_pairs thin_mean thin_measure thin_inject thin_draw thin_mc thin_ratios thin_scan thin_retrain thin_figures
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh thin_audit thin_audit_stats
+```
+
+The four additional directories in the profile tree are `thin_pairs` (208,613,376 bytes), `thin_mean` (78,745,600), `thin_draw` (110,891,008) and `thin_audit` (13,864,960). Values are allocated blocks in bytes. Total compact storage reached 1,644,511,232 bytes. The optical identities are retained in compact form. All mask draws are reproducible from seeds, with no per-mask sky images saved. Verified 31 tables and eight figures by SHA-256 across the 13 stages using the checked area records. 844 tests passed. No additional science inputs. Download ledger unchanged at 48,812,006,195 bytes.
