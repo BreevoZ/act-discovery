@@ -1540,3 +1540,7 @@ At fixed weighting the reference itself [shifts by 3.68 ± 0.24](../reports/radi
 ## Z125 · How sharp an angular cutoff do the stored samples allow?
 
 14 December 2026, through 1e55bef. [Exact strip and local tests](../reports/act_filter_precision.md) with explicit binary32 rounding budgets. The proposed widespread signal fails on the triple product in both designs. Original 15/2,205, independent exact evaluation agrees on every strip. Near-edge follow-up 0/2,205. At the two peak withheld errors the 24th differences require more than final rounding and a strict degree-4,000 model for the assumed circle bound. They give residual lower limits of 1.37 and 1.47 in units of 10⁻¹². Counts across overlapping uses do not supply a significance. All 14 tracked outputs repeated with matching SHA-256 digests, 1,633 tests passed. Next [Z126](radio_central_plan.md).
+
+## Z126 · The first 10 arcseconds
+
+14 December 2026. [Protocol](radio_central_plan.md) 0346f1b through [results](../reports/radio_central.md) 8acb41a. The 10″ step changes the paired aperture effect by −5.12 ± 0.37 and further cuts give −3.71 ± 1.13 on standard y, units 10⁻⁹. Dominance test inconclusive in both areas. Opposite signs in the smoothest y product. Direct replay matched all 20 grouped arrays, eight result and figure hashes. 1,640 tests passed. Next [Z127](radio_transport_plan.md) test a prediction from survey randoms in the opposite part of the footprint.

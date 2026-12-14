@@ -13,6 +13,7 @@ Start with the conditional reference in Table 1, then Figure 3 for the new measu
 |Paired selection at 2.1′|[Method](radio_veto_method.md), [stacks](radio_random.md), [profiles](../results/radio_random_profile.csv), [tests](../results/radio_random_test.csv)|
 |Uniform integrations and counts|[Method](radio_uniform_method.md), [separate sky](radio_uniform.md), [count limits](radio_count.md), [cluster rotation](radio_cluster.md)|
 |Independent radii and small groups|[Report and replay](radio_scales.md), [spatial contrasts](../results/radio_scales_test.csv), [conditional model](../src/actx/radio_retained.py)|
+|Central radio associations|[Distance decomposition](radio_central.md), [shared spatial tests](../results/radio_central_test.csv)|
 |Testing the asymmetric cluster control|[Paired results](radio_symmetric.md) · [Design](../research/radio_symmetric_plan.md)|
 
 ## Pixel phase and signal loss in compact-source filters for ACT maps

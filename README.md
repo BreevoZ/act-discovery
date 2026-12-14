@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**The first 10 arcseconds.** Only 1.48% of the selected galaxies have a [radio catalogue entry within 10″](reports/radio_central.md). This first selection changes the paired aperture contrast by −5.12 ± 0.37, followed by another −3.71 ± 1.13 at the larger radii in units of 10⁻⁹ in y. The two contributions have an uncertain difference.
+
 **Testing an exact angular cutoff.** Only 15 of 2,205 [original strips](reports/act_filter_precision.md) rule out a degree-4,000 trigonometric polynomial with one final binary32 rounding on the smoothest y product in the first test. The second finds none. A shorter difference formula does rule it out at both peak interpolation errors. This tests a strict numerical idealization of an approximate angular response.
 
 **Hiding pixels to test the grid result.** Withholding [3.18 million native pixel samples](reports/act_filter_interpolation.md) on the smoothest map gives errors below 7.5% of the smaller adverse threshold. Two disjoint row sets recover the same phase dependence. The [methods paper](reports/act_filter_paper.pdf) includes the tests in Appendix A.

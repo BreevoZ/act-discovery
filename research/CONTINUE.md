@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**22:01 UTC, 14 December 2026.** [Z126](../reports/radio_central.md) through 8acb41a verified against native maps. Next [Z127](radio_transport_plan.md) and update the [radio draft](../reports/radio_veto_paper.pdf). Revalidate [both Windows readers](storage.md) and renew individually by 13:35 UTC 15 December. Ledger 48,998,857,007 B. Retain raw data and the [mid partial](racs_mid_inputs.md). The requested remote snapshot ends at aec7164. Subsequent work local.
+
 **21:53 UTC, 14 December 2026.** [Z125](../reports/act_filter_precision.md) through 1e55bef. All 14 outputs and tests checked. Next [Z126](radio_central_plan.md) with [the paired cluster exclusions](../reports/radio_symmetric.md). Recheck both [Windows readers](storage.md), renew individually by 13:35 UTC on 15 December. Preserve data including the [partial](racs_mid_inputs.md). Data ledger 48,998,857,007 B. Remote snapshot ends at aec7164. Subsequent work local.
 
 **21:38 UTC, 14 December 2026.** [Grid robustness](../reports/act_filter_interpolation.md) and [paper](../reports/act_filter_paper.pdf) 32b9be0. Next [Z125](act_filter_precision_band_plan.md) and a decomposition of the [paired radio aperture change](../reports/radio_symmetric.md). Both Windows readers verified, renew individually by 13:35 UTC on 15 December following [storage procedure](storage.md). Preserve all raw data including the [partial](racs_mid_inputs.md). Download ledger 48,998,857,007 B. Remote snapshot ends at aec7164.
