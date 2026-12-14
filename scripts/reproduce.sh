@@ -1553,6 +1553,12 @@ reproduce_stage() {
         radio_uniform_rebuild)
             run_actx_module radio_uniform_audit --rebuild
             ;;
+        radio_uniform_figures)
+            run_actx_module radio_uniform_figures
+            ;;
+        radio_count)
+            run_actx_module radio_count
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
