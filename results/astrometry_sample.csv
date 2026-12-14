@@ -1,0 +1,16 @@
+mask,group,all,full,eligible,west,selected
+S,corner,199,158,149,90,90
+S,diagonal,1387,1049,1029,570,570
+S,h2,126,99,94,58,58
+S,horizontal,3483,2661,2529,1489,1489
+S,more,1545,1062,885,523,523
+S,other_two,1941,1387,1265,707,707
+S,single,36678,26878,26053,14112,14112
+S,uncertain,72,48,16,13,0
+S,v2,63,47,41,31,31
+S,vertical,2950,2239,2134,1134,1134
+I,more,2,2,2,2,2
+I,nested,13,0,0,0,0
+I,other_two,17,11,11,7,7
+I,single,1737,1312,1312,695,695
+I,uncertain,1,0,0,0,0

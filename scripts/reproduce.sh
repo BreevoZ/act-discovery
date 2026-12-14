@@ -1172,6 +1172,9 @@ reproduce_stage() {
         astrometry_catalog)
             run_actx_module astrometry_catalog
             ;;
+        astrometry_pairs)
+            run_actx_module astrometry_pairs
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
