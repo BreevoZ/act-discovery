@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Are adjacent subtraction disks independent?** [Absolute X-ray phases](reports/registration_phase.md) align with the separating pixel boundaries. A noisy two-measurement model reproduces the sign. [Geographic offsets](reports/registration_geography.md) help on withheld western X-ray regions but fail to improve eastern optical matches. A separate integer-period scan reveals a three-pixel pattern.
+
 **Where should we look for a counterpart to an ACT exclusion?** A [two-axis half-step translation](reports/astrometry.md) increases a position-sensitive match score for red galaxies by a factor 1.90 [1.63, 2.28] on sky disjoint from the X-ray discovery area. [A separate WCS check](reports/astrometry_method.md) verifies the positions. The original directional narrowing prediction was inconclusive, and a single half step leaves geographic residuals.
 
 **What can we recover from ACT source masks?** [Every failed pixel](reports/exclusion.md) is reproduced by 63,227 subtraction and 1,792 inpainting disks. A [matched lower bound](reports/exclusion_method.md) proves minimality under a spherical grid model, even with a free scale per mask. [The 260 kB record](results/exclusion_centers.npy) preserves both images. Source multiplicities remain uncertain.
