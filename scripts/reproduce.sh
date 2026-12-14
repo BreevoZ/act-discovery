@@ -2111,6 +2111,9 @@ reproduce_stage() {
         racs_gaussian_figures)
             run_actx_module racs_gaussian_figures
             ;;
+        racs_prediction_noise)
+            run_actx_module racs_prediction_noise
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
