@@ -1142,6 +1142,9 @@ reproduce_stage() {
         direction_clear_stats)
             run_actx_module direction_clear_stats
             ;;
+        direction_figures)
+            run_actx_module direction_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
