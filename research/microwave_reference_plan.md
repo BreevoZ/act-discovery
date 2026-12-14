@@ -1,0 +1,15 @@
+# Z52c · Can the uniform reference pass an internal test?
+
+14 December 2026 following 8fa7e50. The [geographically balanced estimator](microwave_balance_plan.md) gives a temperature zero +8.33″ in NVSS and +7.73″ in SUMSS, respectively +0.78″ and +1.19″ higher than using only (1,1) as reference. Known counts for NVSS without a match are 228 central among 1,702 A fields, already far from one fifth. Distinguish a difference in counts from a difference in the ACT maps at fixed counts. This is a follow-up to an observed sensitivity.
+
+## Exchangeability prediction
+
+Compare central (1,1) with the other four A classes (sides). Under a strict mixture with uniform positions for one population, only B positions for the additional population and equal sky and radio selection, every A field has central probability 1/5. A conditional version given region, radio flag and both potential gradients implies the same mean gradients in the two A subclasses. Test counts for hits and misses by region. Compare the per-field odd response to moving the aperture at d=7.5″, averaging the two axes at R=2′, with 6° overlap weights. Use both surveys and all four maps. Use the same regional uncertainty and adjust the 4 count and 16 slope comparisons together. A slope contrast here tests the sensitivity of the reference to moving the aperture, even when the mean signed gradient is zero at d=0.
+
+## Where does the difference in centering come from?
+
+For misses decompose the change between using a single A class group and all A classes. At fixed A and B counts in each region, redistribute the potential gradient sums of A in proportion to the two observed A subclass counts there. Recompute the signed estimate including its diagonal subtraction. By linearity at fixed counts, the reallocated numerator equals its permutation expectation, conditional on those counts. The denominator stays unchanged. The change from the original all-A analysis to the reallocated alternative measures the count contribution. The change from the reallocated alternative to the measured one probes a mark contribution. This order avoids estimating conditional means of absent groups. Nonlinearity means the decomposition applies to roots of mean curves, not to means of roots.
+
+Check this on small problems by enumerating labels. Randomly assigning each A independently with central probability 1/5 should also reproduce the main numerator and denominator **in expectation** for either choice, due to distinct-field pairing. Compare the observed changes with random assignment conditional on count via a direct permutation of the individual gradients for the temperature test at 7.5″. Keep the same permuted label across axes. Treat exchangeability references as diagnostics only. A failure may reflect sky selection within cells or multiple classes of hole. Preserve the original method even if the mixture fails.
+
+Use the [disk guard](storage.md), local ACT inputs, pre-existing sufficient statistics and in-memory field gradients. No new downloads.
