@@ -1370,6 +1370,9 @@ reproduce_stage() {
         microwave_label_pixel)
             run_actx_module microwave_label_pixel
             ;;
+        microwave_label)
+            run_actx_module microwave_label
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
