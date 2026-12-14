@@ -1505,6 +1505,9 @@ reproduce_stage() {
         radio_random_sums)
             run_actx_module radio_random_sums
             ;;
+        radio_random)
+            run_actx_module radio_random
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
