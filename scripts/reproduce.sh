@@ -1130,6 +1130,9 @@ reproduce_stage() {
         detector_figures)
             run_actx_module detector_figures
             ;;
+        direction_extract)
+            run_actx_module direction_extract
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
