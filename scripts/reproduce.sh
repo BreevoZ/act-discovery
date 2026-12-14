@@ -1205,6 +1205,9 @@ reproduce_stage() {
         registration_direct)
             run_actx_module registration_direct
             ;;
+        registration_crossfit)
+            run_actx_module registration_crossfit
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
