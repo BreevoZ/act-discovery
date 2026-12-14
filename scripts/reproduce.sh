@@ -1559,6 +1559,9 @@ reproduce_stage() {
         radio_count)
             run_actx_module radio_count
             ;;
+        radio_count_targets)
+            run_actx_module radio_count_targets
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
