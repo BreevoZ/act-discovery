@@ -1985,6 +1985,9 @@ reproduce_stage() {
         racs_pair_data)
             run_actx_module racs_pair_data
             ;;
+        racs_pair_geometry)
+            run_actx_module racs_pair_geometry
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
