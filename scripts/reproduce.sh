@@ -2327,6 +2327,9 @@ reproduce_stage() {
         radio_populations)
             run_actx_module radio_populations
             ;;
+        radio_populations_coincident)
+            run_actx_module radio_populations_coincident
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
