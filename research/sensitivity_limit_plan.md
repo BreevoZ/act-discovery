@@ -1,0 +1,7 @@
+# Z37b · Stress the inverse until the measured sky becomes inconsistent
+
+The specified [Z37](sensitivity_plan.md) sensitivity analysis leaves the two main y measurements above the predictions, even at a numerical floor of .01 relative to the original training Gram. At the extreme endpoint the response is steep. This follow-up examines what happens when the floor is reduced even further. These probabilities are mathematical stress tests.
+
+For each pre-existing profile model and primary map on the main selection, bound the measured curve up to the first failure of the **augmented training Gram** of templates and this map, using the Schur complement. Locate the earliest attainability of the observed value if any, bounding the part of the curve before that crossing as well. Report any numerical ambiguity. Evaluate the remote profile amplitudes, held-out pixel gain under the same correction, fit conditioning and area concentration of the prediction at representative points and a crossing if present. A zero of the estimated gap close to a singularity may be a poor fit to individual pixels and depend strongly on the training set.
+
+An important distinction is that a true system of population moments must respect positivity. Noisy unbiased estimates of those moments can violate it, and a finite survey can have an arbitrarily low selection probability in principle. These checks describe the internal behavior of the measured corrections. They cannot supply a physical completeness constraint.
