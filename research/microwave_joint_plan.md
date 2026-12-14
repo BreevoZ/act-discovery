@@ -1,0 +1,9 @@
+# Z50e · Bounds on the temperature dipole with shared labels
+
+14 December 2026 after d6e534c. The [single-axis audit](microwave_relabel_plan.md) found the 40″ sign can tip with as few as 164 removals in NVSS west and 24 in SUMSS west. A small axis-specific number is insufficient to assess the **mean** dipole. Both axes use the same physical ACT field and one binary radio label, with distinct geographic and class support.
+
+1. Bound the minimum average from below by letting each axis choose its own worst-case label flips under the full budget. For each axis minimize its complete ratio, including changes in both numerator and denominator. Given a candidate ratio r, minimize numerator less r times denominator by the previous min-plus method. Iterate the ratio to the extremizing feasible value and require the resulting minimum difference to reach numerical zero. This is the finite form of fractional programming. Require positive support under every feasible perturbation. The average of the two independent minima is a conservative lower bound for shared changes.
+2. Obtain a constructive upper bound on the minimum by changing one field at a time to minimize the actual joint average at each step. Verify each reported set of labels with a direct refit. Do not assume the greedy path is optimal.
+3. Compare these bounds at the inverse blank estimate and total occupied-control count rounded up, and bracket the smallest common budget permitting a zero or negative mean interaction. Focus on removing matches at 40″ in 6° cells as in [Z50d](microwave_relabel_plan.md). Also bound the signed core contrast as a ratio at these budgets. Verify exact small-sample optima and joint inequalities by enumeration. Keep measurement noise, classification risk and the conditional nature of the calculation distinct.
+
+Use [the operating safeguards](storage.md) and local ACT and radio files only.
