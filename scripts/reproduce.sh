@@ -1655,6 +1655,12 @@ reproduce_stage() {
         radio_cost_figures)
             run_actx_module radio_cost_figures
             ;;
+        radio_scatter_data)
+            run_actx_module radio_scatter_data
+            ;;
+        radio_scatter_rebuild)
+            run_actx_module radio_scatter_data --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
