@@ -2357,6 +2357,9 @@ reproduce_stage() {
         radio_completeness_levels)
             run_actx_module radio_completeness_levels
             ;;
+        radio_completeness_figures)
+            run_actx_module radio_completeness_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
