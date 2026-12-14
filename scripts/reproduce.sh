@@ -1076,6 +1076,9 @@ reproduce_stage() {
         translation_figures)
             run_actx_module translation_figures
             ;;
+        bearing_extract)
+            run_actx_module bearing_extract
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
