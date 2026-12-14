@@ -1,0 +1,11 @@
+# Z35c · Follow-up to a Monte Carlo discrepancy in temperature
+
+**14 December 2026 · Conditional numerical audit.** In [Z35](../results/thin_mc_check.csv) the fixed-coefficient expectation differed from 16 complementary-pair means by 2.65 Monte Carlo standard errors in T and 2.21 in B at 60′. These measurements are strongly related. The full comparison grid includes 220 checks with substantial dependence and exact duplicates (shared prediction and change from the unthinned calculation). This was an exploratory finding in a validation exercise. It does not imply a nonzero sky signal or motivate changing the prediction.
+
+Evaluate **40 new independent** complementary mask pairs with a different seed and an alternative reduction. Use four previously evaluated pairs as identity checks only. Fix the remote fits at their analytical p = .5 optimum, examining 60′ and 3.7′ support on all five fields and five synthetic skies. Keep the first 16 results separate. The two audit quantities specified for the new masks are the mean shared prediction in B and T at 60′ minus the analytic expectation. Report two-sided Monte Carlo Student checks with Holm adjustment across the two. Report correlations across draws, the separate deviations of the optical quadratic and shared-source terms, and diagnostic estimates for other fields. Do not alter the original findings based on the audit.
+
+Use a different way to do the projections. For sign vector s, write the centered operator as $W_0\pm L(s)+C(s)$ where L is linear in the real signs and C involves products of two distinct real signs. The template map in each half is $X\pm S(s)$. At fixed coefficients the mean over both signs is exactly
+$$
+W_0 X + C(s)X + L(s)S(s).
+$$
+Integrate the quadratic term against the unsplit counts, and the linear term against single-source annuli before applying their signs. This replaces the original rendering of signed templates and fitting of training coefficients in each draw. Include both survey-mean components and compare the two fluctuating projections independently against the earlier masks. Use the same data and layered [storage safeguards](storage.md), with only compact projections as intermediate products.
