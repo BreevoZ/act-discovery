@@ -1460,6 +1460,9 @@ reproduce_stage() {
         companion_mask_figures)
             run_actx_module companion_mask_figures
             ;;
+        companion_retention_data)
+            run_actx_module companion_retention_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
