@@ -2192,6 +2192,9 @@ reproduce_stage() {
         act_filter_alias_figures)
             run_actx_module act_filter_alias_figures
             ;;
+        act_filter_paper)
+            run_actx_module papers act_filter_paper
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
