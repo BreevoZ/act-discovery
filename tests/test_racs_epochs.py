@@ -32,3 +32,12 @@ def test_mask_support_precedes_label():
     np.testing.assert_equal(ok,[True,False])
     assert y['site'][0]==.5 and y['reject'][0]==.5
     np.testing.assert_equal(s.labels(w,np.array([0,1]),'short')[0],[False,True])
+
+
+def test_flow_retains_structure_label_separately_from_count(monkeypatch):
+    x={'dec':np.array([-41.,-32.,-30.])}
+    monkeypatch.setattr(h.b,'cuts',lambda v,k:{'code':np.array([True,True,False])})
+    out={'flow':[]}
+    h.flow(out,x,'M')
+    assert [j['code'] for j in out['flow']]==['M','M']
+    assert [j['structure'] for j in out['flow']]==[1,1]

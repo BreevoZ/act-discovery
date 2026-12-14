@@ -105,7 +105,7 @@ def flow(out,v,group):
         rec=dict(area=area,code=group,anchors=ok.sum())
         for key,valid in b.cuts(v,group).items():
             ok=ok&valid
-            rec[key]=ok.sum()
+            rec['structure' if key=='code' else key]=ok.sum()
         out['flow'].append(rec)
 
 
