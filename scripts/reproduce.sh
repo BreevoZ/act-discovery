@@ -1709,6 +1709,9 @@ reproduce_stage() {
         radio_spectral_bins)
             run_actx_module radio_spectral_bins
             ;;
+        radio_spectrum_figures)
+            run_actx_module radio_spectrum_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
