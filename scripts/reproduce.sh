@@ -1799,6 +1799,9 @@ reproduce_stage() {
         racs_epochs_rebuild)
             run_actx_module racs_epochs_data --rebuild
             ;;
+        racs_epochs)
+            run_actx_module racs_epochs
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
