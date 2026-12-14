@@ -2402,6 +2402,9 @@ reproduce_stage() {
         tail_regions)
             run_actx_module tail_regions
             ;;
+        tail_signs)
+            run_actx_module tail_signs
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
