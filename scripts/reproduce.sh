@@ -1241,6 +1241,9 @@ reproduce_stage() {
         radio_stats)
             run_actx_module radio_stats
             ;;
+        radio_audit)
+            run_actx_module radio_audit
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
