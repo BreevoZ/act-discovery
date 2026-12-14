@@ -403,3 +403,5 @@ The [replay](../reports/direction.md) uses 288 MiB reserve. The 28 signed archiv
 **14 December 2026 12:11:50 UTC.** Through d8fdc37. D free 96,430,481,408 B, C free 122,592,677,888 B, project 83,716,636,672 B, compact 2,849,718,272 B, Git 163,803,136 B, tmp 245,760 B. Signed joins 2,276,178 B and preserved first attempt 1,206,885 B. Both readers active, transfer ledger unchanged at 48,918,953,636 B.
 
 **14 December 2026 12:37:40 UTC.** Through d4aec34. Both readers live. D free 96,430,440,448 B, C free 122,590,597,120 B, project 83,741,544,448 B, compact 2,868,469,760 B, Git 166,498,304 B, tmp 245,760 B, prior replays 9,070,419,968 B. New radio overlap checkpoint 18,747,738 B, fresh reconstruction checked in memory. No acquisition. Transfer ledger 48,918,953,636 B.
+
+**14 December 2026 12:51:41 UTC.** Through b9e757a. D free 96,430,436,352 B, C free 122,581,598,208 B, project 83,743,322,112 B, Git 167,550,976 B, tmp 245,760 B. Both monitors active. No new science input during Z79, charged 48,918,953,636 B at that snapshot. A subsequent public TAP metadata connection timed out. The full 65,536 B reservation is retained.
