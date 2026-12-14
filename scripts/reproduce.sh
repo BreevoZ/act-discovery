@@ -2042,6 +2042,9 @@ reproduce_stage() {
         racs_repeat_center)
             run_actx_module racs_repeat_center
             ;;
+        racs_repeat_act)
+            run_actx_module racs_repeat_act
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
