@@ -1193,6 +1193,9 @@ reproduce_stage() {
         astrometry_synthetic)
             run_actx_module astrometry_synthetic
             ;;
+        registration_audit)
+            run_actx_module registration_audit
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
