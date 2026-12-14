@@ -1751,6 +1751,9 @@ reproduce_stage() {
         racs_rebuild)
             run_actx_module racs_data --rebuild
             ;;
+        racs_compare)
+            run_actx_module racs_compare
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
