@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Southern sky replication.** On [uniform sky positions in SUMSS](reports/radio_uniform.md), a radio veto in the disk raises the ACT y stack by 17.77 ± 0.49 and moving it to the ring lowers it by 11.17 ± 0.35 (10⁻⁹). A [count covariance model](reports/radio_count.md) follows both changes. Its accuracy is [sensitive to strong peaks and rare source counts](reports/radio_uniform_method.md) near ACT clusters.
+
 **Why the sign changes near ACT clusters.** A disk veto relative to a ring veto gives −61.8 ± 8.7 at [75,092 nearby LRGs](reports/radio_cluster.md). The [same-center angular experiment](reports/radio_rotation_method.md) resolves a radial contribution of −101.1 ± 7.4 and a positive remainder of +39.4 ± 4.8, in units of 10⁻⁹. X-ray centers without ACT counterparts have a different response.
 
 **A radio cut can produce an ACT y stack at random positions.** At 2.1′ the [change at survey randoms](reports/radio_random.md) is +24.2 ± 0.6 in units of 10⁻⁹, close to the [galaxy increase](reports/radio_aperture.md) of +21.6 ± 1.5. The [paired test](reports/radio_veto_method.md) leaves −2.6 ± 1.4. The residual varies with aperture radius.
