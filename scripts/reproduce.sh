@@ -1013,6 +1013,12 @@ reproduce_stage() {
         inverse_mean)
             run_actx_module inverse_mean
             ;;
+        inverse_stats)
+            run_actx_module inverse_stats
+            ;;
+        inverse_control)
+            run_actx_module inverse_control
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
