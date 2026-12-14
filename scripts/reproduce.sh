@@ -1271,6 +1271,9 @@ reproduce_stage() {
         radio_flux_figures)
             run_actx_module radio_flux_figures
             ;;
+        microwave_extract)
+            run_actx_module microwave_extract
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
