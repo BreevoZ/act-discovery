@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Testing a radio calibration on withheld flux ranges.** [Matching faint and bright NVSS stacks](reports/radio_cost.md) reduces all six intermediate-flux point errors at a control RMS cost of 0.358 μK at 2.1′. No interval establishes accuracy within 0.10 μK. [Regional extrapolation](reports/radio_declination.md) changes the sign of the errors, with uncertainty sensitive to the sky partition.
+
 **A map change reverses the radio aperture mean.** At 16,048 bright NVSS components, the [paired ACT temperature](reports/radio_blackbody.md) at 2.1′ goes from +4.006 to −1.409 μK when switching to the tSZ-deprojected map. A [predictor using two standard maps](reports/radio_predict.md) halves the RMS error on control positions but still misses 1.189 ± 0.067 μK at these components.
 
 **Spatial uncertainty in the radio trough.** The [count-weighted sky test](reports/radio_parent.md) allows an unknown common fluctuation within a region. With all 21,114 bright NVSS components, the [six-grid sign interval](reports/radio_envelope.md) for the 1.796 μK trough is [0.624, 2.947]. A conservative Gaussian interval includes zero. Smooth correlations spanning the tested partitions can invalidate the sign bounds.

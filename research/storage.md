@@ -395,3 +395,5 @@ The [replay](../reports/direction.md) uses 288 MiB reserve. The 28 signed archiv
 **14 December 2026 10:59:11 UTC.** Through d7778c0. All Z67 regional calculations, including 176,640 simulated skies across the three experiments, used existing local shell files. Compact allocation unchanged at 2,791,743,488 B. D free 96,430,522,368 B, C free 122,602,852,352 B, project 83,642,429,440 B, replays 9,070,419,968 B, Git 155,836,416 B, tmp 245,760 B. Both Windows readers live. No transfer, ledger 48,918,953,636 B.
 
 **14 December 2026 11:12:45 UTC.** Through c96e6c2. One signed 46,394,028 B equatorial moment checkpoint, all Z68–69 outputs regenerated in place. Both Windows readers healthy. D free 96,430,501,888 B, C free 122,599,407,616 B, project 83,692,593,152 B, compact 2,838,142,976 B, Git 157,642,752 B, tmp 245,760 B. No new data or replay directories. Charged 48,918,953,636 B unchanged.
+
+**14 December 2026 11:24:41 UTC.** Through 7242221. No raw or checkpoint growth in Z70–71. D free 96,430,501,888 B, C free 122,598,981,632 B, project 83,696,193,536 B, Git 159,219,712 B, tmp 245,760 B. Both host readers working. Transfer ledger still 48,918,953,636 B.
