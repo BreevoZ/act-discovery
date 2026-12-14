@@ -2198,6 +2198,9 @@ reproduce_stage() {
         radio_scales_sums)
             run_actx_module radio_scales_sums
             ;;
+        radio_scales)
+            run_actx_module radio_scales
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
