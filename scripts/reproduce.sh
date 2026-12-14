@@ -2348,6 +2348,9 @@ reproduce_stage() {
         radio_incidence_figures)
             run_actx_module radio_incidence_figures
             ;;
+        radio_completeness_sums)
+            run_actx_module radio_completeness_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
