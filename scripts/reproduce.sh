@@ -1520,6 +1520,9 @@ reproduce_stage() {
         radio_cluster)
             run_actx_module radio_cluster
             ;;
+        radio_rotation_data)
+            run_actx_module radio_rotation_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
