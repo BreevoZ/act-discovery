@@ -1115,6 +1115,9 @@ reproduce_stage() {
         sweep_opposite)
             run_actx_module sweep_opposite
             ;;
+        sweep_geography)
+            run_actx_module sweep_geography
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
