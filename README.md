@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Resolution and radio color change ACT selection together.** [4,880 additional matches](reports/racs_resolved.md) give an unexpected +2.36 [0.84, 3.89] pp excess at fixed measured color and brightness. The paired survivor y difference is small and uncertain. [Two-band predictions](reports/racs_resolved_transfer.md) carry over to a second group, with limited evidence for a benefit from separate fits.
+
 **A point model predicts the aperture color slope, with substantial uncertainty.** The [standard y slope](reports/racs_modes_transfer.md) is −0.719, compared with −0.736 projected from a narrower angular band. The spatial ratio interval [0.27, 2.43] allows large mismatches. Both temperature ratios are unbounded.
 
 **Radio color and ACT y on the same angular scales.** [Compensated spherical filters](research/racs_modes.md) concentrate at least 99.89% of their energy in each requested multipole band. [On 2,607 objects](reports/racs_modes.md), standard and CIB-deprojected y both have negative color slopes in the middle band. None of three paired comparisons between maps and scales resolves a difference.
