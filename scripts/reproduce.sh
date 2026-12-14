@@ -2282,6 +2282,9 @@ reproduce_stage() {
         act_filter_precision_audit)
             run_actx_module act_filter_precision_audit
             ;;
+        act_filter_precision_carrier)
+            run_actx_module act_filter_precision_carrier
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
