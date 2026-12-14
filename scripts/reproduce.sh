@@ -1646,6 +1646,9 @@ reproduce_stage() {
         radio_blackbody_figures)
             run_actx_module radio_blackbody_figures
             ;;
+        radio_cost)
+            run_actx_module radio_cost
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
