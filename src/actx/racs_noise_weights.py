@@ -31,13 +31,13 @@ def lattice(vals,y,grid=t.LATTICE,check=False):
     return weights,energy
 
 
-def one(sample,rep):
+def one(sample,rep,fit=lattice):
     y,z=u.draw(sample,rep)
     rows=[]
     grid=t.LATTICE
     for key in u.CASES:
         vals,g,_,_=u.data(sample,z,key)
-        w,energy=lattice(vals[g],y[g],check=(rep==0))
+        w,energy=fit(vals[g],y[g],check=(rep==0))
         q=np.argmax(w)
         good=np.logical_and(grid>=0.,grid<=1.).all(axis=1)
         peak=(grid==1.).all(axis=1)

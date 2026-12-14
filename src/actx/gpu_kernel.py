@@ -74,7 +74,7 @@ def cuda():
 @contextmanager
 def kernel(name,sizes):
     """Load a project kernel. Buffer sizes are explicit. No import or cache outside this project."""
-    if name not in ('assignment_mc',):
+    if name not in ('assignment_mc','peak_score'):
         raise ValueError('Unknown kernel')
     if min(sizes)<1 or sum(sizes)>768*2**20:
         raise ValueError('Invalid allocation')
