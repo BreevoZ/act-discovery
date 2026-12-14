@@ -1664,6 +1664,15 @@ reproduce_stage() {
         radio_scatter)
             run_actx_module radio_scatter
             ;;
+        radio_dilation_data)
+            run_actx_module radio_dilation_data
+            ;;
+        radio_dilation_rebuild)
+            run_actx_module radio_dilation_data --rebuild
+            ;;
+        radio_dilation_offsets)
+            run_actx_module radio_dilation_offsets
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
