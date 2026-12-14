@@ -2315,6 +2315,9 @@ reproduce_stage() {
         radio_marks)
             run_actx_module radio_marks
             ;;
+        radio_marks_shape)
+            run_actx_module radio_marks_shape
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

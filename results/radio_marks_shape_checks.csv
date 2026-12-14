@@ -1,0 +1,7 @@
+baseline,original,active,model,width,offset,eligible,missing,all_deletions
+distance,20,20,limit_only,6,0,True,0,True
+joint,20,20,limit_only,6,0,True,0,True
+distance,80,70,flux_limit,6,0,True,0,True
+joint,80,70,flux_limit,6,0,True,0,True
+distance,160,140,joint_limit,6,0,True,63,True
+joint,160,140,joint_limit,6,0,True,63,True
