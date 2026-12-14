@@ -2006,6 +2006,9 @@ reproduce_stage() {
         racs_tile_controls)
             run_actx_module racs_tile_controls
             ;;
+        racs_tile_axes_figures)
+            run_actx_module racs_tile_axes_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
