@@ -1739,6 +1739,9 @@ reproduce_stage() {
         radio_mirror_checks)
             run_actx_module radio_mirror_checks
             ;;
+        radio_mirror_figures)
+            run_actx_module radio_mirror_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
