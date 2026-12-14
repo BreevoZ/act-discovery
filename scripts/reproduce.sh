@@ -1643,6 +1643,9 @@ reproduce_stage() {
         radio_predict)
             run_actx_module radio_predict
             ;;
+        radio_blackbody_figures)
+            run_actx_module radio_blackbody_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
