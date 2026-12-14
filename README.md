@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Do exterior predictions transfer to a second set of ACT masks?** The [one-axis test](reports/microwave_axis.md) finds no predictive improvement on 6,194 distinct fields. A [mirror-pair estimator](reports/microwave_reflection.md) tests circular residuals directly on unmasked pixels.
+
 **Does the association reach unmasked pixels?** [Complete exterior rings](reports/microwave_exterior.md) contain a weak directional signal, especially at 4–5′ in a difference of y maps. The original model gains little in one test region and loses in the other. [Checks against radial offsets and shuffled labels](reports/microwave_exterior_method.md) qualify this result.
 
 **How much can a single sky location reveal about a source mask?** The [four-way assignment test](reports/microwave_label.md) predicts a mask position from gradients at one common coordinate. [Uniform-source simulations](reports/microwave_label_checks.md) recover extra information from three maps even when a source was added to temperature alone.
