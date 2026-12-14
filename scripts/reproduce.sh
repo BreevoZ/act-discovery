@@ -971,6 +971,9 @@ reproduce_stage() {
         thin_pairs)
             run_actx_module thin_pairs
             ;;
+        thin_mean)
+            run_actx_module thin_mean
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
