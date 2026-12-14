@@ -1448,3 +1448,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z100
 
 [Radio envelope, shape and prediction](../reports/racs_boundary.md). Plan 5c31f44, results through 83f44a3. Fit only outside the full ACT candidate pool. The boundary misses 13 of 44,001 withheld radio cases and seven of 9,370 Z98 labels. We find a continuous slope of +8.77 [2.42, 15.12] pp per 0.05 log unit in flat spectra. Extreme points and covariate choices influence the result. A global jump does not survive narrow local windows. Held-out log loss falls from 0.58853 to 0.56445 nat. The gain is positive in all five folds yet sensitive to the scoring rule and larger model. The flag alone has little incremental value after continuous size. Raw-input replay of 14 digests succeeded with 1,449 passing tests.
+
+## 14 December 2026 · Z103 · Negative predictive transfer test
+
+[Two unmodified forecasts](../reports/racs_width_transfer.md) give +18.43 [−2.42, 39.27] and +17.18 [−17.16, 51.51] in thousandths of a nat for the flat-spectrum comparisons. Each regional deletion keeps the sign, with broader spatial uncertainty allowing zero. The 752 shared nondetections account for +22.98 nats. No stable gain at fixed screening counts. The baseline and width models both overpredict. Plan e766098, measurements 226a5c1, graphics 7af2731. Nine matching digests, 1,451 tests. [Next](racs_at20_plan.md) use much higher frequency and resolution.

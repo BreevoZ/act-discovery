@@ -463,3 +463,7 @@ The [Z98 replay](../reports/racs_resolved.md#audit-and-replay) uses a single new
 ## 14 December · Continuous size
 
 The [Z100 commands](../reports/racs_boundary.md#reproduction) reuse the local projections and checkpoints. The 176 MiB reservation covers small transient files, tests, tables and two figure pairs. No transfer. At 16:31:03 UTC D free 96,426,541,056 B, C free 122,297,397,248 B, allocated project 83,895,902,208 B and ledger 48,993,417,625 B. Two advancing reader samples and direct independent probe agreed at 16:29. Preserve the required CSV partial from [Z101](racs_mid_inputs.md).
+
+## 14 December · Transferred predictions and AT20G inputs
+
+The [Z103 replay](../reports/racs_width_transfer.md#reproduction) used 160 MiB reserved with no new map copy. Separate guarded acquisition for [Z104](racs_at20_plan.md) added 267,507 and 288,961 B for the compressed HEASARC catalogs. Ledger 48,993,974,093 B with 6,025,907 B to the internal limit. Both Windows readers were verified advancing with agreement from an independent probe at 16:38 UTC. At 16:39:46 UTC, D free 96,426,541,056 B, C free 122,325,266,432 B and workspace allocated 83,897,991,168 B. Preserve the required [RACS-mid partial](racs_mid_inputs.md).
