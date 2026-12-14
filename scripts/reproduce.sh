@@ -2237,6 +2237,9 @@ reproduce_stage() {
         act_filter_robust_gap)
             run_actx_module act_filter_robust_gap
             ;;
+        act_filter_stack_kernel)
+            run_actx_module act_filter_stack_kernel
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
