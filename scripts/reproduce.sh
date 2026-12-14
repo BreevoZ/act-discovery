@@ -1223,6 +1223,9 @@ reproduce_stage() {
         lattice_classes)
             run_actx_module lattice_classes
             ;;
+        lattice_associations)
+            run_actx_module lattice_associations
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
