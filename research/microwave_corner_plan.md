@@ -1,0 +1,17 @@
+# Z54 · Does collapsing to a common corner remove the directional gradient?
+
+14 December 2026 after 578b8bb. The [oriented temperature signal](microwave_orientation_plan.md) differs by about 13″ between the two signs in NVSS misses. [Geographic reversals](microwave_boundary_plan.md) are consistent with the earlier change in which sign predominates. One potential explanation is geographic variation in allocating detections on opposite sides of a boundary. Probe a distinguishing implication about the **sum of the original map derivatives**. This is an exploratory geometric model conditional on several known results.
+
+## An exact coalescence
+
+Retain the B sites. The half-step coordinate in each dimension is x+1/2 native mask pixels. Remainder 0 gives sign s = +1 and remainder 2 sign s = −1. A shift of **−15″ times s** yields the same coordinate 3k for x = 3k−1 and 3k. The corresponding y rule gives one and the same corner of four bins. In the two-dimensional problem this displacement lands on a regular 90″ coordinate grid. This is a *negative* d in our existing notation. The earlier positive shifts solve a different equation.
+
+Let o be the fixed geographic orientation from the counts, evaluated at the 6° cell center. At each d form the average of o times the **unsigned** matching gradient of the temperature map over the actual B sample. Take the average over axes, keeping the actual multiplicities. The average is taken before any sign rebalancing and without subtracting A. For a common unlocated population where sky dependence of the sign assignment only reallocates the same images among four adjacent bins, at the common corner it becomes impossible to tell which bin was used from this measurement. If this parent population has zero mean oriented gradient there, the average should vanish. A uniform uncorrelated background of positions symmetric between both signs also predicts zero under a symmetric image response. This is a conditional prediction. Identity of corner coordinates does not by itself enforce a zero in the selected data.
+
+## Tests and falsification
+
+* Test d = −15″ and 0″ for both surveys among misses, at 2′, T first. Use joint geographic resampling, an adjustment over four sign tests, and a continuous aggregate curve on the full old grid. Include separate components, transverse gradients, other maps and radio hits. Also check orientation assignment at the corner itself and removing boundary cells. With the latter choices evaluate the image statistic independently by actual sky coordinates. The main statistic conditions on the measured population, including radio association at the half step, which can itself affect assignment. Check all B without radio conditioning.
+* Verify the site counts at the two signs. Report where statistical support is lost. Use overlap and **actual-count** comparisons to distinguish the two zeros. If the zero is near the endpoint of the scan, extend it only within valid sky support. If the result depends on the map, test a simple common assignment mechanism against these other observables. Avoid interpreting a failed rejection as identification of a grid.
+* Demonstrate invariance to relabeling at fixed corner on both analytic profiles and the actual pixels. Try a selection model violating symmetry or losing one type of field to show a bias. A valid explanation would also need to reproduce the observed conditional curves. Do not infer contamination fractions without additional assumptions.
+
+No new science transfers. [Storage guard](storage.md) required throughout.
