@@ -1721,6 +1721,9 @@ reproduce_stage() {
         radio_gradient)
             run_actx_module radio_gradient
             ;;
+        radio_mosaic)
+            run_actx_module radio_mosaic
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
