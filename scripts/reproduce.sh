@@ -1109,6 +1109,9 @@ reproduce_stage() {
         sweep_covariance)
             run_actx_module sweep_covariance
             ;;
+        sweep_figures)
+            run_actx_module sweep_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
