@@ -2288,6 +2288,9 @@ reproduce_stage() {
         act_filter_precision_local)
             run_actx_module act_filter_precision_local
             ;;
+        act_filter_precision_figures)
+            run_actx_module act_filter_precision_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
