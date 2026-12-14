@@ -1817,6 +1817,9 @@ reproduce_stage() {
         racs_epochs_figures)
             run_actx_module racs_epochs_figures
             ;;
+        racs_increment)
+            run_actx_module racs_increment
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
