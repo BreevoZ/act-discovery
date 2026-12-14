@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**How much radio flux survives the ACT aperture cut?** [Reciprocal optical matches](reports/companion_retention.md) remain more common in close-redshift environments. Both populations retain about 86% of their matches. Their retained share of 1.4 GHz flux is smaller and particularly [sensitive to bright sources](reports/companion_retention_method.md).
+
 **Does galaxy environment predict ACT mask loss?** In [838,707 matched DESI galaxies](reports/companion_mask.md), a neighbor close in redshift predicts more NVSS coincidences. The two tests of pixel and aperture loss are inconclusive. A small difference in associations with subtraction centers depends on the [size of sky regions](reports/companion_mask_method.md).
 
 **Do exterior predictions transfer to a second set of ACT masks?** The [one-axis test](reports/microwave_axis.md) finds no predictive improvement on 6,194 distinct fields. A [mirror-pair estimator](reports/microwave_reflection.md) tests circular residuals directly on unmasked pixels.
