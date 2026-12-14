@@ -1280,6 +1280,9 @@ reproduce_stage() {
         microwave_reference)
             run_actx_module microwave_reference
             ;;
+        microwave_selection)
+            run_actx_module microwave_selection
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
