@@ -2087,6 +2087,9 @@ reproduce_stage() {
         racs_peak_surface)
             run_actx_module racs_peak_surface
             ;;
+        racs_peak_legacy)
+            run_actx_module racs_peak_legacy
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
