@@ -2252,6 +2252,9 @@ reproduce_stage() {
         act_filter_tail)
             run_actx_module act_filter_tail
             ;;
+        act_filter_tail_transform)
+            run_actx_module act_filter_tail_transform
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
