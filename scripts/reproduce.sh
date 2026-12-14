@@ -2312,6 +2312,9 @@ reproduce_stage() {
         radio_marks_sums)
             run_actx_module radio_marks_sums
             ;;
+        radio_marks)
+            run_actx_module radio_marks
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

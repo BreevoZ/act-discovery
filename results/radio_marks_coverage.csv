@@ -1,0 +1,14 @@
+model,width,offset,eligible,missing,all_deletions
+joint,6,0,True,0,True
+flux,6,0,True,0,True
+multiple,6,0,True,0,True
+radial,6,0,True,0,True
+finer,6,0,True,0,True
+bright,6,0,True,0,True
+shape,6,0,False,19999,False
+joint,12,0,True,0,True
+joint,12,6,True,0,True
+joint,18,0,True,0,True
+joint,18,9,True,0,True
+joint,24,0,True,0,True
+joint,24,12,True,0,True
