@@ -283,7 +283,7 @@ In a local filter on an ACT product with three deprojections, the lowest raw pow
 
 \section{Data and reproducibility}\label{sec:repro}
 
-The ACT maps and masks are public at NASA LAMBDA \cite{lambda}. ASKAP data are from \href{https://casda.csiro.au/casda_vo_tools/tap}{CASDA}, project AS110, tables \texttt{racs\_dr1\_gaussians\_galacticcut\_v2021\_08\_v02} and \texttt{racs\_low2\_v02}. We use the second catalogue's corrected declination. The companion analysis contains exact selections, input manifests, checksums, test-fold coefficients, spatial deletions and scripts for all figures. The numerical sequence is fixed by the local analysis through Git revision \runid{4441aad}. Protocols were recorded before their respective stages at \runid{3c8133c}, \runid{b1f00c1}, \runid{9f8edc5}, \runid{63a8ba7}, \runid{666ccf3} and \runid{a8360c6}. All reported measurements use public inputs. The analyzed signals exclude the radio centers.
+The ACT maps and masks are public at NASA LAMBDA \cite{lambda}. ASKAP data are from \href{https://casda.csiro.au/casda_vo_tools/tap}{CASDA}, project AS110, tables \texttt{racs\_dr1\_gaussians\_galacticcut\_v2021\_08\_v02} and \texttt{racs\_low2\_v02}. We use the second catalogue's corrected declination. The companion analysis contains exact selections, input manifests, checksums, test-fold coefficients, spatial deletions and scripts for all figures. The numerical sequence is fixed by the local analysis through Git revision \runid{6879c4f}. Protocols were recorded before their respective stages at \runid{3c8133c}, \runid{b1f00c1}, \runid{9f8edc5}, \runid{63a8ba7}, \runid{666ccf3} and \runid{a8360c6}. All reported measurements use public inputs. The analyzed signals exclude the radio centers.
 
 \section*{Acknowledgements}
 
@@ -332,7 +332,10 @@ Cholesky factorization of the contrast moment reduces each fit, up to a constant
 \begin{equation}
  2\lambda^\top(Qu-d_q)-\|Q^\top\lambda\|^2 .
 \end{equation}
-It follows by completing the square after adding $2\lambda^\top(Qz-d_q)$ to the objective. We use the difference between this bound and the feasible objective as the gap above. This checks optimality for the finite restrictions. It leaves open how much those restrictions cost relative to Eq.~\eqref{eq:limit} alone.
+It follows by completing the square after adding $2\lambda^\top(Qz-d_q)$ to the objective. We use the difference between this bound and the feasible objective as the gap above. This checks optimality for the finite restrictions.
+
+\textbf{Cost relative to the continuum.}
+For a lower bound on the optimum under Eq.~\eqref{eq:limit}, keep only 37 equally spaced actual cutoffs, endpoints included. The aperture is feasible, so the optimum satisfies $\|z-u\|\leq\|u\|$. With $z=R_c\gamma$, each $|\gamma_j|$ is then at most $|(R_c^{-1}u)_j|+\|(R_c^{-1})_{j,:}\|\|u\|$. Increase 0.05 by $(|\gamma|^\top e_h+0.05 e_A)/a_0$ using these maxima and the minimum computed aperture over the 37 cutoffs. This relaxes constraints to allow for profile errors. The largest increase is below $9.4\times10^{-6}$. The relaxed dual value bounds the continuous optimum from below. Relative to this lower bound our feasible training powers cost at most 0.26\% across all fits, at most 0.037\% for $T$, and nothing for $y$.
 
 \newpage
 \paperrefs
