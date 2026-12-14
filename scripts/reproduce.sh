@@ -1202,6 +1202,9 @@ reproduce_stage() {
         registration_transfer)
             run_actx_module registration_transfer
             ;;
+        registration_direct)
+            run_actx_module registration_direct
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
