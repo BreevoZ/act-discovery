@@ -1166,6 +1166,9 @@ reproduce_stage() {
         exclusion_scale)
             run_actx_module exclusion_scale
             ;;
+        exclusion_figures)
+            run_actx_module exclusion_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
