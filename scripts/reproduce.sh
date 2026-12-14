@@ -1232,6 +1232,9 @@ reproduce_stage() {
         lattice_mixture)
             run_actx_module lattice_mixture
             ;;
+        lattice_marks)
+            run_actx_module lattice_marks
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
