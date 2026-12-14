@@ -1706,6 +1706,9 @@ reproduce_stage() {
         radio_mask_overlap)
             run_actx_module radio_mask_overlap
             ;;
+        radio_spectral_bins)
+            run_actx_module radio_spectral_bins
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
