@@ -1340,6 +1340,9 @@ reproduce_stage() {
         microwave_direction)
             run_actx_module microwave_direction
             ;;
+        microwave_finite)
+            run_actx_module microwave_finite
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
