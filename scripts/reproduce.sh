@@ -1238,6 +1238,9 @@ reproduce_stage() {
         radio_pairs)
             run_actx_module radio_pairs
             ;;
+        radio_stats)
+            run_actx_module radio_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
