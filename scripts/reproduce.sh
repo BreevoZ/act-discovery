@@ -1400,6 +1400,9 @@ reproduce_stage() {
         microwave_exterior_profile)
             run_actx_module microwave_exterior_profile
             ;;
+        microwave_exterior_check)
+            run_actx_module microwave_exterior_check
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
