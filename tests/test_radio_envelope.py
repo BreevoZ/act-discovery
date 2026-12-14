@@ -46,3 +46,22 @@ def test_membership_of_zero_if_actual_fraction_is_bounded():
     assert abs((abs(t)>e.t.isf(.025,a.df)).mean()-.05)<.01
     result=e.radius(par,m,w,.75,.05)
     assert (abs(ref-2.1)>result['width']).mean()<=.05
+
+def test_batch_threshold_matches_scalar_intervals():
+    from actx import radio_envelope_calibration as s
+    rng=np.random.default_rng(1682)
+    parent=np.repeat(np.arange(14),rng.integers(2,7,14))
+    m=rng.integers(1,25,len(parent)).astype(float)
+    total=rng.normal(size=(15,len(m),10))*np.sqrt(m)[None,:,None]
+    obs=s.contrast(total.sum(axis=1)/m.sum())[None,:,:]+(
+            np.asarray(s.AMPLITUDE)[:,None,None]*s.c.SIGNAL[None,None,:])
+    for p in e.POWERS:
+        raw=e.p.dif(np.pad(total,((0,0),(0,0),(1,0))).reshape(-1,11))
+        data=raw.reshape(len(total),len(m),-1).transpose(1,0,2).reshape(len(m),-1)
+        widths=e.radius(parent,m,data,p,.1)['width'].reshape(len(total),-1)
+        check=s.Threshold(parent,m,p,.1)
+        flag=check.check(total,obs,np.ones_like(obs,bool))
+        np.testing.assert_equal(flag,abs(obs)>widths)
+        assert np.any(flag) and not flag.all()
+        prior=rng.random(size=obs.shape)>.5
+        np.testing.assert_equal(check.check(total,obs,prior),flag&prior)

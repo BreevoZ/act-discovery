@@ -1616,6 +1616,9 @@ reproduce_stage() {
         radio_envelope)
             run_actx_module radio_envelope
             ;;
+        radio_envelope_calibration)
+            run_actx_module radio_envelope_calibration
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
