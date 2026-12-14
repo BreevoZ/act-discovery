@@ -1229,6 +1229,9 @@ reproduce_stage() {
         registration_diagnostics)
             run_actx_module registration_diagnostics
             ;;
+        lattice_mixture)
+            run_actx_module lattice_mixture
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
