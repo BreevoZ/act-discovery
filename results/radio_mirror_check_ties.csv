@@ -1,0 +1,9 @@
+tag,cut,n,tied,beta
+sumss,inclusive,12687,18,-0.0616179317321
+sumss,strict,12669,18,-0.0626120169163
+nvss,inclusive,12335,25,-0.0249257871346
+nvss,strict,12310,25,-0.0257545897488
+difference,inclusive_inclusive,0,0,-0.0366921445975
+difference,inclusive_strict,0,0,-0.0358633419833
+difference,strict_inclusive,0,0,-0.0376862297817
+difference,strict_strict,0,0,-0.0368574271675
