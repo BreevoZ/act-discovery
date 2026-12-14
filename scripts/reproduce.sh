@@ -1355,6 +1355,9 @@ reproduce_stage() {
         microwave_corner_pixel)
             run_actx_module microwave_corner_pixel
             ;;
+        microwave_corner_check)
+            run_actx_module microwave_corner_check
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

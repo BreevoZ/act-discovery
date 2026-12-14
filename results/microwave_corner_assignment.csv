@@ -1,0 +1,3 @@
+tag,fields,miss_miss,miss_hit,hit_miss,hit_hit,required_arcsec,saved_arcsec,orientation_changes
+nvss,11446,6364,93,539,4450,82.4264054502,120,290
+sumss,3943,2584,27,105,1227,78.6838956278,120,32
