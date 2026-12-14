@@ -1397,6 +1397,9 @@ reproduce_stage() {
         microwave_exterior)
             run_actx_module microwave_exterior
             ;;
+        microwave_exterior_profile)
+            run_actx_module microwave_exterior_profile
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
