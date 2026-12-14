@@ -1190,6 +1190,9 @@ reproduce_stage() {
         astrometry_clusters)
             run_actx_module astrometry_clusters
             ;;
+        astrometry_synthetic)
+            run_actx_module astrometry_synthetic
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
