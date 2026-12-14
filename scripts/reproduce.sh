@@ -2141,6 +2141,9 @@ reproduce_stage() {
         racs_affine_calibration)
             run_actx_module racs_affine_calibration
             ;;
+        racs_affine_figures)
+            run_actx_module racs_affine_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
