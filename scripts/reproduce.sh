@@ -1313,6 +1313,9 @@ reproduce_stage() {
         microwave_shift_cross)
             run_actx_module microwave_shift_cross
             ;;
+        microwave_uniform)
+            run_actx_module microwave_uniform
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
