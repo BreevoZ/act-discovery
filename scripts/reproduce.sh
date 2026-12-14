@@ -1745,6 +1745,12 @@ reproduce_stage() {
         racs_inputs)
             run_actx_module racs_inputs
             ;;
+        racs_data)
+            run_actx_module racs_data
+            ;;
+        racs_rebuild)
+            run_actx_module racs_data --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
