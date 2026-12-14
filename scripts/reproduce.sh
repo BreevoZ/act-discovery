@@ -1064,6 +1064,9 @@ reproduce_stage() {
         translation_stats)
             run_actx_module translation_stats
             ;;
+        translation_checks)
+            run_actx_module translation_checks
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
