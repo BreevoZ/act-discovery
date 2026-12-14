@@ -1601,6 +1601,12 @@ reproduce_stage() {
         radio_shape)
             run_actx_module radio_shape
             ;;
+        radio_shape_calibration)
+            run_actx_module radio_shape_calibration
+            ;;
+        radio_shape_figures)
+            run_actx_module radio_shape_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

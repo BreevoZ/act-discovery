@@ -79,3 +79,18 @@ def test_group_mapping_and_truth_for_a_temperature_trough():
     _,mb,y=h.regroup(cell,m,x,(18,9))
     np.testing.assert_equal(x.sum(axis=0),y.sum(axis=0))
     assert m.sum()==mb.sum()
+
+def test_profile_family_alerts_track_the_order_of_the_bins():
+    from actx import radio_shape_calibration as c
+    # Outward increases for (0,1), (0,2), (1,2).
+    rises=np.array([[False,False,True],[True,False,False],[False]*3,[False]*3])
+    falls=np.array([[True,False,False],[False,False,True],[True,False,False],[False]*3])
+    np.testing.assert_equal(c.errors(rises,falls,3),
+            [[1,1,1],[1,1,0],[1,0,0],[0,0,0]])
+    x=np.ones((100,7))
+    for mode in c.MODELS:
+        y=c.synthetic(100,np.repeat(np.arange(10),10),np.eye(6),mode,np.random.default_rng(6))
+        assert y.shape==x.shape and np.all(y[:,0]==0.)
+    assert not c.trial(x,np.random.default_rng(9),2048,12).any()
+    lo,hi=c.wilson(512,0)
+    assert lo<=1.e-14 and 0.<hi<.01
