@@ -2105,6 +2105,9 @@ reproduce_stage() {
         racs_gaussian_retry)
             run_actx_module racs_gaussian_retry
             ;;
+        racs_gaussian_envelope)
+            run_actx_module racs_gaussian_envelope
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
