@@ -1571,6 +1571,9 @@ reproduce_stage() {
         radio_direct_data)
             run_actx_module radio_direct_data
             ;;
+        radio_direct)
+            run_actx_module radio_direct
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
