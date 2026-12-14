@@ -301,3 +301,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.s
 ```
 
 The candidate incidence matrix is sparse and computed in memory. Only four diagnostic tables and one PDF/PNG pair are stored. Six artifacts replayed by SHA-256. No additional compact directory or science transfers.
+
+## Z37 · Sensitivity of profile fits to homogeneous incompleteness
+
+[Analysis](../reports/sensitivity.md). After Z35, with fresh Windows telemetry in both readers and the intended environment, use
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.sh sensitivity_stats sensitivity_refits sensitivity_extreme sensitivity_figures
+```
+
+The geographic fits and eigensystems are in memory. Eleven tables and three figures in two formats reproduced by hash. No new compact directory or science transfers. At 01:44 UTC the project allocated 82,319,171,584 bytes, compact data 1,664,659,456 bytes included. D had 96,431,906,816 bytes free.
