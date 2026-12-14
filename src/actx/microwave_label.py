@@ -122,10 +122,10 @@ def jackknife(value,deletions):
     return np.sqrt((n-1.)*np.mean(dif**2,axis=0)),pseudo
 
 
-def transfer(a,b,cells=None):
+def transfer(a,b,cells=None,construct=candidates):
     """Delete geographic blocks from both data sets, retraining where needed."""
     train_cell,test_cell=(a['cell'],b['cell']) if cells is None else cells
-    u,v=candidates(a),candidates(b)
+    u,v=construct(a),construct(b)
     codes=np.union1d(train_cell,test_cell)
     co=train(u,a['label'])
     pred=predict(v,co)
