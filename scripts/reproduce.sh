@@ -1463,6 +1463,9 @@ reproduce_stage() {
         companion_retention_data)
             run_actx_module companion_retention_data
             ;;
+        companion_retention)
+            run_actx_module companion_retention
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

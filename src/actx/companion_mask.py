@@ -65,6 +65,7 @@ class Match:
     strata: int
     sizes: np.ndarray
     overlap: np.ndarray
+    stratum: np.ndarray
 
     def totals(self,v):
         """Two sums per block. Each arm receives the same total weight per stratum."""
@@ -106,7 +107,7 @@ def match(block,fields,near,projected,weights=None):
     mass=np.bincount(ib,weights=coeff*(arm[k]==0))
     np.testing.assert_allclose(mass,np.bincount(ib,weights=coeff*(arm[k]==1)),rtol=1.e-10)
     np.testing.assert_allclose(mass.sum(),h.sum(),rtol=1.e-10)
-    return Match(row[k],arm[k],coeff,ib,cells,mass,(h>0.).sum(),sizes,h)
+    return Match(row[k],arm[k],coeff,ib,cells,mass,(h>0.).sum(),sizes,h,j[k])
 
 
 def design(q,s,width=6.,offset=0.,dz=20,depth='binary',angle=1,count=True,
