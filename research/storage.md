@@ -431,3 +431,7 @@ Idle for the user's low-power request from 14:26:19 through 14:31:47 UTC after t
 ## 14 December · Z90–91
 
 12 and 7 matching artifacts under 160 MiB guard reservations, in-memory reuse of the same cells and counts. Three-minute low-power request honored at 14:45:36–14:48:49 UTC with computational tasks idle. Verified dual Windows frames, direct D and mounts at 14:49. Latest 14:51:17 snapshot gives D 96,427,438,080 B free, C 122,282,708,992 B free, total workspace 83,852,214,272 B, Git 177,610,752 B, results 147,488,768 B, compact 2,900,193,280 B and temporary 294,912 B. No new acquisition.
+
+## 14 December · Z92–93
+
+Dual Windows readers, independent D and mounts confirmed at 15:09 UTC. Rebuilt the 4,776,238 B signed aperture measurements in memory using 192 MiB guard reservation. At 15:11:23 UTC D free 96,427,438,080 B, C free 122,453,843,968 B. Project 83,860,496,384 B including compact 2,904,973,312 B, Git 179,425,280 B, results 148,676,608 B and temporary 294,912 B. No new acquisitions, ledger 48,977,662,223 B.
