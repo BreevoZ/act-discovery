@@ -1319,6 +1319,9 @@ reproduce_stage() {
         microwave_superposition)
             run_actx_module microwave_superposition
             ;;
+        microwave_balance)
+            run_actx_module microwave_balance
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
