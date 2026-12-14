@@ -1784,6 +1784,9 @@ reproduce_stage() {
         radio_act_transfer)
             run_actx_module radio_act_transfer
             ;;
+        radio_act_transfer_figures)
+            run_actx_module radio_act_transfer_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
