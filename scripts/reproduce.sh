@@ -1544,6 +1544,15 @@ reproduce_stage() {
         radio_uniform_sums)
             run_actx_module radio_uniform_sums
             ;;
+        radio_uniform)
+            run_actx_module radio_uniform
+            ;;
+        radio_uniform_audit)
+            run_actx_module radio_uniform_audit
+            ;;
+        radio_uniform_rebuild)
+            run_actx_module radio_uniform_audit --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
