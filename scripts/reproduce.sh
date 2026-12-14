@@ -1088,6 +1088,9 @@ reproduce_stage() {
         bearing_residual)
             run_actx_module bearing_residual
             ;;
+        bearing_sign)
+            run_actx_module bearing_sign
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
