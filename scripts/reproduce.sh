@@ -1295,6 +1295,12 @@ reproduce_stage() {
         microwave_joint)
             run_actx_module microwave_joint
             ;;
+        microwave_figures)
+            run_actx_module microwave_figures
+            ;;
+        microwave_rebuild)
+            run_actx_module microwave_rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
