@@ -459,3 +459,7 @@ The [Z98 replay](../reports/racs_resolved.md#audit-and-replay) uses a single new
 ## 14 December · RACS-mid transfer and conditional tests
 
 [Transfer](racs_mid_inputs.md) under 128 and 144 MiB reservations. The existing partial CSV now contains 17,902 required rows from the original bounded response. **Retain this file** even though it ends with a partial row. It accounts for 2,574,906 logical bytes within the partial and temporary diagnostics. Total science and metadata ledger 48,993,417,625 B. Internal headroom 6,582,375 B. No additional map copy. [Replication](../reports/racs_mid_replication.md#reproduction) and [odds](../reports/racs_mid_odds.md#reproduction) ran with 160 and 144 MiB reservations. At 16:22:15 UTC, 83,892,776,960 B allocated in the workspace, D free 96,426,541,056 B, C free 122,297,483,264 B. Both readers and independent probe confirmed near 16:20 UTC.
+
+## 14 December · Continuous size
+
+The [Z100 commands](../reports/racs_boundary.md#reproduction) reuse the local projections and checkpoints. The 176 MiB reservation covers small transient files, tests, tables and two figure pairs. No transfer. At 16:31:03 UTC D free 96,426,541,056 B, C free 122,297,397,248 B, allocated project 83,895,902,208 B and ledger 48,993,417,625 B. Two advancing reader samples and direct independent probe agreed at 16:29. Preserve the required CSV partial from [Z101](racs_mid_inputs.md).
