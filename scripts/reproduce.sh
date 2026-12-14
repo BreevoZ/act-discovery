@@ -1043,6 +1043,9 @@ reproduce_stage() {
         sensitivity_figures)
             run_actx_module sensitivity_figures
             ;;
+        coverage_extract)
+            run_actx_module coverage_extract
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
