@@ -2021,6 +2021,9 @@ reproduce_stage() {
         racs_axis_sky)
             run_actx_module racs_axis_sky
             ;;
+        racs_axis_split_figures)
+            run_actx_module racs_axis_split_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
