@@ -1154,6 +1154,9 @@ reproduce_stage() {
         exclusion_certificate)
             run_actx_module exclusion_certificate
             ;;
+        exclusion_minimum)
+            run_actx_module exclusion_minimum
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
