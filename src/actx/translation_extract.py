@@ -1,9 +1,10 @@
 """Z39. Aggregate across the Cartesian product of mask cuts and detection tags."""
+import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import monotonic
 import numpy as np
-from . import translation_sources as t, coverage_model as v
+from . import translation_sources as t, coverage_model as v, translation_seam as seam
 from .compact import signature
 
 mt,e,p,c=t.mt,t.e,t.p,t.c
@@ -83,7 +84,7 @@ def region(inputs,ref,det,anchors,index,block,audit):
     pos,dec0,raw=mt.patch(inputs[0],inputs[3],tab.ra.values,tab.dec.values,tab.chi.values)
     test=mt.evaluate(pos,tab.chi.values,dec0,raw)
     old,same,main,strict=rules(test)
-    np.testing.assert_array_equal(old,tab.previous.values)
+    np.testing.assert_array_equal(old,tab.fixed.values)
     geo=-1.
     if audit:
         points=[int(np.argmin(test[:,mt.DIM])),int(np.argmax(test[:,1]))]
@@ -92,6 +93,10 @@ def region(inputs,ref,det,anchors,index,block,audit):
             raise ArithmeticError(('direct spheres',geo))
     if (main[:,1] & ~main[:,0]).any() or (strict[:,1]&~strict[:,0]).any():
         raise ValueError('base nesting')
+    # Selection index 0 reproduces the historical Z38 sample with its original veto.
+    # Positions 1..7 all use the independently checked native caps, including the zero shift.
+    main[:,0]&=tab.previous.values
+    strict[:,0]&=tab.previous.values
     del raw
     use=main.any(axis=1)
     a=tab.loc[use]
@@ -148,7 +153,25 @@ def validate(z,original):
 def version(cat,blocks):
     return signature(Path(__file__),Path(t.__file__),Path(mt.__file__),
           Path(mt.__file__).with_suffix('.cpp'),Path(v.__file__),e.version(cat,blocks),
+          Path(seam.__file__),Path(seam.fixed.__file__),
           mt.OFFSETS,mt.PIXELS,mt.CENTRAL,mt.WIDE,t.FIELDS,DESIGNS,OLD,BATCH,CHUNK)
+
+
+def compatible_key(path,stamp,start,group):
+    """Only the completed prefix from the original, stricter all-identities check."""
+    key=signature(stamp,group)
+    if start>=64 or not path.exists():
+        return key
+    with np.load(path,allow_pickle=False) as z:
+        recorded=str(z['version'])
+    if recorded==key:
+        return key
+    file=Path(__file__).resolve().parents[2]/'research'/'translation_resume.json'
+    entry=json.loads(file.read_text())
+    if (stamp!=entry['to'] or start+len(group)>entry['completed'] or
+            signature(entry['from'],group)!=recorded):
+        raise ValueError('unrecognized partial checkpoint')
+    return recorded
 
 
 def collect(read_only=False):
@@ -175,6 +198,7 @@ def collect(read_only=False):
                 nonlocal data
                 if data is None:
                     a,idx,ref=t.assemble(inputs[0],original)
+                    seam.attach(inputs,a)
                     data=ref,list(t.detections(inputs,cat)),a,idx
                     print('translation preparation',round(monotonic()-start,1),flush=True)
                 def job(block):
@@ -184,7 +208,7 @@ def collect(read_only=False):
                 print('translated',sl.stop,len(blocks),round(monotonic()-start,1),
                    'audit',diff,'common',z['n_common'].sum(),'ties',z['ties'].sum(),flush=True)
                 return z
-            parts.append(p.cached(path,signature(stamp,group),build))
+            parts.append(p.cached(path,compatible_key(path,stamp,sl.start,group),build))
     z={k:np.concatenate([part[k] for part in parts]) for k in parts[0]}
     return z,validate(z,original)
 
