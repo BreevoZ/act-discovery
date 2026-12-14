@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Which clusters carry the discrepancy?** [A detection-by-detection analysis](reports/detector.md) locates most of the 4° effect in a positive residual before the strict cut. It persists when the requirement of enough centers for every displaced mask is removed.
+
 **Does the discrepancy recur at new positions?** [Moving the tag across 247 positions](reports/sweep.md) locates a trough near ±4° in western right ascension. The mean at 60 more distant positions is consistent with zero. [Conditioning on the earlier extreme](reports/sweep_selection.md) can nearly force their apparent difference.
 
 **What if we hide the direction to each cluster?** [Averaging the mask over circles](reports/circle_bearing.md) predicts 0.948 [0.7995, 1.1659] of a measured selection effect. [Exact spherical arcs](reports/circle_method.md) reproduce its redshift dependence. An [audit of an extreme discrepancy](reports/circle_search.md) shows the influence of the geographic grid.

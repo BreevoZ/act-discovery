@@ -345,3 +345,7 @@ The 57 three-region angular archives in data/derived/velocity/compact/cylinder/p
 ### Z41 · Fixed gate with 247 tag displacements
 
 [Guarded reproduction](../reports/sweep.md) uses 192 MiB above the warning threshold. The 57 three-cell archives under data/derived/velocity/compact/cylinder/pair_field/tag_sweep occupy 61,173,760 bytes including the directory. New tags and circles are evaluated in memory. At 03:16 UTC 14 December project allocation 82,487,173,120 bytes, D free 96,431,747,072 bytes, public ledger 48,812,006,195 bytes. Both Windows readers active. Keep the 24-hour foreground lifetime in mind and verify a healthy replacement before turning over the other reader.
+
+### Z42 · ACT individual detections, geographic support and source masks
+
+[Reproduction command](../reports/detector.md) uses 352 MiB above the warning threshold. The 72 three-cell signed summaries under data/derived/velocity/compact/cylinder/pair_field/detector use 60,186,624 bytes including the directory. No pair dumps. At 03:34 UTC December 14 project allocation 82,550,366,208 bytes, D free 96,431,136,768 bytes. No new public inputs.
