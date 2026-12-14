@@ -1169,6 +1169,9 @@ reproduce_stage() {
         exclusion_figures)
             run_actx_module exclusion_figures
             ;;
+        astrometry_catalog)
+            run_actx_module astrometry_catalog
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
