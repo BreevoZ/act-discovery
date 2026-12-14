@@ -1082,6 +1082,9 @@ reproduce_stage() {
         bearing_stats)
             run_actx_module bearing_stats
             ;;
+        bearing_checks)
+            run_actx_module bearing_checks
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
