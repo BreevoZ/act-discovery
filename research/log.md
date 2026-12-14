@@ -1492,3 +1492,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z114 · Peak weight and correlated noise
 
 [Proof and image experiments](../reports/racs_gaussian.md). Plans f01cb70 and bdc6457. Analytic filters and discrete kernels d2cc2d6, nonlinear refits 9dbda5c, recovered fit a65ebb1, sharp stationary envelope 660d507, plots 2fae7c4. A Gaussian covariance bounds the variance-minimizing weight at 1.10355 but a narrow ring gives 1.85135. The joint envelope survives general stationary spectra. Coarse sampling breaks it. One of 61,440 initial fits ran out of iterations. Recovered at 29 with a second solver check. All 13 output hashes match, 1,522 tests pass. Next [prediction and flux error](racs_prediction_noise_plan.md).
+
+## 14 December 2026 · Z115 · Correlated errors and forecast gains
+
+[Derivation and simulations](../reports/racs_prediction_noise.md). Theory plan 13ee7b0 and simulation specification 7f858cd. Sharp affine derivative and adverse cut 6c8944a, synthetic sample 6b1ec9e, CV d9b7c3c, CPU d355563, GPU c3d994e, trial weights d98cf8a, paired figure 2f5019a. A coupled error model reaches the prior northern weight with both predictive gains in 2 of 64 realizations even with identical true peak and total flux. Keep rare outcomes and common draws visible. All 18 outputs match, 1,532 tests pass. Next [independent sample definition](racs_affine_plan.md).

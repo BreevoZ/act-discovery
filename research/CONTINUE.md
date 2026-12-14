@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**18:51 UTC, 14 December 2026.** Revalidate [Windows readers](storage.md). Renew individually by 13:35 UTC on 15 December. [Z115](../reports/racs_prediction_noise.md) complete through 2f5019a with 18 matching digests and 1,532 tests. See [runtime](runtime.md) for CPU and GPU routes. Next [Z116](racs_affine_plan.md) select by low2 and mid before low1, track all missing outcomes, then test on native ACT images. Preserve [the mid partial](racs_mid_inputs.md) and original inputs. Ledger 48,998,857,007 B. No new data needed.
+
 **18:36 UTC, 14 December 2026.** Verify [both Windows readers](storage.md), renew separately by 13:35 UTC on 15 December. [Z114](../reports/racs_gaussian.md) through 2fae7c4 has 13 matching digests, 1,522 passing tests and the recovered image iteration. Next [Z115](racs_prediction_noise_plan.md), then apply noise controls to prior ACT predictions and consider linear filters on native ACT positions. Preserve [the mid partial](racs_mid_inputs.md). Ledger 48,998,857,007 B. Use existing data.
 
 **18:25 UTC, 14 December 2026.** Verify [both Windows readers](storage.md), renew individually by 13:35 UTC on 15 December. [Z113](../reports/racs_peak_bands.md) complete through 3a01c6d with 23 matching digests and 1,511 tests. Next [Z114](racs_gaussian_errors_plan.md) compare an analytic limit from Gaussian fits with numerical covariance and simulated noise. Then examine prediction, survey selection and ACT survivor maps. Preserve [the mid partial](racs_mid_inputs.md) and all raw files. Ledger 48,998,857,007 B.

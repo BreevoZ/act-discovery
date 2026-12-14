@@ -507,3 +507,7 @@ The [shape projection](racs_shape_input.md) used an additional 4,882,073 B after
 ## 14 December · Noise and beam tests
 
 [Five stages](../reports/racs_gaussian.md#reproduction) and full suite with a 164 MiB replay reservation. FFT grids and 43 × 43 cutouts generated in batches of 64 and retained only in memory. Two workers for independent noise cases. Both readers and direct probe agreed at 18:31 UTC. At 18:35:34 UTC, project allocated 83,928,969,216 B, D free 96,480,923,648 B, C free 121,701,482,496 B, ledger 48,998,857,007 B.
+
+## 14 December · Simulation weights on CPU and CUDA
+
+[Stages and checks](../reports/racs_prediction_noise.md#reproduction) with a 192 MiB reservation. The eight CPU and GPU checkpoint tables contain synthetic aggregates only. All compiler and driver caches stay under the workspace. CUDA cache allocation rose from 94,208 to 262,144 B. Both streams and probe agreed at 18:46 UTC. At 18:50:38 UTC, project allocated 83,932,090,368 B, D free 96,480,923,648 B, C free 121,705,398,272 B, ledger 48,998,857,007 B.
