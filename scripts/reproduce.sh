@@ -2051,6 +2051,9 @@ reproduce_stage() {
         racs_repeat_act_figures)
             run_actx_module racs_repeat_act_figures
             ;;
+        racs_anisotropy)
+            run_actx_module racs_anisotropy
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
