@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Including radio brightness and multiplicity in the forecast.** The [observed change at 126″](reports/radio_marks.md) is +2.99. The revised prediction is +6.58, down from +7.47 using only distance, all in 10⁻⁹ in y. The [19-page radio draft](reports/radio_veto_paper.pdf) now reports the predictions and limitations on pages 14–17.
+
 **A radio-distance model overpredicts the 2.1′ shift.** [Train on survey randoms and test across a gap of at least 28.9°](reports/radio_transport.md). For a disk exclusion of 126″ the predicted paired change in y is +7.47, measured +2.99. The error is −4.48 with simultaneous limits −7.07 to −1.89, all in 10⁻⁹. Training uncertainty is included.
 
 **The first 10 arcseconds.** Only 1.48% of the selected galaxies have a [radio catalogue entry within 10″](reports/radio_central.md). This first selection changes the paired aperture contrast by −5.12 ± 0.37, followed by another −3.71 ± 1.13 at the larger radii in units of 10⁻⁹ in y. The two contributions have an uncertain difference.

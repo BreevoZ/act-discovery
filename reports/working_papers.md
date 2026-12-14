@@ -4,15 +4,16 @@
 
 ## Radio-source selection changes the reference level of ACT Compton-y stacks
 
-[Manuscript](radio_veto_paper.pdf) · [Source](radio_veto_paper.tex) · first draft 0ae08ca · [symmetric cluster exclusions](radio_symmetric.md) c670c17
+[Manuscript](radio_veto_paper.pdf) · [Source](radio_veto_paper.tex) · first draft 0ae08ca · [symmetric cluster exclusions](radio_symmetric.md) c670c17 · [two-region forecasts](radio_marks.md) 90d031c
 
-Start with the conditional reference in Table 1, then Figure 3 for the new measurement separating two radii. The response on survey randoms can be as large as the change at galaxies. At fixed selection an aperture effect remains in the paired residual. Its interpretation is sensitive to sky cuts and spectral transfer.
+Start with the conditional reference in Table 1, then Figure 3 for the new measurement separating two radii. The response on survey randoms can be as large as the change at galaxies. At fixed selection an aperture effect remains in the paired residual. Its interpretation is sensitive to sky cuts and spectral transfer. Pages 14–17 separate the first 10″, then train a response on survey randoms on the opposite side of the sky gap. Table 6 compares the forecast and measurement. Figure 8 shows how radio brightness and multiplicity affect the prediction.
 
 |Evidence|Implementation and data|
 |---|---|
 |Paired selection at 2.1′|[Method](radio_veto_method.md), [stacks](radio_random.md), [profiles](../results/radio_random_profile.csv), [tests](../results/radio_random_test.csv)|
 |Uniform integrations and counts|[Method](radio_uniform_method.md), [separate sky](radio_uniform.md), [count limits](radio_count.md), [cluster rotation](radio_cluster.md)|
 |Independent radii and small groups|[Report and replay](radio_scales.md), [spatial contrasts](../results/radio_scales_test.csv), [conditional model](../src/actx/radio_retained.py)|
+|Flux and multiplicity|[Prediction checks](radio_marks.md), [primary family](../results/radio_marks_test.csv), [additional resolution flag](../results/radio_marks_shape_checks.csv)|
 |Prediction in disjoint regions|[Radio distance](radio_transport.md), [simultaneous checks](../results/radio_transport_test.csv), [influence calculations](../results/radio_transport_audit.csv)|
 |Central radio associations|[Distance decomposition](radio_central.md), [shared spatial tests](../results/radio_central_test.csv)|
 |Testing the asymmetric cluster control|[Paired results](radio_symmetric.md) · [Design](../research/radio_symmetric_plan.md)|

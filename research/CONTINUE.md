@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**22:24 UTC, 14 December 2026.** [Z128](../reports/radio_marks.md) and both [19-page papers](../reports/working_papers.md) through 90d031c. Next [Z129](radio_populations_plan.md) testing complementary LRG and ELG populations. Verify both [Windows readers](storage.md), renew individually by 13:35 UTC 15 December. Keep all inputs including the [mid partial](racs_mid_inputs.md). Ledger 48,998,857,007 B. The user-requested remote snapshot ends at aec7164, later work local.
+
 **22:10 UTC, 14 December 2026.** [Cross-region prediction](../reports/radio_transport.md) through ff22dc2. Next [Z128](radio_marks_plan.md), then extend the [radio paper](../reports/radio_veto_paper.pdf). Verify both [Windows readers](storage.md), renew individually by 13:35 UTC 15 December. Keep raw data including the [mid partial](racs_mid_inputs.md). Ledger 48,998,857,007 B. Remote snapshot aec7164, subsequent work local.
 
 **22:01 UTC, 14 December 2026.** [Z126](../reports/radio_central.md) through 8acb41a verified against native maps. Next [Z127](radio_transport_plan.md) and update the [radio draft](../reports/radio_veto_paper.pdf). Revalidate [both Windows readers](storage.md) and renew individually by 13:35 UTC 15 December. Ledger 48,998,857,007 B. Retain raw data and the [mid partial](racs_mid_inputs.md). The requested remote snapshot ends at aec7164. Subsequent work local.
