@@ -1307,6 +1307,9 @@ reproduce_stage() {
         microwave_registration)
             run_actx_module microwave_registration
             ;;
+        microwave_shift_validation)
+            run_actx_module microwave_shift_validation
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
