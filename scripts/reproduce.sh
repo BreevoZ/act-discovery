@@ -2066,6 +2066,9 @@ reproduce_stage() {
         racs_anisotropy_figures)
             run_actx_module racs_anisotropy_figures
             ;;
+        racs_peak_data)
+            run_actx_module racs_peak_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
