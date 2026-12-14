@@ -439,3 +439,7 @@ Dual Windows readers, independent D and mounts confirmed at 15:09 UTC. Rebuilt t
 ## 14 December · Z94–95
 
 Both Windows streams confirmed advancing with independent host and mount checks at 15:18 UTC. Five guarded stages, 192 MiB reserved, all calculations from local data. Snapshot at 15:20:01 UTC gives D 96,427,438,080 B, C 122,424,594,432 B free. Workspace 83,862,134,784 B including compact 2,904,973,312 B, Git 180,449,280 B, results 148,889,600 B and temporary 294,912 B. Ledger unchanged at 48,977,662,223 B.
+
+## 14 December · Z96
+
+At 15:28 UTC independent Windows probe and both fresh advancing channels agree with D mount, C safe. Snapshot 15:31:12 UTC. D 96,426,557,440 B and C 122,394,767,360 B free. Workspace 83,866,329,088 B including Git 181,608,448 B, results 149,274,624 B, compact 2,907,295,744 B and temporary 294,912 B. Signed cap checkpoint 2,320,447 B. Guarded replay with 192 MiB reserved verified all cap moments by exact reconstruction in memory. No additional transfer or raw data.

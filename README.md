@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Radio color and ACT y on the same angular scales.** [Compensated spherical filters](research/racs_modes.md) concentrate at least 99.89% of their energy in each requested multipole band. [On 2,607 objects](reports/racs_modes.md), standard and CIB-deprojected y both have negative color slopes in the middle band. None of three paired comparisons between maps and scales resolves a difference.
+
 **Two radio frequencies improve prediction of ACT y across sky directions.** On [3,685 retained sources](reports/racs_survivor_pivot.md), the held-out mean squared error falls 2.76% against 887.5 MHz alone and 1.41% against 1400 MHz alone. The latter gain is unresolved for contiguous test regions. [Ranking by predicted ACT mask matches](reports/racs_survivor_score.md) has no clear advantage over excluding equally many bright radio sources.
 
 **What survives ACT source selection?** In [7,989 retained ASKAP pairs](reports/racs_survivor.md), all four intervals for the dependence of paired y or temperature on the radio change span zero. [Adding the 1.4 GHz measurement](reports/racs_survivor_spectrum.md) shifts the northern y slope by +0.232 [+0.164, +0.300] in 10⁻⁶ per 0.10 of absolute log change. The fitted slope after adjustment is +0.008.
