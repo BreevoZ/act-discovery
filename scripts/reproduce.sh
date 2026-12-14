@@ -1331,6 +1331,12 @@ reproduce_stage() {
         microwave_exchange)
             run_actx_module microwave_exchange
             ;;
+        microwave_center_figures)
+            run_actx_module microwave_center_figures
+            ;;
+        microwave_center_rebuild)
+            run_actx_module microwave_center_rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
