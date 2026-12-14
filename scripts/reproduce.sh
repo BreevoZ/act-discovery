@@ -1376,6 +1376,9 @@ reproduce_stage() {
         microwave_label_check)
             run_actx_module microwave_label_check
             ;;
+        microwave_label_sim)
+            run_actx_module microwave_label_sim
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
