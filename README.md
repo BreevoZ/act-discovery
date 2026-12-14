@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Spatial uncertainty in the radio trough.** The [count-weighted sky test](reports/radio_parent.md) allows an unknown common fluctuation within a region. With all 21,114 bright NVSS components, the [six-grid sign interval](reports/radio_envelope.md) for the 1.796 μK trough is [0.624, 2.947]. A conservative Gaussian interval includes zero. Smooth correlations spanning the tested partitions can invalidate the sign bounds.
+
 **A radio-centered temperature minimum off center.** At bright components in the ACT thermal-SZ-deprojected product, the [reference ring alone cannot explain the negative aperture](reports/radio_shell.md). [Searching all radial pairs](reports/radio_shape.md) gives a temperature trough at intermediate radii. It persists across wider sky blocks in NVSS. SUMSS loses the lower bound at 24°.
 
 **Radio brightness and compensated temperature.** In the [ACT DR6.02 tSZ-deprojected map](reports/radio_direct.md), the paired 2.1′ aperture at NVSS components changes from +0.391 ± 0.038 μK below 5 mJy to −1.437 ± 0.123 μK at ≥50 mJy. Southern SUMSS bright sources give −1.387 ± 0.146 μK. Both bright means are consistent with zero at 1.2′. Strong ACT selection limits the interpretation.
