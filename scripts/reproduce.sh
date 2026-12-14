@@ -1514,6 +1514,9 @@ reproduce_stage() {
         radio_random_rebuild)
             run_actx_module radio_random_audit --rebuild
             ;;
+        radio_random_figures)
+            run_actx_module radio_random_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
