@@ -1,0 +1,13 @@
+# Z36b · Does averaging over geography isolate the remaining bias?
+
+**14 December 2026 · Exploratory precision check.** In [Z36](../reports/inverse.md) a secondary bias estimate is dominated by a cross term, close to two Monte Carlo standard errors below zero for the 60′ y fits. The projected measurement uses the same random sampling as the fits. But the fits for each test area exclude a substantial neighborhood, suggesting that almost all of this cross term could average to zero.
+
+Take the matched correction at known half retention. Keep the same four comparisons, untouched primary tests and 16 independent complementary pairs. For every test patch g audit the set of source IDs that **can** influence its sky projection and the training set $R_g$ of identities that can affect its fitted profiles. Include candidate positions beyond the core cell and near the map edges. Use conservative supersets. Overlap rules must never exclude a shared identity by its best-fit brightness, accidental cancellation, weight or realized sampling sign.
+
+For the cross term $(\widehat K_g^\star-K_g)(\widehat u_g-u_g)$ in [the decomposition](../reports/inverse_method.md), the raw test operator in g has zero expected departure independently of $\widehat u_g$ if the two input sets have no overlap. The mean removal uses a product between an optical coefficient from h and a sky projection from g. Partition the terms by geography.
+
+1. When h's optical support and g's full support are both disjoint from $R_g$, the entire centered difference in that term, including its repeated-source correction, is independent of the fit and has zero expectation.
+2. When h is disjoint from g and g is disjoint from its own training set, the random-sky projection can be replaced with its unthinned mean. It is independent of h and the training. Retain the product of the realized optical change in h and the change in the fit. Repeated sources are impossible between h and g.
+3. Treat any unresolved intersections explicitly. Retain the full relevant term if necessary. Validate the factorization on small enumerated examples including a genuine centering effect. If the partition is complete, report the maximum overlapping support of the retained terms, the contribution of optical centering, the remaining effective cross term and the inverse term separately, with Monte Carlo uncertainties and intervals over the same four tests.
+
+The purpose is to improve precision when the entire census is known for validation. This is a design expectation on a fixed sky. It cannot remove rare failure risk. Do not use numerical improvements to upgrade the primary equivalence claims. No new survey transfers, dense image products or per-pair archives. Use [the existing safeguards](storage.md).

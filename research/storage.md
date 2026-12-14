@@ -281,3 +281,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 128 -- bash scripts/reproduce.s
 ```
 
 The four additional directories in the profile tree are `thin_pairs` (208,613,376 bytes), `thin_mean` (78,745,600), `thin_draw` (110,891,008) and `thin_audit` (13,864,960). Values are allocated blocks in bytes. Total compact storage reached 1,644,511,232 bytes. The optical identities are retained in compact form. All mask draws are reproducible from seeds, with no per-mask sky images saved. Verified 31 tables and eight figures by SHA-256 across the 13 stages using the checked area records. 844 tests passed. No additional science inputs. Download ledger unchanged at 48,812,006,195 bytes.
+
+## Z36 · Inverse weighting of the template moments
+
+[Survey test](../reports/inverse.md) and [method](../reports/inverse_method.md). Requires the original Z35 survey and draw summaries and the ACT and DESI inputs for the first area pass. Use the two attached Windows monitors and active project environment as above.
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 256 -- bash scripts/reproduce.sh inverse_enumeration inverse_pairs inverse_mean inverse_stats inverse_control inverse_figures
+```
+
+The two compact directories `inverse_pairs` (10,117,120 bytes) and `inverse_mean` (10,031,104) add 20,148,224 allocated bytes. The 216 patch files in the first and 72 small batches of three in the second store signed contributions and their validation checks. The full array of optical contributions by source is used only in memory. Total compact storage 1,664,659,456 bytes. Verified all 15 local outputs by SHA-256 after rereading the checkpoints, and 857 tests passed. No new science transfers or copies of the maps.
