@@ -1343,6 +1343,9 @@ reproduce_stage() {
         microwave_finite)
             run_actx_module microwave_finite
             ;;
+        microwave_boundary)
+            run_actx_module microwave_boundary
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
