@@ -2120,6 +2120,9 @@ reproduce_stage() {
         racs_noise_forecast)
             run_actx_module racs_noise_forecast
             ;;
+        racs_noise_weights)
+            run_actx_module racs_noise_weights
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
