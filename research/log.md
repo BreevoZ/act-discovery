@@ -1516,3 +1516,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## Z120 · 14 December 2026 · Independent angular scales in radio-selected stacks
 
 [Methods draft](../reports/act_filter_paper.pdf) 7744619 builds deterministically with all three tables cross-checked. While preparing a radio paper, separate two radii in [Z120](../reports/radio_scales.md). Fixed support 677,964 galaxies and 6,860,668 reference locations. Mean aperture contrast at fixed selection −9.05 ± 1.72, veto contrast −0.78 ± 1.17, interaction −1.70 ± 1.90 in 10⁻⁹ in standard y. Require both arms to contain joint survivors. Derived the exact conditional effect under independent empirical reference draws. Sensitivity at 2.1′ is material, but the aperture contrast stays negative under the sampling control and broad populations. Need symmetric cluster exclusions. Through 1093dbc all 20 chunks match native ACT data, 11 tracked outputs replay and 1,571 tests pass.
+
+## Manuscripts · 14 December 2026
+
+Working drafts [7744619 and 0ae08ca](../reports/working_papers.md). The ten-page filter draft and thirteen-page radio draft both repeated byte for byte. Each typeset numerical table is checked against the result files, with clean TeX logs on the final pass. The initial draft stage fixed the installed TeX Gyre scaling key, a font dependency and grouped figure captions. Peer review, authorship, acknowledgements and release decisions remain open. Continue [symmetric cluster tests](radio_symmetric_plan.md) at 003c580.

@@ -2,7 +2,7 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
-**Local methods draft.** [Pixel phase and signal loss in compact-source filters for ACT maps](reports/act_filter_paper.pdf) · [LaTeX](reports/act_filter_paper.tex). Test every numeric table with `python -m pytest -q tests/test_papers.py` and build with the monitored stage `act_filter_paper`. Use TeX Live with pdfLaTeX and Poppler.
+**Two local working papers.** [Radio selection in ACT stacks](reports/radio_veto_paper.pdf) and [pixel phase in filters](reports/act_filter_paper.pdf). The [reader and build guide](reports/working_papers.md) connects each draft to its tables, code, sources and unresolved checks.
 
 **Separate the microwave aperture from the radio cut.** At fixed radio selection the [paired residual falls by 9.05 ± 1.72](reports/radio_scales.md) in units of 10⁻⁹ in y as the aperture grows from 1.2′ to 2.4′. Conditional sampling of small matched groups accounts for a part of the original 2.1′ residual.
 

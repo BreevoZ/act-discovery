@@ -531,3 +531,7 @@ Two live Windows readers and independent guard. No new public input. The new sig
 ### 14 December 2026, 20:14 UTC · Z120 and local TeX
 
 The 20 additional random summaries total 7,138,248 B, one per existing chunk, containing the six missing radius combinations. Native verification makes no replay copy. The local TeX builder uses temporary directories inside .local/tmp and stages the validated PDF in reports. Host D free 96,481,112,064 B and C 121,554,554,880 B with 83,992,645,632 B allocated in the workspace. Full storage inventory includes Git, ignored products, environments and cache. Download ledger unchanged at 48,998,857,007 B.
+
+### 14 December 2026, 20:20 UTC · Drafts
+
+Combined PDFs in reports occupy 766,120 B at revisions 7744619 and 0ae08ca. Both repeated under 96 MiB reservation with temporary build files cleaned. Independent probe and both readers agreed on 96,481,107,968 B free on Windows D. No new raw inputs or distribution of the drafts.
