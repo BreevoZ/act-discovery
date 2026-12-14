@@ -1289,6 +1289,9 @@ reproduce_stage() {
         microwave_interaction_sim)
             run_actx_module microwave_interaction_sim
             ;;
+        microwave_sensitivity)
+            run_actx_module microwave_sensitivity
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
