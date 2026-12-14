@@ -995,6 +995,9 @@ reproduce_stage() {
         thin_retrain)
             run_actx_module thin_retrain
             ;;
+        thin_figures)
+            run_actx_module thin_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
