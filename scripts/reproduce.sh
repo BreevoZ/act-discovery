@@ -1058,6 +1058,9 @@ reproduce_stage() {
         translation_extract)
             run_actx_module translation_extract
             ;;
+        seam_impact)
+            run_actx_module seam_impact
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
