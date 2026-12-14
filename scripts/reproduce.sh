@@ -2201,6 +2201,9 @@ reproduce_stage() {
         radio_scales)
             run_actx_module radio_scales
             ;;
+        radio_retained)
+            run_actx_module radio_retained
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
