@@ -31,3 +31,22 @@ def test_pooled_conditional_covariances_and_delete_one_estimates():
         assert all(s['anchors']==len(b) for s in tab)
     i=next(s for s in p if s['term']=='delta' and s['region']=='interaction')
     np.testing.assert_allclose(i['value'],expected[-1])
+
+def test_count_partition_uses_global_centered_score_in_every_deletion():
+    from actx import radio_count_partition as p
+    rng=np.random.default_rng(31033)
+    count=rng.poisson(.8,1771)
+    y=rng.normal(size=len(count))
+    block=rng.integers(0,11,len(count))
+    band=rng.random(len(count))<.27
+    rows=p.basis(count,y)
+    out=p.aggregate(block,rows,dict(all=count>=0,part=band))
+    def local(i):
+        n=count[i]
+        score=(n==0)/(n==0).mean()-1.+n-n.mean()
+        return np.mean((y[i]-y[i].mean())*score*band[i])
+    assert abs(out[0][1]-local(block>=0))<1.e-12
+    loo=np.array([local(block!=j) for j in range(11)])
+    np.testing.assert_allclose([v[1] for v in out[1:]],[np.sqrt(10.)*loo.std(),loo.min(),loo.max()])
+    for x,z in zip(out,p.aggregate(block,p.basis(count,y+9.),dict(all=count>=0,part=band))):
+        np.testing.assert_allclose(x,z,atol=1.e-12)
