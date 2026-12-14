@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**04:54 UTC, 14 December 2026.** Verify both reader lifetimes and [storage protection](storage.md). [Z45 source registration](../reports/astrometry.md) through 50f12ad. Ten stages, 26 artifacts checked by SHA-256, 960 tests. Next [geographic transfer](registration_declination_plan.md) using the recorded western X-ray predictions. After calibration retain the [DESI companion question](exclusion_geometry_plan.md). Preserve all assets, user files and WH24 reserve. No additional science transfers, bulk replay or publication.
+
 **04:29 UTC, 14 December 2026.** Check both reader lifetimes, status and [host safeguards](storage.md). [Z44](../reports/exclusion.md) through 13cc6da. Eight stages, 24 artifacts checked by SHA-256, 945 tests. Use private > 0 for required digital centers, with separate class labels. No physical multiplicity from these alone. Next [Z45 cross-identification](exclusion_validation_plan.md). Preserve user files, research products, recovery material, WH24 reserve and Git history. No new public inputs, full replay or publication.
 
 **03:51 UTC, 14 December 2026.** Verify the two Windows readers including remaining lifetime and the [disk safeguards](storage.md). [Z43](../reports/direction.md) through 76633df. Five stages, 16 artifacts rechecked and 925 tests. Next [Z44 native exclusion geometry](exclusion_geometry_plan.md). Keep user files, research history, WH24 reserve and recovery products. No new public data, bulk replay or publication.
