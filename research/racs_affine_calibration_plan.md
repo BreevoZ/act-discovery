@@ -1,0 +1,7 @@
+# Z116 extension · Why is the displaced derivative positive?
+
+14 December 2026 after [the main comparison](racs_affine_plan.md) ad0ff04. On usable first-epoch matches, the mean frozen derivative for 24′ displaced labels exceeds the on-position value in both regions. The predictor retains on-position probabilities near 15% while the displaced response rates are around 0.2%. The same positive forecast-only contribution enters both derivatives. This makes the displaced test a poor proxy for an independent null.
+
+On the same objects, retain the full fractional control rate from the main comparison. Refit a single logit offset within each training fold for each response, leaving all other coefficients unchanged. Also allow a fitted calibration slope, with penalty half squared deviation from unit slope, and propagate that slope to the log-flux coefficient. Separate the probability and label contributions, the actual 0.5-weight log loss change and the paired on minus displaced comparison. Repeat all calibrations after each spatial deletion on seven grids. A unit or fitted slope does not establish that the forecast fully represents the source population. Recalibration can move a diagnostic without validating any physical model.
+
+These are after-the-fact diagnostic comparisons. Preserve the large displaced derivative and failed worst-case test prominently. The separate refitted forecast uses any displaced event, with a binary label. Keep its definition distinct. Use only the current radio, coverage and ACT checkpoints with both [host guards](storage.md).
