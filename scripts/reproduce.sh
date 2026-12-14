@@ -1724,6 +1724,9 @@ reproduce_stage() {
         radio_mosaic)
             run_actx_module radio_mosaic
             ;;
+        radio_pointing)
+            run_actx_module radio_pointing
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
