@@ -2144,6 +2144,9 @@ reproduce_stage() {
         racs_affine_figures)
             run_actx_module racs_affine_figures
             ;;
+        act_filter_native)
+            run_actx_module act_filter_native
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
