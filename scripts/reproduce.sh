@@ -1862,6 +1862,9 @@ reproduce_stage() {
         racs_survivor_rebuild)
             run_actx_module racs_survivor_data --rebuild
             ;;
+        racs_survivor)
+            run_actx_module racs_survivor
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
