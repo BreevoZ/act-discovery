@@ -1847,6 +1847,12 @@ reproduce_stage() {
         racs_broadening_figures)
             run_actx_module racs_broadening_figures
             ;;
+        racs_field_moment)
+            run_actx_module racs_field_moment
+            ;;
+        racs_field_moment_sim)
+            run_actx_module racs_field_moment_sim
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
