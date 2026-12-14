@@ -2240,6 +2240,9 @@ reproduce_stage() {
         act_filter_stack_kernel)
             run_actx_module act_filter_stack_kernel
             ;;
+        act_filter_stack)
+            run_actx_module act_filter_stack
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
