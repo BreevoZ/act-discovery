@@ -12,7 +12,7 @@
 \paperhead{METHODS \enspace / \enspace MICROWAVE SKY}{Pixel phase and signal loss in compact-source filters for ACT maps}
 
 \begin{summary}
-A filter can pass exact tests on a nominal point source and have almost no response to a source with the angular frequencies available in a map. We quantify this failure on four ACT--Planck DR6.02 products using 28,273 displaced sky positions. We fit a local filter with the same Gaussian response and width derivative as a compensated aperture. On the map with three spectral deprojections its held-out mean square falls to about $0.0011$ of the aperture value. With both filters calibrated to a Gaussian cut at multipole 4,000, the ratio rises to 31 and 25 in two declination ranges. The modeled response changes sign within a pixel. A Fourier expansion of the sampled least-squares normalization predicts its leading row oscillation to within 0.04\% in a controlled calculation. Moving only the sampling grid on the observed sky accounts for 76.6\% and 74.5\% of the fitted output power across eight shifts, compared with about 1\% for the aperture. For standard Compton $y$ and thermal-SZ-deprojected temperature, gains persist under a 17,000 cutoff. We constrain a second filter to stay within 5\% of the aperture response for a continuous family of angular cutoffs. Conservative spatial upper limits on calibrated power ratios range from 0.66 to 0.73 for the latter two maps. Broader sources can erase this gain. These tests combine measured backgrounds and modeled signals.
+A filter can pass exact tests on a nominal point source and have almost no response to a source with the angular frequencies available in a map. We quantify this failure on four ACT--Planck DR6.02 products using 28,273 displaced sky positions. We fit a local filter with the same Gaussian response and width derivative as a compensated aperture. On the map with three spectral deprojections its held-out mean square falls to about $0.0011$ of the aperture value. With both filters calibrated to a Gaussian cut at multipole 4,000, the ratio rises to 31 and 25 in two declination ranges. The modeled response changes sign within a pixel. A Fourier expansion of the sampled least-squares normalization predicts its leading row oscillation to within 0.04\% in a controlled calculation. Moving only the sampling grid on the observed sky accounts for 76.6\% and 74.5\% of the fitted output power across eight shifts, compared with about 1\% for the aperture. For standard Compton $y$ and thermal-SZ-deprojected temperature, gains persist under a 17,000 cutoff. We constrain a second filter to stay within 5\% of the aperture response for a continuous family of angular cutoffs. Conservative spatial upper limits on calibrated power ratios range from 0.66 to 0.73 for the latter two maps. In signed stacks on these fixed backgrounds, calibrated variance ratios remain below 0.729 for mixtures of independent weights and isotropic bands of constant angular power starting at degree 32 or above and spanning at least an octave. Broader sources and large-scale weight correlations can reverse the comparison.
 \end{summary}
 
 \section{When does reduced power imply better photometry?}
@@ -23,7 +23,7 @@ We start with a seemingly stringent test. Two estimators reject a constant and h
 
 Scale-adaptive filters, Gaussian derivative wavelets and constrained matched filters provide the background to this problem \cite{herranz,mex,erler}. Sampling effects in discrete mode fitting and weak lensing are also well established \cite{berry,kannawadi}. We connect the sampled normal equations to a specific harmonic in a filtered microwave map. A controlled calculation separates the effect of sampling the profile from that of sampling the matrix used to fit it. A second experiment holds sky coordinates fixed while moving the lattice. This distinction allows the calculation to be challenged on observed backgrounds without assuming a physical model for individual radio sources.
 
-The failure also suggests a design criterion. For an unknown monotone rolloff we compare a linear filter to the actual aperture, including its sampling at each position. We convert the continuum of transferred profiles into bounds on a finite set of coefficients. This lets us ask how much of a power reduction can be retained under a specified tolerance, and test where that tolerance fails.
+The failure also suggests a design criterion. For an unknown monotone rolloff we compare a linear filter to the actual aperture, including its sampling at each position. We convert the continuum of transferred profiles into bounds on a finite set of coefficients. We then ask how much of the gain survives spatial correlations in the weights of a stack.
 
 \newpage
 \section{Data and estimators}
@@ -267,6 +267,63 @@ All four primary upper limits are below unity. On $y$, the free solutions alread
 \fig{act_filter_robust}{\textbf{Protection and its limits.} (a) Maximum absolute fractional difference from the aperture over northern test sites. Shading gives the allowed edge range. (b) Dots show $R$, ticks show the spatial upper limit on $U_V$. (c) Fraction of power varying with phase at fixed position for $\triple$. Blue and orange in (b,c) denote north and south. (d) Calibration with sharp $L_*$ after changing the Gaussian width. The $T$ curve crosses unity.}{fig:protect}
 
 \newpage
+\section{Does the gain survive a stack with correlated weights?}
+\label{sec:stack}
+
+\subsection{A conditional variance on the observed sky}
+
+Individual mean square does not determine the precision of a weighted stack. Consider signed weights such as those motivated by velocity reconstruction \cite{schaan}. Hold all the test outputs $X_i$ and fits fixed, with $X=A,V$. Write $w_i$ here for the positive site weights summing to one, still equal in total per radio anchor. Set $x_i=w_i X_i$ and consider $\sum_i m_i x_i$. The marks $m_i$ are independent of the measured background, with mean zero, variance one and a specified spatial covariance. Only the marks are random in this calculation.
+
+For independent marks the variance is $D_X=\sum_i x_i^2$. An isotropic mark field can instead have power at a single angular degree $\ell$, giving covariance $P_\ell(\boldsymbol n_i\cdot\boldsymbol n_j)$, where $P_\ell$ is a Legendre polynomial \cite{gneiting}. By the addition theorem its variance contribution is
+\begin{equation}
+ J_{X\ell}=\frac{4\pi}{2\ell+1}\sum_{k=-\ell}^{\ell}
+ \left|\sum_i x_i Y_{\ell k}^*(\boldsymbol n_i)\right|^2 .
+ \label{eq:marks}
+\end{equation}
+The directions $\boldsymbol n_i$ are the actual $12\arcmin$ sites. As in catalogue harmonic analysis \cite{tessore}, this sum needs no pixelization of those sites. Here the diagonal and the survey footprint are part of the desired quadratic form. A band of constant angular power $C_\ell$ on $a\leq\ell<b$ gives a weighted mean of Eq.~\eqref{eq:marks} with weights $(2\ell+1)/(b^2-a^2)$.
+
+To define calibration, add a centered model signal of amplitude $g_i m_i$ to each measurement separately, with $g_i\geq0$ and positive sum. Its expected contribution to the stack is $\sum_i w_i g_i R_{Xi}$ since $\E m_i^2=1$. Here $R_{Xi}$ denotes the local response to the chosen profile. Within Section~\ref{sec:limit} the mean response ratio is at least 0.95. Thus a variance contribution $J_X$ gives a calibrated background variance ratio at most
+\begin{equation}
+ \mathcal U=J_V/(\mu J_A),\qquad \mu=0.95^2.
+ \label{eq:stack}
+\end{equation}
+For a nonnegative mixture of covariances, $\mathcal U$ is an average of the component bounds with weights proportional to their reference variance contributions. The worst component is sufficient.
+
+\subsection{Moving the edges of the power spectrum}
+
+We first specified five bands with $a=32,64,128,256,512$ and $b=2a$, plus independent marks. In the four primary comparisons these give $\mathcal U\leq0.720$, or 0.772 including the spatial deletions with refits. With a shared mark evaluated at the anchor and its usable outputs averaged, the four bounds on the full designs remain below 0.729. The five bands have no special physical status. In a follow-up we therefore allowed \emph{every} pair of integers $a\geq32$, $b\geq2a$ with no upper limit.
+
+\newpage
+\begin{center}
+\captionof{table}{\textbf{Variance of signed stacks on fixed backgrounds.} All columns include the full response penalty. The six components include independent marks and the five specified bands. Deletion shows the largest of these six ratios after refitting. The last two columns allow all bands at least an octave wide starting at 32 or higher, on the full design. Degree ranges here include both endpoints.}\label{tab:stack}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Area & Map & Independent & Six & Deletion & All bands & Worst degrees\\
+\midrule
+North & $y$ & 0.6784 & 0.6800 & 0.6885 & 0.7176 & 45--90\\
+South & $y$ & 0.6959 & 0.7197 & 0.7711 & 0.7284 & 167--333\\
+North & $T$ & 0.6450 & 0.6714 & 0.6975 & 0.6997 & 37--73\\
+South & $T$ & 0.6342 & 0.6344 & 0.6747 & 0.6431 & 193--386\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Each band bound is a ratio of two differences of cumulative sums. A running minimum tests a proposed ceiling at all finite edges in linear time. At sufficiently high degree, the cumulative diagonal contribution grows quadratically in the upper edge, while the off-diagonal remainder has an explicit bound growing as its square root. This reduces the unbounded problem to a finite one (Appendix~\ref{app:stack}). The largest value is 0.7284 in southern $y$, corresponding to a reduction of at least 14.6\% in standard deviation under the stated model. The high degrees refer to the spatial variation of the marks. They require no high-resolution reconstruction of the ACT sky.
+
+\fig{act_filter_stack}{\textbf{Where the choice of marks matters.} (a) Single-degree bounds in southern $y$. The one-sided limit uses the realized minimum response ratio. (b) Maximum over degrees 32--1,023 at the nominal sharp cutoff, for the full design (symbols) and across spatial deletions with refits (lines). (c) Bands $[a,2a)$ vs.\ $a$. (d) The independent and unbounded comparisons of Table~\ref{tab:stack}, then two looser ceilings for upper edges of at least 14,336. The latter average nearby endpoints or use the direct kernel bound of Appendix~\ref{app:stack}. Panels (c,d) share the key.}{fig:marks}
+
+\newpage
+\subsection{When the angular comparison reverses}
+
+For a single degree between 32 and 1,023, the 5\% bound exceeds unity at 65 and 66 in northern $T$ and at 45 and 109 in southern $y$. Such crossings could reflect a loose calibration allowance. After finding them we used the local response curves to calculate a one-sided lower bound on $R_{Vi}/R_{Ai}$ for every test site and transfer in Section~\ref{sec:limit}. We took the smallest ratio of Bernstein coefficients, subtracting the approximation allowance from the numerator and adding it to the denominator. Nonnegative mixtures preserve this lower bound. With three times the original number of segments and a comparison to 241 feasible sharp edges, the bracket sizes are below $1.2\times10^{-5}$.
+
+In the order of Table~\ref{tab:stack}, the lower limits are 0.99720, 0.99741, 0.99682 and 0.99787 to the displayed precision. Substituting them for 0.95 gives worst single-degree bounds of 0.8814, 0.9560, 0.9463 and 0.7631. On the full designs these pass even with arbitrary nonnegative amplitudes and different transfers at each site.
+
+There are genuine reversals under changes of footprint. With equal amplitudes and the nominal sharp $L_*$, a degree in this range gives a ratio above unity in 14 of 104 southern $y$ deletions and two of 95 northern $T$ deletions, reaching 1.059 and 1.005 respectively (Fig.~\ref{fig:marks}b). These counts describe overlapping perturbations. They cannot be used as independent trials. On the full southern $y$ design even the broad band $[2,4)$ gives a ratio of 1.102 at the nominal sharp cutoff. The lower edge restriction matters.
+
+The comparison holds the measured sky fixed. It does not propagate a signal at one site through its neighbours' apertures, normalize by a random realization of the marks, include intrinsic signal scatter or infer a velocity covariance. Dependence between marks and foregrounds can change both mean and variance.
+
 \section{Implications for microwave photometry}
 
 The matrix in Eq.~\eqref{eq:alias} is a property of the measurement. It contains products of the fitted functions, so frequencies well above those of the incident signal enter its normalization. Even a well sampled input can expose this dependence if the estimator nearly cancels the retained modes. In our example a 0.0165 oscillation is small in units of the nominal peak but large compared to a mean below 0.004. A common calibration can hide a sign reversal at individual sites.
@@ -279,11 +336,11 @@ Two limitations matter for applications. First, matching a nominal derivative co
 
 \section{Conclusions}
 
-In a local filter on an ACT product with three deprojections, the lowest raw power accompanies the weakest modeled sensitivity. The sampled normalization predicts the sign and size of an oscillation across a row of pixels. On a fixed set of observed sky locations, grid shifts account for about three quarters of the filtered output mean square. The same experiment gives about one percent for a compensated aperture. On two less restricted maps the estimated gains survive the assumed finite bands. Enforcing the tolerance over a range of angular cutoffs brings grid dependence on the smoothest map back to the aperture level, with essentially no gain in calibrated power there. On $y$ and $T$, the constrained comparison still favors the new filter within the assumed family.
+In a local filter on an ACT product with three deprojections, the lowest raw power accompanies the weakest modeled sensitivity. The sampled normalization predicts the sign and size of an oscillation across a row of pixels. On a fixed set of observed sky locations, grid shifts account for about three quarters of the filtered output mean square. The same experiment gives about one percent for a compensated aperture. On two less restricted maps the estimated gains survive the assumed finite bands. Enforcing the tolerance over a range of angular cutoffs brings grid dependence on the smoothest map back to the aperture level, with essentially no gain in calibrated power there. On $y$ and $T$, the constrained comparison still favors the new filter within the assumed family. For signed stacks the gain survives correlated weights across a class of broad spectra, with specific failures at low degree and under changes of footprint.
 
 \section{Data and reproducibility}\label{sec:repro}
 
-The ACT maps and masks are public at NASA LAMBDA \cite{lambda}. ASKAP data are from \href{https://casda.csiro.au/casda_vo_tools/tap}{CASDA}, project AS110, tables \texttt{racs\_dr1\_gaussians\_galacticcut\_v2021\_08\_v02} and \texttt{racs\_low2\_v02}. We use the second catalogue's corrected declination. The companion analysis contains exact selections, input manifests, checksums, test-fold coefficients, spatial deletions and scripts for all figures. The numerical sequence is fixed by the local analysis through Git revision \runid{6879c4f}. Protocols were recorded before their respective stages at \runid{3c8133c}, \runid{b1f00c1}, \runid{9f8edc5}, \runid{63a8ba7}, \runid{666ccf3} and \runid{a8360c6}. All reported measurements use public inputs. The analyzed signals exclude the radio centers.
+The ACT maps and masks are public at NASA LAMBDA \cite{lambda}. ASKAP data are from \href{https://casda.csiro.au/casda_vo_tools/tap}{CASDA}, project AS110, tables \texttt{racs\_dr1\_gaussians\_galacticcut\_v2021\_08\_v02} and \texttt{racs\_low2\_v02}. We use the second catalogue's corrected declination. The companion analysis contains exact selections, input manifests, checksums, test-fold coefficients, spatial deletions and scripts for all figures. The numerical sequence is fixed by the local analysis through Git revision \runid{e9133d3}. Protocols were recorded before their respective stages at \runid{3c8133c}, \runid{b1f00c1}, \runid{9f8edc5}, \runid{63a8ba7}, \runid{666ccf3}, \runid{a8360c6}, \runid{85b672a}, \runid{29c1238}, \runid{b7ad972} and \runid{fa4ea74}. All reported measurements use public inputs. The analyzed signals exclude the radio centers.
 
 \section*{Acknowledgements}
 
@@ -338,6 +395,68 @@ It follows by completing the square after adding $2\lambda^\top(Qz-d_q)$ to the 
 For a lower bound on the optimum under Eq.~\eqref{eq:limit}, keep only 37 equally spaced actual cutoffs, endpoints included. The aperture is feasible, so the optimum satisfies $\|z-u\|\leq\|u\|$. With $z=R_c\gamma$, each $|\gamma_j|$ is then at most $|(R_c^{-1}u)_j|+\|(R_c^{-1})_{j,:}\|\|u\|$. Increase 0.05 by $(|\gamma|^\top e_h+0.05 e_A)/a_0$ using these maxima and the minimum computed aperture over the 37 cutoffs. This relaxes constraints to allow for profile errors. The largest increase is below $9.4\times10^{-6}$. The relaxed dual value bounds the continuous optimum from below. Relative to this lower bound our feasible training powers cost at most 0.26\% across all fits, at most 0.037\% for $T$, and nothing for $y$.
 
 \newpage
+\section{An unbounded set of stack covariance models}\label{app:stack}
+
+\subsection{A finite upper edge from pair geometry}
+
+Give $\mathcal U$ of Eq.~\eqref{eq:stack} a target ceiling $q$. Write $a_i=w_i A_i$, $v_i=w_i V_i$ and $\theta_{ij}$ for the separation of sites $i,j$. Set
+\begin{equation}
+ H_{ij}=q\mu a_i a_j-v_i v_j,\qquad
+ D_q=\mathrm{tr}(H),\qquad
+ T_q=\sum_{i\ne j}\frac{|H_{ij}|}{\sin^{3/2}\theta_{ij}} .
+\end{equation}
+Assume $D_q>0$ with no coincident or antipodal directions. The smallest pair sines are $6.32\times10^{-5}$ and $4.69\times10^{-5}$ in the two regions. The two chord lengths give $\sin\theta$ via half their product. We sum over 90,861,940 and 109,394,236 distinct pairs, doubling each contribution.
+
+The kernel for the first $N$ degrees satisfies
+\begin{equation}
+ K_N(\theta)=\sum_{\ell<N}(2\ell+1)P_\ell(\cos\theta)
+ =P'_N(\cos\theta)+P'_{N-1}(\cos\theta), \qquad
+ |K_N|\leq \frac{\sqrt{6N}}{\sin^{3/2}\theta} .
+ \label{eq:kernel}
+\end{equation}
+The equality telescopes the derivative recurrence \cite{dlmf}. For the bound write $s=\sin\theta$. If $Ns<1$, $|K_N|\leq N^2$ suffices. Otherwise, for $u=\sqrt{s}P_\ell(\cos\theta)$ and $p=(\ell+1/2)^2+1/(4s^2)$ the Legendre equation gives $u''+pu=0$, using angular derivatives. Then
+\begin{equation}
+ (u^2+u'^2/p)'=-p'u'^2/p^2 .
+\end{equation}
+The maximum is at the equator. Let $b_j=\binom{2j}{j}/4^j$, with $b_j^2\leq1/(2j+1)$ by induction. For even $\ell$ the maximum is $b_{\ell/2}^2$, for odd $\ell$ it is $\ell^2 b_{(\ell-1)/2}^2/(\ell^2+\ell+1/2)$. Both are at most $1/(\ell+1)$. The argument derivative obeys $s^{3/2}P'_\ell=(\cot\theta)u/2-u'$. Cauchy--Schwarz gives
+\begin{equation}
+ s^3|P'_\ell|^2\leq
+ \frac{(\ell+1/2)^2+(1+\cos^2\theta)/(4s^2)}{\ell+1}
+ \leq 3N/2
+\end{equation}
+for $\ell=N,N-1$ and $Ns\geq1$. This proves Eq.~\eqref{eq:kernel}.
+
+Now $Q_N=\sum_{\ell<N}(2\ell+1)(q\mu J_{A\ell}-J_{V\ell})=\sum_{ij}H_{ij}K_N(\theta_{ij})$. The diagonal gives $N^2D_q$. For $b\geq2a$ the remaining terms obey
+\begin{equation}
+ Q_b-Q_a \ \geq\ \tfrac34 b^2D_q-\sqrt{6b}(1+1/\sqrt2)T_q .
+ \label{eq:tail}
+\end{equation}
+Strict positivity proves $\mathcal U<q$. For $q=1$, increasing $T_q$ and decreasing $D_q$ by 0.1\% each as numerical margins, the sufficient upper edges range from 10,482 to 13,803. This already reduces an infinite family to a tractable finite search.
+
+\newpage
+\subsection{Extremal bands and numerical validation}
+
+For a trial ratio $t$, form $p(n)=\sum_{\ell<n}(2\ell+1)(J_{V\ell}-t\mu J_{A\ell})$. The sign of
+\begin{equation}
+ \max_b\left\{p(b)-\min_{32\leq a\leq\lfloor b/2\rfloor}p(a)\right\}
+\end{equation}
+determines whether a larger ratio is available. A running minimum suffices. Set the next $t$ equal to the ratio of the maximizing band. After the first step each positive residual increases the ratio among finitely many choices. We check against enumeration through edge 600. Through 14,336 there are 50,936,769 intervals per comparison.
+
+For a sharp result set $q$ to the largest ratio through this edge less 0.0005. In Eq.~\eqref{eq:tail} use $T_q\leq T_1+(1-q)\mu T_A$, where $T_A$ replaces $|H_{ij}|$ by $|a_i a_j|$ in $T_q$. With the same numerical margins the largest sufficient upper edges are 58,256 in the north and 184,652 in the south. We compute 65,536 and 196,608 degrees respectively. All four maximizing bands remain unchanged, and the independent component is smaller in each case.
+
+\textbf{Computing many degrees.} We sum signed pair weights against Chebyshev polynomials in separation angle within $R$ equal cells covering $[0,\pi]$, keeping the diagonal separate. The first $m$ such moments give quadrature weights at $m$ Chebyshev roots by a cosine transform. To see the accuracy of polynomial interpolation in angle, factor the Legendre generating function into $(1-ze^{i\theta})^{-1/2}(1-ze^{-i\theta})^{-1/2}$. Comparing powers of $z$ gives
+\begin{equation}
+ P_\ell(\cos\theta)=\sum_{j=0}^{\ell} b_j b_{\ell-j}
+ \cos[(\ell-2j)\theta] .
+ \label{eq:legfourier}
+\end{equation}
+The coefficients sum to one and are nonnegative. Thus the $m$th angular derivative has magnitude at most $\ell^m$. The interpolation remainder per pair on a cell of width $h$ is at most $2(\ell h/4)^m/m!$. For our principal grid, multiplying by $(\sum_i |x_i|)^2-D_X$ gives less than $3.7\times10^{-14}D_X$ for either field.
+
+For each relative root position $\xi$, all nodes have angles $(j+\xi)\pi/R$. A length-$2R$ Fourier transform of the zero-padded weights, multiplying mode $k$ by $\exp(-i\pi k\xi/R)$, gives the cosine sums on taking the real part. Sum over roots and apply Eq.~\eqref{eq:legfourier} by a triangular multiply. This last operation has quadratic cost with linear storage. See also \cite{townsend} for a different fast Legendre transform.
+
+Set $R$ to the degree count and $m=18$. Changing to $m=22$ and five-sixths as many cells rounded up alters the powers by less than $1.7\times10^{-13}D_X$. A three-term recurrence through 14,335 and catalogue harmonic sums through 1,023 agree at the $2\times10^{-11}D_X$ level. Moving every calculated power by $10^{-7}D_X$ in either adverse direction changes the extrema by less than $2\times10^{-7}$. These are floating-point checks. The analytic tail bound is separate.
+
+\newpage
 \paperrefs
 \bibitem{coulton} W.~R. Coulton et al. (2024).
 \href{https://doi.org/10.1103/PhysRevD.109.063530}{High-resolution component-separated maps across one-third of the sky}. Phys. Rev. D, 109, 063530.
@@ -363,5 +482,14 @@ For a lower bound on the optimum under Eq.~\eqref{eq:limit}, keep only 37 equall
 \href{https://www.web.stanford.edu/~boyd/papers/rmvb.html}{Robust minimum variance beamforming}. IEEE Trans. Signal Process., 53, 1684.
 \bibitem{allen} L. Allen and R. C. Kirby (2021).
 \href{https://arxiv.org/abs/2104.11819}{Bounds-constrained polynomial approximation using the Bernstein basis}. arXiv:2104.11819.
+\bibitem{schaan} E. Schaan et al. (2021).
+\href{https://doi.org/10.1103/PhysRevD.103.063513}{The Atacama Cosmology Telescope. Combined kinematic and thermal Sunyaev--Zel'dovich measurements from BOSS CMASS and LOWZ halos}. Phys. Rev. D, 103, 063513.
+\bibitem{gneiting} T. Gneiting (2013).
+\href{https://doi.org/10.3150/12-BEJSP06}{Strictly and non-strictly positive definite functions on spheres}. Bernoulli, 19, 1327.
+\bibitem{tessore} Euclid Collaboration, N. Tessore et al. (2024).
+\href{https://arxiv.org/abs/2408.16903}{Euclid preparation. LIX. Angular power spectra from discrete observations}. arXiv:2408.16903.
+\bibitem{dlmf} NIST. \href{https://dlmf.nist.gov/18.9}{Digital Library of Mathematical Functions, Section 18.9. Recurrence relations and derivatives}.
+\bibitem{townsend} N. Hale and A. Townsend (2015).
+\href{https://arxiv.org/abs/1505.00354}{A fast FFT-based discrete Legendre transform}. arXiv:1505.00354.
 \end{thebibliography}
 \end{document}

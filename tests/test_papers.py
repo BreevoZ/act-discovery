@@ -88,6 +88,22 @@ def test_bounded_filter_table():
     check_table("act_filter_paper", "bounded", rows)
 
 
+def test_stack_filter_table():
+    rows = []
+    for layer, name in (("y4", "$y$"), ("tsznull", "$T$")):
+        for area in AREAS:
+            meta = dict(area=area, layer=layer)
+            six = select("act_filter_stack_main", case="main", **meta)
+            broad = select("act_filter_tail_sharp", **meta)
+            with (papers.ROOT / "results" / "act_filter_stack_delete.csv").open(newline="") as stream:
+                refits = [float(r["worst"]) for r in DictReader(stream)
+                          if r["area"] == area and r["layer"] == layer]
+            assert len(refits) == (95 if area == "north" else 104)
+            rows.append([area.title(), name, fmt(six, "independent", 4), fmt(six, "bound", 4),
+                         f"{max(refits):.4f}", fmt(broad, "ratio", 4), broad["start"]+"--"+broad["end"]])
+    check_table("act_filter_paper", "stack", rows)
+
+
 def test_radio_paper():
     def pm(rec, n=2):
         return "$" + fmt(rec, "value", n, 1000) + r"\pm" + fmt(rec, "se", n, 1000) + "$"
