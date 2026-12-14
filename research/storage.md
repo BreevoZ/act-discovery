@@ -423,3 +423,7 @@ The [replay](../reports/direction.md) uses 288 MiB reserve. The 28 signed archiv
 ## 14 December · Z87–88
 
 Both streams advancing against an independent probe and mounts at 14:16 UTC. Snapshot 14:19:31 UTC after the 192 MiB reserved verification batch. D free 96,427,458,560 B, C free 122,543,960,064 B. Project allocated 83,847,417,856 B including Git 175,038,464, results 146,173,952, compact 2,900,193,280 and temporary 221,184. No new source cache or acquisition. Ledger 48,977,662,223 B. The two code paths reuse the epoch and older joins in memory.
+
+## 14 December · Z89
+
+Idle for the user's low-power request from 14:26:19 through 14:31:47 UTC after the previous calculation finished. Kept both attached readers, then verified advancing frames and independent D at 14:32 UTC. Guarded verification snapshot at 14:36:55 gives D 96,427,438,080 B, C 122,298,912,768 B, workspace 83,849,113,600 B, Git 176,017,408, results 146,538,496, compact 2,900,193,280 and temporary 294,912. Reused existing data. No change in the ledger.
