@@ -2165,6 +2165,9 @@ reproduce_stage() {
         act_filter_strips)
             run_actx_module act_filter_strips
             ;;
+        act_filter_signed)
+            run_actx_module act_filter_signed
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
