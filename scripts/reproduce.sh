@@ -980,6 +980,9 @@ reproduce_stage() {
         thin_inject)
             run_actx_module thin_inject
             ;;
+        thin_draw)
+            run_actx_module thin_draw
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
