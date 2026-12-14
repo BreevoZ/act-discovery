@@ -321,3 +321,13 @@ python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.s
 ```
 
 54 batches of four patches in compact/cylinder/pair_field/coverage add 18,804,736 allocated bytes including the directory. No new downloads or maps. With summaries available the four stages reproduce 16 tables and figures by SHA-256. At 02:02 UTC the project accounted for 82,340,630,528 bytes including 1,683,464,192 compact. D had 96,431,796,224 bytes free.
+
+## Z39 · Displaced selection masks
+
+[Results](../reports/mask_translation.md) and [seam audit](../reports/periodic_caps.md). After Z38 with both live readers and in the dedicated environment, use
+
+```bash
+python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.sh translation_extract seam_impact translation_stats translation_checks translation_control translation_moments translation_figures
+```
+
+The 54 four-region batches in compact/cylinder/pair_field/translated occupy 19,247,104 allocated bytes including the directory. The seam audit rebuilds the affected three regions in memory. Keep the [certified prefix](translation_resume.json) intact. No new transfers or reproduction trees. At 02:32 UTC the project accounted for 82,363,699,200 bytes including compact 1,702,711,296. D had 96,431,783,936 bytes free.

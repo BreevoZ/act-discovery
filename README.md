@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Can a selection effect pass two redshift checks?** [Moving ACT source masks](reports/mask_translation.md) recovers a loss of tagged cluster signal specific to close spectroscopic pairs. [Crossing 49 combinations](reports/translation_method.md) isolates a dependence on reusing the mask. An [aperture correction](reports/periodic_caps.md) has little impact on the audited tables.
+
 **Can a sky cut select which galaxy systems contribute?** [Raising coverage from 80% to 95%](reports/coverage_gate.md) cuts the ACT cluster response to spectroscopic pairs by 24% [11%, 38%] in common regions. The change is concentrated near source masks. [All orders of imposing the cuts](reports/coverage_method.md) and a population comparison expose a geometric ambiguity and sensitivity to region size.
 
 **How far can uniform incompleteness move the prediction?** [Correcting for up to half the galaxies missing at random](reports/sensitivity.md) moves the common-profile share of the ordinary ACT signal from 26.8% to at most 28.5%. [Bounding the response](reports/sensitivity_method.md) also exposes how a near-singular fit can reach a target for the wrong reasons. A stricter sky cut leaves the discrepancy inconclusive.

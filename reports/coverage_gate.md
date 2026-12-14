@@ -57,3 +57,7 @@ In the western comparison area the strict-minus-composition change is −1.887 �
 The strongest of the eight follow-up tests has a native two-sided Holm p of .000024 for the compatible contribution near the source masks. The standard error rises from .278 to .495 with one grouping into 12 regions of width 36°. The adjusted p reaches **.165**. The [bootstrap and deletion diagnostics](coverage_method.md) point in the same direction as the estimate. The strength of the evidence is sensitive to the covariance approximation. Mask depth, foregrounds and galaxy and cluster selection can all be coherent on the sky.
 
 To separate the geometric effect of requiring high coverage from a preferential association with real systems, the next test will displace the masks at fixed catalogs. It should retain the same-mask dependence in some comparisons and break it in others. The [ACT cluster finder](https://arxiv.org/html/2507.21459v1) itself treats bright and subtracted sources and assigns quality flags. Any comparison of masks at real and displaced positions must also consider how the catalog was selected.
+
+## Subsequent checks on 14 December 2026
+
+[An audit of the periodic aperture cut](periodic_caps.md) recovered 17 previously vetoed centers. Across 72 re-evaluated entries changes are smaller than 0.004 of an original standard error. The original values remain here for reproducibility. [Moving the source masks](mask_translation.md) also shows that a redshift-localized loss of the tagged cluster contribution can survive displacement of the masks.
