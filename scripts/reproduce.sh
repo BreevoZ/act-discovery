@@ -2024,6 +2024,9 @@ reproduce_stage() {
         racs_axis_split_figures)
             run_actx_module racs_axis_split_figures
             ;;
+        racs_shape_input)
+            run_actx_module racs_shape_input
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
