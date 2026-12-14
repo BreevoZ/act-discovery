@@ -1,0 +1,7 @@
+# Z97b · Bounds on the ratio of a measured and a projected angular response
+
+14 December 2026. [Z97](racs_mode_transfer_plan.md) c629d06 gives an observed color slope of −0.719 versus a projected one of −0.736 in standard y at 2.1′. All six residual intervals span zero. As the subtraction could hide a noisy denominator, report the range of the ratio supported by the same spatial comparisons. This is an exploratory inversion of the known Z97 results.
+
+For observed O and projected P, invert O−rP = 0 with the Z97 paired Student critical values over real r. Retain unbounded or disconnected [Fieller sets](https://arxiv.org/abs/0711.0198). Reconstruct the covariance from the three recorded errors for O, P and O−P. Cross-check the last against the individual deletions. Use the union over seven grids, not the intersection. Include means and linear spectral slopes for all three maps. No new map measurements.
+
+A secondary interpretation is possible conditionally. Assume two aggregate terms with contributions of the same sign to P, one satisfying O/P = 1 and one satisfying O/P ≥ q for q = 2, 3 or 4. Bound the fraction of the total **projected response** from that second term. As a weaker restriction, allow the first term any ratio ≥ 0. Retain empty or uninformative cases. The signs and thresholds are assumptions. Compare with the simulated range of projection factors in Z97. These are bounds for the two linear functionals and need not bound a true width, flux fraction or galaxy population. [Disk safeguards](storage.md) throughout.
