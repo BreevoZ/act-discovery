@@ -2225,6 +2225,9 @@ reproduce_stage() {
         act_filter_envelope)
             run_actx_module act_filter_envelope
             ;;
+        act_filter_robust)
+            run_actx_module act_filter_robust
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
