@@ -124,7 +124,9 @@ def run(rebuild=False):
             for half in [0,1]:
                 t=b.position(name,half)
                 if rebuild:
-                    equal(name,'mask'+str(half),b.collect(name,half),b.selection(name,half))
+                    # Match pr.cached's conversion of the coordinate digest string to a scalar array.
+                    fresh={k:np.asarray(v) for k,v in b.selection(name,half).items()}
+                    equal(name,'mask'+str(half),b.collect(name,half),fresh)
                     for start,k,path in s.chunks(name,half):
                         current=s.fetch(name,half,start,path)
                         part={j:v[k] for j,v in t.items()}
