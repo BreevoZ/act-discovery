@@ -1928,6 +1928,9 @@ reproduce_stage() {
         racs_resolved_figures)
             run_actx_module racs_resolved_figures
             ;;
+        racs_resolution_cells)
+            run_actx_module racs_resolution_cells
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
