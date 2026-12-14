@@ -1997,6 +1997,9 @@ reproduce_stage() {
         racs_pair_geometry_figures)
             run_actx_module racs_pair_geometry_figures
             ;;
+        racs_tile_sample)
+            run_actx_module racs_tile_sample
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
