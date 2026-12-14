@@ -1536,3 +1536,7 @@ At fixed weighting the reference itself [shifts by 3.68 ± 0.24](../reports/radi
 ## Z124c–d · Uniform error and measured checks at observed pixels
 
 [Adversarial interpolation thresholds](../reports/act_filter_interpolation.md) at a089c38, [measured row tests](../results/act_filter_rowcheck_pixels.csv) dd1680e. Across 127,816 site and phase pairs the fitted fractions remain within 0.000006 of their 16-point values when using only even or odd pixels. Some held-out residuals exceed the expectation under exact truncation. [Methods draft](../reports/act_filter_paper.pdf) 32b9be0, 19 pages, all six repeated hashes matched and 1,621 tests passed. Next [a finite-strip test with rounding](act_filter_precision_band_plan.md).
+
+## Z125 · How sharp an angular cutoff do the stored samples allow?
+
+14 December 2026, through 1e55bef. [Exact strip and local tests](../reports/act_filter_precision.md) with explicit binary32 rounding budgets. The proposed widespread signal fails on the triple product in both designs. Original 15/2,205, independent exact evaluation agrees on every strip. Near-edge follow-up 0/2,205. At the two peak withheld errors the 24th differences require more than final rounding and a strict degree-4,000 model for the assumed circle bound. They give residual lower limits of 1.37 and 1.47 in units of 10⁻¹². Counts across overlapping uses do not supply a significance. All 14 tracked outputs repeated with matching SHA-256 digests, 1,633 tests passed. Next [Z126](radio_central_plan.md).

@@ -27,7 +27,7 @@ The first table is the comparison calibrated for plausible angular bands. Table 
 |Angular response and apparent gain|[Band models](act_filter_band.md), [calibration grid](../results/act_filter_band_main.csv), [signed sensitivity](../results/act_filter_signed.csv)|
 |Prediction and same-sky test|[Derivation and replay](act_filter_alias.md), [numerical comparison](../results/act_filter_alias_main.csv), [translation statistics](../results/act_filter_translate_main.csv)|
 |Response constrained over a continuum|[Model and replay](act_filter_robust.md), [comparisons](../results/act_filter_robust_main.csv), [numerical bounds](../results/act_filter_robust_gap.csv)|
-|Origin of the grid dependence|[Adversarial error thresholds](act_filter_interpolation.md), [measured pixel checks](../results/act_filter_rowcheck_pixels.csv)|
+|Origin of the grid dependence|[Adversarial error thresholds](act_filter_interpolation.md), [measured pixel checks](../results/act_filter_rowcheck_pixels.csv), [exact tests of the idealization](act_filter_precision.md)|
 |Conditional stack variance|[Correlated weights](act_filter_stack.md), [all broad bands](act_filter_tail.md), [largest ratios](../results/act_filter_tail_sharp.csv)|
 
 ## Build and review

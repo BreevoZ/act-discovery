@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Testing an exact angular cutoff.** Only 15 of 2,205 [original strips](reports/act_filter_precision.md) rule out a degree-4,000 trigonometric polynomial with one final binary32 rounding on the smoothest y product in the first test. The second finds none. A shorter difference formula does rule it out at both peak interpolation errors. This tests a strict numerical idealization of an approximate angular response.
+
 **Hiding pixels to test the grid result.** Withholding [3.18 million native pixel samples](reports/act_filter_interpolation.md) on the smoothest map gives errors below 7.5% of the smaller adverse threshold. Two disjoint row sets recover the same phase dependence. The [methods paper](reports/act_filter_paper.pdf) includes the tests in Appendix A.
 
 **Correlated weights in a stack.** On [28,273 fixed ACT backgrounds](reports/act_filter_stack.md), allow any mixture of independent marks and bands of constant angular power starting at degree 32 or higher, at least an octave wide. The [worst variance bound](reports/act_filter_tail.md) over arbitrarily high degrees is 0.7284 times the aperture value for the primary comparisons. Very large angular scales and narrow spectra under sky cuts give counterexamples.
