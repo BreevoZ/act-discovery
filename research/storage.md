@@ -471,3 +471,7 @@ The [Z103 replay](../reports/racs_width_transfer.md#reproduction) used 160 MiB r
 ## 14 December · High-frequency overlap
 
 [AT20G analysis](../reports/racs_at20.md#reproduction) repeated with 176 MiB reservation. Both readers, Windows probe and mounted volume agreed at 16:48 UTC. At 16:50:10 UTC, D free 96,480,923,648 B, C free 122,311,667,712 B, project allocated 83,901,022,208 B. The ledger remains 48,993,974,093 B. Reuse both compressed [inputs](at20_inputs.md) and retain the [RACS-mid partial](racs_mid_inputs.md).
+
+## 14 December · Two-pair position study
+
+[Z105](../reports/racs_pair_geometry.md#reproduction) ran under 176 MiB reservation, using existing local inputs, with no large intermediate or new transfer. Both Windows readers advanced and matched the independent probe at 16:57 UTC. At 17:02:51 UTC, D free 96,480,923,648 B, C free 122,321,362,944 B, workspace allocation 83,903,578,112 B, ledger 48,993,974,093 B.
