@@ -1517,6 +1517,9 @@ reproduce_stage() {
         radio_random_figures)
             run_actx_module radio_random_figures
             ;;
+        radio_cluster)
+            run_actx_module radio_cluster
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
