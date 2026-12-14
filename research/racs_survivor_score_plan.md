@@ -1,0 +1,11 @@
+# Z94 · Can selection forecasts locate lower y among survivors?
+
+14 December 2026. [Z92](racs_survivor_plan.md) and [Z93](racs_survivor_spectrum_plan.md) results are known. Northern paired y is lower for flatter NVSS–ASKAP sources. Test the previously proposed radio-only ranking on separated directions and compare with a plain flux cut. This is a follow-up study of conditional mean shifts with radio-source weighting. There is no unobserved truth map and no assumed sign for intrinsic sky around these objects.
+
+## Ranking test
+
+Use Z87 older matches over the original ACT sample. Train its fixed ridge model for 40″ translated ACT mask centers, covering both removed and surviving entries. Exclude each test direction by its full 18° sector fold. Use no y or temperature in any prediction. Within each fold separately, remove the highest scoring **10%** of survivors, rounded down, and compare the mean paired standard y at 2.1′ on the retained sample with removing the same number by geometric mean ASKAP flux. Resolve exact ties by low1 ID. Test south and north separately. Use the full [Z92 paired survivor selection](racs_survivor_plan.md). Correct for two estimates with 0.0125 in each tail. Delete whole RA regions as before on all seven grids, including every refit and reranking. A positive change says the retained mean rises relative to that after excluding bright radio components. A decrease in absolute value is conditional on the sign of the overall signal. A y mean closer to zero need not be scientifically preferable for a signal correlated with these sources.
+
+Inspect unfiltered means, reference positions, retained flux distribution, spread and cost in number of sources, and changes relative to the starting mean. Also rank by the model before including the radio change and by the older radio measurement alone, and repeat at 5% and 20%. Check the common sky with both archives. Include map responses at the other two radii and on the variant maps. Inspect sensitivity to field, calibration and selection. A separate comparison of fixed 887.5 versus fixed 1400 MHz brightness and the radio spectral baseline is warranted because holding one brightness fixed can target the other by construction.
+
+Follow [host storage safeguards](storage.md). Reuse the same signed archive matches, mask and map checkpoints. Do not change any mask.
