@@ -1292,6 +1292,9 @@ reproduce_stage() {
         microwave_sensitivity)
             run_actx_module microwave_sensitivity
             ;;
+        microwave_joint)
+            run_actx_module microwave_joint
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
