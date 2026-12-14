@@ -1,0 +1,11 @@
+# Z99c · Spectral intervals and coarsened balance
+
+14 December 2026. [Z98b](../reports/racs_resolved_transfer.md) and [Z99](racs_resolution_balance_plan.md) 3ab74d9 are known. The positive excess match contrast after weighting (+2.87 pp) coexists with a larger mask selection slope in A among resolved sources. The two classes have dissimilar distributions. Even a common nonlinear relationship may give different slopes. This extension of the registered checks precedes new outcome estimates.
+
+## Where is the association?
+
+Use the Z98 mask sample. Target the difference in 40″ excess incidence at fixed measured brightness, color and source code. The two main descriptive quantities are the average comparison and the difference between its flat (A ≥ −0.5) and steep (A < −0.5) parts. Match coarsened cells in F, A and S/M code. Use steps of 0.2 in natural log F from 20 mJy, 0.10 in A from −0.5 and no open color bins. Weight mixed cells by n₀ n₁ / (n₀ + n₁). The exact estimator is the weighted mean of within-cell differences, with equal weights inside each arm in each cell. Check residual covariate differences, including changes and angular size. Rebuild all weights in each spatial deletion. Use outer limits across the seven grids and 0.0125 Student tails. These are checks selected after Z98, without project-wide error control.
+
+Show contributions using the [Z98 boundaries](../src/actx/racs_resolved.py) −1.2, −0.9, −0.7, −0.5 and −0.2. Include the 24′ reference rate and 20″ radius. Report counts, support losses, and sensitivity to grid fineness, direction, morphology, change, prior surveys and disjoint brightness strata. As a separate check use the Z99 nonnegative logistic weights to balance nuisance variables independently within the broad flat and steep groups. Repeat with only the first epoch and with the older pair. There is no guarantee of support or numerical stability in small subsamples. Preserve failures.
+
+No explanation in terms of physical extension or variability follows from an association at fixed measured color. A noisy or biased radio measurement can create conditioning artifacts. Evaluate actual predictive transfer and the continuous measurement behind the boundary next. [Windows interlocks](storage.md) and local inputs only.
