@@ -1214,6 +1214,9 @@ reproduce_stage() {
         registration_phase)
             run_actx_module registration_phase
             ;;
+        registration_synthetic)
+            run_actx_module registration_synthetic
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
