@@ -1727,6 +1727,9 @@ reproduce_stage() {
         radio_pointing)
             run_actx_module radio_pointing
             ;;
+        radio_parity)
+            run_actx_module radio_parity
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
