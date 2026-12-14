@@ -2258,6 +2258,9 @@ reproduce_stage() {
         act_filter_tail_bands)
             run_actx_module act_filter_tail_bands
             ;;
+        act_filter_tail_smooth)
+            run_actx_module act_filter_tail_smooth
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
