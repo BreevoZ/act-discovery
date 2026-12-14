@@ -998,6 +998,12 @@ reproduce_stage() {
         thin_figures)
             run_actx_module thin_figures
             ;;
+        thin_audit)
+            run_actx_module thin_audit
+            ;;
+        thin_audit_stats)
+            run_actx_module thin_audit_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
