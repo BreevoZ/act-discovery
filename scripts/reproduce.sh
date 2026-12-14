@@ -1133,6 +1133,15 @@ reproduce_stage() {
         direction_extract)
             run_actx_module direction_extract
             ;;
+        direction_stats)
+            run_actx_module direction_stats
+            ;;
+        direction_clear)
+            run_actx_module direction_clear
+            ;;
+        direction_clear_stats)
+            run_actx_module direction_clear_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
