@@ -2186,6 +2186,9 @@ reproduce_stage() {
         act_filter_translate)
             run_actx_module act_filter_translate
             ;;
+        act_filter_translate_score)
+            run_actx_module act_filter_translate_score
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
