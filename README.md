@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**What can we recover from ACT source masks?** [Every failed pixel](reports/exclusion.md) is reproduced by 63,227 subtraction and 1,792 inpainting disks. A [matched lower bound](reports/exclusion_method.md) proves minimality under a spherical grid model, even with a free scale per mask. [The 260 kB record](results/exclusion_centers.npy) preserves both images. Source multiplicities remain uncertain.
+
 **Is there a 4° ring?** [A two-dimensional scan](reports/direction.md) finds the western discrepancy along the right ascension axis. Averaging the other 43 axes outside ±7.5° gives −0.003 ± 0.049 per thousand. This feature was selected in earlier work.
 
 **Which clusters carry the discrepancy?** [A detection-by-detection analysis](reports/detector.md) locates most of the 4° effect in a positive residual before the strict cut. It persists when the requirement of enough centers for every displaced mask is removed.
