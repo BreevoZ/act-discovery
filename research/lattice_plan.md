@@ -1,0 +1,15 @@
+# Z46 · What puts a period of three pixels into both ACT mask coordinates?
+
+14 December 2026, after 826997d. [A search over periods 2 through 32](../results/astrometry_lattice.csv) on fully covered single S sites without I overlap found the period-three first harmonic amplitude 0.1523 in column and 0.1784 in row. These were the top two across 124 tests. None of 4,999 joint rotations exceeded either result. This was a search. I has no comparably striking peak. The following tests are set before looking at the three individual class counts or any positional residuals split by remainder.
+
+## Instrument or analysis?
+
+Verify the counts from the archived S image itself. Use row and longitude periodic connectivity and bounding-box centers for nearly isolated symmetric shapes, without the inversion. Keep the grid convention and test all four sky quadrants, the Galactic longitude split, outside the footprint, the portion also in I and adjacent sites. Measure pair orientation, endpoint phases and changes of the pattern versus position. Compare individual axes and the full 3 by 3 array to see whether one common separable lattice could give both. Assess effect sizes with geographic blocks. Preserve evidence against a simple model. Check if the signal is visible in failed pixels as well as center estimates. Use the known disk widths to predict how much smoothing the mask should cause.
+
+## A simple way to generate this period
+
+If detections have been localized on a second regular grid of pitch 3/q in native spacings, then truncated into 30″ coordinate bins on the released grid, integer q not divisible by three gives q possible positions per three native cells. For q = 5, for example, two cells have two positions while one has only one. This implies a normalized harmonic amplitude of 1/5. For q = 4 a single cell gets two positions while the others get one, giving amplitude 1/4. Larger and smaller q, grid origin, uncertainty and mixtures of populations could change the prediction. A variation in the probability of selecting a candidate at one coordinate can also yield a period-three occupancy. The angular sizes here refer to coordinates on the equatorial CAR projection.
+
+Look for shifts of the *independent* excess counterparts relative to each remainder class. Fit plausible quantization or selection templates on native counts or western X-ray positions and evaluate held-out predictions. An occupancy signal alone need not imply an astrometric shift. Inspect eRASS1, including corrected and raw positions, and, if there is support, test a frozen model against optical positions. Keep separate training and testing. Restrict claims according to the evidence. Projection and telescope pointing remain distinct from source finding and catalog handling. The [earlier geographic residual](registration_declination_plan.md) motivates testing whether the three-class mixture can explain a slower change in centering with declination.
+
+Use only archived science inputs, preserve the WH24 reserve and maintain [interlocked operation](storage.md).
