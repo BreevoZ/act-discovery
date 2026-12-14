@@ -491,3 +491,7 @@ The [shape projection](racs_shape_input.md) used an additional 4,882,073 B after
 ## 14 December · ACT direction contrasts
 
 [Replay and tests](../reports/racs_repeat_act.md#reproduction) reserved 176 MiB. At 17:49:14 UTC, allocated 83,919,429,632 B. D free 96,480,923,648 B, C free 121,938,055,168 B. Ledger unchanged at 48,998,857,007 B. Neighbor edges, weights and all omitted-region reference fits remained in memory.
+
+## 14 December · Shape and radio resolution
+
+[Five stages](../reports/racs_anisotropy.md#reproduction) and tests used a 180 MiB allocation request, keeping the rotation grid and all bootstrap samples in memory. Both streams advancing with independent D agreement at 18:00 UTC. At 18:02:17 UTC, project allocated 83,921,293,312 B, D free 96,480,923,648 B, C free 121,945,567,232 B, ledger 48,998,857,007 B.

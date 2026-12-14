@@ -1476,3 +1476,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z110 · Recurring shape and ACT selection
 
 [ACT comparison](../reports/racs_repeat_act.md) after 19058c2. Disjoint templates 7fd7680, estimates 3e5aa86, sensitivity cb3ae5e, figure 9291764. Both primary intervals include zero. Only 226/455 central matches and 253/319 nonmatches in flat flag 1 share cells. The low2 amplitude and mid width are smaller among matches, exploratory after many inspections. Size balancing changes the comparison. Next [Z111](racs_anisotropy_plan.md). Eleven matching hashes and 1,490 tests.
+
+## 14 December 2026 · Z111 · Shape at fixed apparent size
+
+[Analysis and rotation diagnostics](../reports/racs_anisotropy.md). Protocols 627ac6e and b8d1a87. Recentring 52985ab, slopes 83f9b02, orientation probabilities 0418695, geometry f0d2f02, bootstrap 60a189b, figure 3f1c9b4. The first boundary unit test lacked width columns needed by the common cell code, fixed before data evaluation. The rotation control first accessed the pandas shift method, fixed by explicit column indexing before writing results. Both field-specific designs were singular. Dropping two exactly redundant controls after checking column span gives uncertain estimates. The steep ACT association is sensitive to support, and the flat and steep joint criterion fails. Eleven matching output digests, 1,498 tests. Next [Z112](racs_peak_plan.md).

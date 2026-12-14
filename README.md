@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Anisotropy at fixed radio size gives mixed results.** Among [steep resolved sources](reports/racs_anisotropy.md), the ACT excess falls 0.61 [0.18, 1.04] pp per 0.02 increase in corrected radio shape amplitude. The flat test fails. Requiring nonnegative source shapes and a classification stable at all beam angles broadens both intervals to include zero.
+
 **ACT matches show no clear extra agreement in radio direction.** At similar radio flux, spectrum and code among [resolved flat-spectrum sources](reports/racs_repeat_act.md), the locally corrected difference is +0.041 [−0.142, 0.223]. ACT matches look less elongated at the second epoch in an exploratory comparison. Balancing apparent size attenuates that difference.
 
 **Individual directions repeat across ASKAP epochs.** In [pairs of weakly elongated low1 sources](reports/racs_repeat_axes.md) classed as resolved at low2, cross-epoch alignment exceeds a nearby-object comparison by 0.221 [0.116, 0.327] for flat spectra and 0.329 [0.280, 0.377] for steep spectra. The second beam matters, and the flat result relies heavily on code M. Both observations use the same telescope.
