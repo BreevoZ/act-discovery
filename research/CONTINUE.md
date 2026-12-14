@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**03:51 UTC, 14 December 2026.** Verify the two Windows readers including remaining lifetime and the [disk safeguards](storage.md). [Z43](../reports/direction.md) through 76633df. Five stages, 16 artifacts rechecked and 925 tests. Next [Z44 native exclusion geometry](exclusion_geometry_plan.md). Keep user files, research history, WH24 reserve and recovery products. No new public data, bulk replay or publication.
+
 **03:35 UTC, 14 December 2026.** Verify both Windows readers, remaining lifetime and [disk protection](storage.md). [Z42](../reports/detector.md) through ce4254d. Four stages, 16 artifacts repeated by hash and 919 tests. Next [Z43 direction scan](direction_plan.md). Preserve earlier results, WH24 reserve, user files, Git history and recovery material. No new science transfers, full replay or publication.
 
 **03:20 UTC, 14 December 2026.** Verify both Windows readers and [disk protection](storage.md), including their remaining lifetime. [Z41](../reports/sweep.md) and [selection](../reports/sweep_selection.md) through 1f62ef1. Seven stages, 21 outputs verified by SHA-256, 913 tests. Next [Z42 at the detection level](detector_plan.md). Keep user files, prior research, WH24 reserve and recovery materials intact. No new public science transfers, full replay or publication.

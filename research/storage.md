@@ -349,3 +349,7 @@ The 57 three-region angular archives in data/derived/velocity/compact/cylinder/p
 ### Z42 · ACT individual detections, geographic support and source masks
 
 [Reproduction command](../reports/detector.md) uses 352 MiB above the warning threshold. The 72 three-cell signed summaries under data/derived/velocity/compact/cylinder/pair_field/detector use 60,186,624 bytes including the directory. No pair dumps. At 03:34 UTC December 14 project allocation 82,550,366,208 bytes, D free 96,431,136,768 bytes. No new public inputs.
+
+### Z43 · Directional tags with conservative and local clearance
+
+The [replay](../reports/direction.md) uses 288 MiB reserve. The 28 signed archives at data/derived/velocity/compact/cylinder/pair_field/direction use 68,190,208 bytes including the directory. Its sibling direction_clear uses 1,687,552 bytes. There are no pair or shifted-map files. At 03:51 UTC December 14 the project allocated 82,622,537,728 bytes and Windows D had 96,431,136,768 free. No changes to public data.
