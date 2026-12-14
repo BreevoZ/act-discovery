@@ -2102,6 +2102,9 @@ reproduce_stage() {
         racs_gaussian_refit)
             run_actx_module racs_gaussian_refit
             ;;
+        racs_gaussian_retry)
+            run_actx_module racs_gaussian_retry
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
