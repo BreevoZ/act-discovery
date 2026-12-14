@@ -1754,6 +1754,12 @@ reproduce_stage() {
         racs_compare)
             run_actx_module racs_compare
             ;;
+        racs_transfer_data)
+            run_actx_module racs_transfer_data
+            ;;
+        racs_transfer_rebuild)
+            run_actx_module racs_transfer_data --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
