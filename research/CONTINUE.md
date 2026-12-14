@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**17:50 UTC, 14 December 2026.** Verify [host readers](storage.md), renew one at a time by 13:35 UTC on 15 December. [Z110](../reports/racs_repeat_act.md) complete through 9291764 with 11 matching outputs, 1,490 tests. Next [anisotropy and total size](racs_anisotropy_plan.md), then peak versus integrated spectra in RACS-low1 and RACS-mid. Preserve [the mid partial](racs_mid_inputs.md). Ledger 48,998,857,007 B. Reuse local data.
+
 **17:41 UTC, 14 December 2026.** Both [Windows readers](storage.md) active with matching direct D check. Renew sequentially by 13:35 UTC on 15 December. [Z109](../reports/racs_repeat_axes.md) done through b3d51fc with 9 matching outputs and 1,485 tests. [Z110](racs_repeat_act_plan.md) next, compare ACT center matches and nonmatches among resolved low2 flat-spectrum sources. Reuse [verified input](racs_shape_input.md) and preserve the [mid partial](racs_mid_inputs.md). Ledger 48,998,857,007 B, 1,142,993 B internal headroom. No need for further downloads.
 
 **17:30 UTC, 14 December 2026.** Verify [both readers and independent Windows capacity](storage.md), renew one at a time by 13:35 UTC on 15 December. [Z107–108](../reports/racs_axis_split.md) through 35f9d1e complete with 15 matching hashes and 1,478 tests. Next [cross-epoch shapes](racs_repeat_axes_plan.md), then microwave association at fixed spectrum. Ledger 48,993,974,934 B after CASDA metadata only. Recompute headroom from the live ledger. Keep [RACS-mid partial](racs_mid_inputs.md) and original inputs. No bulk reruns.

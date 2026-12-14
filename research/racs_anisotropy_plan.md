@@ -1,0 +1,15 @@
+# Z111 · Does anisotropy add to apparent source size?
+
+14 December 2026, after [Z110](../reports/racs_repeat_act.md) 9291764. An exploratory comparison turned up smaller low2 spin amplitudes among resolved objects coincident with ACT and smaller total to peak ratios at mid frequency. Matching on additional size bins reduced the amplitude difference. This protocol defines a conditional check on the same data. It cannot provide a new independent confirmation.
+
+## Target
+
+Use [the radio-only selection](racs_repeat_axes_plan.md) and [ACT coverage and controls](racs_mid_plan.md). Use **low2 flag 1** and separate the two bands at Aₘ = −0.5. The predictor χ is the absolute value of the low2 spin vector after subtracting the PSF moment and normalizing by the observed trace. The response in percentage points is 100 times a 40″ match to an ACT subtraction-mask center less the mean at eligible 24′ displaced positions. Ask whether the response is lower at larger χ after controlling for overall apparent size, radio brightness, spectrum and measured noise.
+
+Use the [Z100 envelope](../reports/racs_boundary.md) trained outside the earlier parent pool. Check the current sample against it. Define m = ln(low2 total to peak ratio divided by the envelope at peak signal-to-noise). Fit a within-cell linear projection, using cells in low2 S/M code, separate sides of −40° in declination, 0.2 in ln(F/20 mJy), 0.10 in Aₘ from −0.5 and 0.025 in m from zero. Include continuous m, log F, Aₘ, signed and absolute calibrated log flux change, log low2 noise, log beam major and minor and low2 field radius. Scale χ by 0.02. Keep singletons in the input counts, with zero within-cell leverage. Report conditional spread, weight concentration, extremes, condition and effective sample diagnostics. If there is too little residual information, report this.
+
+Require **both** flat and steep slopes to have negative upper limits at 0.0125 per Student tail across seven RA grids, tile and field deletions. Recompute the projection and cell means on deletion. Use outer intervals. Report all results even if tests fail. Compare by direct matrix projection and by accumulated moments on synthetic or reduced data.
+
+## Sensitivity
+
+Check the uncontrolled trend, additive continuous adjustments, coarser and finer matching in m, resolution by signed trace instead, clipping and restrictions away from extreme shapes. Inspect additional controls for the first and mid ratios, sky region, peak signal-to-noise, source code, radio changes, flag 0 and other surveys. Report on and off terms. Examine associations with amplitude before beam subtraction. Do not infer physical ellipticity, causal effects or a population property from an isolated conditional comparison. Integrated flux, peak, beam, fitted axes and inclusion can all be related by construction. Follow with an independently specified comparison of peak and total spectral indices on the common nominal 25″ beam. Use [existing data and storage controls](storage.md).

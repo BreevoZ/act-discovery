@@ -1472,3 +1472,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z109 · Recurring radio directions
 
 [Cross-epoch study](../reports/racs_repeat_axes.md) after plan 1dec4c5. Verified public shape projection 83e8b4e, moments 859fd68, contrasts 592f570, exchanges f799ca9, figure b3d51fc. Resolved flat and steep excess alignment 0.22148 and 0.32880, both clear zero. A small imaginary term becomes inconclusive after the neighbor contrast. The resolved flat S subset alone has just 53 pairs. Unresolved groups show weak positive differences with negative nearby terms. Nine matching outputs, 1,485 tests. Next [Z110](racs_repeat_act_plan.md), link to ACT in a restricted radio group.
+
+## 14 December 2026 · Z110 · Recurring shape and ACT selection
+
+[ACT comparison](../reports/racs_repeat_act.md) after 19058c2. Disjoint templates 7fd7680, estimates 3e5aa86, sensitivity cb3ae5e, figure 9291764. Both primary intervals include zero. Only 226/455 central matches and 253/319 nonmatches in flat flag 1 share cells. The low2 amplitude and mid width are smaller among matches, exploratory after many inspections. Size balancing changes the comparison. Next [Z111](racs_anisotropy_plan.md). Eleven matching hashes and 1,490 tests.

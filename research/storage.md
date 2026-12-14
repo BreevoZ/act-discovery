@@ -487,3 +487,7 @@ The [five stages](../reports/racs_axis_split.md#reproduction) reused existing fi
 ## 14 December · Second epoch shapes
 
 The [shape projection](racs_shape_input.md) used an additional 4,882,073 B after metadata. Ledger 48,998,857,007 B. [Reproduction](../reports/racs_repeat_axes.md#reproduction) used 176 MiB reserved. At 17:40:38 UTC, project allocated 83,917,668,352 B, D free 96,480,923,648 B, C free 121,956,057,088 B. Both streams subsequently agreed with a fresh independent D measurement. The shape stages use existing verified inputs offline.
+
+## 14 December · ACT direction contrasts
+
+[Replay and tests](../reports/racs_repeat_act.md#reproduction) reserved 176 MiB. At 17:49:14 UTC, allocated 83,919,429,632 B. D free 96,480,923,648 B, C free 121,938,055,168 B. Ledger unchanged at 48,998,857,007 B. Neighbor edges, weights and all omitted-region reference fits remained in memory.
