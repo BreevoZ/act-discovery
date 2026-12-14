@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**How much can a single sky location reveal about a source mask?** The [four-way assignment test](reports/microwave_label.md) predicts a mask position from gradients at one common coordinate. [Uniform-source simulations](reports/microwave_label_checks.md) recover extra information from three maps even when a source was added to temperature alone.
+
 **Where does the ACT temperature gradient reverse?** The [apparently displaced sample splits in two](reports/microwave_orientation.md). Temperature fits recover [three geographic transitions](reports/microwave_geography.md) near those in the mask counts. Measuring at a [shared grid corner](reports/microwave_corner.md) suppresses the directional mean and exposes an ambiguity in the interpretation.
 
 **What does the microwave dipole locate?** The [temperature center](reports/microwave_shift.md) shifts by about six coordinate arcseconds at selected holes without a low-frequency radio match. [Counterexamples and an internal reference test](reports/microwave_superposition.md) show why this cannot calibrate a physical offset on its own.
