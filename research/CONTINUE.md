@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**21:23 UTC, 14 December 2026.** [Z123](../reports/act_filter_stack.md) and [Z124](../reports/act_filter_tail.md) through e9133d3. All 24 outputs reproduced. Next extend [the methods paper](../reports/act_filter_paper.tex) and investigate the [radio aperture contrast](../reports/radio_symmetric.md). Recheck [host readers](storage.md) and renew individually by 13:35 UTC 15 December. Preserve all raw data including the [mid partial](racs_mid_inputs.md). Download ledger 48,998,857,007 B. Remote snapshot remains aec7164.
+
 **20:53 UTC, 14 December 2026.** [Z122](../reports/act_filter_robust.md) and the [14-page methods draft](../reports/act_filter_paper.pdf) verified through 20ffba6. Next [Z123](act_filter_stack_plan.md), correlated-weight variance on the actual sky. [Both readers](storage.md) confirmed at 20:52, renew individually by 13:35 UTC on 15 December. Keep the [mid partial](racs_mid_inputs.md) and all data. No new downloads. Ledger 48,998,857,007 B. Remote requested snapshot ends at aec7164.
 
 **20:35 UTC, 14 December 2026.** [Z121](../reports/radio_symmetric.md) and [revised local draft](../reports/radio_veto_paper.pdf) verified through c670c17. Next [Z122](act_filter_robust_plan.md), robust transfer constraints on displaced native sky. Reverify [readers](storage.md) and renew individually by 13:35 UTC on 15 December. No further pushes since aec7164. Keep all original data and [mid partial](racs_mid_inputs.md). Ledger 48,998,857,007 B.

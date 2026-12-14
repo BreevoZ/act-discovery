@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Correlated weights in a stack.** On [28,273 fixed ACT backgrounds](reports/act_filter_stack.md), allow any mixture of independent marks and bands of constant angular power starting at degree 32 or higher, at least an octave wide. The [worst variance bound](reports/act_filter_tail.md) over arbitrarily high degrees is 0.7284 times the aperture value for the primary comparisons. Very large angular scales and narrow spectra under sky cuts give counterexamples.
+
 **A 5% limit on response change.** With a [continuous angular constraint](reports/act_filter_robust.md) at every observed position, spatial upper limits for calibrated power ratios are 0.661–0.730 on standard y and tSZ-deprojected temperature. Doubling the input width erases the gain in temperature. On the smoothest product the power advantage disappears when preserving the modeled response.
 
 **Match the cluster exclusions on the reference sky.** The [2.1′ radio residual](reports/radio_symmetric.md) changes from +6.67 ± 1.01 when only galaxies must avoid ACT clusters to +2.99 ± 0.98 when both populations must. In the west it is +2.13 ± 1.40 after also excluding X-ray clusters. The aperture effect survives both cuts. All values in 10⁻⁹ in y.
