@@ -2309,6 +2309,9 @@ reproduce_stage() {
         radio_transport_figures)
             run_actx_module radio_transport_figures
             ;;
+        radio_marks_sums)
+            run_actx_module radio_marks_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
