@@ -341,3 +341,7 @@ python -I -S -B scripts/guarded.py --reserve-mib 192 -- bash scripts/reproduce.s
 ```
 
 The 57 three-region angular archives in data/derived/velocity/compact/cylinder/pair_field/bearing allocate 53,469,184 bytes including the directory. These are separate from the earlier rotation study one level above. Temporary pairs and angular arcs remain in memory. No new science transfers. At 02:55 UTC the project allocated 82,421,366,784 bytes including compact 1,756,180,480. D had 96,431,783,936 bytes free.
+
+### Z41 · Fixed gate with 247 tag displacements
+
+[Guarded reproduction](../reports/sweep.md) uses 192 MiB above the warning threshold. The 57 three-cell archives under data/derived/velocity/compact/cylinder/pair_field/tag_sweep occupy 61,173,760 bytes including the directory. New tags and circles are evaluated in memory. At 03:16 UTC 14 December project allocation 82,487,173,120 bytes, D free 96,431,747,072 bytes, public ledger 48,812,006,195 bytes. Both Windows readers active. Keep the 24-hour foreground lifetime in mind and verify a healthy replacement before turning over the other reader.

@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Does the discrepancy recur at new positions?** [Moving the tag across 247 positions](reports/sweep.md) locates a trough near ±4° in western right ascension. The mean at 60 more distant positions is consistent with zero. [Conditioning on the earlier extreme](reports/sweep_selection.md) can nearly force their apparent difference.
+
 **What if we hide the direction to each cluster?** [Averaging the mask over circles](reports/circle_bearing.md) predicts 0.948 [0.7995, 1.1659] of a measured selection effect. [Exact spherical arcs](reports/circle_method.md) reproduce its redshift dependence. An [audit of an extreme discrepancy](reports/circle_search.md) shows the influence of the geographic grid.
 
 **Can a selection effect pass two redshift checks?** [Moving ACT source masks](reports/mask_translation.md) recovers a loss of tagged cluster signal specific to close spectroscopic pairs. [Crossing 49 combinations](reports/translation_method.md) isolates a dependence on reusing the mask. An [aperture correction](reports/periodic_caps.md) has little impact on the audited tables.

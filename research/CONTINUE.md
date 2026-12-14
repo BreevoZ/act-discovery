@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**03:20 UTC, 14 December 2026.** Verify both Windows readers and [disk protection](storage.md), including their remaining lifetime. [Z41](../reports/sweep.md) and [selection](../reports/sweep_selection.md) through 1f62ef1. Seven stages, 21 outputs verified by SHA-256, 913 tests. Next [Z42 at the detection level](detector_plan.md). Keep user files, prior research, WH24 reserve and recovery materials intact. No new public science transfers, full replay or publication.
+
 **02:58 UTC, 14 December 2026.** Check both Windows readers and the [disk and environment protections](storage.md). [Z40](../reports/circle_bearing.md), [method](../reports/circle_method.md) and [residual search](../reports/circle_search.md) through e3bf075. Seven stages, 23 artifacts checked by SHA-256, 905 tests. Next [new ACT mask positions](sweep_plan.md) for the variable western discrepancy. Preserve user material, prior results, WH24 reserve and recovery backups. No new science transfers, bulk replay or publication.
 
 **02:34 UTC, 14 December 2026.** Verify the two live Windows readers and [disk interlocks](storage.md). [Z39](../reports/mask_translation.md), [method](../reports/translation_method.md) and [seam correction](../reports/periodic_caps.md) through bca41c1. Seven stages, 20 artifacts by SHA-256 and 892 tests. Use periodic_caps for new native vetoes. Next [predict geometric loss at fixed separation](bearing_plan.md). Preserve prior research, recovery and user files and WH24 reserve. No further science transfers, bulk replay or publication.
