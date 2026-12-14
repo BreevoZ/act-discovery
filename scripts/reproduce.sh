@@ -1937,6 +1937,9 @@ reproduce_stage() {
         racs_mid)
             run_actx_module racs_mid
             ;;
+        racs_mid_sample)
+            run_actx_module racs_mid_sample
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
