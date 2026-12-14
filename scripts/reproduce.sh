@@ -2399,6 +2399,9 @@ reproduce_stage() {
         tail_shape_figures)
             run_actx_module tail_shape_figures
             ;;
+        tail_regions)
+            run_actx_module tail_regions
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
