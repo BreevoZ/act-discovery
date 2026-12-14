@@ -2078,6 +2078,9 @@ reproduce_stage() {
         racs_peak_restrictions)
             run_actx_module racs_peak_restrictions
             ;;
+        racs_peak_figures)
+            run_actx_module racs_peak_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
