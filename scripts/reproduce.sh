@@ -1625,6 +1625,9 @@ reproduce_stage() {
         radio_hull_calibration)
             run_actx_module radio_hull_calibration
             ;;
+        radio_parent_figures)
+            run_actx_module radio_parent_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
