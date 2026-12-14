@@ -1361,6 +1361,12 @@ reproduce_stage() {
         microwave_corner_sim)
             run_actx_module microwave_corner_sim
             ;;
+        microwave_geography_figures)
+            run_actx_module microwave_geography_figures
+            ;;
+        microwave_geography_rebuild)
+            run_actx_module microwave_geography_rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
