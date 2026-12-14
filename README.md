@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Two radio epochs identify a microwave-selected population.** At comparable brightness, larger 887.5 MHz differences predict more [ACT source-mask centers](reports/racs_epochs.md) for both brightening and fading sources. The [earlier South Pole Telescope catalog](reports/racs_spt.md) gives an excess of 22.3 [12.6, 32.1] and 9.0 [5.3, 12.8] percentage points per 0.10 in absolute local log difference. Shared objects dominate the overlap. Two epochs cannot establish intrinsic variability.
+
 **Radio measurements help diagnose an ACT prediction error.** An [offset learned outside the test directions](reports/radio_act_transfer.md) brings average center probabilities closer in both strips. The spatial intervals for individual log-score gains and the projected intervals for changes in absolute mean error all include zero.
 
 **Radio calibration changes a geographic selection bias.** The [ACT prediction experiment](reports/radio_act_phase.md) finds inconclusive gains on the opposite strip but a weaker pointing dependence at fixed spectral index. [Inverting the selection](reports/radio_act_inverse.md) gives an equivalent log flux slope of −0.0615 per deg². Comparing labels on 5,245 identical positions largely recovers a radio-only term by construction.

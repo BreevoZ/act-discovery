@@ -1394,3 +1394,9 @@ After the [RACS protocol](racs_plan.md), a small [public ASKAP catalog projectio
 ## Z85 · Same-frequency check specified
 
 [Protocol](racs_epochs_plan.md) before inspecting low2 object values. CASDA lists 293,316 low2 records at ≥8 mJy in the same declination interval as our low1 sample. Assess whether disagreement predicts ACT centers at fixed brightness, with separate tests on either side of −40°. Limit every request and stop before exhausting the transfer ledger.
+
+## Z85–86 · Two-epoch radio disagreement and earlier millimeter associations
+
+14 December 2026. [Z85](../reports/racs_epochs.md) planned at b06d006 and 30b4ca6. Four 40–300 mJy magnitude slopes for ACT center presence range from +18.69 to +23.30 pp per 0.10. Both directions and all four spatial envelopes are positive. Recalibration by deleted field and within-field matched checks at 358f202. Preserve small-subset failures and uncertainty about spectral, morphology, instrumental and scintillation effects. Count and interval name collision corrected before output. Flow labels restored at 0c70e3d with 11 matching inference tables.
+
+[Z86](../reports/racs_spt.md) fixed 72ef460 before SPT source inspection. Older millimeter observations give +22.32 and +9.04 pp in bright and faint sets. Of 221 and 138 matched positions on common support, 214 and 127 match ACT too. Both NASA copies have the same [114 class versus probability discrepancies](spt_inputs.md). An initial coordinate import failure occurred before fitting. Through 2422d47, rebuilt ACT mask support and 26 exact digests, 1,353 tests passed. Next address incremental information beyond existing spectral and structure features, error-only simulations and survivor measurements.
