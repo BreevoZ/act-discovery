@@ -1871,6 +1871,9 @@ reproduce_stage() {
         racs_survivor_score)
             run_actx_module racs_survivor_score
             ;;
+        racs_survivor_pivot)
+            run_actx_module racs_survivor_pivot
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
