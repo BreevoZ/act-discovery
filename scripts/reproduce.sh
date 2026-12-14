@@ -2261,6 +2261,9 @@ reproduce_stage() {
         act_filter_tail_smooth)
             run_actx_module act_filter_tail_smooth
             ;;
+        act_filter_tail_sharp)
+            run_actx_module act_filter_tail_sharp
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
