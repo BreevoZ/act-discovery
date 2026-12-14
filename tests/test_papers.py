@@ -72,6 +72,22 @@ def test_filter_paper():
         check_table("act_filter_paper", key, expected)
 
 
+def test_bounded_filter_table():
+    rows = []
+    for layer, name in (("y4", "$y$"), ("tsznull", "$T$"),
+                        ("cib4", r"$\single$"), ("triple", r"$\triple$")):
+        for area in AREAS:
+            meta = dict(area=area, layer=layer)
+            free, scaled, fit = [select("act_filter_robust_main", **meta, method=key)
+                                 for key in ("free", "scale", "robust")]
+            width = [select("act_filter_robust_signal", **meta, method="robust", case="width", value=k)
+                     for k in (1, 2)]
+            rows.append([area.title(), name, fmt(free, "ratio", 5 if layer=="triple" else 3),
+                         fmt(scaled, "ratio", 3), *[fmt(fit, k, 3) for k in ("ratio", "conservative", "upper")],
+                         *[fmt(x, "ratio", 3) for x in width]])
+    check_table("act_filter_paper", "bounded", rows)
+
+
 def test_radio_paper():
     def pm(rec, n=2):
         return "$" + fmt(rec, "value", n, 1000) + r"\pm" + fmt(rec, "se", n, 1000) + "$"

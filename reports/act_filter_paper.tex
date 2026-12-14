@@ -12,7 +12,7 @@
 \paperhead{METHODS \enspace / \enspace MICROWAVE SKY}{Pixel phase and signal loss in compact-source filters for ACT maps}
 
 \begin{summary}
-A filter can pass exact tests on a nominal point source and have almost no response to a source with the angular frequencies available in a map. We quantify this failure on four ACT--Planck DR6.02 products using 28,273 displaced sky positions. We fit a local filter with the same Gaussian response and width derivative as a compensated aperture. On the map with three spectral deprojections its held-out mean square falls to about $0.0011$ of the aperture value. With both filters calibrated to a Gaussian cut at multipole 4,000, the ratio rises to 31 and 25 in two declination ranges. The modeled response changes sign within a pixel. A Fourier expansion of the sampled least-squares normalization predicts its leading row oscillation to within 0.04\% in a controlled calculation. Moving only the sampling grid on the observed sky accounts for 76.6\% and 74.5\% of the fitted output power across eight shifts, compared with about 1\% for the aperture. For standard Compton $y$ and thermal-SZ-deprojected temperature, gains persist under a 17,000 cutoff. These tests combine real backgrounds with modeled signals. They give a practical check on filter calibration when available angular scales vary between map products.
+A filter can pass exact tests on a nominal point source and have almost no response to a source with the angular frequencies available in a map. We quantify this failure on four ACT--Planck DR6.02 products using 28,273 displaced sky positions. We fit a local filter with the same Gaussian response and width derivative as a compensated aperture. On the map with three spectral deprojections its held-out mean square falls to about $0.0011$ of the aperture value. With both filters calibrated to a Gaussian cut at multipole 4,000, the ratio rises to 31 and 25 in two declination ranges. The modeled response changes sign within a pixel. A Fourier expansion of the sampled least-squares normalization predicts its leading row oscillation to within 0.04\% in a controlled calculation. Moving only the sampling grid on the observed sky accounts for 76.6\% and 74.5\% of the fitted output power across eight shifts, compared with about 1\% for the aperture. For standard Compton $y$ and thermal-SZ-deprojected temperature, gains persist under a 17,000 cutoff. We constrain a second filter to stay within 5\% of the aperture response for a continuous family of angular cutoffs. Conservative spatial upper limits on calibrated power ratios range from 0.66 to 0.73 for the latter two maps. Broader sources can erase this gain. These tests combine measured backgrounds and modeled signals.
 \end{summary}
 
 \section{When does reduced power imply better photometry?}
@@ -22,6 +22,8 @@ A narrow filter can avoid much of the background near a compact source. A fair c
 We start with a seemingly stringent test. Two estimators reject a constant and have equal responses both to a Gaussian of fixed total flux and to its first change in width. We impose the equalities separately at each sky position. On one product the optimized filter appears to improve the power by nearly three orders of magnitude. Two questions follow. How much does this gain depend on including angular frequencies absent from the input? Can the filter respond differently to the same sky observed on slightly displaced grids?
 
 Scale-adaptive filters, Gaussian derivative wavelets and constrained matched filters provide the background to this problem \cite{herranz,mex,erler}. Sampling effects in discrete mode fitting and weak lensing are also well established \cite{berry,kannawadi}. We connect the sampled normal equations to a specific harmonic in a filtered microwave map. A controlled calculation separates the effect of sampling the profile from that of sampling the matrix used to fit it. A second experiment holds sky coordinates fixed while moving the lattice. This distinction allows the calculation to be challenged on observed backgrounds without assuming a physical model for individual radio sources.
+
+The failure also suggests a design criterion. For an unknown monotone rolloff we compare a linear filter to the actual aperture, including its sampling at each position. We convert the continuum of transferred profiles into bounds on a finite set of coefficients. This lets us ask how much of a power reduction can be retained under a specified tolerance, and test where that tolerance fails.
 
 \newpage
 \section{Data and estimators}
@@ -210,27 +212,83 @@ South & Aperture & 0.0081 [0.0076, 0.0085] & 0.0026 & 0.56039 & 0.06677 & 0.0670
 The normalized second cosine of power is 0.708 and 0.736, close to the native result. Fixing $d$ changes $f$ by less than 0.00014. Averaging phases roughly doubles sensitivity for this filter and band model but leaves it below half the aperture value. These fractions refer only to the mean square of these estimators across the translated layouts. They say nothing directly about the fraction of intrinsic sky power on any angular scale.
 
 \newpage
+\section{Limiting signal loss across a continuous band of cutoffs}
+\label{sec:limit}
+
+\subsection{A local reference and a family of profiles}
+
+The cancellation in Table~\ref{tab:gain} motivates a different filter. Let $L_*$ equal the cutoff listed there for a given map. Consider any additional radial transfer $T_\ell$ that equals one through $0.8L_*$, is nonincreasing and nonnegative, and vanishes above $1.1L_*$. Multiply the nominal Gaussian in harmonic space by $T_\ell$. This allows a sharp edge, a smooth taper or a sequence of steps. Each site may have its own transfer.
+
+By integrating over level sets, $T_\ell=\int_0^1{\bf 1}\{T_\ell>z\}\,dz$. Apart from immaterial endpoints, each indicator is a sharp cutoff in the specified interval. The corresponding sky profile is therefore a probability mixture of the $B_{L,1}$ in Eq.~\eqref{eq:beam}. This gives a direct way to protect the response over the whole family.
+
+Number the fitted coordinates from zero. Form a new filter $V$ from four contrasts,
+\begin{equation}
+ h=(X_0+dX_1-A, X_2,X_3,X_4)^\top,\qquad V=A+\gamma^\top h .
+\end{equation}
+Every contrast vanishes on a constant, $B_1$ and $D$. We fit a single $\gamma$ in each training set. This changes the original parametrization of $M$ by allowing the aperture itself to enter the fit and making the coefficients on $X_2,X_3,X_4$ common across local slopes. As in robust beamforming \cite{lorenz}, we constrain response over an uncertainty set. Here the target is the realized aperture at each sampled position. For every allowed $L$ and layout require
+\begin{equation}
+ \left|\gamma^\top h(B_{L,1})\right|\leq 0.05\, A(B_{L,1}),\qquad A(B_{L,1})>0 .
+ \label{eq:limit}
+\end{equation}
+The same bound holds after mixing cutoffs and then averaging over sites with arbitrary nonnegative amplitudes, at least one positive. In particular, for $R=P_V/P_A$,
+\begin{equation}
+ \mathcal C_V=R(R_A/R_V)^2 \leq R/0.95^2\equiv U_V .
+\end{equation}
+This limits the change in calibration relative to $A$. The absolute response of $A$ can itself be small.
+
+\subsection{Training with inequalities}
+
+Minimize training mean square as before, using the same folds, powers, weights and deletions. Include every training and test layout in the region when specifying Eq.~\eqref{eq:limit}, and retain this geometry after deletions. Only training sky values enter the quadratic objective. The point $\gamma=0$ is feasible. We impose linear bounds on polynomial coefficients, giving sufficient conditions over continuous $L$ (Appendix~\ref{app:poly}). Compare to the free minimum in this new family and to scaling its $\gamma$ toward zero until feasible. We specified the four main tests on $U_V$ for $y$ and $T$ after the preceding experiments. The free fit in this section still has both nominal response equalities.
+
+\newpage
+\subsection{Power retained at fixed response tolerance}
+
+\begin{center}
+\captionof{table}{\textbf{Constraining the angular response.} Free, scaled and $R$ give raw power ratios for the three fits. $U_V$ and its outer spatial upper limit include the full 5\% allowance for $V$. The last two columns calibrate $V$ for sharp $L_*$ at the nominal width and twice that width. The latter case lies outside the assumed family.}\label{tab:bounded}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Area & Map & Free & Scaled & $R$ & $U_V$ & Upper & $u=1$ & $u=2$\\
+\midrule
+North & $y$ & 0.610 & 0.610 & 0.610 & 0.676 & 0.709 & 0.612 & 0.816\\
+South & $y$ & 0.632 & 0.632 & 0.632 & 0.700 & 0.730 & 0.633 & 0.859\\
+North & $T$ & 0.502 & 0.687 & 0.581 & 0.644 & 0.665 & 0.584 & 1.070\\
+South & $T$ & 0.491 & 0.687 & 0.573 & 0.635 & 0.661 & 0.575 & 1.073\\
+North & $\single$ & 0.406 & 0.754 & 0.741 & 0.822 & 0.830 & 0.683 & 0.890\\
+South & $\single$ & 0.411 & 0.756 & 0.742 & 0.822 & 0.829 & 0.686 & 0.906\\
+North & $\triple$ & 0.00107 & 0.909 & 0.904 & 1.001 & 1.002 & 0.999 & 0.999\\
+South & $\triple$ & 0.00116 & 0.909 & 0.904 & 1.002 & 1.002 & 1.000 & 0.999\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+All four primary upper limits are below unity. On $y$, the free solutions already satisfy the tolerance. For $T$ the constraint raises power, though the full fit still improves on simple scaling. The gain on $\triple$ disappears to the precision relevant here. Reusing these fits in the eight-phase experiment of Table~\ref{tab:trans} gives $f=0.0098$ and $0.0078$ on $\triple$, compared with 0.766 and 0.744 for the new free minimum. A large fraction of a very small free-filter power can arise from grid shifts.
+
+\fig{act_filter_robust}{\textbf{Protection and its limits.} (a) Maximum absolute fractional difference from the aperture over northern test sites. Shading gives the allowed edge range. (b) Dots show $R$, ticks show the spatial upper limit on $U_V$. (c) Fraction of power varying with phase at fixed position for $\triple$. Blue and orange in (b,c) denote north and south. (d) Calibration with sharp $L_*$ after changing the Gaussian width. The $T$ curve crosses unity.}{fig:protect}
+
+\newpage
 \section{Implications for microwave photometry}
 
 The matrix in Eq.~\eqref{eq:alias} is a property of the measurement. It contains products of the fitted functions, so frequencies well above those of the incident signal enter its normalization. Even a well sampled input can expose this dependence if the estimator nearly cancels the retained modes. In our example a 0.0165 oscillation is small in units of the nominal peak but large compared to a mean below 0.004. A common calibration can hide a sign reversal at individual sites.
 
 For a practical comparison we suggest measuring both outputs on the same held-out sky, evaluating responses over a range of plausible angular bands, and comparing the signed sensitivities before using inverse responses. The power harmonics offer a check on the native map. If enough bandwidth margin is available, a fixed-position translation can test whether an apparent harmonic comes from sampling a heterogeneous distribution of sky locations. The interpolation needed for that check itself requires validation over the band of interest.
 
+The transfer class in Section~\ref{sec:limit} matters. At $u=1.2$ the northern $T$ response differs from the aperture by more than 5\% at 19\% of the weighted test positions. At $u=2$ the calibrated power exceeds the aperture power in both regions. Removing a band from $0.55L_*$ to $0.65L_*$ also violates the tolerance throughout the northern $T$ test sample. These stress tests leave the fitted coefficients unchanged.
+
 Two limitations matter for applications. First, matching a nominal derivative controls only a local profile change. The relative width slope in the northern $T$ case changes to $-0.378$ with a 17,000 cutoff, compared with $-0.179$ for $A$. An extended or frequency-dependent source could behave differently. Second, we developed the diagnostics after observing a nearly null fitted filter on $\triple$. The sky tests were specified in that sequence. Both areas share this design, the instrument and the data processing. Agreement across them does not constitute a blind replication on independent instruments.
 
 \section{Conclusions}
 
-In a local filter on an ACT product with three deprojections, the lowest raw power accompanies the weakest modeled sensitivity. The sampled normalization predicts the sign and size of an oscillation across a row of pixels. On a fixed set of observed sky locations, grid shifts account for about three quarters of the filtered output mean square. The same experiment gives about one percent for a compensated aperture. On two less restricted maps the estimated gains survive the assumed finite bands. These results motivate imposing constraints on the angular transfer actually available to the experiment and checking them at each sampled position.
+In a local filter on an ACT product with three deprojections, the lowest raw power accompanies the weakest modeled sensitivity. The sampled normalization predicts the sign and size of an oscillation across a row of pixels. On a fixed set of observed sky locations, grid shifts account for about three quarters of the filtered output mean square. The same experiment gives about one percent for a compensated aperture. On two less restricted maps the estimated gains survive the assumed finite bands. Enforcing the tolerance over a range of angular cutoffs brings grid dependence on the smoothest map back to the aperture level, with essentially no gain in calibrated power there. On $y$ and $T$, the constrained comparison still favors the new filter within the assumed family.
 
 \section{Data and reproducibility}\label{sec:repro}
 
-The ACT maps and masks are public at NASA LAMBDA \cite{lambda}. ASKAP data are from \href{https://casda.csiro.au/casda_vo_tools/tap}{CASDA}, project AS110, tables \texttt{racs\_dr1\_gaussians\_galacticcut\_v2021\_08\_v02} and \texttt{racs\_low2\_v02}. We use the second catalogue's corrected declination. The companion analysis contains exact selections, input manifests, checksums, test-fold coefficients, spatial deletions and scripts for all figures. The numerical sequence is fixed by the local analysis through Git revision \runid{e315383}. Protocols were recorded before their respective stages at \runid{3c8133c}, \runid{b1f00c1}, \runid{9f8edc5}, \runid{63a8ba7} and \runid{666ccf3}. All reported measurements use public inputs. The analyzed signals exclude the radio centers.
+The ACT maps and masks are public at NASA LAMBDA \cite{lambda}. ASKAP data are from \href{https://casda.csiro.au/casda_vo_tools/tap}{CASDA}, project AS110, tables \texttt{racs\_dr1\_gaussians\_galacticcut\_v2021\_08\_v02} and \texttt{racs\_low2\_v02}. We use the second catalogue's corrected declination. The companion analysis contains exact selections, input manifests, checksums, test-fold coefficients, spatial deletions and scripts for all figures. The numerical sequence is fixed by the local analysis through Git revision \runid{4441aad}. Protocols were recorded before their respective stages at \runid{3c8133c}, \runid{b1f00c1}, \runid{9f8edc5}, \runid{63a8ba7}, \runid{666ccf3} and \runid{a8360c6}. All reported measurements use public inputs. The analyzed signals exclude the radio centers.
 
 \section*{Acknowledgements}
 
 We thank ACT, Planck and NASA LAMBDA for the component maps and masks, and the RACS team, CSIRO, the Australia Telescope National Facility and CASDA for ASKAP data. We acknowledge the Wajarri Yamaji People, Traditional Owners of Inyarrimanha Ilgari Bundara, the site of the CSIRO Murchison Radio-astronomy Observatory. This independent analysis has no claimed endorsement by the survey teams.
 
-\newpage
 \appendix
 \section{Approximation and numerical checks}\label{app:tests}
 
@@ -247,6 +305,36 @@ Science and mask rows are displaced by $0.25\arcmin$. We check both neighboring 
 \textbf{Injection and interpolation.}
 Quadrature of Eq.~\eqref{eq:beam} uses 76 Gauss--Legendre nodes on each smooth segment and 32 Chebyshev coefficients in squared radius. Selected spherical sums differ by less than $10^{-8}$ in nominal units. On complex row modes with 117 shifts the 16-point interpolation error peaks at $4.28\times10^{-10}$ for multipole 4,000 and 0.183 at 17,000. We therefore limit translations to $\triple$. The native reconstruction agrees to $6\times10^{-13}$, and switching to a 12-point stencil changes the fitted coordinates by less than $2.2\times10^{-8}$ RMS.
 
+\newpage
+\section{Enclosing the cutoff response}\label{app:poly}
+
+Divide $[0.8L_*,1.1L_*]$ into three, two or one equal pieces for $L_*=17{,}000$, 11,000 or 4,000. In each piece interpolate Eq.~\eqref{eq:beam} at $n=12$ Chebyshev roots in $x=L\sigma$. Write the degree-11 result in Bernstein form on the unit interval. The basis functions $\binom{11}{j}t^j(1-t)^{11-j}$ are nonnegative and sum to one \cite{allen}. For each control coefficient $j$ of the interpolated responses and each site, impose
+\begin{equation}
+   |\gamma^\top h_j|\leq 0.0499 A_j .
+\end{equation}
+The smallest $A_j$ over the entire study exceeds 0.270. Convex combination gives the inequality for the interpolants everywhere. The coefficient condition can be stricter than necessary.
+
+\textbf{Remainder.}
+Put $\rho=r/\sigma$, $\rho_*=3.45\arcmin/\sigma$, and $G(x)=B_{x/\sigma,1}(r)$. Then $G'(x)=x\E[\cos(x(Z+\rho\cos\theta))]$ for independent standard normal $Z$ and uniform angle $\theta$. Write $H_k=\E[(|Z|+\rho_*)^k]$. On a piece of length $\Delta$ ending at or below $b=1.1L_*\sigma$, the error is bounded by
+\begin{equation}
+ \frac{2(\Delta/4)^n}{n!}\left[bH_{n-1}+(n-1)H_{n-2}\right] .
+\end{equation}
+This follows from the interpolation remainder at Chebyshev roots and differentiating $G'$ another $n-1$ times. It is below $1.57\times10^{-12}$ in nominal peak units. Even interpolation on 64 signed radial nodes adds at most $2(b\rho_*/2)^{64}/64!$ per cutoff node, from the bounded angular integral for $J_0$. Positive 76-point Gauss--Legendre quadrature on $[0,x]$ adds less than $10^{-35}$ in exact arithmetic by comparison with a degree-151 midpoint Taylor expansion.
+
+We allow another $10^{-9}$ per pixel for numerical errors. This is an empirical allowance. Direct 129-node integration and a different polynomial partition both agree within $1.3\times10^{-14}$ on the test grid. Multiply the total per-pixel error by each kernel's sum of absolute weights to obtain $e_A$ and $e_h$. If $s$ is the maximum ratio of absolute contrast to aperture control coefficient and $a_0$ the smallest aperture coefficient, the exact relative error is bounded, subject to this allowance, by
+\begin{equation}
+ s+\frac{|\gamma|^\top e_h+s e_A}{a_0-e_A}.
+\end{equation}
+Across 4,020 full and deleted programs this expression stays below 0.049901. We add violated inequalities to a four-dimensional projection until feasible, with a final contraction toward zero of less than $10^{-12}$ in relative size. The computed primal and dual powers agree to $2\times10^{-14}$ of training aperture power for the finite programs.
+
+\textbf{Optimality check.}
+Cholesky factorization of the contrast moment reduces each fit, up to a constant, to minimizing $\|z-u\|^2$ under signed inequalities $Qz\leq d_q$. Project onto a working set of facets and add a maximally violated row whenever necessary. At each projection, nonnegative multipliers $\lambda$, with zeros for omitted constraints, give a dual lower bound
+\begin{equation}
+ 2\lambda^\top(Qu-d_q)-\|Q^\top\lambda\|^2 .
+\end{equation}
+It follows by completing the square after adding $2\lambda^\top(Qz-d_q)$ to the objective. We use the difference between this bound and the feasible objective as the gap above. This checks optimality for the finite restrictions. It leaves open how much those restrictions cost relative to Eq.~\eqref{eq:limit} alone.
+
+\newpage
 \paperrefs
 \bibitem{coulton} W.~R. Coulton et al. (2024).
 \href{https://doi.org/10.1103/PhysRevD.109.063530}{High-resolution component-separated maps across one-third of the sky}. Phys. Rev. D, 109, 063530.
@@ -268,5 +356,9 @@ Quadrature of Eq.~\eqref{eq:beam} uses 76 Gauss--Legendre nodes on each smooth s
 \href{https://doi.org/10.1017/pasa.2026.10225}{The Rapid ASKAP Continuum Survey VIII, 887.5\,MHz images and catalogues}. PASA.
 \bibitem{das} S. Das, A. Hajian and D.~N. Spergel (2009).
 \href{https://doi.org/10.1103/PhysRevD.79.083008}{Efficient power spectrum estimation for high resolution CMB maps}. Phys. Rev. D, 79, 083008.
+\bibitem{lorenz} R. Lorenz and S. Boyd (2005).
+\href{https://www.web.stanford.edu/~boyd/papers/rmvb.html}{Robust minimum variance beamforming}. IEEE Trans. Signal Process., 53, 1684.
+\bibitem{allen} L. Allen and R. C. Kirby (2021).
+\href{https://arxiv.org/abs/2104.11819}{Bounds-constrained polynomial approximation using the Bernstein basis}. arXiv:2104.11819.
 \end{thebibliography}
 \end{document}
