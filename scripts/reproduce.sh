@@ -1790,6 +1790,9 @@ reproduce_stage() {
         radio_act_projection)
             run_actx_module radio_act_projection
             ;;
+        racs_second)
+            run_actx_module racs_second
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
