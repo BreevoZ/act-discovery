@@ -515,3 +515,7 @@ The [shape projection](racs_shape_input.md) used an additional 4,882,073 B after
 ## 14 December · Low2 positions and affine scores
 
 [Reproduction](../reports/racs_affine.md#reproduction) reserved 188 MiB including tests. The only new scientific cache is a 53,301 B signed coverage table. At 19:01:42 UTC, project allocated 83,934,490,624 B, D free 96,480,923,648 B, C free 121,704,771,584 B, ledger 48,998,857,007 B. Both streams and direct host query verified again at 19:02 UTC.
+
+## 14 December · Native ACT dual coefficients
+
+[Z117](../reports/act_filter.md#reproduction) used at most 192 MiB reserved. The signed offset coefficient checkpoint takes 18,021,198 B. No new map copies. Both host streams agreed with the probe at 19:10 and 19:20 UTC. At 19:16:03 UTC, project allocated 83,954,896,896 B, D free 96,480,923,648 B, C free 121,725,960,192 B, ledger 48,998,857,007 B.

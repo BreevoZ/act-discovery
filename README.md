@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**ACT background power falls at a matched local beam response.** On [28,273 held-out offset positions](reports/act_filter.md) the new filter reduces mean square by 37–39% for y and 50–51% for tSZ-deprojected temperature relative to a 2.1′ aperture. Finite width changes can suppress signal as well. The nominal Gaussian test alone does not establish a photometric gain.
+
 **Ambiguous radio fits limit the ACT forecast test.** In a [sample selected before looking up the first epoch](reports/racs_affine.md), 270 ambiguous fits among 7,847 objects are enough to make both worst-case tests fail. On usable entries a gain even at offset positions largely vanishes after a separate intercept fit.
 
 **Measurement errors can mimic both ACT forecast diagnostics.** A [stationary noise bound and coupled-error test](reports/racs_prediction_noise.md) separate flux fitting from prediction. With intentionally correlated measurement errors, two of 64 mock populations reach the observed northern weight and both gains. Local noise at the assumed levels reaches none. These synthetic alternatives do not identify the error law.

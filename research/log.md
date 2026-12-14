@@ -1500,3 +1500,7 @@ ACT south and SPT absolute differences meet both planned criteria. Extra spatial
 ## 14 December 2026 · Z116 · Low2 selection and displaced forecasts
 
 [Results](../reports/racs_affine.md). Main design e66dc19, independent sample definition a3a88cc, primary failure ad0ff04, fitted models 630da4d, follow-up ab5853e, calibration comparison 25e6eae, figure 6180b86. Usable entries support a local gain. Ambiguous fits and the effective noise scale preclude a robust excess. A baseline rate mismatch matters for the displaced test. Matched 16 hashes and 51,775 raw coverage decisions. 1,538 tests pass. Next [a matched-response background test](act_filter_plan.md).
+
+## 14 December 2026 · Z117 · Matching an aperture derivative in ACT
+
+[Report](../reports/act_filter.md). Specification 3c8133c, native measurements and rim amendment a093772, cross-fitted powers ed1155e, response and white comparison 507667e, figure 966aa8c. Matched local responses reduce background mean square at all four planned targets. Clear loss of response to broader profiles. Preserve the first mask abort and the extended-precision correction to nearly singular secondary estimates. All nine hashes and the native reconstruction agree. 1,543 tests pass. Next [finite angular bands](act_filter_band_plan.md).
