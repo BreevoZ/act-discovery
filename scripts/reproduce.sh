@@ -1157,6 +1157,9 @@ reproduce_stage() {
         exclusion_minimum)
             run_actx_module exclusion_minimum
             ;;
+        exclusion_proof)
+            run_actx_module exclusion_proof
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
