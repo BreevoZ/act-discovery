@@ -451,3 +451,7 @@ Fresh independent Windows D and mounted drives against both readers at 15:38 UTC
 ## 14 December · Radio resolution and prediction
 
 The [Z98 replay](../reports/racs_resolved.md#audit-and-replay) uses a single new 2,311,908 B checkpoint. A join fix before any fits changed its version. Original file SHA-256 d836bb8069c82ddb59a6b3590d9c3cffb9bea87ed6fa1973a966c6b9dc4c05d5, replacement 8a2aa72cf364920283fd983b0b2baedae0a7623177da37d0801019370abaa3c4, all ten payload arrays recovered identically from raw inputs. The 192 MiB reservation included both studies and Z99 weighting, transient and permanent files, caches, tests and figures. At 15:58:10 UTC, allocated workspace 83,872,178,176 B, Windows D free 96,426,549,248 B and C free 122,420,510,720 B. Dual advances and direct Windows and mount probes confirmed at 15:58. Ledger 48,977,662,223 B unchanged.
+
+## 14 December · Overlap checks and spectral intervals
+
+[Z99 and Z99c](../reports/racs_resolution_cells.md#reproduction) added tables and one figure pair, no catalog, aperture or replay copy. A 144 MiB guarded batch reproduced 13 digests and ran the tests. At 16:04:05 UTC, 83,873,759,232 B allocated to project files, D free 96,426,549,248 B and C free 122,448,453,632 B. The transfer ledger remains 48,977,662,223 B.
