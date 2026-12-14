@@ -1481,6 +1481,9 @@ reproduce_stage() {
         radio_aperture_data)
             run_actx_module radio_aperture_data
             ;;
+        radio_aperture_hits)
+            run_actx_module radio_aperture_hits
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
