@@ -1970,6 +1970,9 @@ reproduce_stage() {
         racs_width_transfer_figures)
             run_actx_module racs_width_transfer_figures
             ;;
+        at20_inputs)
+            run_actx_module at20_inputs
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
