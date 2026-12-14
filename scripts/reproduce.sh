@@ -1700,6 +1700,9 @@ reproduce_stage() {
         radio_fainter_rotations)
             run_actx_module radio_fainter --rotations
             ;;
+        radio_spectral_sites)
+            run_actx_module radio_spectral_sites
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
