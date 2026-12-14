@@ -1898,6 +1898,9 @@ reproduce_stage() {
         racs_modes_fit)
             run_actx_module racs_modes_fit
             ;;
+        racs_modes_figures)
+            run_actx_module racs_modes_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
