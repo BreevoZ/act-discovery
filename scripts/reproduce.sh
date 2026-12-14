@@ -1430,6 +1430,15 @@ reproduce_stage() {
         microwave_reflection)
             run_actx_module microwave_reflection
             ;;
+        microwave_reflection_verify)
+            run_actx_module microwave_reflection_verify
+            ;;
+        microwave_reflection_rebuild)
+            run_actx_module microwave_reflection_rebuild
+            ;;
+        microwave_axis_figures)
+            run_actx_module microwave_axis_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
