@@ -968,6 +968,9 @@ reproduce_stage() {
         thin_enumeration)
             run_actx_module thin_enumeration
             ;;
+        thin_pairs)
+            run_actx_module thin_pairs
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
