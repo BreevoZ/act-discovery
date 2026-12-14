@@ -1,0 +1,21 @@
+# Z70 · What is the control cost of reproducing selected-object stacks?
+
+14 December 2026 after 6715cab. [Z69](../reports/radio_predict.md) already shows errors as a function of radio flux for the ACT map pair. This follow-up is exploratory. Freeze the calibration, scoring and disjoint subsets before fitting it. All data are already in the verified compact file. Keep [host monitoring](storage.md).
+
+## Why this check
+
+Small control RMS error can accompany large conditional bias. Quantify the best possible exchange between the two within a specified class, and check whether a relation learned from the faintest and brightest samples transfers to withheld fluxes and sky. The statistical question is how to reproduce a measured conditional map response, without a known foreground-free reference. The answer may be useful for validation of products used for stacking. It cannot tell which measured value is physically cleaner. Related work includes [partial ILC constraints](https://arxiv.org/abs/2012.04032), [using LSS tracers in CMB cleaning](https://arxiv.org/abs/2303.08121) and [learning a spectral deprojection from cross-correlations](https://arxiv.org/abs/2505.14644). Those methods target component cleaning. Here the target is the released tSZ-deprojected temperature given two other released maps and a selection function.
+
+## Estimation
+
+Minimize the uncentered training-control squared error over linear slopes on the twelve Z69 contrasts from B and Y. No intercept. For each T contrast, impose that the estimated stacks in other sky regions at <5 and ≥50 mJy match their training means. Same slopes for all test components and controls in a fold. For fixed training moments C (uncentered control predictor second moment), M (two rows of paired predictor means) and r (stack error of the optimal unconstrained slope), the minimum additional MSE is
+
+    rᵀ (M C⁻¹ Mᵀ)⁻¹ r .
+
+Prove minimality, test numerically against a direct constrained solve, and record the row separation, cost and coefficients. Also test just the bright constraint, halfway from uncalibrated to fully calibrated, and corrections restricted to only B or only Y columns. These may expose reliance on a different product or input rank. There is no physical constraint on output response to the CMB. Evaluate independent controls and stacks without assuming those training moment equations apply.
+
+## Evaluation fixed before fitting
+
+* Same 18° sky holdouts and 6° cells as Z69. **Exclude the entire intermediate sample** (5–50 mJy) from the control and source fits. Score all controls and count-paired stacks. The main six outcomes comprise three flux bins (5–10, 10–20, 20–50 mJy) times the 2.1′ aperture and outer contrast. Include additional contrasts descriptively. Test whether the two-constraint calibration improves on uncalibrated controls and how much cost carries to the test controls. Report residuals alongside improvements. Use 95% simultaneous intervals within the six outcomes with region deletion and refitting, with 6°, 12°, 18° and 24° cells as in Z69. Reaching zero within an interval cannot establish equality. As a diagnostic, flag intervals entirely inside ±0.10 μK. The margin is smaller than the previously measured bright bias by an order of magnitude. It is not a systematic error budget for kSZ.
+* A pooled score at calibration endpoints can track training constraints almost algebraically with overlapping folds. Check genuine geographic extrapolation separately with disjoint training and test at positive and negative declination, both directions. Also require a wide buffer between cells in the usual holdouts. Use the Z68 isolated and stricter mask subsets as stress tests on the **test stacks** without retraining to those selections.
+* Falsification. Nearly parallel endpoint responses can make exact matching unstable. Inspect conditioning, fitted cost and variation across deletions, and verify that apparent gains are not a direct consequence of the test rows being in the constraint set. Construct a synthetic counterexample in which a signal absent at controls persists at intermediate flux despite exact endpoint agreement. Preserve failures and differentiate the in-sample bound from generalization.
