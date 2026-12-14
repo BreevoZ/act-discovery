@@ -1541,6 +1541,9 @@ reproduce_stage() {
         radio_uniform_data)
             run_actx_module radio_uniform_data
             ;;
+        radio_uniform_sums)
+            run_actx_module radio_uniform_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
