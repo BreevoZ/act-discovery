@@ -1,0 +1,7 @@
+area,field,comparisons,error
+west,matched,9,4.78263262327e-15
+west,clean,9,1.93768612267e-15
+full,matched,9,4.19328742736e-16
+full,clean,9,4.83066277951e-16
+complement,matched,9,4.91739895331e-16
+complement,clean,9,4.54849916412e-16

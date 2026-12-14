@@ -1121,6 +1121,9 @@ reproduce_stage() {
         detector_extract)
             run_actx_module detector_extract
             ;;
+        detector_stats)
+            run_actx_module detector_stats
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
