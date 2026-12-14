@@ -1,0 +1,17 @@
+# Z46b · Does the mask residue predict galaxy associations?
+
+14 December 2026, after [a discovery scan](lattice_plan.md) and 149b9c0. A first inspection with western eRASS1 MAIN and native centers found no obvious several-arcsecond change in the association displacement with residue class. It showed a much larger change in the **frequency** of X-ray counterparts. At least one index congruent to 1 modulo 3 appears to predict considerably higher rates for single S holes. For example, the chance-subtracted 40″ count per western single is 0.194, 0.320 and 0.184 for row remainders 0, 1 and 2. These rates selected this question. Earlier work used the optical sample in aggregate and for phase relative to a *single* pixel. Optical rates by the three classes have not been inspected.
+
+## Fixed optical test
+
+Use single S components fully on the footprint and clear of I, with the [same two Galactic sky cuts and optical inputs](registration_plan.md). Use zero-based native array indices, on the disk itself. Define A by x mod 3 = 1 **or** y mod 3 = 1. B contains the other four combinations. Freeze that binary rule, including every component. No change to the position estimator. Expect a higher excess of DESI LRG spectra in A than in B in the eastern sky.
+
+Primary test is the **A minus B** mean association score at two half steps in the eastern sky, using the same unweighted 14″ Gaussian kernel, 60″ radius and eight controls at 10′ as Z45. Compare A and B within 6° geographic cells with both, weighting the cell differences by nA nB / (nA + nB). Use a two-sided studentized regional sign test with 99,999 randomizations and a plus-one tail, and a 9,999-draw regional bootstrap interval. These require representativeness and approximately independent symmetric errors for the reference sign test. This is one primary test with no refit on optical data. The red galaxies are an independent set of detections on disjoint sky from the X-ray discovery. Earlier use of the same ACT masks, selection from multiple patterns and shared survey systematics still limit interpretation.
+
+Keep western LRG and both ELG samples as diagnostics. Check actual and control counts separately, the three by three table, sky-cell size, angle, redshift, sky coverage and weighting. Examine the dependence on inclusion criteria and use offsets in the indices for placebos. Assess whether geographic structure, precision or an angular deficit in controls could create or conceal a change. A lack of ELG excess precludes treating their rates as a relative purity measure. X-ray counts, declination and morphology checks are exploratory. A difference in excess could reflect population, background, association quality, source finding, projection, noise or multiple observations per source. It cannot identify source reliability by itself.
+
+## Why look at direction as well as size?
+
+All-sky single-hole counts indicate a relative switch between the two abundant residues near RA +10° and Dec −5°. These locations are estimated from the data. Explore a third class in each direction (ordinary versus enriched versus suppressed), seek phase changes in subregions and allow the empirical split points to move when assessing stability. Distinguish shared class mixtures, grid quantization and directional selection effects. Do not use any fitted transition point in the primary test.
+
+[Disk protection](storage.md), existing inputs, no WH24 reserve.
