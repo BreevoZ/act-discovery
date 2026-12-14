@@ -1019,6 +1019,9 @@ reproduce_stage() {
         inverse_control)
             run_actx_module inverse_control
             ;;
+        inverse_figures)
+            run_actx_module inverse_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
