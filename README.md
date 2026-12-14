@@ -2,6 +2,10 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Local methods draft.** [Pixel phase and signal loss in compact-source filters for ACT maps](reports/act_filter_paper.pdf) · [LaTeX](reports/act_filter_paper.tex). Test every numeric table with `python -m pytest -q tests/test_papers.py` and build with the monitored stage `act_filter_paper`. Use TeX Live with pdfLaTeX and Poppler.
+
+**Separate the microwave aperture from the radio cut.** At fixed radio selection the [paired residual falls by 9.05 ± 1.72](reports/radio_scales.md) in units of 10⁻⁹ in y as the aperture grows from 1.2′ to 2.4′. Conditional sampling of small matched groups accounts for a part of the original 2.1′ residual.
+
 **A grid shift at fixed ACT sky position changes the result.** For the [fitted filter on the smoothest product](reports/act_filter_alias.md), 75–77% of the mean square across eight row shifts comes from variation with sampling phase. The disk and ring give about 1%. Fourier integrals of the sampled normalization matrix predict the oscillation for a modeled source.
 
 **A finite angular band reverses an apparent gain.** The [matched filter test](reports/act_filter_band.md) still favors the fitted estimator for standard y and tSZ-deprojected temperature. For the triple-deprojected map, the calibrated power ratio rises from about 0.001 to 25–31 in a sharp 4,000 model. The response can even change sign within a pixel.

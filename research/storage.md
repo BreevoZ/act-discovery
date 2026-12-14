@@ -527,3 +527,7 @@ The [shape projection](racs_shape_input.md) used an additional 4,882,073 B after
 ### 14 December 2026, 19:50 UTC · Z119
 
 Two live Windows readers and independent guard. No new public input. The new signed translation checkpoint occupies 21,858,550 B. Rebuilt from native rows with the same SHA-256 digest. The largest replay reservation was 192 MiB. Host free D 96,481,112,064 B and C 121,607,667,712 B. Workspace 83,982,618,624 B allocated, including .git, compact products, download cache and temporary space. Ledger 48,998,857,007 B. No changes to thresholds or exclusions.
+
+### 14 December 2026, 20:14 UTC · Z120 and local TeX
+
+The 20 additional random summaries total 7,138,248 B, one per existing chunk, containing the six missing radius combinations. Native verification makes no replay copy. The local TeX builder uses temporary directories inside .local/tmp and stages the validated PDF in reports. Host D free 96,481,112,064 B and C 121,554,554,880 B with 83,992,645,632 B allocated in the workspace. Full storage inventory includes Git, ignored products, environments and cache. Download ledger unchanged at 48,998,857,007 B.
