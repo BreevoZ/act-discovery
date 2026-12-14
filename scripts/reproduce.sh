@@ -2090,6 +2090,9 @@ reproduce_stage() {
         racs_peak_legacy)
             run_actx_module racs_peak_legacy
             ;;
+        racs_peak_transfer)
+            run_actx_module racs_peak_transfer
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
