@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**A radio-distance model overpredicts the 2.1′ shift.** [Train on survey randoms and test across a gap of at least 28.9°](reports/radio_transport.md). For a disk exclusion of 126″ the predicted paired change in y is +7.47, measured +2.99. The error is −4.48 with simultaneous limits −7.07 to −1.89, all in 10⁻⁹. Training uncertainty is included.
+
 **The first 10 arcseconds.** Only 1.48% of the selected galaxies have a [radio catalogue entry within 10″](reports/radio_central.md). This first selection changes the paired aperture contrast by −5.12 ± 0.37, followed by another −3.71 ± 1.13 at the larger radii in units of 10⁻⁹ in y. The two contributions have an uncertain difference.
 
 **Testing an exact angular cutoff.** Only 15 of 2,205 [original strips](reports/act_filter_precision.md) rule out a degree-4,000 trigonometric polynomial with one final binary32 rounding on the smoothest y product in the first test. The second finds none. A shorter difference formula does rule it out at both peak interpolation errors. This tests a strict numerical idealization of an approximate angular response.

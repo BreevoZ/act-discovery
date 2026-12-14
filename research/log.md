@@ -1544,3 +1544,7 @@ At fixed weighting the reference itself [shifts by 3.68 ± 0.24](../reports/radi
 ## Z126 · The first 10 arcseconds
 
 14 December 2026. [Protocol](radio_central_plan.md) 0346f1b through [results](../reports/radio_central.md) 8acb41a. The 10″ step changes the paired aperture effect by −5.12 ± 0.37 and further cuts give −3.71 ± 1.13 on standard y, units 10⁻⁹. Dominance test inconclusive in both areas. Opposite signs in the smoothest y product. Direct replay matched all 20 grouped arrays, eight result and figure hashes. 1,640 tests passed. Next [Z127](radio_transport_plan.md) test a prediction from survey randoms in the opposite part of the footprint.
+
+## Z127 · Prediction between two disjoint parts of the footprint
+
+14 December 2026, [protocol](radio_transport_plan.md) 4808786 and [post-result checks](radio_transport_audit_plan.md) 1301871 through ff22dc2. [Results](../reports/radio_transport.md) show residual prediction errors −2.96 and −4.48 in units 10⁻⁹ for standard y at 2.1′ with vetoes of 60″ and 126″. All seven simultaneous interval pairs below zero. No primary interval fits wholly within the ±2 target, including for C. Explicit kept means and derivatives check all deletions. Reproduced ten files and passed 1,648 tests. Next [Z128](radio_marks_plan.md) after the two population responses differed at small separations.
