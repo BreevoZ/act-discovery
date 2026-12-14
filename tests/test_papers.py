@@ -162,3 +162,29 @@ def test_symmetric_cluster_table():
             limits = "$[" + fmt(r, "lo", 2, 1000) + "," + fmt(r, "hi", 2, 1000) + "]$"
             rows.append([name, symbol, est, limits, fmt(r, "holm", 5)])
     check_table("radio_veto_paper", "symmetric", rows)
+
+def test_radio_transfer_table():
+    rows = []
+    for term in ["C", "H", "P", "X60", "X126"]:
+        r = select("radio_transport_test", model="fine", width=6, offset=0, term=term)
+        symbol = "X_{" + term[1:] + "}" if term.startswith("X") else term
+        forecast = "$" + fmt(r, "predicted", 2, 1000) + r"\pm" + fmt(r, "forecast_se", 2, 1000) + "$"
+        err = "$" + fmt(r, "error", 2, 1000) + r"\pm" + fmt(r, "se", 2, 1000) + "$"
+        limits = "$[" + fmt(r, "lo", 2, 1000) + "," + fmt(r, "hi", 2, 1000) + "]$"
+        rows.append(["$" + symbol + "$", "$" + fmt(r, "observed", 2, 1000) + "$", forecast, err, limits])
+    check_table("radio_veto_paper", "transport", rows)
+
+
+def test_radio_marked_claims():
+    src = (papers.ROOT / "reports/radio_veto_paper.tex").read_text()
+    paragraph = src.split(r"\label{sec:forecast}")[1]
+    for term in ["X60", "X126"]:
+        for contrast in ["error", "change"]:
+            r = select("radio_marks_test", model="joint", width=6, offset=0, term=term, contrast=contrast)
+            assert "$[" + fmt(r, "lo", 2, 1000) + "," + fmt(r, "hi", 2, 1000) + "]$" in paragraph
+            value = fmt(r, "value", 2, 1000)
+            assert (value if contrast == "error" else value.removeprefix("-")) in paragraph
+    r = select("radio_marks_test", model="joint", width=6, offset=0, term="X126", contrast="error")
+    abstract = src.split(r"\end{summary}")[0]
+    for item in ["predicted", "measured", "value", "se"]:
+        assert fmt(r, item, 2, 1000) in abstract
