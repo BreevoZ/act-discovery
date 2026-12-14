@@ -1829,6 +1829,9 @@ reproduce_stage() {
         racs_dispersion)
             run_actx_module racs_dispersion
             ;;
+        racs_dispersion_noise)
+            run_actx_module racs_dispersion_noise
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

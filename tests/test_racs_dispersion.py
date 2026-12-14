@@ -66,3 +66,44 @@ def test_exclusion_on_missing_pairs():
     assert b.build(w,'within').mass.sum()==6
     with pytest.raises(ValueError):
         b.build(w[w.y==0])
+
+from actx import racs_dispersion_noise as noise
+
+
+def test_folded_normal_and_zero_boundary():
+    w=np.array([.25,.75])
+    v=np.array([.001,.005])
+    d=noise.expected(w,v,.02)
+    assert noise.solve(w,v,d)==pytest.approx(.02)
+    assert noise.solve(w,v,.001)==0.
+    rng=np.random.default_rng(398)
+    draws=np.sqrt(v+.02)*rng.standard_normal((150000,2))
+    assert (abs(draws).mean(axis=0)@w)==pytest.approx(d,abs=.0008)
+
+
+def test_gaussian_pair_equivalence_and_sim():
+    w=sample()
+    w['p_sigma']=.07*w.F
+    z=b.build(w)
+    v=noise.variance(w)
+    q=noise.equivalent(z,v,np.ones(len(z.mass),bool))
+    assert q['extra']>0. and q['common']>0.
+    assert abs(q['cc_residual'])+abs(q['ec_residual'])<1.e-10
+    for tag in ['fit','shared','independent','equivalent']:
+        x,reject=noise.simulations(z,tag,q,859,500)
+        assert reject==0
+        if tag=='equivalent':
+            assert x[:,6].mean()==pytest.approx(q['gap'],abs=.012)
+        else:
+            assert abs(x[:,6].mean())<.006
+
+
+def test_reject_selections_and_fixed_offsets():
+    rng=np.random.default_rng(138)
+    cut=np.array([.10,.5,.8])
+    v,n=noise.truncate(rng,np.tile([4.,0.,0.],(100,1)),np.array([.04,.1,.05]),cut)
+    assert n>=100 and (abs(v)<=cut).all() and (v[:,0]>.09).all()
+    z=b.build(sample())
+    x=rng.standard_normal((55,len(z.w)))
+    q=noise.moments(x,z)
+    np.testing.assert_allclose(q,noise.moments(x+z.w.p_field.values,z),atol=1.e-14)
