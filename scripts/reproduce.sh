@@ -1286,6 +1286,9 @@ reproduce_stage() {
         microwave_counterparts)
             run_actx_module microwave_counterparts
             ;;
+        microwave_interaction_sim)
+            run_actx_module microwave_interaction_sim
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
