@@ -1427,6 +1427,9 @@ reproduce_stage() {
         microwave_reflection_pixel)
             run_actx_module microwave_reflection_pixel
             ;;
+        microwave_reflection)
+            run_actx_module microwave_reflection
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
