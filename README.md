@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**What does the microwave dipole locate?** The [temperature center](reports/microwave_shift.md) shifts by about six coordinate arcseconds at selected holes without a low-frequency radio match. [Counterexamples and an internal reference test](reports/microwave_superposition.md) show why this cannot calibrate a physical offset on its own.
+
 **What remains at ACT source positions?** An [axis-aligned temperature dipole difference](reports/microwave.md) of 3.00 ± 0.25 μK is concentrated at holes [without a low-frequency radio match](reports/microwave_radio.md). A [finite-sample sensitivity test](reports/microwave_bounds.md) bounds how many adversarially chosen false matches could defeat the observed signs. The unmasked exterior also has a gradient that depends on component separation.
 
 **Does the three-pixel signal appear in the radio sky?** The [external positions](reports/radio_external.md) show much weaker structure than the ACT labels. A [local flux contrast](reports/radio_flux.md) in NVSS depends on separation and lacks clear replication in SUMSS. Simulated contamination can mimic the contrast.
