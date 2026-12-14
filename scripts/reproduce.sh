@@ -1760,6 +1760,9 @@ reproduce_stage() {
         racs_transfer_rebuild)
             run_actx_module racs_transfer_data --rebuild
             ;;
+        racs_transfer)
+            run_actx_module racs_transfer
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
