@@ -1439,6 +1439,9 @@ reproduce_stage() {
         microwave_axis_figures)
             run_actx_module microwave_axis_figures
             ;;
+        companion_mask_data)
+            run_actx_module companion_mask_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
