@@ -2012,6 +2012,9 @@ reproduce_stage() {
         racs_axis_split)
             run_actx_module racs_axis_split
             ;;
+        racs_axis_split_regions)
+            run_actx_module racs_axis_split_regions
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
