@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**An older frequency substitutes for part of the second-epoch information.** On the same 2,826 sources, adding 1400 MHz and related spectral terms to a model with 843 MHz reduces the [incremental ACT forecast gain from the size of the ASKAP difference](reports/racs_increment.md) from 19.90 to 3.74 thousandths of a nat per source. The planned two-region predictive replication fails in the north.
+
 **Two radio epochs identify a microwave-selected population.** At comparable brightness, larger 887.5 MHz differences predict more [ACT source-mask centers](reports/racs_epochs.md) for both brightening and fading sources. The [earlier South Pole Telescope catalog](reports/racs_spt.md) gives an excess of 22.3 [12.6, 32.1] and 9.0 [5.3, 12.8] percentage points per 0.10 in absolute local log difference. Shared objects dominate the overlap. Two epochs cannot establish intrinsic variability.
 
 **Radio measurements help diagnose an ACT prediction error.** An [offset learned outside the test directions](reports/radio_act_transfer.md) brings average center probabilities closer in both strips. The spatial intervals for individual log-score gains and the projected intervals for changes in absolute mean error all include zero.
