@@ -1127,6 +1127,9 @@ reproduce_stage() {
         detector_footprint)
             run_actx_module detector_footprint
             ;;
+        detector_figures)
+            run_actx_module detector_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
