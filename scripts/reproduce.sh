@@ -1445,6 +1445,9 @@ reproduce_stage() {
         companion_mask_outcomes)
             run_actx_module companion_mask_outcomes
             ;;
+        companion_mask)
+            run_actx_module companion_mask
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
