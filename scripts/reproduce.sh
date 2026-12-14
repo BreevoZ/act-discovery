@@ -2270,6 +2270,9 @@ reproduce_stage() {
         act_filter_interpolation)
             run_actx_module act_filter_interpolation
             ;;
+        act_filter_rowcheck)
+            run_actx_module act_filter_rowcheck
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
