@@ -1,0 +1,5 @@
+# Z131a · Coverage in the radio prediction bootstrap
+
+14 December 2026, after [the grouping check](../results/radio_completeness_audit.csv) at 4d5ec2e. The initial programme encountered an empty training class in the refit loop and stopped before writing scientific contrasts. A count-only inspection with the fixed seed 33161151 found five unsupported resamples of 19,999 at width 24° with 12° origin shift, and none on the other six grids. The minimum number of supporting blocks in either region ranges from 38 on the 6° grid to seven on this shifted 24° grid.
+
+Apply the existing [marked transfer rule](radio_marks_plan.md). Use the common subset of draws in which every class in each training region remains occupied. Report failed draws, missing categories and the number of geographic blocks with support. Retain only grids where ≤1% fail. Keep the original draws and seed. As a sensitivity test compare using the previous seed from Z128 on the affected grid. Do not change the estimator for any missing class. The 6° single-cell deletions must retain all classes. Do not let the comparison with the earlier seed determine which results to report.
