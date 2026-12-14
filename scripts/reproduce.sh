@@ -1874,6 +1874,9 @@ reproduce_stage() {
         racs_survivor_pivot)
             run_actx_module racs_survivor_pivot
             ;;
+        racs_survivor_figures)
+            run_actx_module racs_survivor_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
