@@ -1730,6 +1730,9 @@ reproduce_stage() {
         radio_parity)
             run_actx_module radio_parity
             ;;
+        radio_gradient_figures)
+            run_actx_module radio_gradient_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
