@@ -1187,6 +1187,9 @@ reproduce_stage() {
         registration_measure)
             run_actx_module registration_measure
             ;;
+        astrometry_clusters)
+            run_actx_module astrometry_clusters
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
