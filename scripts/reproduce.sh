@@ -2036,6 +2036,9 @@ reproduce_stage() {
         racs_repeat_exchange)
             run_actx_module racs_repeat_exchange
             ;;
+        racs_repeat_figures)
+            run_actx_module racs_repeat_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
