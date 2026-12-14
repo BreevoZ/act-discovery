@@ -1478,6 +1478,9 @@ reproduce_stage() {
         companion_retention_figures)
             run_actx_module companion_retention_figures
             ;;
+        radio_aperture_data)
+            run_actx_module radio_aperture_data
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
