@@ -989,6 +989,12 @@ reproduce_stage() {
         thin_ratios)
             run_actx_module thin_ratios
             ;;
+        thin_scan)
+            run_actx_module thin_scan
+            ;;
+        thin_retrain)
+            run_actx_module thin_retrain
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
