@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**A third telescope locates the repeating radio signal.** [SUMSS relative to RACS](reports/racs_compare.md) shows flux-ratio decreases of 5.6% and 3.0% across the central 80% of a signed pointing pattern, with westward position shifts in both regions. On [reserved southern sky](reports/racs_transfer.md) the neighboring coefficient reduces log flux and west position residual mean squares by 1.34% and 3.31%. A northern control fails to improve. The calibrations share inputs.
+
 **Survey number counts register a relative radio asymmetry.** A [mirror test](reports/radio_mirror.md) without matching sources gives −3.60% [−6.44%, −0.68%] in the SUMSS to NVSS count ratio per deg² of the signed pointing pattern. [Shared objects](reports/radio_mirror_checks.md) explain the precision of the difference. Individual surveys do not establish an absolute effect.
 
 **A radio survey pattern shifts the apparent spectrum.** The [broad declination trend](reports/radio_gradient.md) survives within individual images. The [original pointing design](reports/radio_pointing.md) predicts both uncertainty and flux measurement. A [reflection test](reports/radio_parity.md) on 6,120 separate fainter pairs finds a 4.5% change in the observed flux ratio across the central 80% of the template. A lower-latitude check is inconclusive. No flux correction applied.
