@@ -1073,6 +1073,9 @@ reproduce_stage() {
         translation_moments)
             run_actx_module translation_moments
             ;;
+        translation_figures)
+            run_actx_module translation_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
