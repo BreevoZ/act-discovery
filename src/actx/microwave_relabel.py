@@ -34,14 +34,14 @@ def tail(idx,blank,z,sign):
     return order,p,delta
 
 
-def curve(ids,blank,z):
+def curve(ids,blank,z,ratio=0.):
     """Per-cell lower envelope by integer budget. Discard dominated alternatives."""
     n,k=map(len,ids)
     if min(n,k)<2:
         raise ValueError('two per class')
     a,p,x=tail(ids[0],blank,z,1.)
     b,q,y=tail(ids[1],blank,z,-1.)
-    scores=(n*k/(n+k))*(x[:,None]*q-p[:,None]*y)
+    scores=(n*k/(n+k))*(x[:,None]*q-p[:,None]*y-ratio*p[:,None]*q)
     # For the same total number of flips, only the lowest signed numerator matters.
     change=np.add.outer(np.arange(len(p)),np.arange(len(q)))
     best=np.full(len(a)+len(b)+1,np.inf)
@@ -85,7 +85,7 @@ def recover(cells,trace,k):
     return np.concatenate(idx).astype(int)
 
 
-def build(sky,labels,blank,z):
+def build(sky,labels,blank,z,ratio=0.):
     good=np.flatnonzero(labels>=0)
     order=good[np.argsort(sky[good],kind='stable')]
     codes,start=np.unique(sky[order],return_index=True)
@@ -94,7 +94,7 @@ def build(sky,labels,blank,z):
         ab=labels[indices]
         pair=[indices[ab==v] for v in (0,1)]
         if min(map(len,pair))>=2:
-            cells.append(curve(pair,blank,z))
+            cells.append(curve(pair,blank,z,ratio))
     return cells
 
 
