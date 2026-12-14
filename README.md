@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Radio measurements help diagnose an ACT prediction error.** An [offset learned outside the test directions](reports/radio_act_transfer.md) brings average center probabilities closer in both strips. The spatial intervals for individual log-score gains and the projected intervals for changes in absolute mean error all include zero.
+
 **Radio calibration changes a geographic selection bias.** The [ACT prediction experiment](reports/radio_act_phase.md) finds inconclusive gains on the opposite strip but a weaker pointing dependence at fixed spectral index. [Inverting the selection](reports/radio_act_inverse.md) gives an equivalent log flux slope of −0.0615 per deg². Comparing labels on 5,245 identical positions largely recovers a radio-only term by construction.
 
 **A third telescope locates the repeating radio signal.** [SUMSS relative to RACS](reports/racs_compare.md) shows flux-ratio decreases of 5.6% and 3.0% across the central 80% of a signed pointing pattern, with westward position shifts in both regions. On [reserved southern sky](reports/racs_transfer.md) the neighboring coefficient reduces log flux and west position residual mean squares by 1.34% and 3.31%. A northern control fails to improve. The calibrations share inputs.

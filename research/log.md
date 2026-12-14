@@ -1386,3 +1386,11 @@ After the [RACS protocol](racs_plan.md), a small [public ASKAP catalog projectio
 ## Z82–83 · ACT prediction, inverse selection and shared information
 
 14 December 2026. Plans f49378c, 5d68131 and 8ae36c3. [Cross-strip log-score gains](../reports/radio_act_phase.md) +0.000410 and +0.000323 lack two-test support. Keeping the S2 correction fixed flips 100 of 8,540 labels and halves the estimated Q slope for center presence at fixed spectrum. [Inverse diagnostic](../reports/radio_act_inverse.md) gives −0.06148 and −0.07512. The paired frequency difference on 5,245 triples decomposes into a direct radio term and an inconclusive remainder. Preserve this dependence when evaluating external confirmation. Earlier radio effects first recovered. Five stages, 21 exact hashes and 1,336 tests through 8b63b3d. The opposite signed errors in mean prediction across strips motivate a separate radio-only test.
+
+## Z84 · Radio-only shift between ACT strips
+
+14 December 2026. Protocol 870f433. [Cross-fitted correction](../reports/radio_act_transfer.md) from 5,163 RACS-selected calibrators. North minus south in log SUMSS/RACS −0.04406 ± 0.00736. Mean center errors change from −2.85 to −0.80 and +3.83 to +0.97 percentage points. Log gains +0.00619 and +0.00426 both inconclusive. Projecting signed errors into the absolute difference permits overshoot in all four comparisons. Through 7dc8e68, ten hashes matched, 1,341 tests passed.
+
+## Z85 · Same-frequency check specified
+
+[Protocol](racs_epochs_plan.md) before inspecting low2 object values. CASDA lists 293,316 low2 records at ≥8 mJy in the same declination interval as our low1 sample. Assess whether disagreement predicts ACT centers at fixed brightness, with separate tests on either side of −40°. Limit every request and stop before exhausting the transfer ledger.

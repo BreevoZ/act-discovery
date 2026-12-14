@@ -411,3 +411,5 @@ The [replay](../reports/direction.md) uses 288 MiB reserve. The 28 signed archiv
 **14 December 2026 13:10:19 UTC.** Through d189d26. Four signed RACS joins total 29,192,218 B, verified with bounded in-memory rebuilds. D free 96,429,891,584 B, C free 122,579,587,072 B, project 83,799,629,824 B, raw 47,319,396,352 B, compact 2,897,674,240 B, Git 169,291,776 B, tmp 147,456 B. Both Windows readers attached. Ledger 48,942,866,650 B.
 
 **14 December 2026 13:25:56 UTC.** Through 8b63b3d. D free 96,429,707,264 B, C free 122,581,946,368 B, project 83,802,578,944 B, compact 2,897,674,240 B, Git 170,868,736 B, tmp 221,184 B. Both readers rechecked against the separate D query and mounted drives. No acquisition. Ledger 48,942,866,650 B.
+
+**14 December 2026 13:37:25 UTC.** Through 7dc8e68. D free 96,429,694,976 B, C free 122,570,940,416 B, project 83,804,196,864 B, Git 171,806,720 B, tmp 294,912 B. CASDA second-epoch metadata and counts charged 12,602 B including a full 8,192 B reservation for one rejected aggregate query. Ledger 48,942,879,252 B, headroom 57,120,748 B to the internal limit. No low2 source file yet.
