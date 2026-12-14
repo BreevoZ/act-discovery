@@ -1922,6 +1922,9 @@ reproduce_stage() {
         racs_resolved_transfer)
             run_actx_module racs_resolved_transfer
             ;;
+        racs_resolution_balance)
+            run_actx_module racs_resolution_balance
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
