@@ -401,3 +401,5 @@ The [replay](../reports/direction.md) uses 288 MiB reserve. The 28 signed archiv
 **14 December 2026 11:49:32 UTC.** Through 15b436a. Four new compact Z72–73 files total 8,068,194 B. D free 96,430,493,696 B, C free 122,590,343,168 B, project 83,707,719,680 B, compact 2,846,224,384 B, Git 161,271,808 B, tmp 245,760 B. Both readers attached. Transfer ledger unchanged at 48,918,953,636 B.
 
 **14 December 2026 12:11:50 UTC.** Through d8fdc37. D free 96,430,481,408 B, C free 122,592,677,888 B, project 83,716,636,672 B, compact 2,849,718,272 B, Git 163,803,136 B, tmp 245,760 B. Signed joins 2,276,178 B and preserved first attempt 1,206,885 B. Both readers active, transfer ledger unchanged at 48,918,953,636 B.
+
+**14 December 2026 12:37:40 UTC.** Through d4aec34. Both readers live. D free 96,430,440,448 B, C free 122,590,597,120 B, project 83,741,544,448 B, compact 2,868,469,760 B, Git 166,498,304 B, tmp 245,760 B, prior replays 9,070,419,968 B. New radio overlap checkpoint 18,747,738 B, fresh reconstruction checked in memory. No acquisition. Transfer ledger 48,918,953,636 B.
