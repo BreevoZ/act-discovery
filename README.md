@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Why the sign changes near ACT clusters.** A disk veto relative to a ring veto gives −61.8 ± 8.7 at [75,092 nearby LRGs](reports/radio_cluster.md). The [same-center angular experiment](reports/radio_rotation_method.md) resolves a radial contribution of −101.1 ± 7.4 and a positive remainder of +39.4 ± 4.8, in units of 10⁻⁹. X-ray centers without ACT counterparts have a different response.
+
 **A radio cut can produce an ACT y stack at random positions.** At 2.1′ the [change at survey randoms](reports/radio_random.md) is +24.2 ± 0.6 in units of 10⁻⁹, close to the [galaxy increase](reports/radio_aperture.md) of +21.6 ± 1.5. The [paired test](reports/radio_veto_method.md) leaves −2.6 ± 1.4. The residual varies with aperture radius.
 
 **How much radio flux survives the ACT aperture cut?** [Reciprocal optical matches](reports/companion_retention.md) remain more common in close-redshift environments. Both populations retain about 86% of their matches. Their retained share of 1.4 GHz flux is smaller and particularly [sensitive to bright sources](reports/companion_retention_method.md).
