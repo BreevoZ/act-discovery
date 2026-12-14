@@ -2018,6 +2018,9 @@ reproduce_stage() {
         racs_axis_window)
             run_actx_module racs_axis_window
             ;;
+        racs_axis_sky)
+            run_actx_module racs_axis_sky
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
