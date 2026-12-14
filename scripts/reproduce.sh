@@ -1793,6 +1793,12 @@ reproduce_stage() {
         racs_second)
             run_actx_module racs_second
             ;;
+        racs_epochs_data)
+            run_actx_module racs_epochs_data
+            ;;
+        racs_epochs_rebuild)
+            run_actx_module racs_epochs_data --rebuild
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
