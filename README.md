@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Radio selection at two DESI galaxy populations.** On common ACT sky the forecast for the [difference of red and emission-line galaxy shifts](reports/radio_populations.md) is +8.27. The measurement is +3.95. The error is −4.32 ± 1.29 in units of 10⁻⁹ in y. Matching the narrower overlap in redshift leaves a less precise, inconclusive result.
+
 **Including radio brightness and multiplicity in the forecast.** The [observed change at 126″](reports/radio_marks.md) is +2.99. The revised prediction is +6.58, down from +7.47 using only distance, all in 10⁻⁹ in y. The [19-page radio draft](reports/radio_veto_paper.pdf) now reports the predictions and limitations on pages 14–17.
 
 **A radio-distance model overpredicts the 2.1′ shift.** [Train on survey randoms and test across a gap of at least 28.9°](reports/radio_transport.md). For a disk exclusion of 126″ the predicted paired change in y is +7.47, measured +2.99. The error is −4.48 with simultaneous limits −7.07 to −1.89, all in 10⁻⁹. Training uncertainty is included.
