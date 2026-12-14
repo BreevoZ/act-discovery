@@ -1412,6 +1412,9 @@ reproduce_stage() {
         microwave_exterior_rebuild)
             run_actx_module microwave_exterior_rebuild
             ;;
+        microwave_axis_pixel)
+            run_actx_module microwave_axis_pixel
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
