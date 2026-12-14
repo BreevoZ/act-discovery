@@ -12,10 +12,13 @@ m=e.m
 def independent(x,y,ref,w,masks,maps,nring):
     dy,dx=np.mgrid[-26:26,-59:60]
     ra,dec=np.deg2rad(ref.pixel_to_world_values(x,y))
-    v=y+dy
-    u=(x+dx)%43200
+    v=int(y)+dy
+    u=(int(x)+dx)%43200
     lon,lat=np.deg2rad(w.pixel_to_world_values(u,v))
     r=angular_separation(ra,dec,lon,lat)*10800./np.pi
+    # Single-axis sites can coincide exactly with integer meridian radii.
+    if y%1==.5:
+        r=np.where(u==x,abs(v+.5-y)/2.,r)
     take=(r>=4.)&(r<4.+nring)
     if np.any(take&((abs(dy+.5)>24.)|(abs(dx)>57))):
         raise ValueError('window boundary')
@@ -36,8 +39,8 @@ def independent(x,y,ref,w,masks,maps,nring):
         sky[good]&=(f[idx]>.99)&(i[idx]==128)
         free[good]&=s[idx]==128
         phi,beta=np.deg2rad(ref.pixel_to_world_values(ij[1],ij[0]))
-        for a in (0,-1):
-            for b in (0,-1):
+        for a in ((0,-1) if x%1==0. else (-.5,)):
+            for b in ((0,-1) if y%1==0. else (-.5,)):
                 q,t=np.deg2rad(ref.pixel_to_world_values((x+a)%43200,y+b))
                 mindist=min(mindist,angular_separation(q,t,phi,beta).min())
     out=np.zeros((nring,4,4))
