@@ -1148,6 +1148,9 @@ reproduce_stage() {
         exclusion_extract)
             run_actx_module exclusion_extract
             ;;
+        exclusion_radius)
+            run_actx_module exclusion_radius
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;

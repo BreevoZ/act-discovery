@@ -1,0 +1,3 @@
+mask,plane,components,seam,pixels,area_deg2,inside,both,shared,candidates,mandatory,candidate_inside,mandatory_inside,mandatory_other,inside_other,private,missing,remaining,identified,ambiguous,impossible,alone,single_candidate,full,partial,outside
+S,48452,48444,8,6613878,399.159292065,4896408,263246,205213,71844,63103,50075,46294,2953,2293,5347170,0,2322,48372,72,0,36678,36678,35628,205,12611
+I,1770,1770,0,905885,55.1726209399,676836,263246,205213,5070,1791,1352,1352,1737,1346,883323,0,1107,1769,1,0,1750,1737,1325,20,425
