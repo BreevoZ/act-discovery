@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Does galaxy environment predict ACT mask loss?** In [838,707 matched DESI galaxies](reports/companion_mask.md), a neighbor close in redshift predicts more NVSS coincidences. The two tests of pixel and aperture loss are inconclusive. A small difference in associations with subtraction centers depends on the [size of sky regions](reports/companion_mask_method.md).
+
 **Do exterior predictions transfer to a second set of ACT masks?** The [one-axis test](reports/microwave_axis.md) finds no predictive improvement on 6,194 distinct fields. A [mirror-pair estimator](reports/microwave_reflection.md) tests circular residuals directly on unmasked pixels.
 
 **Does the association reach unmasked pixels?** [Complete exterior rings](reports/microwave_exterior.md) contain a weak directional signal, especially at 4–5′ in a difference of y maps. The original model gains little in one test region and loses in the other. [Checks against radial offsets and shuffled labels](reports/microwave_exterior_method.md) qualify this result.
