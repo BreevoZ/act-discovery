@@ -1424,6 +1424,9 @@ reproduce_stage() {
         microwave_axis_match)
             run_actx_module microwave_axis_match
             ;;
+        microwave_reflection_pixel)
+            run_actx_module microwave_reflection_pixel
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
