@@ -1,0 +1,11 @@
+# Z137b · Geographic calibration of projection tests
+
+Follow the [regional plan](tail_regions_plan.md) after its 6° and larger-block results in bfcce7b. The asymptotic projected p bound on original and balanced strata in outer RA is significant even with 24° shifted blocks, while the four-dimensional bootstrap check fails Holm adjustment there. The earlier [power experiment](../reports/tail_shape.md#checks) used a Gaussian model with a common imposed covariance. Check how much the number and relative mass of actual blocks matter, after observing the signal.
+
+In each region take the original unstandardized triplet masses $w_i$ per block normalized to one, and its four-vector of centered weighted changes $s_i$ obtained by subtracting $w_i$ times the overall four-vector. Omit empty blocks. Sum outer products with the factor $m/(m-1)$ as in earlier tests. Compute Q using these scores and compare with the paired bootstrap results. Project the observed mean onto the line model by the minimum-distance covariance fit at the minimizing angle. Simulate the following means with independent random signs applied to the four-dimensional block influences.
+
+1. A zero vector, trivially proportional.
+2. The fitted proportional means.
+3. The observed means, a descriptive power check at the observed discrepancy.
+
+Hold masses fixed and recenter the simulated influences on each realization. Use both unmodified influences and division by $\sqrt{1-w_i}$ as a leverage sensitivity. Recompute the covariance in every realization. Under proportional means, test the size using the upper bound from the generating line's projected statistic and the smaller test based on minimizing over directions. For the latter a 0.5° grid including the generating orientation gives an upper bound to the rejection rate. Use at least 9,999 simulations per configuration at 6° and 24° (both offsets where applicable), and report invalid covariance and any support losses. Compare two- and four-dimensional chi-square thresholds. Check the distribution of the statistic with the actual number of blocks kept. This exercise assumes independent blocks with symmetric deviations, and has no power to diagnose variability shared among all blocks. It cannot replace the stated family of primary tests. Use the [existing guard](storage.md).
