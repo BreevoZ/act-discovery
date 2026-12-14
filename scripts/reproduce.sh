@@ -2108,6 +2108,9 @@ reproduce_stage() {
         racs_gaussian_envelope)
             run_actx_module racs_gaussian_envelope
             ;;
+        racs_gaussian_figures)
+            run_actx_module racs_gaussian_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
