@@ -573,3 +573,5 @@ For [Z121](../reports/radio_symmetric.md#reproduction) use radio_symmetric_sums,
 **00:09 UTC, 15 Dec 2026.** Z138 left a 3,783,006 B local checkpoint. Verified all 17 output hashes, independently rebuilt the cache from native sky and passed 1,728 tests. Both readers and direct probe checked at 00:06. Audit at 00:08:38 project allocation 84,132,499,456 B, D 96,480,739,328 B, C 118,144,008,192 B free. Ledger remains 48,998,857,007 B.
 
 **00:12 UTC, 15 Dec 2026.** Z139 replayed all four output hashes and 13 recent tests. At 00:11:19 project allocation 84,133,150,720 B, D 96,480,739,328 B and C 118,149,488,640 B free. No data acquisition. Ledger 48,998,857,007 B.
+
+**00:21 UTC, 15 Dec 2026.** Z140 retained 5,697,834 B of signed summaries. All 18 tracked hashes replayed, raw rebuild agreed, 1,737 tests passed. Readers and direct probe verified at 00:15. Audit at 00:20:59 project allocation 84,141,101,056 B, D 96,480,739,328 B, C 118,143,148,032 B free. Ledger constant 48,998,857,007 B.

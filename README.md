@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**The sign prediction fails on additional sky.** [In 199,930 other LRGs](reports/tail_transfer.md), the negative broad effect of a single CIB constraint recurs at −0.446 [−0.660, −0.232]. The 2.1′ measurement of +1.34 [−0.20, 2.89] fails to establish the predicted positive sign.
+
 **An angular sign reversal in an ACT map comparison.** [Adding a single CIB constraint](reports/tail_scale.md) increases the response to local completeness weighting at 2.1′ by +4.13 and decreases it in the broader filter by −0.69, in units of 10⁻⁹ in y. This exploratory sign change survives simultaneous intervals over 18 contrasts.
 
 **A common angular window changes the evidence.** At 272,246 [source-cleared LRGs](reports/tail_window.md), a single infrared constraint lowers the two broad-window y increments by 2.43 and 2.94 in units of 10⁻⁹. The proportionality test against low-pass convergence becomes inconclusive.
