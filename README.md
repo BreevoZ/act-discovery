@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Line-of-sight structure in the weighting response.** [ACT clusters at separated redshifts](reports/lrg_alignment.md) inside 2.1′ contribute 1.397 [0.974, 1.819] in 10⁻⁹ to the LRG less random change. The foreground term is larger. These are sightlines through microwave-selected objects.
+
 **Removing the neighbour and ELG cuts.** A [directly weighted stack of 1,046,609 DESI LRGs](reports/lrg_parent.md) increases by 50.3% with local completeness weights and 61.3% with catalogue WEIGHT. The six signs transfer on the primary grid. One shifted grid gives weaker evidence for the local effect at additional redshifts.
 
 **Working paper on completeness weights.** [The 23-page draft](reports/completeness_paper.pdf) follows a +44.4% change in a specific red-galaxy stack through radio, coverage, weight-tail and lensing tests. [All three local manuscripts and reproduction instructions](reports/working_papers.md).

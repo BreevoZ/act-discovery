@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**01:09 UTC, 15 December 2026.** [Z144](../reports/lrg_alignment.md) through 4ec26dd. Next [Z145](lrg_xray_plan.md), then extend the [third local paper](../reports/completeness_paper.pdf) with the full LRG weights, projection test and failures. No further pushes or survey downloads. Earlier remote snapshot aec7164. Both [Windows readers](storage.md) must be advancing, renew in sequence by 13:35 UTC. Keep all data, logs, [mid partial](racs_mid_inputs.md) and WH24 reserved pairs. Public ledger 48,998,857,007 B.
+
 **01:00 UTC, 15 December 2026.** [Z143](../reports/lrg_parent.md) through 4d87119. Continue [Z144](lrg_alignment_plan.md), then expand the [completeness paper](../reports/completeness_paper.pdf). Local on top of requested public snapshot aec7164. No more push, publication or input downloads. Verify both [Windows monitors](storage.md), renew one by one by 13:35 UTC. Ledger 48,998,857,007 B. Preserve earlier data, [mid partial](racs_mid_inputs.md), logs and WH24 reserved pairs.
 
 **00:49 UTC, 15 December 2026.** [Three local drafts](../reports/working_papers.md) through 665e7be on top of the requested public snapshot aec7164. Next [Z143](lrg_parent_plan.md). No publication, further push or download. Keep both [Windows readers](storage.md) advancing and renew in sequence by 13:35 UTC. Inputs 48,998,857,007 B. Preserve [RACS mid partial](racs_mid_inputs.md), data, logs and WH24 reserved pairs.
