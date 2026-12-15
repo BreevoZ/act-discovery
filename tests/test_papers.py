@@ -273,19 +273,62 @@ def test_local_completeness_joint():
     check_table(CM, "common", rows)
 
 
-def test_completeness_headline_and_low_power():
+def test_original_completeness_response_and_low_power():
     source = (papers.ROOT / "reports" / (CM + ".tex")).read_text()
-    abstract = source.split(r"\end{summary}")[0]
     initial = select("radio_completeness_ratios", weights="comp", radius=126,
                      contrast="A-R", step="initial")
     effect = select("radio_completeness_test", metric="field", contrast="A-R", **PRIMARY_GRID)
     high = select("radio_tail_ratios", numerator="high", **PRIMARY_GRID)
-    assert fmt(effect, "value", 2, 1000) + r"\pm" + fmt(effect, "se", 2, 1000) in abstract
+    assert fmt(effect, "value", 2, 1000) + r"\pm" + fmt(effect, "se", 2, 1000) in source
     for key in ["estimate", "lo", "hi"]:
-        assert fmt(initial, key, 1, 100) in abstract
-    assert fmt(high, "value", 1, 100) + r"\%" in abstract
+        assert fmt(initial, key, 1, 100) in source
+    assert fmt(high, "value", 1, 100) + r"\%" in source
     injection = select("tail_matched_injection", tag="old", method="projected")
     assert fmt(injection, "rejection", 1, 100) + r"\%" in source
     rank = select("tail_matched_test", sample="cap", area="joint",
                   left="y4_broad", right="k_mv", **PRIMARY_GRID)
     assert fmt(rank, "upper", 3) in source and fmt(rank, "boot", 3) in source
+
+
+def test_parent_samples_and_challenges_in_paper():
+    rows = []
+    for sample, name in (("full", "Full"), ("core", "Central"), ("ends", "Ends")):
+        row = [name]
+        for pop in ("LRG", "random"):
+            r = select("lrg_parent_support", pop=pop, sample=sample)
+            row.append(f"{int(r['n']):,}")
+        for mode in ("local_c", "catalogue"):
+            r = select("lrg_parent_test", mode=mode, sample=sample, **PRIMARY_GRID)
+            row.append(limit_cm(r))
+        rows.append(row)
+    check_table(CM, "extended", rows)
+    rows = []
+    for name, stem, query in (("ACT", "lrg_alignment_test", {}),
+                              ("eRASS1", "lrg_xray_test", {"sample":"outside"})):
+        for dz in ("compatible", "separated"):
+            row = [name, dz.capitalize()]
+            for field, digits, scale in (("probability",1,1.e6), ("y4",3,1000)):
+                r = select(stem, dz=dz, field=field, **query, **PRIMARY_GRID)
+                row.append(limit_cm(r, digits, scale))
+            rows.append(row)
+    check_table(CM, "align", rows)
+
+
+def test_extended_abstract_claims():
+    source = (papers.ROOT / "reports" / (CM + ".tex")).read_text()
+    abstract = source.split(r"\end{summary}")[0]
+    r = select("lrg_parent_test", sample="full", mode="catalogue", **PRIMARY_GRID)
+    assert fmt(r,"value",2,1000) + r"\pm" + fmt(r,"se",2,1000) in abstract
+    for key, mode in (("fractional","local_c"), ("fractional","catalogue"), ("high_share","local_c")):
+        r = select("lrg_parent_ratios", sample="full", target=key, mode=mode, **PRIMARY_GRID)
+        assert fmt(r,"value",1,100) + r"\%" in abstract
+        if mode == "catalogue":
+            assert fmt(r,"lo",1,100) + "$--$" + fmt(r,"hi",1,100) in abstract
+    r = select("lrg_parent_levels", sample="full", area="joint", stat="unit", pop="difference", field="y4")
+    assert fmt(r,"value",2,1000) in abstract
+    r = select("lrg_alignment_test", dz="separated", field="y4", **PRIMARY_GRID)
+    assert fmt(r,"value",2,1000) + r"\pm" + fmt(r,"se",2,1000) in abstract
+    table = [select("lrg_xray_test", sample="outside", field=k, dz=d, **PRIMARY_GRID)
+             for k in ["probability", "y4"] for d in ["compatible","separated"]]
+    assert sum(float(r["lo"]) > 0 for r in table) == 1
+    assert "three of four predictions fail" in source

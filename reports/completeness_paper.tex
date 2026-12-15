@@ -18,7 +18,7 @@
 \paperhead{MEASUREMENTS \enspace / \enspace SPECTROSCOPIC SELECTION}{How DESI completeness weights change ACT microwave stacks of luminous red galaxies}
 
 \begin{summary}
-Does correcting for spectroscopic incompleteness matter for an average microwave profile? We change the relative weights of observed DESI DR1 galaxies while preserving local totals in sky position, redshift and survey coverage. At 968,105 luminous red galaxies, the mean ACT--Planck DR6.02 Compton-$y$ signal relative to survey randoms in a compensated $2.1\arcmin$ aperture rises from $21.37$ to $30.85$ in units of \unit. The paired increase is $9.48\pm0.79$, or $44.4\%$ (pointwise 95\% interval $35.5$--$55.6\%$). A model of the changing radio-source population predicts a decrease. Excluding positions within $126\arcsec$ of a radio source leaves an increase of $8.91\pm0.84$. An exact expansion in differences between weight classes attributes $88.2\%$ of the galaxy change to comparisons involving completeness weights of at least three. On 260,847 galaxies with usable ACT lensing coverage, a common broader angular filter gives positive changes in both $y$ and convergence. Tests of proportionality between successive class increments depend on the filters. The common-filter data have low power to resolve the discrepancy seen with different windows. These quantities measure the sensitivity of an observed stack to the choice of weights. Estimating the pressure of the missing targets requires additional assumptions.
+Spectroscopic completeness weights redistribute a microwave stack towards crowded lines of sight. We measure the effect at DESI DR1 luminous red galaxies (LRGs) using ACT--Planck DR6.02 Compton-$y$ maps. In a compensated $2.1\arcmin$ aperture at 1,046,609 LRGs more than $10\arcmin$ from known ACT clusters, the mean relative to survey randoms is $20.50\times10^{-9}$ with equal weights. Applying the catalogue weight increases it by $(12.57\pm0.88)\times10^{-9}$, or $61.3\%$ (pointwise 95\% interval $49.6$--$76.4\%$). The completeness factor alone raises it by $50.3\%$ while preserving local totals in position, redshift and coverage. Comparisons involving completeness weights of at least three supply $87.8\%$ of the direct galaxy change. An empirical model of radio-source incidence fails to explain the sign in a matched sample. When ACT clusters are included, alignments within $2.1\arcmin$ at relative redshift differences above 0.10 contribute $(1.40\pm0.17)\times10^{-9}$ to the local weighting effect. A test at X-ray centres outside the ACT exclusion is inconclusive. In a common broader filter both $y$ and lensing convergence rise under local weighting, with limited sensitivity to differences between successive weight classes. Observed profile amplitudes depend on spectroscopic weighting and projected structure. The change cannot by itself establish the mean pressure at the missing targets.
 \end{summary}
 
 \section{A measurable consequence of fibre competition}
@@ -104,7 +104,7 @@ At A$-$R the stack increases by $44.4\%$. A paired Fieller construction gives po
 \subsection{Which weight matters?}
 Replacing $C$ by the full \wt{} within $h$ gives $9.48\pm0.78$ at A$-$R. Using $\wt/C$ gives $0.01\pm0.03$. With the full weight normalized only in $g$, the shift reaches $11.39\pm0.90$. This also allows movements across fine strata. The weight substitutions have different denominators and need not add.
 
-The paired errors are small because the configurations share sky and objects. Using a regional cell bootstrap gives 0.786 on the primary change, compared with a deletion error just below 0.785. Appendix~\ref{app:errors} describes the uncertainty calculations.
+The paired errors are small because the configurations share sky and objects. The primary change is $9.48\pm0.79$ using a regional cell bootstrap. The error is 0.786, compared with a deletion error just below 0.785. Appendix~\ref{app:errors} describes the uncertainty calculations.
 \newpage
 \section{Can the new radio-source mixture explain the shift?}
 Each new weight changes the probabilities of lying near radio components. At $1.4$ GHz, NVSS resolves only part of the radio sky. We first ask what the measured change in that mixture would predict with a fixed empirical microwave profile per class.
@@ -188,6 +188,88 @@ Just 57,351 sites have $C\ge3$. They carry $5.22\%$ of the initial mass. Togethe
 After dropping $C\ge3$ and renormalizing the remaining initial masses, only $14.7\%$ of the full change remains. Capping $C$ at two on the original positions instead gives $4.34\pm0.43$, three times the change under exclusion. Giving each site credit for $w_i(u_i-1)(F_i-\bar F_h)$ assigns $77.4\%$ to $C\ge3$. This convention counts one side of a comparison across the threshold.
 
 To test linearity, retain the 13,839 strata containing all of $C=1,2,3$. Weight each by its initial mass per object times the harmonic mean of the three counts. The same normalized masses give means $2.09$, $15.98$, $100.28$. The second difference is $70.41$ (Table~\ref{tab:pairs}). Truncating individual measurements at $\pm5\times10^{-6}$ affects 6,210 sites and leaves $69.93\pm15.66$. These strata preferentially sample shallow coverage. Their curvature describes conditional field means and does not establish a physical threshold at $C=3$.
+\newpage
+\section{Removing the neighbour and tracer requirements}\label{sec:full}
+\fig{lrg_parent}{An equal starting weight for every site. Panels a and c show 1.96 spatial deletion errors. Panel b tests the two weight choices in three redshift selections simultaneously. Panel d shows the lower limits for the end slices across seven grids.}{fig:parent}
+
+The original design reflects its origin in a study of galaxy neighbours and radio selection. We remove both the annulus and the ELG support restrictions. Each observed LRG starts with equal weight across the entire footprint. So does every survey random in its own sample. For weights $v$ take
+\begin{equation}
+ M(v) = \frac{\sum_G v_i F_i}{\sum_G v_i}
+       -\frac{\sum_R v_i F_i}{\sum_R v_i}
+\end{equation}
+where $G$ denotes the new LRG sample. We retain the sky cuts and $10\arcmin$ cluster exclusion. Extend the redshift interval for both populations to $0.4<z<1.1$. Compare local $u$ with direct catalogue \wt{}, using a single denominator per population and omitting FKP weights. Recompute $\bar C_h$ in every selection.
+\newpage
+\subsection{A test on additional redshifts}
+We predicted positive changes in the full range, in the original $0.45\le z<1.05$ interval and in the union of both additional slices. Only the last comparison uses disjoint galaxy positions from the initial measurement. The two added slices can differ in sensitivity and galaxy population. We specified the pooled test first. Their measurements share sky with the central sample.
+
+\begin{center}
+\captionof{table}{Changes in $\F$ relative to equal weights on the extended sample. Joint 95\% intervals cover six estimates. The local column holds all fine stratum masses fixed. Catalogue refers to the global \wt{} column.}\label{tab:extended}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Range & Galaxies & Randoms & Local & Catalogue\\
+\midrule
+Full & 1,046,609 & 6,896,420 & $10.32\,[8.42, 12.22]$ & $12.57\,[10.44, 14.70]$\\
+Central & 974,241 & 6,412,967 & $10.42\,[8.47, 12.37]$ & $12.79\,[10.58, 14.99]$\\
+Ends & 72,368 & 483,453 & $6.89\,[0.54, 13.25]$ & $9.56\,[1.33, 17.79]$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+On 246 cells the initial mean $M(1)=20.50\pm1.70$ increases to $30.82\pm1.91$ with local weights and $33.07\pm1.91$ using the catalogue directly. Fractional changes are $50.3\%$ and $61.3\%$ with pointwise limits $40.5$ to $62.7\%$ and $49.6$ to $76.4\%$. Among these galaxies 61,886 have $C\ge3$. Comparisons involving them again account for most of the direct change, $87.8\%$ [$82.6$, $93.2\%$].
+
+The direct galaxy change under local weighting is $10.77\pm0.74$. Randoms give $0.45\pm0.34$. Applying the full catalogue weight within each fine stratum gives a shift only $-0.01\pm0.03$ from the local result. Allowing that weight to change stratum masses increases the response over local $C$ by $2.25$ [$1.42$, $3.07$]. This contribution matters even for a sample spanning many cells.
+
+All six primary signs pass on the default grid. The shifted $18^\circ$ grid gives a local change interval of $-0.17$ to $13.96$ for the new slices. Considering each end separately, the 48,554 galaxies below $z=0.45$ give $8.82\pm3.50$ with local weights. The 23,814 at $z\ge1.05$ give $3.00\pm4.10$. Evidence for the latter change is weak.
+
+Including sightlines near known ACT clusters raises the local effect to $18.17\pm1.00$. The increase of $7.85$ has simultaneous limits $6.40$ to $9.31$ in a separate eight-comparison sensitivity analysis. These positions warrant a closer look because a selection response involving a cluster at a different redshift could enter a stack on a target galaxy.
+\newpage
+\section{Alignments with microwave-selected clusters}\label{sec:alignment}
+\fig{lrg_alignment}{Full-population effects of local completeness weights. Squares have joint limits over four tests. Circles show 1.96 deletion errors. The lower rows in b and c split the separated class by redshift order. Subsets in d retain the original denominator.}{fig:align}
+
+Among all 1,129,415 LRGs and 7,383,531 randoms, 82,806 and 487,111 are within $10\arcmin$ of an ACT DR6 cluster. For each sightline use the angularly nearest cluster and its adopted redshift $z_{\rm cl}$. The inner disk extends to $2.1\arcmin$. Call redshifts compatible for $|z-z_{\rm cl}|/(1+z_{\rm cl})\le0.02$ and separated for values above 0.10. Compatibility alone cannot establish membership.
+
+For an event indicator $H$, measure the probability change $L(H)=\sum_i (u_i-1)H_i/N$ separately in galaxies and randoms, then subtract R. Its contribution to the stack change is $L(HF)$. Use the original population size and its local means for each event. Positive probability change on microwave-selected sightlines can increase a stack even when much of the signal lies at another redshift.
+\newpage
+\subsection{Which redshifts carry the contribution?}
+\begin{center}
+\captionof{table}{Within $2.1\arcmin$ of ACT and eRASS1 centres. Probability changes are per million initial sites, $y$ contributions in \unit. Each catalogue has four simultaneous 95\% intervals. The X-ray rows use the western footprint beyond the ACT exclusion.}\label{tab:align}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Centres & Redshift & Probability shift & Contribution to $y$\\
+\midrule
+ACT & Compatible & $928.5\,[788.5, 1068.5]$ & $5.386\,[4.446, 6.325]$\\
+ACT & Separated & $269.3\,[191.7, 346.9]$ & $1.397\,[0.974, 1.819]$\\
+eRASS1 & Compatible & $44.8\,[15.1, 74.5]$ & $0.067\,[-0.004, 0.137]$\\
+eRASS1 & Separated & $46.6\,[-11.5, 104.8]$ & $0.108\,[-0.030, 0.245]$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Both redshift classes contribute positively around ACT centres. For separated positions the excess over R is initially $60.8\pm55.7$ per million. It grows by $269.3\pm32.0$. The $y$ contribution is $1.158\pm0.156$ for clusters in front and $0.239\pm0.072$ for clusters behind. Their numbers, mass distributions and selection differ. A change in the same direction here can amplify an existing excess in one ordering and offset a deficit in the other.
+
+At separated redshifts the galaxy alignment probability starts at 2,112 per million and grows by 272. The random probability starts at 2,051 and grows by about three. Most of the observed change arises on the galaxy side of the subtraction. We retain the random term because the angular mask can also correlate with galaxy environments.
+
+For the separated class the joint lower limit on the $y$ contribution is at least 0.94 across seven grids. Requiring a spectroscopic redshift for the cluster and excluding PublicSpec, which can include DESI \cite{clusters}, leaves $0.771\pm0.128$ with the same denominator. Requiring only one ACT cluster within $10\arcmin$ gives $1.261\pm0.165$. A radio exclusion leaves $0.534\pm0.095$. These restrictions all reduce the event rate.
+
+For the full $10\arcmin$ exclusion, write $q$ for the fraction removed, $I$ for membership in the removed set, $D$ for a weight response and $N$ for the original count. Within each population,
+\begin{equation}
+ D_{\rm all}-D_{\rm out}=L(IF)-qD_{\rm out}
+ +N^{-1}\sum_{\rm out}(u_i-u_{i,\rm out})F_i.
+\end{equation}
+After subtracting R, the terms are $8.600$, $-0.760$ and $0.013$. A change in field origin can move contributions between terms. Subtracting each full population's initial mean changes the inner separated estimate from $1.397$ to $1.388$.
+\newpage
+\subsection{A second selection using X-ray centres}
+\fig{lrg_xray}{Tests at eRASS1 X-ray centres. The upper two rows use sites more than $10\arcmin$ from every ACT cluster. The lower rows restore those sites and recompute local means. The upper and lower selections have separate four-comparison intervals.}{fig:xray}
+
+The eRASS1 primary catalogue \cite{erass} supplies 12,247 X-ray positions. Require Galactic longitude above $180^\circ$. Use the nearest X-ray centroid and its adopted redshift, leaving angular and redshift thresholds unchanged. In the primary test we exclude sites within $10\arcmin$ of any ACT cluster. Recompute local means in 537,467 LRGs and 3,237,889 randoms. The inner events comprise 142 compatible and 613 separated LRGs, plus 101 at intermediate redshifts. For these classes the corresponding random counts are 108, 3,800 and 469.
+
+In the separated group the X-ray centre has a lower redshift in 588 of 613 cases. At fixed denominator the contribution when requiring an explicit spectroscopic redshift for the X-ray system falls to $0.013\pm0.030$.
+
+Only the compatible probability change passes the four-test criterion (Table~\ref{tab:align}). At separated redshifts the adjusted probabilities for representation and $y$ are 0.159 and 0.176. The measured $y$ contribution is $0.108\pm0.055$. Requiring an NVSS-clear sightline with the original denominator leaves $-0.005\pm0.036$. The X-ray data outside the ACT exclusion do not resolve the separated contribution.
+
+Restoring sightlines near ACT clusters gives $0.496$ [$0.132$, $0.859$] for the separated class, and all four lower bounds become positive. These measurements can share individual objects and sky pixels with the first test. The exclusion also changes the population of systems observable in X-rays. Neither comparison isolates a physical difference between selection methods.
 \newpage
 \section{A failed prediction in northern convergence}
 \fig{tail_lensing}{Northern Planck PR4 convergence and completeness. The primary test asked for positive changes. The first increment exceeds the second. Bars show 1.96 spatial errors. The first two panels use different samples and units. Panel d varies the upper multipole.}{fig:north}
@@ -309,7 +391,9 @@ The $C$ assigned by the catalogue can reflect targets at several redshifts. The 
 For a mean microwave profile, publish the unit-weight and science-weight stacks, their difference and a matched random comparison. Hold the sky distribution and redshift bins fixed in an auxiliary local comparison. Report the mass transferred and the fraction of the change involving the largest weights. Check what is lost by clipping and by removal. Report those as distinct operations. Where a selection removes large coherent areas of sky, repeat the comparison on common support before drawing conclusions about angular response.
 
 \section{Conclusions}
-Local completeness weighting raises the measured $2.1\arcmin$ LRG signal relative to randoms by $(9.48\pm0.79)\times10^{-9}$ in Compton-$y$. The shift persists beyond a radio exclusion and is concentrated in comparisons involving $C\ge3$. Variation across survey depth and sky limits extrapolation of the fractional change to other stacks.
+The global catalogue weight raises a compensated $2.1\arcmin$ LRG stack by $61.3\%$ in our extended sample. Holding local totals fixed and varying only the completeness factor gives $50.3\%$, compared with $44.4\%$ in the original matched selection. The shift persists beyond a radio exclusion and is concentrated in comparisons involving $C\ge3$. Variation across survey depth and sky limits extrapolation of the fractional change to other stacks.
+
+Restoring cluster regions increases the response. Sightlines near ACT clusters at substantially different redshifts make a measurable contribution. At X-ray centres beyond the ACT exclusions, three of four predictions fail their joint criterion.
 
 A low-pass lensing measurement and a compact microwave aperture emphasize different increments in $C$ on the same galaxies. With a common broader operator the overall effects in $y$ and convergence are both positive. The class increments remain too uncertain to determine whether the responses are proportional. Measurements of missing targets and realistic joint simulations are needed to translate this estimator sensitivity into a correction for a physical pressure profile.
 \newpage
@@ -352,10 +436,10 @@ Strip power in the files motivates trial cutoffs 17,000, 11,000 and 4,000 for st
 Design two further filters concentrated on 3,500--7,000 and 11,500--16,500 by the same method, using degrees 16 and 36. In the complement the middle-band $D$ exceeds broad $D$ by $0.91$ [$0.05$, $1.77$]. The higher band's effect is unresolved. No single band is a complete decomposition of $\F$. Excluding NVSS components within $126\arcsec$ and recalculating local weights on the 160,185 remaining complementary sites gives $D_U=-0.414$ [$-0.654$, $-0.174$].
 
 \subsection{Selection of hypotheses}
-The sequence was adaptive. Earlier work identified an association of completeness with lensing and radio incidence. We then tested a radio explanation for the microwave response (\runid{e2bfb7f}), followed by the ratio and influence analyses. The class-pair design (\runid{0f66a5a}) preceded the northern prediction (\runid{09ff23f}). Its failure motivated the same-position comparison (\runid{e9faee1}). The cap split was evaluated after inspecting regional results. The sign test on complementary positions (\runid{d024e0d}) followed an exploratory two-filter comparison. The common operator (\runid{4d22fe2}) preceded the matched pair decomposition (\runid{574946d}). Intervals account for the specified statistical families only. No project-wide discovery probability is assigned.
+The sequence was adaptive. Earlier work identified an association of completeness with lensing and radio incidence. We then tested a radio explanation for the microwave response (\runid{e2bfb7f}), followed by the ratio and influence analyses. The class-pair design (\runid{0f66a5a}) preceded the northern prediction (\runid{09ff23f}). Its failure motivated the same-position comparison (\runid{e9faee1}). The cap split was evaluated after inspecting regional results. The sign test on complementary positions (\runid{d024e0d}) followed an exploratory two-filter comparison. The common operator (\runid{4d22fe2}) preceded the matched pair decomposition (\runid{574946d}). Intervals account for the specified statistical families only. The extended-sample test (\runid{3b30bb7}), cluster decomposition (\runid{9b637e6}) and X-ray selection (\runid{6f982a4}) followed the first draft. No project-wide discovery probability is assigned.
 
 \subsection{Materials and status}
-The local project preserves design decisions, grouped estimates, negative results, code and input provenance. Start with \runid{reports/working\_papers.md} for the measurement reports and build instructions. Numerical rows of all six tables are checked against stored results. This independent working draft was developed with AI assistance. Authorship, survey credits, data access statements and scientific review remain open before submission.
+The local project preserves design decisions, grouped estimates, negative results, code and input provenance. Start with \runid{reports/working\_papers.md} for the measurement reports and build instructions. Numerical rows of all eight tables are checked against stored results. This independent working draft was developed with AI assistance. Authorship, survey credits, data access statements and scientific review remain open before submission.
 \newpage
 \linespread{1}\let\small\footnotesize
 \paperrefs
@@ -406,5 +490,8 @@ The local project preserves design decisions, grouped estimates, negative result
 \href{https://www.jstor.org/stable/4615733}{A simple sequentially rejective multiple test procedure}. Scandinavian Journal of Statistics, 6, 65--70.
 \bibitem{fieller} E.~C. Fieller (1954).
 \href{https://doi.org/10.1111/j.2517-6161.1954.tb00159.x}{Some problems in interval estimation}. JRSS B, 16, 175--185.
+\bibitem{erass} E. Bulbul et al. (2024).
+\href{https://arxiv.org/abs/2402.08452}{First SRG/eROSITA galaxy cluster and group catalogue in the western Galactic hemisphere}. A\&A.
+\href{https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/BulbulE_DR1/erass1cl_primary_v3.2.html}{Primary catalogue v3.2}.
 \end{thebibliography}
 \end{document}
