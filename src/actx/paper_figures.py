@@ -148,6 +148,12 @@ def save(fig, name, title):
         os.fchmod(dest.fileno(), 0o644)
         fig.savefig(dest, format="pdf", metadata=meta, dpi=300, facecolor="white")
     print(path.name, path.stat().st_size)
+    if name == "weight":
+        # The repository landing page uses exactly the same drawing as Fig. 1.
+        with staging(path.with_suffix(".png")) as dest:
+            os.fchmod(dest.fileno(), 0o644)
+            fig.savefig(dest, format="png", dpi=240, facecolor="white",
+                        metadata={"Title": title})
     fig.clear()
 
 

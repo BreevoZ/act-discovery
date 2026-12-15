@@ -1,28 +1,39 @@
 # Working papers
 
-15 December 2026. These are local research drafts. Authorship, institutional statements, data acknowledgements and reporting of AI assistance require human review before any submission. No submission or deposit has been made. A snapshot requested earlier by the user ends at aec7164. The subsequent analysis and manuscripts remain in local Git.
+**15 December 2026** · [Talk](act_talk.pdf) · [PowerPoint](act_talk.pptx) · [中文讲稿](presentation_zh.md) · [All studies](study_index.md) · [Data and credits](data_credits.md)
 
-## How DESI completeness weights change ACT microwave stacks of luminous red galaxies
+The three papers examine different steps in a microwave stack. The first asks how much weight each sightline receives. The second changes which sightlines enter the galaxy and reference samples. The third tests the response of the filter at a single position. The papers share sky and analysis choices. Their results do not constitute three independent detections.
 
-[Manuscript](completeness_paper.pdf) · [Source](completeness_paper.tex) · first draft 665e7be · updated a80e4e4 · 28 pages · twelve figures and eight tables
+Each PDF contains a data statement, an account of the sequence of tests and the limits of the inference. The [frozen scientific record](https://github.com/BreevoZ/act-discovery/tree/2fb4c16a6f873217a802b3abe776153ae8be464e/results) contains the underlying numerical results. The manuscript and talk files were added later. Use the links here for the presentation versions.
 
-Tables 2 and 3 give the original paired level and the radio prediction. Table 4 distinguishes removing galaxies, clipping weights and decomposing a weighting effect. Read Table 5 for the full sample, then Table 6 and Figures 5–6 for the cluster sightlines. Figures 7–9 follow an unsuccessful prediction in the northern sky and test scale dependence in the ACT data. Figures 10–12 include the complementary-sample sign test and the sensitivity of the matched-aperture test. Table 8 gives simultaneous limits on nine changes and separate pointwise limits on their decomposition.
+## Spectroscopic weights in ACT Compton-y stacks of DESI luminous red galaxies
+
+[PDF](completeness_paper.pdf) · [LaTeX](completeness_paper.tex) · 25 pages · 7 figures · 11 tables
+
+Figure 1 compares three averages on identical sightlines. Table 1 tests a split in redshift. Table 2 and Appendix E ask different questions about a second survey. One measures the change in the mean for BOSS CMASS. The other hides galaxies with known measurements so that prediction errors can be assessed directly.
+
+Sections 4–6 separate the matched sample, the sample with cluster neighbourhoods restored and two regional forecasts. Section 7 asks what survives a comparison with lensing on the same sky. See Appendix B for paired errors, ratios and the limits of multiplicity corrections.
 
 |Question|Evidence and code|
 |---|---|
-|Which objects enter the local estimate?|[Samples](radio_populations.md), [groups and local weights](radio_completeness.md), [calculator](../src/actx/radio_completeness_sums.py)|
+|How is the matched sample weighted?|[Samples](radio_populations.md), [groups and local weights](radio_completeness.md), [calculator](../src/actx/radio_completeness_sums.py)|
 |Does coverage predict the response?|[Regional comparisons](radio_redistribution.md), [changes by tile](radio_increment.md), [pair expansion and common support](radio_tail.md)|
 |Does the result require a neighbouring LRG or ELG matching?|[Full sample](lrg_parent.md), [relative changes](../results/lrg_parent_ratios.csv)|
+|What changes under catalogue weights?|[Levels](../results/lrg_parent_levels.csv), [paired errors and joint intervals](../results/lrg_parent_test.csv), [support](../results/lrg_parent_support.csv)|
+|What transfers to BOSS?|[Close-pair weights](lrg_boss.md), [directions and limits](../results/lrg_boss_test.csv), [controlled hiding](lrg_boss_pairs.md), [enumeration tests](../tests/test_lrg_boss_pairs.py)|
 |Which cluster sightlines change the mean?|[ACT](lrg_alignment.md), [eRASS1](lrg_xray.md), [X-ray probabilities and contributions](../results/lrg_xray_test.csv)|
-|Does the curvature transfer to mass?|[Planck prediction](tail_lensing.md), [ACT increments](tail_shape.md), [regional variation](tail_regions.md), [projection test](../src/actx/tail_rank.py)|
+|How robust is the separation in redshift?|[Sensitivity bounds and example field](lrg_redshift.md), [ordered redshifts](lrg_relative.md)|
+|Where does the excess weight fall?|[Circular controls](lrg_orbit.md), [paired spectral maps](lrg_spectral.md)|
+|Does the prediction work in both regions?|[Radius and significance](lrg_forecast.md), [amplitude calibration](lrg_amplitude.md)|
+|Does the curvature transfer to lensing?|[Planck prediction](tail_lensing.md), [ACT increments](tail_shape.md), [regional variation](tail_regions.md), [projection test](../src/actx/tail_rank.py)|
 |How much do the filters matter?|[Design](tail_window.md), [two-window comparison](tail_scale.md), [test on complementary positions](tail_transfer.md)|
 |Can the directly matched windows resolve the difference?|[Measurements and injections](tail_matched.md), [class-pair contributions](tail_composition.md), [intervals](../results/tail_composition_total.csv)|
 
-## Radio-source selection changes the reference level of ACT Compton-y stacks
+## Radio-source cuts change the reference signal in ACT Compton-y stacks
 
-[Manuscript](radio_veto_paper.pdf) · [Source](radio_veto_paper.tex) · first draft 0ae08ca · [symmetric cluster exclusions](radio_symmetric.md) c670c17 · [two-region forecasts](radio_marks.md) 90d031c
+[PDF](radio_veto_paper.pdf) · [LaTeX](radio_veto_paper.tex) · 18 pages · 6 figures · 6 tables
 
-Start with the conditional reference in Table 1, then Figure 3 for the new measurement separating two radii. The response on survey randoms can be as large as the change at galaxies. At fixed selection an aperture effect remains in the paired residual. Its interpretation is sensitive to sky cuts and spectral transfer. Pages 14–17 separate the first 10″, then train a response on survey randoms on the opposite side of the sky gap. Table 6 compares the forecast and measurement. Figure 8 shows how radio brightness and multiplicity affect the prediction.
+Table 1 compares the response to a radio cut at galaxies and survey randoms. Table 2 varies the microwave aperture and radio exclusion radius separately. Table 3 applies the same cluster exclusions to both populations. Section 7 follows a forecast from a distance-only fit to one that includes radio brightness and multiplicity. Appendix C tests why the number of excluded sites alone can give the wrong answer.
 
 |Evidence|Implementation and data|
 |---|---|
@@ -33,12 +44,13 @@ Start with the conditional reference in Table 1, then Figure 3 for the new measu
 |Prediction in disjoint regions|[Radio distance](radio_transport.md), [simultaneous checks](../results/radio_transport_test.csv), [influence calculations](../results/radio_transport_audit.csv)|
 |Central radio associations|[Distance decomposition](radio_central.md), [shared spatial tests](../results/radio_central_test.csv)|
 |Testing the asymmetric cluster control|[Paired results](radio_symmetric.md) · [Design](../research/radio_symmetric_plan.md)|
+|Different galaxy populations|[LRGs and emission-line galaxies](radio_populations.md), [offset controls](radio_incidence.md)|
 
 ## Pixel phase and signal loss in compact-source filters for ACT maps
 
-[Manuscript](act_filter_paper.pdf) · [Source](act_filter_paper.tex) · first draft 7744619 · [continuous response limits](act_filter_robust.md) 20ffba6 · [weight correlations](act_filter_stack.md) 1422395 · [interpolation controls](act_filter_interpolation.md)
+[PDF](act_filter_paper.pdf) · [LaTeX](act_filter_paper.tex) · 22 pages · 4 figures · 5 tables
 
-The first table is the comparison calibrated for plausible angular bands. Table 3 measures what happens when the same sky is sampled at eight different phases. Table 4 shows the power cost of protecting the aperture response across a range of angular cutoffs. Table 5 gives variance ratios with correlated weights and Appendix C shows how to handle spectra with no upper cutoff. Appendix A includes the independent row checks. Response calculations use synthetic signals. The background measurements come from the released ACT and Planck products.
+Table 1 distinguishes raw background power from power at a common signal response. The backgrounds are observed maps. The compact signals are models. Table 2 tests the predicted oscillation within a pixel. Table 3 moves the grid over a fixed sky. Tables 4 and 5 quantify the cost of protecting the response and the sensitivity to correlations in the stack. Appendices C–E give the interpolation test and the two continuous bounds.
 
 |Evidence|Implementation and data|
 |---|---|
@@ -49,20 +61,35 @@ The first table is the comparison calibrated for plausible angular bands. Table 
 |Origin of the grid dependence|[Adversarial error thresholds](act_filter_interpolation.md), [measured pixel checks](../results/act_filter_rowcheck_pixels.csv), [exact tests of the idealization](act_filter_precision.md)|
 |Conditional stack variance|[Correlated weights](act_filter_stack.md), [all broad bands](act_filter_tail.md), [largest ratios](../results/act_filter_tail_sharp.csv)|
 
-## Build and review
+## Reproduce the presentation files
 
-The [builder](../src/actx/papers.py) uses local figures and the [shared style](paper_style.tex). No input data downloads are required for typesetting. The local build used pdfTeX 1.40.25 from TeX Live 2023, Latin Modern, Pazo, TeX Gyre Heros, standard LaTeX packages, and Poppler tools pdfinfo and pdftotext. These are external typesetting utilities. Python runs in the [pinned project environment](../environment.yml). The test suite compares the numeric rows of all eighteen numbered tables against the tracked CSVs.
+These steps start from the **tracked summary tables**. They require no survey downloads, sky maps or GPU. To repeat the measurements themselves, follow the methods and prerequisites in the individual studies. The [historical replay record](../research/reproducibility.md) describes earlier revisions. The no-argument driver is a bulk workflow and should be avoided on the recovered host.
 
-Start from the repository root after checking the [disk interlocks and Windows monitors](../research/storage.md). Review sources before compiling any changed version. The builder uses three passes with shell escape disabled, temporary files inside the workspace and atomic replacement only after validation.
+1. Use the [project Conda environment](../README.md#environment). Typesetting also needs pdfLaTeX and Poppler with `pdfinfo -url`, `pdftotext` and `pdffonts`. The reference build used pdfTeX 1.40.25 (TeX Live 2023), Latin Modern, Pazo, TeX Gyre Heros and the packages in [paper_style.tex](paper_style.tex). The [slides](../src/actx/talk.py) use Lato where available and otherwise DejaVu Sans.
+2. From the project root, **on the recovered WSL installation**, follow the [host protection procedure](../research/storage.md) first. Keep both Windows readers running. Use only named stages with the guard.
 
 ~~~bash
 source scripts/env.sh
-python -I -S -B scripts/guarded.py --reserve-mib 96 -- python -m pytest -q tests/test_papers.py
-python -I -S -B scripts/guarded.py --reserve-mib 96 -- bash scripts/reproduce.sh act_filter_paper radio_veto_paper completeness_paper
+python -I -S -B scripts/guarded.py --reserve-mib 256 -- bash scripts/reproduce.sh paper_figures act_filter_paper radio_veto_paper completeness_paper talk
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- python -m pytest -q tests/test_papers.py tests/test_talk.py
 ~~~
 
-The first complete drafts reproduced with identical SHA-256 hashes on two builds on this machine. Other installations can use different fonts, compression and metadata. For rebuilding measurements from the public inputs follow the individual reports, starting from their prerequisite stages. Keep original catalogues, including the existing project download ledger, separate from temporary build outputs.
+3. On a separate native Linux installation with sufficient space, use the same environment and named stages directly.
 
-## Limits on use
+~~~bash
+source scripts/env.sh
+bash scripts/reproduce.sh paper_figures act_filter_paper radio_veto_paper completeness_paper talk
+python -m pytest -q tests/test_papers.py tests/test_talk.py
+~~~
 
-The estimates are conditional on the optical and radio catalogues, matching, ACT footprint and map products. The third paper measures changes among observed lines of sight. It cannot determine the mean pressure profile of the targets missing from a spectroscopic sample. These analyses do not establish a new physical component, a defect in the data release, or a bias in an external pipeline. A priority search, independent scientific review, a final data-availability statement and survey-specific publication credits remain necessary for a publication version. See the [ASKAP publication guidance](https://www.atnf.csiro.au/facilities/askap/policy/ASKAP_Publication_Policy.pdf) and [DESI DR1 documentation](https://data.desi.lbl.gov/doc/releases/dr1/).
+The [figure renderer](../src/actx/paper_figures.py) makes 17 vector figures and the homepage preview. The [PDF builder](../src/actx/papers.py) runs three passes with shell escape disabled. It checks warnings, page breaks, embedded fonts, Unicode maps and links before replacing each file. The [paper tests](../tests/test_papers.py) compare all 22 numbered tables and selected text, including 126 estimates with their quoted errors, to the numerical records.
+
+The [PowerPoint writer](../src/actx/talk_pptx.py) follows the [PresentationML package structure](https://learn.microsoft.com/en-us/office/open-xml/presentation/structure-of-a-presentationml-document). Titles and body text remain editable. Chart labels are part of the graphics. Speaker notes come from the Chinese guide. The [slide tests](../tests/test_talk.py) check the archive, content, geometry and notes. Use the PDF for projection, especially on machines with different fonts. PowerPoint itself was unavailable for a native rendering check.
+
+To verify the distributed files from the repository root, run `sha256sum -c reports/presentation.sha256`. Repeated builds here agreed byte for byte. Local fonts, compression libraries and TeX versions can change the hashes of a rebuild.
+
+## Interpretation and status
+
+These are independent working papers, prepared with OpenAI Codex and awaiting independent scientific and editorial review. The measurements condition on observed targets, masks, maps and filters. They cannot identify the average gas pressure at missing galaxies or quantify a bias in another analysis without modelling that analysis. Test families protect specified comparisons within a study. They do not correct for the entire search across this archive.
+
+No journal submission has been made. A submission requires a human author list and approval, institutional and funding details, review of priority and AI disclosures, and the applicable [survey acknowledgements](data_credits.md).
