@@ -2486,6 +2486,9 @@ reproduce_stage() {
         lrg_orbit_sums)
             run_actx_module lrg_orbit_sums
             ;;
+        lrg_orbit)
+            run_actx_module lrg_orbit
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
