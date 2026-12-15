@@ -1,6 +1,6 @@
 # Study index
 
-[Working papers](working_papers.md) · [Numerical checks](measurement_check.md) · [Presentation](act_talk.pdf) · [中文讲稿](presentation_zh.md) · [Data and credits](data_credits.md) · [Analysis log](../research/log.md) · [Checkpoint](../research/CONTINUE.md)
+[Working papers](working_papers.md) · [Numerical checks](measurement_check.md) · [Presentation](act_talk.pdf) · [Handout](act_handout.pdf) · [中文讲稿](presentation_zh.md) · [Data and credits](data_credits.md) · [Analysis log](../research/log.md) · [Checkpoint](../research/CONTINUE.md)
 
 Use this index to find a measurement, a rejected explanation or a method. The entries group related studies by question. Within each topic, later tests often revisit earlier measurements on overlapping sky. Confidence intervals and multiplicity adjustments apply to the families identified in each report. A local design written before one test can still follow exploratory work on related data.
 

@@ -1,6 +1,6 @@
 # ACT 星系叠加测量 · 中文讲稿
 
-[放映版 PDF](act_talk.pdf) · [带备注的 PowerPoint](act_talk.pptx) · [三篇论文和复现入口](working_papers.md)
+[放映版 PDF](act_talk.pdf) · [带备注的 PowerPoint](act_talk.pptx) · [单页英文讲义](act_handout.pdf) · [三篇论文和复现入口](working_papers.md)
 
 建议用 10–12 分钟讲前 13 页，第 14–20 页留作答疑。若只有五分钟，讲第 1–5、8、10、13 页。投影时优先使用 PDF。PowerPoint 的标题和正文可编辑，图形及其坐标标签固定在每页的高清图层上。本页按顺序给出讲稿，段末链接指向可当场核对的证据。
 

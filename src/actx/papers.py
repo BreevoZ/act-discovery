@@ -10,6 +10,7 @@ import tempfile
 from .compact import ROOT, staging
 
 TITLES = ("act_filter_paper", "radio_veto_paper", "completeness_paper")
+DOCUMENTS = (*TITLES, "act_handout")
 EPOCH = "1797206400"
 
 
@@ -49,7 +50,7 @@ def validate_output(source, content, metadata, fonts, urls):
 
 
 def build(name):
-    if name not in TITLES:
+    if name not in DOCUMENTS:
         raise ValueError("Unknown paper")
     src = ROOT / "reports" / (name + ".tex")
     if src.is_symlink() or not src.is_file():
@@ -94,5 +95,5 @@ def build(name):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("name", choices=TITLES)
+    parser.add_argument("name", choices=DOCUMENTS)
     build(parser.parse_args().name)

@@ -1,6 +1,6 @@
 # Working papers
 
-**15 December 2026** · [Talk](act_talk.pdf) · [PowerPoint](act_talk.pptx) · [中文讲稿](presentation_zh.md) · [All studies](study_index.md) · [Data and credits](data_credits.md)
+**15 December 2026** · [Talk](act_talk.pdf) · [PowerPoint](act_talk.pptx) · [One-page handout](act_handout.pdf) · [中文讲稿](presentation_zh.md) · [All studies](study_index.md) · [Data and credits](data_credits.md)
 
 The three papers examine different steps in a microwave stack. The first asks how much weight each sightline receives. The second changes which sightlines enter the galaxy and reference samples. The third tests the response of the filter at a single position. The papers share sky and analysis choices. Their results do not constitute three independent detections.
 
@@ -67,12 +67,12 @@ To verify estimates and errors without typesetting, use the [independent numeric
 
 The presentation steps start from the **tracked summary tables**. They require no survey downloads, sky maps or GPU. To repeat the measurements themselves, follow the methods and prerequisites in the individual studies. The [historical replay record](../research/reproducibility.md) describes earlier revisions. The no-argument driver is a bulk workflow and should be avoided on the recovered host.
 
-1. Use the [project Conda environment](../README.md#environment). Typesetting also needs pdfLaTeX and Poppler with `pdfinfo -url`, `pdftotext` and `pdffonts`. The reference build used pdfTeX 1.40.25 (TeX Live 2023), Latin Modern, Pazo, TeX Gyre Heros and the packages in [paper_style.tex](paper_style.tex). The [slides](../src/actx/talk.py) use Lato where available and otherwise DejaVu Sans.
+1. Use the [project Conda environment](../README.md#environment). Typesetting also needs pdfLaTeX and Poppler with `pdfinfo -url`, `pdftotext` and `pdffonts`. The reference build used pdfTeX 1.40.25 (TeX Live 2023), Latin Modern, Pazo, TeX Gyre Heros and the packages in [paper_style.tex](paper_style.tex). The [US Letter handout](act_handout.tex) additionally uses the TeX package `qrcode`. Omit the final `act_handout` stage if it is unavailable. The [slides](../src/actx/talk.py) use Lato where available and otherwise DejaVu Sans.
 2. From the project root, **on the recovered WSL installation**, follow the [host protection procedure](../research/storage.md) first. Keep both Windows readers running. Use only named stages with the guard.
 
 ~~~bash
 source scripts/env.sh
-python -I -S -B scripts/guarded.py --reserve-mib 256 -- bash scripts/reproduce.sh paper_figures act_filter_paper radio_veto_paper completeness_paper talk
+python -I -S -B scripts/guarded.py --reserve-mib 256 -- bash scripts/reproduce.sh paper_figures act_filter_paper radio_veto_paper completeness_paper talk act_handout
 python -I -S -B scripts/guarded.py --reserve-mib 128 -- python -m pytest -q tests/test_papers.py tests/test_talk.py tests/test_measurement_check.py
 ~~~
 
@@ -80,7 +80,7 @@ python -I -S -B scripts/guarded.py --reserve-mib 128 -- python -m pytest -q test
 
 ~~~bash
 source scripts/env.sh
-bash scripts/reproduce.sh paper_figures act_filter_paper radio_veto_paper completeness_paper talk
+bash scripts/reproduce.sh paper_figures act_filter_paper radio_veto_paper completeness_paper talk act_handout
 python -m pytest -q tests/test_papers.py tests/test_talk.py tests/test_measurement_check.py
 ~~~
 

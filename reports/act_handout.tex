@@ -1,0 +1,71 @@
+\documentclass[11pt,letterpaper]{article}
+\input{reports/paper_style.tex}
+\usepackage{qrcode}
+\geometry{reset,letterpaper,left=20mm,right=20mm,top=16mm,bottom=15mm}
+\hypersetup{pdftitle={Galaxy stacks on the ACT microwave sky},
+ pdfsubject={Three measurements with ACT, Planck and DESI. Seminar handout.}}
+\newcommand{\topic}[3]{\par\vspace{8pt}\noindent
+ {\sffamily\bfseries\large\color{ink}{\color{teal}#1}\enspace #2}\hfill
+ {\sffamily\small#3}\par\vspace{2pt}}
+\newcommand{\ruleline}{\par\noindent{\color{linecol}\rule{\linewidth}{.6pt}}\par}
+\begin{document}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+{\sffamily\small\bfseries\color{teal}OBSERVATIONAL COSMOLOGY\hfill
+ \normalfont\sffamily\color{steel}ACT--Planck DR6.02\quad DESI DR1\quad \revision\par}
+\vspace{5pt}
+{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{ink}Galaxy stacks on the ACT microwave sky\par}
+\ruleline
+Compton $y$ traces electron pressure along a line of sight. We take the mean $y$ in a $2.1\arcmin$
+disk minus the mean in an equal-area annulus, in units of $10^{-9}$. We average these values at
+galaxies and subtract the average at random positions drawn from the survey footprint.
+
+\topic{01}{How much do spectroscopic weights matter?}{\repo{reports/completeness_paper.pdf}{Paper PDF}}
+We use 1,046,609 luminous red galaxies more than $10\arcmin$ from catalogued ACT clusters.
+Switching from equal to catalogue weights raises the stack from \textbf{20.50 to 33.07}. The rise is \textbf{61.3\%}
+(pointwise 95\% interval 49.6--76.4\%). Varying only completeness within sky, redshift and coverage
+groups gives a 50.3\% rise. The mean pressure at missing targets remains unknown.
+
+\par\vspace{6pt}
+\makebox[\linewidth]{\includegraphics[width=.90\linewidth]{figures/paper_weight.pdf}}\par
+{\small\color{steel}Bars show one spatial jackknife error. The paired catalogue change is
+$12.57\pm0.88$ by spatial bootstrap.\par}
+
+\topic{02}{A radio cut also changes the reference}{\repo{reports/radio_veto_paper.pdf}{Paper PDF}}
+We exclude positions with an NVSS radio source in the disk or, separately, in the annulus. The
+same cut shifts the mean at both 693,092 matched galaxies and 6,862,618 random positions.
+\par\vspace{3pt}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Exclusion} & \textbf{Galaxy shift} & \textbf{Reference shift} & \textbf{Paired difference}\\
+\midrule
+Disk & $+21.61\pm1.51$ & $+24.20\pm0.57$ & $-2.58\pm1.43$\\
+Annulus & $-17.59\pm1.20$ & $-18.08\pm0.47$ & $+0.49\pm1.17$\\
+\bottomrule
+\end{tabular*}\par}\vspace{3pt}
+{\small\color{steel}Spatial jackknife errors. Both paired 95\% intervals include zero. We compute differences before rounding.\par}
+
+\topic{03}{Does the filter retain the signal?}{\repo{reports/act_filter_paper.pdf}{Paper PDF}}
+In the north, a fitted filter on the $y$ map with three infrared constraints has 0.00109 times the
+aperture's background power. At equal response to a model source truncated at multipole 4,000, the
+ratio rises to \textbf{31.03}. On standard $y$ with a cutoff of 17,000, the calibrated ratio is 0.613.
+
+\vfill
+\ruleline
+\vspace{7pt}
+\begin{minipage}[c]{.82\linewidth}
+{\sffamily\bfseries\color{ink}\href{https://github.com/BreevoZ/act-discovery}{github.com/BreevoZ/act-discovery}\par}
+\vspace{3pt}
+{\sffamily\small\repo{reports/act_talk.pdf}{Slides}\quad
+ \repo{reports/measurement_check.md}{Numerical checks}\quad
+ \repo{reports/data_credits.md}{Survey credits}\quad
+ \repo{reports/study_index.md}{Study index}\par}
+\vspace{4pt}
+{\footnotesize\color{steel}Working papers prepared with OpenAI Codex. They have not been peer reviewed.\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{.15\linewidth}\centering
+\qrcode[height=20mm,version=3,level=M,nolink]{https://github.com/BreevoZ/act-discovery}
+\end{minipage}
+\end{document}

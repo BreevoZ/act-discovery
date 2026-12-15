@@ -1,6 +1,6 @@
 # Galaxy stacks on the ACT microwave sky
 
-[Slides (PDF)](reports/act_talk.pdf) · [PowerPoint](reports/act_talk.pptx) · [中文讲稿和答疑](reports/presentation_zh.md) · [Papers and evidence](reports/working_papers.md) · [Study index](reports/study_index.md)
+[Slides (PDF)](reports/act_talk.pdf) · [PowerPoint](reports/act_talk.pptx) · [One-page handout](reports/act_handout.pdf) · [中文讲稿和答疑](reports/presentation_zh.md) · [Papers and evidence](reports/working_papers.md) · [Study index](reports/study_index.md)
 
 **How much can a microwave stack change when the map and the galaxies stay fixed?** For 1,046,609 luminous red galaxies in DESI DR1, using the catalogue weight raises the mean compensated Compton y signal relative to survey randoms by **61.3%**. The pointwise 95% interval is 49.6% to 76.4%.
 
