@@ -2510,6 +2510,9 @@ reproduce_stage() {
         lrg_spectral)
             run_actx_module lrg_spectral
             ;;
+        lrg_redshift)
+            run_actx_module lrg_redshift
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
