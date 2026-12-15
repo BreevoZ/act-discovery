@@ -1604,3 +1604,7 @@ At fixed weighting the reference itself [shifts by 3.68 ± 0.24](../reports/radi
 ### Z147 · Separate position angle from radial coverage
 
 [Findings](../reports/lrg_orbit.md) from 444,651 valid angles, 5c78e81, 5b3e7a7 and 44c82a3. At separated redshift K(P) = +0.302 [0.185, 0.420] in 10⁻⁹ y, compared with direction +0.012 [−0.061, 0.085]. Spectral follow-up is warranted by the negative direction term on the triple-constraint field. Compatible redshifts have a much larger residual after controlling for radius. Exact rebuild, matched checksums for nine outputs and 1,781 tests. Next [Z148](lrg_forecast_plan.md).
+
+### Z148 · Geographic transfer and cancellation
+
+[Findings](../reports/lrg_forecast.md) 95abbbb and 3090d77. The model predicts a larger contribution after adding radius. Adding a significance split raises the compatible forecast further but gives opposite regional errors for both redshift samples. The separated 20% upper accuracy margin fails on every grid. The eight products reproduced exactly and 1,785 tests passed. [Z149](lrg_amplitude_plan.md) will test reference-amplitude normalization.
