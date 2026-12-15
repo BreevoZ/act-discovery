@@ -2414,6 +2414,9 @@ reproduce_stage() {
         tail_window_sums)
             run_actx_module tail_window_sums
             ;;
+        tail_window_test)
+            run_actx_module tail_window_test
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
