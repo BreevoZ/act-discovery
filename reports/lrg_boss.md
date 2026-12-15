@@ -46,6 +46,8 @@ Of 18,421 populated strata, the ones with varying $C$ contain 149,343 sites. The
 
 The combined weight is `WEIGHT_SYSTOT × (WEIGHT_CP + WEIGHT_NOZ − 1)`. Removing the increment uses `WEIGHT_SYSTOT × WEIGHT_NOZ`. The response to $C$ alone is 8.35 ± 0.72 and 3.67 ± 0.69 in the one- and three-constraint $y$ maps. The temperature map with thermal SZ removed gives −2.04 ± 5.67 nK. These exploratory diagnostics cannot establish a thermal origin. The different microwave products also have different angular responses.
 
+The [test with both members observed](lrg_boss_pairs.md) imposes a known loss mechanism and varies which member of a pair is retained. It addresses recovery of a finite target mean separately from the measured change under the catalogue weights.
+
 ## Validation
 
 Use [the guarded launcher](../research/storage.md) for stages `lrg_boss_sums lrg_boss`. The [measurement](../src/actx/lrg_boss_sums.py) checks spherical and Cartesian proximity searches, mask pixels including the CAR seam, and independent WCS aperture calculations at 384 pointings. The largest absolute difference is $2.28\times10^{-13}$ or less in the file units of micro-$y$ or microkelvin. The [inference](../src/actx/lrg_boss.py) keeps the entire triplet together, recomputes each denominator and checks the difference against independently aggregated centre and offset terms.
