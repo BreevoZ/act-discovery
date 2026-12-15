@@ -2459,6 +2459,9 @@ reproduce_stage() {
         lrg_parent_figures)
             run_actx_module lrg_parent_figures
             ;;
+        lrg_alignment_sums)
+            run_actx_module lrg_alignment_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
