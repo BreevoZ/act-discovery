@@ -1,0 +1,410 @@
+\documentclass[12pt,a4paper]{article}
+\input{reports/paper_style.tex}
+\newcommand{\shorttitle}{Completeness weighting in ACT stacks}
+\newcommand{\revision}{15 December 2026}
+\hypersetup{pdftitle={How DESI completeness weights change ACT microwave stacks of luminous red galaxies},
+ pdfsubject={A paired reweighting experiment with microwave and lensing maps}}
+\newcommand{\unit}{\ensuremath{10^{-9}}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\comp}{\texttt{WEIGHT\_COMP}}
+\newcommand{\wt}{\texttt{WEIGHT}}
+\newcommand{\nv}{\mathrm{NVSS}}
+\newcommand{\mv}{\mathrm{MV}}
+\newcommand{\F}{F_{2.1}}
+\geometry{headheight=27pt}
+\linespread{1.045}
+\begin{document}
+\paperhead{MEASUREMENTS \enspace / \enspace SPECTROSCOPIC SELECTION}{How DESI completeness weights change ACT microwave stacks of luminous red galaxies}
+
+\begin{summary}
+Does correcting for spectroscopic incompleteness matter for an average microwave profile? We change the relative weights of observed DESI DR1 galaxies while preserving local totals in sky position, redshift and survey coverage. At 968,105 luminous red galaxies, the mean ACT--Planck DR6.02 Compton-$y$ signal relative to survey randoms in a compensated $2.1\arcmin$ aperture rises from $21.37$ to $30.85$ in units of \unit. The paired increase is $9.48\pm0.79$, or $44.4\%$ (pointwise 95\% interval $35.5$--$55.6\%$). A model of the changing radio-source population predicts a decrease. Excluding positions within $126\arcsec$ of a radio source leaves an increase of $8.91\pm0.84$. An exact expansion in differences between weight classes attributes $88.2\%$ of the galaxy change to comparisons involving completeness weights of at least three. On 260,847 galaxies with usable ACT lensing coverage, a common broader angular filter gives positive changes in both $y$ and convergence. Tests of proportionality between successive class increments depend on the filters. The common-filter data have low power to resolve the discrepancy seen with different windows. These quantities measure the sensitivity of an observed stack to the choice of weights. Estimating the pressure of the missing targets requires additional assumptions.
+\end{summary}
+
+\section{A measurable consequence of fibre competition}
+A spectroscopic survey must choose between targets that compete for a fibre. If an observed galaxy stands in for other targets, the corresponding upweight can also give extra leverage to lines of sight through dense environments. Compensating an aperture removes a spatially constant background. It leaves a correlation between that weight and a localized field.
+
+The effect matters when interpreting a mean profile per galaxy. One analysis may count every usable spectrum equally, another may try to recover the target population. Even if both analyses match their redshift distributions and survey coverage, the two estimates can differ. We measure that difference directly, then ask how much radio selection and projected mass can explain. We keep the published maps fixed throughout.
+
+A useful limiting case is a survey in which every target in a stratum has the same completeness factor. Local normalization must then give exactly the original profile, however incomplete the stratum. A measured change requires variation in completeness within strata and an association of that variation with the filtered sky.
+
+\newpage
+\section{Data and sample definition}
+\subsection{Selection and the projected sky}
+The DESI large-scale structure catalogues \cite{desi,ross} record the inverse completeness associated with targets competing for a location. We use the released factor $C=$ \comp. The catalogue also records coverage of the tile grouping, and the combined weight contains further corrections. Studies of fibre assignment have quantified effects on clustering and on galaxy correlations with lensing \cite{bianchi,makiya}. Measurements of galaxy clustering in regions selected by $y$ \cite{rash} motivate checking the converse selection here. We evaluate the covariance of $C$ with an aperture at each site.
+
+The thermal Sunyaev--Zel'dovich (tSZ) effect traces the line integral of electron pressure $P_e$. In the nonrelativistic limit $y=\sigma_{\rm T}\int P_e\,dl/(m_ec^2)$, with $dl$ proper distance, $\sigma_{\rm T}$ the Thomson cross section and $m_e$ the electron mass \cite{liu}. Hot massive objects can have considerable leverage on a mean $y$ profile. A stack on a component-separated map also measures any residual emission correlated with the positions.
+
+Spectroscopic galaxy stacks with ACT \cite{moore} and analyses of their sensitivity to radio emission \cite{gralla,battaglia,zhao} motivate the angular and radio cuts. Galaxy correlations with CMB lensing constrain projected structure \cite{kim}. A mean at galaxy positions uses a single catalogue weight, even when the map is a reconstruction from products of sky fields. Pair-inclusion weights for galaxy clustering answer a different counting question.
+
+\subsection{Fixed objects and sky coverage}
+Use positive-weight DR1 clustering entries in both Galactic caps. Sample A consists of luminous red galaxies (LRGs) at $0.45\le z<1.05$. A prior study required a second LRG between $4\arcmin$ inclusive and $7\arcmin$ exclusive, at any redshift in the $0.4<z<1.1$ parent. We inherit this requirement. Only 7,010 of 1,184,599 eligible LRGs lack such a neighbour before source and inpaint cuts. E contains emission-line galaxies (\texttt{ELG\_LOPnotqso}) at $0.8<z<1.6$ without this restriction. R uses the first DR1 LRG random catalogue in each cap with the A redshift range and no neighbour cut. The randoms inherit sampled redshifts and weights from data \cite{ross}. They supply an LRG survey reference. The E comparison uses the same R and has no dedicated ELG selection correction.
+
+Require $-34.5^\circ\le\delta<23^\circ$, $|b|>20^\circ$, and separation exceeding $10\arcmin$ from catalogued ACT clusters \cite{clusters}. On the native ACT--Planck grid \cite{coulton,lambda}, require footprint values above 0.99 throughout $16\arcmin$ and clear source and inpaint masks to $3.7\arcmin$. These cuts retain 968,295 A and 1,266,818 E before the common support restriction. They favour sightlines without flagged sources or known rich clusters. Each population includes a wide range of projected environments.
+
+\newpage
+\section{A change of measure at fixed local totals}
+Partition the sky into declination strips of width $6^\circ$, each with the nearest integer to $60\cos\delta_{\rm mid}$ cells in right ascension. Within a cell use two depth classes, \texttt{NTILE} below three and at least three. Start with 394 groups in 238 cells. Retain each group $g$ with at least 20 sites in each of A and E and survivors in both beyond $144\arcsec$ of an NVSS component \cite{nvss}. In the resulting 392 groups in 236 cells fix
+\begin{equation}
+ W_g \ \propto\ \frac{2n_{Ag}n_{Eg}}{n_{Ag}+n_{Eg}}, \qquad \sum_g W_g=1.
+\end{equation}
+The harmonic mean limits the influence of groups poorly represented in either galaxy sample. Counts refer to the sample before radio cuts. We use this shared distribution throughout the initial comparisons, including for R.
+
+\subsection{Local normalization}
+Within each population $T$ subdivide $g$ into strata $h$ by cap, exact \texttt{NTILE}, exact \texttt{FRAC\_TLOBS\_TILES} and $\lfloor10z\rfloor$. Set $u_i=C_i/\bar C_h$ using the arithmetic mean. Let $w_i=W_g/n_{Tg}$ and let $F_i$ denote a filtered map. Our main estimand is the difference between the following changes at galaxies and at survey randoms.
+\begin{equation}\label{eq:change}
+ \Delta_T F=\sum_{i\in T}w_i(u_i-1)F_i
+ =\sum_{h\subset T}\frac{M_h}{\bar C_h}\cov_h(C,F), \qquad
+ M_h=\sum_{i\in h}w_i.
+\end{equation}
+The covariance divides by $n_h$. Each stratum keeps mass $M_h$. A constant $C$ gives zero change, even at a large mean $C$. After a radio cut we keep the original $u$ and $W_g$, separately normalizing each set of surviving weights within $g$. Stratum totals can then change.
+
+\medskip
+\begin{center}
+\captionof{table}{Support of the local estimator. The varying column counts sites in strata containing multiple $C$ values. The mass moved is $\sum_i w_i |u_i-1|/2$.}\label{tab:support}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Population & Sites & Strata & Singletons & Varying & Mass moved\\
+\midrule
+LRGs (A) & 968,105 & 83,207 & 18,832 & 821,412 & 11.43\%\\
+ELGs (E) & 1,266,645 & 190,464 & 51,510 & 1,114,563 & 18.72\%\\
+Randoms (R) & 6,411,503 & 110,122 & 8,975 & 6,341,184 & 17.87\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The effective numbers $1/\sum_i(w_iu_i)^2$ are 833,402, 960,308 and 4,411,076. Correlations between sightlines limit their use for estimating errors.
+\newpage
+\section{A large change in the red-galaxy stack}
+Define $F_a$ as the mean map in a disk of radius $a$ less the mean in the adjacent annulus extending to $\sqrt{2}a$. We use native $0.5\arcmin$ pixel centres and weight by spherical pixel area. For $a=2.1\arcmin$ the two regions have equal area in the flat-sky limit. We report dimensionless Compton-$y$ in units of \unit. ACT--Planck DR6.02 uses needlet internal linear combinations with a nominal $1.6\arcmin$ Gaussian beam \cite{coulton,lambda}. This beam is part of the observable.
+
+\medskip
+\begin{center}
+\captionof{table}{Mean $\F$ with unit and locally normalized weights. Errors on levels and changes use paired spatial deletions. Rounding can affect differences. The lower rows impose the NVSS exclusion on every sample.}\label{tab:levels}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Radio cut & Sample & Unit & Local & Change\\
+\midrule
+None & A & $21.20\pm1.74$ & $31.12\pm1.98$ & $9.92\pm0.72$\\
+None & R & $-0.17\pm0.88$ & $0.27\pm0.99$ & $0.43\pm0.35$\\
+None & A$-$R & $21.37\pm1.80$ & $30.85\pm2.03$ & $9.48\pm0.78$\\
+None & E$-$R & $-7.46\pm1.64$ & $-6.40\pm1.75$ & $1.07\pm0.80$\\
+\midrule
+$126\arcsec$ & A & $52.07\pm1.95$ & $61.17\pm2.14$ & $9.10\pm0.77$\\
+$126\arcsec$ & R & $27.76\pm1.07$ & $27.96\pm1.15$ & $0.19\pm0.37$\\
+$126\arcsec$ & A$-$R & $24.31\pm1.97$ & $33.21\pm2.13$ & $8.91\pm0.84$\\
+$126\arcsec$ & E$-$R & $-8.48\pm1.78$ & $-6.49\pm1.92$ & $1.99\pm0.94$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+At A$-$R the stack increases by $44.4\%$. A paired Fieller construction gives pointwise 95\% limits of $35.5$ to $55.6\%$. After a radio cut the estimate is $36.7\%$ with limits of $28.5$ to $46.8\%$. These ratios were chosen after seeing the absolute changes. The negative E$-$R baseline warrants caution even for a thermal interpretation of the sign.
+
+\subsection{Which weight matters?}
+Replacing $C$ by the full \wt{} within $h$ gives $9.48\pm0.78$ at A$-$R. Using $\wt/C$ gives $0.01\pm0.03$. With the full weight normalized only in $g$, the shift reaches $11.39\pm0.90$. This also allows movements across fine strata. The weight substitutions have different denominators and need not add.
+
+The paired errors are small because the configurations share sky and objects. Using a regional cell bootstrap gives 0.786 on the primary change, compared with a deletion error just below 0.785. Appendix~\ref{app:errors} describes the uncertainty calculations.
+\newpage
+\section{Can the new radio-source mixture explain the shift?}
+Each new weight changes the probabilities of lying near radio components. At $1.4$ GHz, NVSS resolves only part of the radio sky. We first ask what the measured change in that mixture would predict with a fixed empirical microwave profile per class.
+
+\subsection{Prediction across the survey}
+Split cells by midpoint right ascension into $[90^\circ,270^\circ)$ (middle) and the remainder (outer). The 108 and 130 training cells are separated across regions by at least $28.9^\circ$, allowing for cell extent. Train on unweighted R in the opposite region. Use the mean $\F$ in each class relative to the open class beyond $144\arcsec$. The upper edges in nearest separation are 5, 10, 15, 20, 30, 45, 60, 72, 126 and $144\arcsec$. Split each finite bin by integrated flux density of the nearest component at 5, 10 and 20 mJy and by whether a second component lies within $144\sqrt2$ arcsec.
+
+For each of the 80 classes $k$, multiply its fitted profile $f_k$ by the change in class probability $\delta p_{Tgk}$. Sum $\sum_g W_g \sum_k f_k\delta p_{Tgk}$ with the appropriate training region for each $g$. Subtract the analogous prediction for R. A constant offset common to all classes, including the open class, cancels. This model permits shifts in class fractions. It assumes the conditional field contrast is transferable between samples and regions.
+
+\medskip
+\begin{center}
+\captionof{table}{Effects of local weighting with simultaneous 95\% intervals over eight contrasts. Incidence is in percentage points within $126\arcsec$, other rows in \unit. Interaction is the weighting effect after the radio cut less that before.}\label{tab:forecast}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Observable & A$-$R & E$-$R\\
+\midrule
+Incidence & $0.581\,[0.505, 0.656]$ & $0.339\,[0.290, 0.389]$\\
+Field & $9.48\,[7.40, 11.57]$ & $1.07\,[-1.06, 3.19]$\\
+Field less prediction & $10.93\,[8.80, 13.06]$ & $1.70\,[-0.42, 3.82]$\\
+Interaction & $-0.57\,[-1.76, 0.61]$ & $0.93\,[-0.13, 1.99]$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The predicted changes are $-1.45\pm0.08$ and $-0.63\pm0.05$. More frequent radio neighbours predict a decrement. At A$-$R the measured change has the opposite sign. At E$-$R the joint intervals include zero for the field, discrepancy and interaction. These estimates have different galaxy selections and different weighting distributions.
+\newpage
+\subsection{Separating the hit fraction from the fields at fixed selection}
+\fig{radio_completeness}{Weighting and radio selection. The levels use the same reference prescription before and after exclusion. Panel b shows six tests with the joint intervals in Table~\ref{tab:forecast}. Elsewhere bars show 1.96 spatial deletion errors. Predictions use training regions disjoint from each test region.}{fig:radio}
+
+For a simpler check, let $p$ be the fraction with a hit inside $126\arcsec$ and let $H,L$ be the hit and clear field means in a group. Denote averages over the two weight choices by bars and weighted less initial quantities by $\delta$. Expanding $pH+(1-p)L$ gives
+\begin{equation}
+ \delta F=\delta p(\bar H-\bar L)+\bar p\,\delta H+(1-\bar p)\,\delta L.
+\end{equation}
+An empty hit class contributes zero to both hit terms. Averaging over groups and subtracting R gives $-0.88\pm0.06$, $3.22\pm0.41$ and $7.14\pm0.67$ for A. The three terms are correlated. The composition term is again negative. Most of the increase occurs within the clear sample. Even excluding every site inside $144\arcsec$ leaves $8.57\pm0.82$. Fainter radio sources, emission at larger distances and changes in host environments at fixed radio class remain possible.
+\newpage
+\section{Sky position and the amount of weight transferred}
+\fig{radio_increment}{Direct LRG changes, without subtracting R. Joint intervals appear in a and c. In b, labels denote tile classes. In d, bars are 1.96 deletion errors. Forty-three sites with $C=9$ to 11 beyond the plotted range together contribute $0.12$.}{fig:tiles}
+
+The A$-$R change is $4.82\pm0.76$ in the middle region and $16.25\pm1.29$ in the outer region. The share in areas with at most two tiles is $24.90\%$ and $72.43\%$, respectively. Balancing this binary depth across regions by harmonic mass gives a common $52.28\%$ share. The difference shrinks from $11.43$ to $6.95$ (joint 95\% interval $2.40$ to $11.50$). Geography still matters.
+
+In A alone the changes are $19.68$, $14.49$, $7.34$ and $2.45$ at one, two, three and at least four tiles. The fraction of initial mass transferred falls from $20.76\%$ to $3.95\%$. Dividing the shift by this fraction gives the field difference between recipients and donors weighted by the amounts gained and lost. Both the amount moved and the contrast it samples can vary with depth. These comparisons do not isolate an effect of tile placement.
+\newpage
+\section{Where does the change come from?}
+\subsection{An expansion in weight classes}
+At the LRG positions, $C$ takes integer values from 1 to 11. In stratum $h$, write $p_c$ for the fraction with $C=c$ and $\mu_c$ for their mean field. Draw two positions independently with replacement. Half the expectation of their weight difference times their field difference is $\cov_h(C,F)$. Grouping by unordered class pair gives
+\begin{equation}\label{eq:pair}
+ \Delta_h F = \sum_{a<b}\frac{p_a p_b(b-a)}{\bar C_h}(\mu_b-\mu_a),
+ \qquad \Delta_A F=\sum_h M_h\,\Delta_h F.
+\end{equation}
+Terms with an absent class vanish. Every term is invariant to an arbitrary additive offset in that stratum. This expansion does not require matching individual galaxies in physical space. High-weight sites influence the result through their frequency, the weight interval and the field difference. Each can vary with coverage.
+
+\medskip
+\begin{center}
+\captionof{table}{Three summaries of $\F$ in A. The top block partitions the direct change by the higher weight in a pair. The middle block drops every site above a threshold, recomputing local means. The last block compares three exact classes on their shared support. Intervals are simultaneous over these nine entries.}\label{tab:pairs}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Calculation & Comparison & Estimate and 95\% limits & SE\\
+\midrule
+Pair contribution & $b=2$ & $1.17\,[0.36, 1.98]$ & 0.31\\
+Pair contribution & $b=3$ & $3.64\,[2.69, 4.59]$ & 0.36\\
+Pair contribution & $b\ge4$ & $5.11\,[3.83, 6.39]$ & 0.49\\
+\midrule
+Exclusion & $C\le2$ & $1.45\,[0.43, 2.48]$ & 0.39\\
+Exclusion & $C\le3$ & $5.26\,[3.81, 6.71]$ & 0.55\\
+Exclusion & $C\le4$ & $7.11\,[5.48, 8.74]$ & 0.62\\
+\midrule
+Common support & $2-1$ & $13.89\,[-5.78, 33.56]$ & 7.48\\
+Common support & $3-2$ & $84.30\,[54.76, 113.84]$ & 11.24\\
+Common support & $(3-2)-(2-1)$ & $70.41\,[28.55, 112.26]$ & 15.93\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Just 57,351 sites have $C\ge3$. They carry $5.22\%$ of the initial mass. Together, comparisons involving them supply $88.2\%$ of the galaxy change (pointwise 95\% Fieller limits $82.8$ to $94.0\%$). A change of field origin within $h$ cannot affect this particular share. Alternative questions about influence yield other percentages.
+\newpage
+\subsection{Removing, clipping or comparing the same classes}
+\fig{radio_tail}{A small population can matter through many different class comparisons. Panel a uses the simultaneous limits of Table~\ref{tab:pairs}. Other bars represent 1.96 deletion errors. The two increments in d share the middle class.}{fig:tail}
+
+After dropping $C\ge3$ and renormalizing the remaining initial masses, only $14.7\%$ of the full change remains. Capping $C$ at two on the original positions instead gives $4.34\pm0.43$, three times the change under exclusion. Giving each site credit for $w_i(u_i-1)(F_i-\bar F_h)$ assigns $77.4\%$ to $C\ge3$. This convention counts one side of a comparison across the threshold.
+
+To test linearity, retain the 13,839 strata containing all of $C=1,2,3$. Weight each by its initial mass per object times the harmonic mean of the three counts. The same normalized masses give means $2.09$, $15.98$, $100.28$. The second difference is $70.41$ (Table~\ref{tab:pairs}). Truncating individual measurements at $\pm5\times10^{-6}$ affects 6,210 sites and leaves $69.93\pm15.66$. These strata preferentially sample shallow coverage. Their curvature describes conditional field means and does not establish a physical threshold at $C=3$.
+\newpage
+\section{A failed prediction in northern convergence}
+\fig{tail_lensing}{Northern Planck PR4 convergence and completeness. The primary test asked for positive changes. The first increment exceeds the second. Bars show 1.96 spatial errors. The first two panels use different samples and units. Panel d varies the upper multipole.}{fig:north}
+
+If enhanced $y$ at $C=3$ simply traces a similar increase in projected mass, we might expect a positive second difference in convergence. We specified the sign before testing the class increments on 500,579 previously studied LRGs at $25^\circ<\delta<75^\circ$ outside the ACT footprint. Use Planck PR4 \cite{carron}, uniform initial weights, and 8,040 common strata in 140 cells. The parent has $0.4<z<1.1$. Appendix~\ref{app:filters} gives the filter.
+
+In units of $10^{-3}$, the two increments are $3.689\pm0.865$ and $0.157\pm1.194$. The second difference is $-3.532\pm1.749$, with one-sided $p=0.977$ in the specified direction. The sign prediction fails. Nevertheless, the direct weighting response is $0.761\pm0.112$. Pairs with $b\ge3$ supply $0.499\pm0.088$. Their excess over the remaining pairs is sensitive to block size and can be mimicked at some displaced positions. The sky, selection and angular filters have all changed relative to the $y$ test.
+\newpage
+\section{The same galaxies in two different angular windows}
+\fig{tail_shape}{Red-galaxy class means and increments on common ACT sightlines. Panels a and b show 1.96 deletion errors. Panel c rescales each vector by a scalar for display, with marginal 95\% ellipses. The full covariance enters panel d.}{fig:shape}
+
+We return to A. For ACT DR6 v1 minimum-variance (MV) convergence \cite{mat,qu,actkap}, require mask values above 0.99 at the centre and at least four of ten offset controls. Use central convergence less the control mean with the northern filter, denoted $K$. The $y$ observable remains $\F$. Of 575,662 surviving sites, 9,657 strata contain all three weight classes, with 230,844, 69,155 and 26,295 sites in those classes across 164 contributing cells.
+
+At these same galaxies, the first step dominates for $K$ and the second for $\F$ (Table~\ref{tab:steps}). On the full 575,662 sites, the direct changes are $10.86\pm0.96$ in $y$ and $0.588\pm0.080$ in $K$ in the respective scaled units. Two positive responses can coexist with a difference in which weight class supplies most of the increase. To quantify that difference we test proportionality of the increments, allowing a free conversion factor.
+\newpage
+\subsection{A test that allows either increment to vanish}
+\begin{center}
+\captionof{table}{Class increments on the original ACT lensing selection with joint 95\% intervals over six quantities. Use \unit{} for $y$ and $10^{-3}$ for $K$.}\label{tab:steps}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Step & $y$ at $2.1\arcmin$ & Low-pass $K$\\
+\midrule
+$2-1$ & $9.22\,[-14.26, 32.71]$ & $3.042\,[1.662, 4.421]$\\
+$3-2$ & $78.19\,[44.96, 111.42]$ & $0.381\,[-1.682, 2.444]$\\
+Second less first & $68.96\,[20.34, 117.59]$ & $-2.661\,[-5.502, 0.181]$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Let $a$ and $b$ denote the two vectors of successive steps in $y$ and convergence. Stack them as $x=(a^\top,b^\top)^\top$ and estimate their joint covariance $S$. If the population vectors are collinear, some line through the origin contains both. For each angle $\theta\in[0,\pi)$, set $v=(-\sin\theta,\cos\theta)$ and $P_\theta=I_2\otimes v$. Compute
+\begin{equation}\label{eq:rank}
+ Q_*=\min_\theta (P_\theta x)^\top (P_\theta S P_\theta^\top)^{-1} P_\theta x .
+\end{equation}
+At a true common direction the quadratic form converges to $\chi^2_2$ under a multivariate central limit approximation with consistent covariance. The minimum is no larger. The two-degree tail at $Q_*$ gives a conservative asymptotic bound, using the logic of projection tests \cite{dufour}. The null includes reversed directions and a zero vector. We avoid dividing by a noisy estimated response.
+
+For numerical stability use two equivalent normal vectors $(1,t)$ and $(t,1)$ with $|t|\le1$. In each chart the objective is a ratio of quartic polynomials. The derivative numerator has degree at most six. We evaluate its real stationary points and the joins between charts. A scan at 4,096 angles followed by continuous minimization checks the result. Inverting the fixed-direction inequality gives all accepted lines, including disconnected sets.
+
+For these fields $Q_*=15.87$ at $54.90^\circ$, giving a bound of 0.00036. As a second diagnostic we compare to the unprojected quadratic distance of each centred four-dimensional bootstrap draw. This dominates the projected distance at any fixed angle for the same covariance. In 19,999 draws, 63 reach the observed minimum, giving 0.0032 after adding one to numerator and denominator. Leaving one cell out at fixed covariance gives minima from 13.16 to 17.61.
+
+The bootstrap diagnostic ranges from 0.0032 to 0.04975 across seven grids. It rises to 0.653 at a $1.2\arcmin$ aperture, and to 0.263 with three infrared constraints at $2.1\arcmin$. At $2.4\arcmin$ in the standard product it is 0.0075. The comparison is sensitive to both filtering and map choice.
+\newpage
+\subsection{Does one region dominate?}
+\fig{tail_regions}{Increments by region, deletion sensitivity and rejection frequency with synthetic proportional inputs. The first two panels use joint limits over six quantities per row. The rightmost bars in d show Monte Carlo uncertainty.}{fig:regions}
+
+On A the middle and outer regions coincide with North and South Galactic Cap membership. We balance the regions to shares of 58.02, 30.92 and 11.06 per cent at one, two and at least three tiles. In the outer region the $y$ increments become $0.94$ and $101.57$, and the $K$ increments $4.005$ and $-0.663$. The matched middle estimates are $25.08$, $42.51$, $1.624$ and $2.349$.
+
+Test proportionality in each region and equality of all four components across regions, before and after matching. With Holm correction over six comparisons, the matched outer bootstrap diagnostic is 0.0003 and the matched equality test gives 0.229. Evidence against proportionality within a region does not establish a regional difference. On a shifted $24^\circ$ grid the corrected outer value rises to 0.146. In simulations with symmetric independent cell errors and fitted proportional means, the nominal 5\% test rejects in 1.58\% of outer trials at $6^\circ$ and 5.07\% with eleven shifted $24^\circ$ blocks.
+\newpage
+\section{A compact filter for comparing angular scales}
+\fig{tail_window}{Compensated weight with support to $15\arcmin$ and its multipole response. The original selection and the additional source cuts are shown separately. The broad filter gives similar adjacent-step changes between the standard and single-constraint products.}{fig:kernel}
+
+An aperture with substantial high-multipole response can give different results in products with different effective resolution. We design a second, broader weight $U$ with compact support, zero angular mean and zero value and slope at its $15\arcmin$ edge. We maximize energy in $500\le\ell\le3000$ in a finite polynomial basis, following spherical concentration methods \cite{simons}. The first zero is at $4.505\arcmin$ and the response peaks at $\ell=1759$. The continuous kernel has $99.974\%$ of its energy in the target band. The sky controls how much signal lies there.
+
+Keep the original footprint cut and require clear source and inpaint masks to $15\arcmin$. The science pixel grid differs from the mask grid by half a row. Require both bracketing rows to be clear at every contributing pixel. Of 478,813 sites with the larger clear cap, 472,176 pass this test. Of these, 272,246 also pass the ACT convergence centre and control requirements.
+\newpage
+\subsection{The response changes with product and aperture}
+\fig{tail_transfer}{A test of the difference between single-infrared-constraint and standard $y$. Red squares indicate the sample used for the sign prediction. Intervals for the two apertures and their difference are simultaneous within each row. Panel d uses a separate family. The vertical mark near 11,000 in a is a file-specific diagnostic.}{fig:transfer}
+
+Let $D_W=\Delta_A W(y_{\rm single}-y_{\rm standard})$ for $W=\F$ or $U$. On the 272,246 sites with lensing controls, the single cosmic infrared background (CIB) constraint raises the response by $4.13$ at $2.1\arcmin$ and lowers it by $0.69$ in $U$. We identified this pattern after inspecting both filters. We predicted the same two signs with simultaneous 95\% intervals excluding zero on the 199,930 complementary sites.
+
+This prediction fails its declared test. In the complement $D_{\F}=1.34$ with limits $-0.20$ to $2.89$, and $D_U=-0.45$ with limits $-0.66$ to $-0.23$. Their difference is $1.79$ with limits $0.24$ to $3.34$. Seventy-three cells contribute to both samples. Removing even the overlap of the $15\arcmin$ disks gives a difference of $1.67$ with limits $-0.02$ to $3.35$. Both tests use the same survey and processing.
+\newpage
+\section{Matching the operators on the observed maps}
+\fig{tail_matched}{Direct weighted changes and the adjacent-increment comparison with the same angular weights on microwave and convergence maps. Panels a and b show 1.96 deletion errors. In d, synthetic shifts are added to centred bootstrap draws at fixed covariance.}{fig:matched}
+
+Apply $U$ to both products. Synthesize ACT convergence over $2\le L\le3000$ with a $1.6\arcmin$ Gaussian beam on the microwave grid. Use the same spherical distances, pixel areas and separate normalizations of the positive and negative lobes. A padded mask cut (Appendix~\ref{app:filters}) leaves 260,847 sites. The class comparison uses 5,391 common strata.
+
+The successive broad $y$ increments are $19.78\pm12.75$ and $57.69\pm21.29$, the matched MV increments $6.25\pm2.59$ and $-1.95\pm3.88$. Equation~\eqref{eq:rank} gives $Q_*=3.878$, an upper bound of 0.144 and a bootstrap diagnostic of 0.418. The result is inconclusive. With these positions and the two original filters the corresponding probabilities are 0.0117 and 0.0623. Changing selection alone weakens the earlier discrepancy. Changing the filters also alters both the estimand and the statistical precision.
+\newpage
+\subsection{What the common aperture does resolve}
+The direct change uses every selected site. Each stratum contributes whenever its completeness weights vary, even if it lacks one of the three adjacent classes. Write $A_{12}$ for the $a=1,b=2$ term in equation~\eqref{eq:pair} and $B$ for all pairs with $b\ge3$, averaging each over strata. Table~\ref{tab:common} shows their sum and the signed share $B/(A_{12}+B)$. The share can exceed unity if the contributions have different signs.
+
+\medskip
+\begin{center}
+\captionof{table}{Direct effects on 260,847 identical sites. The first four rows use $10^{-9}$, the reconstructions $10^{-3}$. Intervals for the changes are simultaneous over nine fields. The share has separate pointwise Fieller limits in per cent. All real indicates no finite constraint.}\label{tab:common}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Field & Change and 95\% limits & Share and 95\% limits\\
+\midrule
+Standard $y$, $2.1\arcmin$ & $12.88\,[9.25, 16.51]$ & $90.9\,[80.7, 101.6]$\\
+Standard $y$, broad & $11.47\,[7.28, 15.67]$ & $75.0\,[63.8, 86.7]$\\
+One CIB constraint, broad & $10.76\,[6.59, 14.92]$ & $75.5\,[63.5, 88.2]$\\
+Three constraints, broad & $11.65\,[4.95, 18.36]$ & $75.9\,[60.7, 94.4]$\\
+\midrule
+Minimum variance & $1.229\,[0.544, 1.915]$ & $71.6\,[52.7, 90.7]$\\
+Temperature only & $1.300\,[0.546, 2.054]$ & $65.8\,[45.5, 85.1]$\\
+Polarization only & $0.705\,[-1.669, 3.079]$ & All real\\
+Curl & $-0.016\,[-0.545, 0.514]$ & All real\\
+Frequency difference & $-0.050\,[-0.317, 0.218]$ & All real\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Among these LRGs 19,801 have $C\ge3$. Across seven grids the lower limits on the total change remain above 6.89 in broad $y$ and 0.48 in MV convergence. Polarization alone gives little information. Neither null reconstruction resolves a change. In a separate simultaneous family of twelve component contrasts, $B-A_{12}$ is $5.73$ [$1.65$, $9.81$] for broad $y$ and $0.531$ [$-0.150$, $1.212$] for MV. The stronger claim of dominance in both maps depends on which uncertainty statement is used.
+
+On these broad maps the two vectors $(A_{12},B)$ give $Q_*=0.109$. Their estimated proportions are compatible. There is no evidence here for a universal ratio of gas to mass, even for the selected galaxies. These are noisy, projected, compensated observables with different physical kernels.
+\newpage
+\section{Interpretation and limits}
+\subsection{How much agreement can we infer?}
+Take the four increments from Table~\ref{tab:steps}, $(9.22,78.19,3.04,0.38)$, in the units given there. Add that vector to 1,999 centred draws of the common-aperture errors, retaining the covariance and test thresholds. The projected test rejects in only $6.9\%$ of trials, with Monte Carlo error about 0.6 percentage points. At twice and four times the amplitude the rejection rates are $36.8\%$ and $96.8\%$. This exercise measures sensitivity conditional on the measured scatter. The assumed amplitudes have no physical transfer model between apertures. Low power limits the interpretation of Figure~\ref{fig:matched}.
+
+\subsection{Foregrounds and angular response}
+The original A$-$R change is $12.09\pm0.92$ in a $y$ map with one CIB constraint and $7.54\pm0.85$ with three. In a microwave temperature product projecting out the tSZ spectrum, we measure $33.12\pm6.23$ nK. This is evidence for weight-dependent structure outside the standard $y$ observable. The literature on ACT galaxy stacks \cite{liu,moore,zhao} provides further reasons to consider radio emission and dust. The maps share channels, beams and residuals.
+
+The single CIB model uses $(\beta,T)=(1.4,24\,{\rm K})$. The three-constraint product uses $(1.7,10.7\,{\rm K})$ and two spectral derivatives. The change involves both the assumed spectrum and the constraints. In the broad window on the original 272,246 sites, going from standard to single constraint changes the two successive class increments by $-2.43\pm0.86$ and $-2.94\pm1.16$. Their difference is $-0.51\pm1.68$. A shift in both steps can leave the inferred curvature nearly unchanged.
+
+Correlation between maps also explains how a small product difference can be better determined than the profile itself. For example the first-step standard and single-constraint estimates are $22.14\pm12.81$ and $19.70\pm12.74$. Recomputing their difference on each common spatial draw removes much of the shared fluctuation.
+
+Identical pixel weights remove an avoidable mismatch. ACT lensing and $y$ remain different measurements. Reconstruction normalization, spatial masks, residual foregrounds, correlated instrument noise and mode cuts can change the effective transfer. We lack end-to-end simulations of both products with the same selected objects. The lensing archive cautions against uniform accuracy over the full released band \cite{actkap}. Small numerical integration errors cannot establish that physical calibration.
+\newpage
+\subsection{What a completeness response can tell us}
+Equation~\eqref{eq:change} holds even in a survey with perfectly calibrated marginal counts. Suppose the observed member of a competing set has a field value representative of the entire set. Giving that member more weight could restore the average of the full target list. The more crowded sets might have much larger field means, generating a large response under exactly this favourable assumption. If observed and unobserved members differ systematically, a similar measured response could coexist with residual bias.
+
+The $C$ assigned by the catalogue can reflect targets at several redshifts. The recorded competition depends on geometry and assignment procedures \cite{ross}. Stratifying on the measured redshift of the successful spectrum does not fix the redshifts of the competitors. Even a measurement of the complete projected matter distribution would leave ambiguity about its association with the selected galaxy. A causal test would require additional information, for example a deeper spectroscopic sample of the missing targets, or repeated assignment on mocks that jointly model the relevant microwave and mass fields.
+
+\subsection{A practical reporting prescription}
+For a mean microwave profile, publish the unit-weight and science-weight stacks, their difference and a matched random comparison. Hold the sky distribution and redshift bins fixed in an auxiliary local comparison. Report the mass transferred and the fraction of the change involving the largest weights. Check what is lost by clipping and by removal. Report those as distinct operations. Where a selection removes large coherent areas of sky, repeat the comparison on common support before drawing conclusions about angular response.
+
+\section{Conclusions}
+Local completeness weighting raises the measured $2.1\arcmin$ LRG signal relative to randoms by $(9.48\pm0.79)\times10^{-9}$ in Compton-$y$. The shift persists beyond a radio exclusion and is concentrated in comparisons involving $C\ge3$. Variation across survey depth and sky limits extrapolation of the fractional change to other stacks.
+
+A low-pass lensing measurement and a compact microwave aperture emphasize different increments in $C$ on the same galaxies. With a common broader operator the overall effects in $y$ and convergence are both positive. The class increments remain too uncertain to determine whether the responses are proportional. Measurements of missing targets and realistic joint simulations are needed to translate this estimator sensitivity into a correction for a physical pressure profile.
+\newpage
+\appendix
+\section{Uncertainty and influence calculations}\label{app:errors}
+\subsection{Spatial covariance}
+For the ACT comparisons, sample geographic cells with replacement independently within each of the two regions. Move all populations, weights, apertures and map products together. Recompute denominator sums and any fitted radio profiles in each draw. Leave in cells of zero target mass when they are in the original design. The $6^\circ$ design has 238 cells. Coarsen by assigning their midpoints to grids of nominal widths 12, 18 and $24^\circ$ with zero and half-width offsets. This assesses sensitivity to scale and origin. We cannot determine the effect of sky modes larger than the footprint by this procedure.
+
+Use 19,999 draws. For a family of contrasts with estimates $d_j$ and bootstrap standard deviations $s_j$, take the 95th percentile $q$ of the largest standardized absolute displacement within each draw. Quote $d_j\pm q s_j$ over the indicated family. In the first family $q=2.650$. On the shifted $24^\circ$ grid five draws lacked a training category. We reran after a count audit, omitting those draws jointly under the 1\% support-loss rule. A second seed with full support gives a lower endpoint of 6.02 against 6.03 for the A$-$R change. All primary-grid draws had support. For the regional rank comparisons and other stated adjustments use the Holm procedure \cite{holm} within each specified family.
+
+Deletion errors remove a cell at a time, accumulating covariance from the two regions. For a signed fraction with numerator $d$ and denominator $x$, the pointwise Fieller set \cite{fieller} contains all $r$ satisfying
+\begin{equation}
+ (d-rx)^2\le1.96^2(V_{dd}-2rV_{dx}+r^2 V_{xx}).
+\end{equation}
+Use paired deletion covariance for Table~\ref{tab:levels} ratios and joint bootstrap covariance for the matched shares. The set can be disconnected or unbounded.
+
+\subsection{Northern tests}
+For PR4 we use centred influences of $m$ cells on ratios of totals with the variance factor $m/(m-1)$ and directed Student tails on $m-1$ degrees of freedom. The three predictions were positive second step, positive curvature and larger high-class than low-class contribution. Holm-adjusted values are 0.896, 0.977 and 0.0377. The last comparison gives 0.094 to 0.105 on two $36^\circ$ grids with 10 to 14 blocks.
+\newpage
+\section{Angular operators and validation}\label{app:filters}
+\subsection{Convergence}
+For $K$ taper the multipoles with a half-cosine rise from 100 to 200, unit gain to 600 and a half-cosine fall to zero by 800. At fixed declination offset the right ascension by $\pm\{18,24,36,48,60\}$ arcmin divided by $\cos\delta$. Use the central value less the mean of at least four valid controls. Apply the relevant mask at every position. The northern sample lies at least $2.5^\circ$ from the positive ACT v1 lensing mask and uses cells of at least 300 eligible sites.
+
+For the common broad operator the displaced controls enter selection only. Require the lensing mask above 0.99 at all HEALPix centres within $15\arcmin$ plus the maximum HEALPix pixel radius, about $0.897\arcmin$. Of 350 audited caps, 285 passed. None of 812,734 contributing microwave pixels in accepted caps had an invalid underlying lensing mask. Eight double-precision sky syntheses agree with direct arbitrary-position evaluations to within $5.2\times10^{-11}$ at 256 sampled points per field.
+
+\subsection{Broad microwave and lensing aperture}
+Set $f=\sin^2(15\arcmin/2)$ and $x=\sin^2(\theta/2)/f$. Expand $U$ in $P_j(1-2x)$ for $1\le j\le16$ inside $x\le1$, zero outside. Removing the constant ensures compensation. Project out $U(1)=U'(1)=0$ and solve the symmetric eigenproblem for the maximum of
+\begin{equation}
+ \frac{f\sum_{\ell=500}^{3000}(2\ell+1)b_\ell^2}{\int_0^1 U^2\,dx},
+ \qquad b_\ell=\int_0^1 U(x)P_\ell(1-2fx)\,dx.
+\end{equation}
+Orient the central lobe positively and normalize each sign to unit absolute area, repeating the normalization on native pixels. An independent coordinate calculation at 376 sites agrees in pixel and failure counts and in $y$ to $10^{-16}$. The rms difference from applying $b_\ell$ directly to the smoothed MV coefficients is $1.109\times10^{-4}$ in convergence, $0.0333\%$ of the observed rms including noise.
+
+The integration check concerns the discrete approximation to a chosen kernel. It does not include beam errors or estimate the physical transfer of the reconstruction. Masks may themselves be informative about the environments removed.
+\newpage
+\section{Sensitivity checks and research record}
+\subsection{Spectral and angular tests}
+Strip power in the files motivates trial cutoffs 17,000, 11,000 and 4,000 for standard, single and triple products, respectively. The middle value is empirical for this file. The release assigns the generic 11,000 cutoff to two constraints \cite{lambda}. In a synthetic point profile with a nominal $1.6\arcmin$ Gaussian beam, lowering a sharp cutoff from 17,000 to 11,000 moves the $\F$ response from 0.2061 to 0.1991. For $U$, even a cutoff at 4,000 changes the full Gaussian response by only $0.052\%$. These are profile examples.
+
+Design two further filters concentrated on 3,500--7,000 and 11,500--16,500 by the same method, using degrees 16 and 36. In the complement the middle-band $D$ exceeds broad $D$ by $0.91$ [$0.05$, $1.77$]. The higher band's effect is unresolved. No single band is a complete decomposition of $\F$. Excluding NVSS components within $126\arcsec$ and recalculating local weights on the 160,185 remaining complementary sites gives $D_U=-0.414$ [$-0.654$, $-0.174$].
+
+\subsection{Selection of hypotheses}
+The sequence was adaptive. Earlier work identified an association of completeness with lensing and radio incidence. We then tested a radio explanation for the microwave response (\runid{e2bfb7f}), followed by the ratio and influence analyses. The class-pair design (\runid{0f66a5a}) preceded the northern prediction (\runid{09ff23f}). Its failure motivated the same-position comparison (\runid{e9faee1}). The cap split was evaluated after inspecting regional results. The sign test on complementary positions (\runid{d024e0d}) followed an exploratory two-filter comparison. The common operator (\runid{4d22fe2}) preceded the matched pair decomposition (\runid{574946d}). Intervals account for the specified statistical families only. No project-wide discovery probability is assigned.
+
+\subsection{Materials and status}
+The local project preserves design decisions, grouped estimates, negative results, code and input provenance. Start with \runid{reports/working\_papers.md} for the measurement reports and build instructions. Numerical rows of all six tables are checked against stored results. This independent working draft was developed with AI assistance. Authorship, survey credits, data access statements and scientific review remain open before submission.
+\newpage
+\linespread{1}\let\small\footnotesize
+\paperrefs
+\bibitem{desi} DESI Collaboration, M. Abdul Karim et al. (2025).
+\href{https://arxiv.org/abs/2503.14745}{Data Release 1 of the Dark Energy Spectroscopic Instrument}. arXiv:2503.14745.
+\bibitem{ross} A.~J. Ross et al. (2024).
+\href{https://arxiv.org/abs/2405.16593}{Construction of DESI large-scale structure catalogues}.
+\href{https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/}{DR1 LSS v1.5 files}.
+\bibitem{bianchi} D. Bianchi et al. (2024).
+\href{https://arxiv.org/abs/2411.12025}{DESI fibre assignment incompleteness and mitigation for two-point clustering}. arXiv:2411.12025.
+\bibitem{makiya} R. Makiya and T. Sunayama (2021).
+\href{https://arxiv.org/abs/2110.04883}{Mitigating fibre assignment effects on galaxy--lensing cross correlations}. arXiv:2110.04883.
+\bibitem{rash} M. Rashkovetskyi et al. (2025).
+\href{https://arxiv.org/abs/2508.20904}{Clustering of DESI galaxies split by thermal Sunyaev--Zel'dovich effect}. arXiv:2508.20904.
+\bibitem{moore} J.~E. Moore et al. (2026).
+\href{https://arxiv.org/abs/2609.08939}{Optical depths from ACT DR6 and DESI DR1 spectroscopic galaxies and optically selected clusters}. arXiv:2609.08939.
+\bibitem{gralla} M.~B. Gralla et al. (2014).
+\href{https://doi.org/10.1093/mnras/stu1592}{Millimetre emission and the Sunyaev--Zel'dovich effect associated with low-frequency radio sources}. MNRAS.
+\bibitem{battaglia} N. Battaglia, J.-B. Melin, J.~C. Hill and J. Bartlett (2026).
+\href{https://arxiv.org/abs/2607.08721}{ACT DR6 measurements of locally bright galaxies, radio contamination and excess Compton-$y$ signal}. arXiv:2607.08721.
+\bibitem{zhao} G. Zhao, A. Krolewski and N. Afshordi (2026).
+\href{https://arxiv.org/abs/2606.28099}{Thermal SZ cross-correlations with unWISE galaxies, radio contamination, dust and electron pressure}. arXiv:2606.28099.
+\bibitem{kim} J. Kim et al. (2024).
+\href{https://arxiv.org/abs/2407.04606}{Structure formation with ACT DR6 and DESI luminous red galaxies}. arXiv:2407.04606.
+\bibitem{clusters} ACT--DES--HSC Collaboration, M. Aguena et al. (2025).
+\href{https://arxiv.org/abs/2507.21459}{ACT DR6 Sunyaev--Zel'dovich selected galaxy cluster catalogue}. arXiv:2507.21459.
+\bibitem{coulton} W.~R. Coulton et al. (2024).
+\href{https://doi.org/10.1103/PhysRevD.109.063530}{High-resolution component-separated maps across one-third of the sky}. Phys. Rev. D, 109, 063530.
+\bibitem{lambda} ACT Collaboration.
+\href{https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_nilc_info.html}{DR6.02 needlet ILC maps and masks}. NASA LAMBDA.
+\bibitem{nvss} J.~J. Condon et al. (1998).
+\href{https://heasarc.gsfc.nasa.gov/W3Browse/radio-catalog/nvss.html}{NRAO VLA Sky Survey and HEASARC catalogue}. AJ, 115, 1693.
+\bibitem{carron} J. Carron, M. Mirmelstein and A. Lewis (2022).
+\href{https://arxiv.org/abs/2206.07773}{CMB lensing from Planck PR4 maps}. arXiv:2206.07773.
+\bibitem{mat} M.~S. Madhavacheril et al. (2023).
+\href{https://arxiv.org/abs/2304.05203}{ACT DR6 gravitational lensing map and cosmological parameters}. arXiv:2304.05203.
+\bibitem{qu} F.~J. Qu et al. (2023).
+\href{https://arxiv.org/abs/2304.05202}{ACT DR6 CMB lensing power spectrum and consistency tests}. arXiv:2304.05202.
+\bibitem{actkap} ACT Collaboration.
+\href{https://lambda.gsfc.nasa.gov/product/act/actadv_dr6_lensing_maps_info.html}{DR6 v1 lensing maps, masks and simulations}. NASA LAMBDA.
+\bibitem{dufour} J.-M. Dufour and M. Taamouti (2005).
+\href{https://doi.org/10.1111/j.1468-0262.2005.00618.x}{Projection-based statistical inference in linear structural models with possibly weak instruments}. Econometrica.
+\bibitem{simons} F.~J. Simons, F.~A. Dahlen and M.~A. Wieczorek (2006).
+\href{https://arxiv.org/abs/math/0408424}{Spatiospectral concentration on a sphere}. SIAM Review.
+\bibitem{liu} R.~H. Liu et al. (2025).
+\href{https://arxiv.org/abs/2502.08850}{Measurements of the thermal Sunyaev--Zel'dovich effect with ACT and DESI luminous red galaxies}. arXiv:2502.08850.
+\bibitem{holm} S. Holm (1979).
+\href{https://www.jstor.org/stable/4615733}{A simple sequentially rejective multiple test procedure}. Scandinavian Journal of Statistics, 6, 65--70.
+\bibitem{fieller} E.~C. Fieller (1954).
+\href{https://doi.org/10.1111/j.2517-6161.1954.tb00159.x}{Some problems in interval estimation}. JRSS B, 16, 175--185.
+\end{thebibliography}
+\end{document}

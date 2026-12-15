@@ -188,3 +188,104 @@ def test_radio_marked_claims():
     abstract = src.split(r"\end{summary}")[0]
     for item in ["predicted", "measured", "value", "se"]:
         assert fmt(r, item, 2, 1000) in abstract
+
+
+CM = "completeness_paper"
+PRIMARY_GRID = dict(width=6, offset=0)
+
+
+def limit_cm(row, digits=2, factor=1000, field="value"):
+    return "$" + interval(row, field, digits, factor, "lo", "hi").replace(" [", r"\,[") + "$"
+
+
+def test_local_completeness_support():
+    rows = []
+    for key, label in zip("AER", ("LRGs (A)", "ELGs (E)", "Randoms (R)")):
+        r = select("radio_completeness_support", pop=key, weights="comp")
+        counts = [f"{int(r[k]):,}" for k in ("n", "strata", "singleton", "varying")]
+        rows.append([label] + counts + [fmt(r, "moved", 2, 100) + r"\%"])
+    check_table(CM, "support", rows)
+
+
+def test_local_completeness_levels():
+    rows = []
+    for veto, keys in [("None", ("initial", "weighted", "change")),
+                       (r"$126\arcsec$", ("clean_unit", "clean_weighted", "clean_change"))]:
+        for pop in ("A", "R", "A-R", "E-R"):
+            row = [veto, pop.replace("-", "$-$")]
+            for key in keys:
+                r = select("radio_completeness_levels", weights="comp", area="joint",
+                           radius=126, contrast=pop, metric=key)
+                row.append("$" + fmt(r, "value", 2, 1000) + r"\pm" + fmt(r, "se", 2, 1000) + "$")
+            rows.append(row)
+    check_table(CM, "levels", rows)
+
+
+def test_local_completeness_predictions():
+    rows = []
+    for key, label in [("incidence", "Incidence"), ("field", "Field"),
+                       ("error", "Field less prediction"), ("veto", "Interaction")]:
+        row = [label]
+        for pop in ("A-R", "E-R"):
+            r = select("radio_completeness_test", metric=key, contrast=pop, **PRIMARY_GRID)
+            row.append(limit_cm(r, 3, 100) if key == "incidence" else limit_cm(r))
+        rows.append(row)
+    check_table(CM, "forecast", rows)
+
+
+def test_local_completeness_pairs():
+    rows = []
+    for category, terms in [
+        ("Pair contribution", [("max2", "$b=2$"), ("max3", "$b=3$"), ("max4plus", r"$b\ge4$")]),
+        ("Exclusion", [("survive" + n, r"$C\le" + n + "$") for n in "234"]),
+        ("Common support", [("three_d21", "$2-1$"), ("three_d32", "$3-2$"),
+                            ("three_curve", "$(3-2)-(2-1)$")])]:
+        for key, label in terms:
+            r = select("radio_tail_test", metric=key, **PRIMARY_GRID)
+            rows.append([category, label, limit_cm(r), fmt(r, "se", 2, 1000)])
+    check_table(CM, "pairs", rows)
+
+
+def test_local_completeness_steps():
+    rows = []
+    query = dict(tag="act", cut="all", left="y4_21", right="mv_low", **PRIMARY_GRID)
+    for key, label in [("d21", "$2-1$"), ("d32", "$3-2$"), ("curve", "Second less first")]:
+        row = [label]
+        for field, places in [("y4_21", 2), ("mv_low", 3)]:
+            row.append(limit_cm(select("tail_shape_tests", field=field, metric=key, **query), places))
+        rows.append(row)
+    check_table(CM, "steps", rows)
+
+
+def test_local_completeness_joint():
+    rows = []
+    for field, label in [
+            ("y4_21", r"Standard $y$, $2.1\arcmin$"), ("y4_broad", "Standard $y$, broad"),
+            ("cib4_broad", "One CIB constraint, broad"), ("triple_broad", "Three constraints, broad"),
+            ("k_mv", "Minimum variance"), ("k_tt", "Temperature only"),
+            ("k_pol", "Polarization only"), ("k_curl", "Curl"), ("k_diff", "Frequency difference")]:
+        query = dict(sample="cap", area="joint", field=field, **PRIMARY_GRID)
+        r = select("tail_composition_total", metric="direct", **query)
+        share = select("tail_composition_share", **query)
+        assert share["kind"] in {"bounded", "all"}
+        ratio = "All real" if share["kind"] == "all" else limit_cm(share, 1, 100, "fraction")
+        rows.append([label, limit_cm(r, 3 if field.startswith("k_") else 2), ratio])
+    check_table(CM, "common", rows)
+
+
+def test_completeness_headline_and_low_power():
+    source = (papers.ROOT / "reports" / (CM + ".tex")).read_text()
+    abstract = source.split(r"\end{summary}")[0]
+    initial = select("radio_completeness_ratios", weights="comp", radius=126,
+                     contrast="A-R", step="initial")
+    effect = select("radio_completeness_test", metric="field", contrast="A-R", **PRIMARY_GRID)
+    high = select("radio_tail_ratios", numerator="high", **PRIMARY_GRID)
+    assert fmt(effect, "value", 2, 1000) + r"\pm" + fmt(effect, "se", 2, 1000) in abstract
+    for key in ["estimate", "lo", "hi"]:
+        assert fmt(initial, key, 1, 100) in abstract
+    assert fmt(high, "value", 1, 100) + r"\%" in abstract
+    injection = select("tail_matched_injection", tag="old", method="projected")
+    assert fmt(injection, "rejection", 1, 100) + r"\%" in source
+    rank = select("tail_matched_test", sample="cap", area="joint",
+                  left="y4_broad", right="k_mv", **PRIMARY_GRID)
+    assert fmt(rank, "upper", 3) in source and fmt(rank, "boot", 3) in source

@@ -2447,6 +2447,9 @@ reproduce_stage() {
         tail_composition)
             run_actx_module tail_composition
             ;;
+        completeness_paper)
+            run_actx_module papers completeness_paper
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
