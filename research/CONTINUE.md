@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**00:49 UTC, 15 December 2026.** [Three local drafts](../reports/working_papers.md) through 665e7be on top of the requested public snapshot aec7164. Next [Z143](lrg_parent_plan.md). No publication, further push or download. Keep both [Windows readers](storage.md) advancing and renew in sequence by 13:35 UTC. Inputs 48,998,857,007 B. Preserve [RACS mid partial](racs_mid_inputs.md), data, logs and WH24 reserved pairs.
+
 **00:33 UTC, 15 December 2026.** [Z142](../reports/tail_composition.md) through 484adee. Draft the paper on completeness weights, microwave maps and lensing selection. [Two earlier drafts](../reports/working_papers.md) stay local after aec7164. Verify [both Windows streams](storage.md), renew individually by 13:35 UTC. Preserve data, [mid partial](racs_mid_inputs.md), logs and WH24 reserved pairs. Ledger 48,998,857,007 B. No new downloads.
 
 **00:31 UTC, 15 December 2026.** [Z141](../reports/tail_matched.md) through 6dcdb91. Next [Z142](tail_composition_plan.md), then the completeness manuscript to accompany [two drafts](../reports/working_papers.md). Keep work local after aec7164 snapshot. Verify [both Windows streams](storage.md), renew individually by 13:35 UTC. Preserve data, [mid partial](racs_mid_inputs.md), logs and WH24 reserved pairs. Ledger 48,998,857,007 B. No new downloads.

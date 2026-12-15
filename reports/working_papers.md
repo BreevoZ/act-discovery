@@ -1,6 +1,20 @@
 # Working papers
 
-14 December 2026. These are local research drafts. Authorship, institutional statements, data acknowledgements and reporting of AI assistance require human review before any submission. No submission or deposit has been made. A snapshot requested earlier by the user ends at aec7164. The subsequent analysis and manuscripts remain in local Git.
+15 December 2026. These are local research drafts. Authorship, institutional statements, data acknowledgements and reporting of AI assistance require human review before any submission. No submission or deposit has been made. A snapshot requested earlier by the user ends at aec7164. The subsequent analysis and manuscripts remain in local Git.
+
+## How DESI completeness weights change ACT microwave stacks of luminous red galaxies
+
+[Manuscript](completeness_paper.pdf) · [Source](completeness_paper.tex) · first draft 665e7be · 23 pages · nine figures and six tables
+
+Read Tables 2 and 3 for the original paired level and the radio prediction. Table 4 distinguishes removing galaxies, clipping weights and decomposing a weighting effect. Figures 4–7 follow an unsuccessful prediction in the northern sky and test a different scale dependence in the ACT data. Figures 8–9 include the complementary-sample sign test and the sensitivity of the matched-aperture test. Table 6 gives simultaneous limits on nine changes and separate pointwise limits on their decomposition.
+
+|Question|Evidence and code|
+|---|---|
+|Which objects enter the local estimate?|[Samples](radio_populations.md), [groups and local weights](radio_completeness.md), [calculator](../src/actx/radio_completeness_sums.py)|
+|Does coverage predict the response?|[Regional comparisons](radio_redistribution.md), [changes by tile](radio_increment.md), [pair expansion and common support](radio_tail.md)|
+|Does the curvature transfer to mass?|[Planck prediction](tail_lensing.md), [ACT increments](tail_shape.md), [regional variation](tail_regions.md), [projection test](../src/actx/tail_rank.py)|
+|How much do the filters matter?|[Design](tail_window.md), [two-window comparison](tail_scale.md), [test on complementary positions](tail_transfer.md)|
+|Can the directly matched windows resolve the difference?|[Measurements and injections](tail_matched.md), [class-pair contributions](tail_composition.md), [intervals](../results/tail_composition_total.csv)|
 
 ## Radio-source selection changes the reference level of ACT Compton-y stacks
 
@@ -35,18 +49,18 @@ The first table is the comparison calibrated for plausible angular bands. Table 
 
 ## Build and review
 
-The [builder](../src/actx/papers.py) uses local figures and the [shared style](paper_style.tex). No input data downloads are required for typesetting. The local build used pdfTeX 1.40.25 from TeX Live 2023, Latin Modern, Pazo, TeX Gyre Heros, standard LaTeX packages, and Poppler tools pdfinfo and pdftotext. These are external typesetting utilities. Python runs in the [pinned project environment](../environment.yml). The test suite compares the numeric rows of all ten numbered tables against the tracked CSVs.
+The [builder](../src/actx/papers.py) uses local figures and the [shared style](paper_style.tex). No input data downloads are required for typesetting. The local build used pdfTeX 1.40.25 from TeX Live 2023, Latin Modern, Pazo, TeX Gyre Heros, standard LaTeX packages, and Poppler tools pdfinfo and pdftotext. These are external typesetting utilities. Python runs in the [pinned project environment](../environment.yml). The test suite compares the numeric rows of all sixteen numbered tables against the tracked CSVs.
 
 Start from the repository root after checking the [disk interlocks and Windows monitors](../research/storage.md). Review sources before compiling any changed version. The builder uses three passes with shell escape disabled, temporary files inside the workspace and atomic replacement only after validation.
 
 ~~~bash
 source scripts/env.sh
 python -I -S -B scripts/guarded.py --reserve-mib 96 -- python -m pytest -q tests/test_papers.py
-python -I -S -B scripts/guarded.py --reserve-mib 96 -- bash scripts/reproduce.sh act_filter_paper radio_veto_paper
+python -I -S -B scripts/guarded.py --reserve-mib 96 -- bash scripts/reproduce.sh act_filter_paper radio_veto_paper completeness_paper
 ~~~
 
 The first complete drafts reproduced with identical SHA-256 hashes on two builds on this machine. Other installations can use different fonts, compression and metadata. For rebuilding measurements from the public inputs follow the individual reports, starting from their prerequisite stages. Keep original catalogues, including the existing project download ledger, separate from temporary build outputs.
 
 ## Limits on use
 
-The estimates are conditional on the radio catalogues, matching, ACT footprint and particular microwave products. These analyses do not establish a new physical component, a defect in the data release, or a bias in an external pipeline. A priority search, independent scientific review, a final data-availability statement and survey-specific publication credits remain necessary for a publication version. See the [ASKAP publication guidance](https://www.atnf.csiro.au/facilities/askap/policy/ASKAP_Publication_Policy.pdf) and [DESI DR1 documentation](https://data.desi.lbl.gov/doc/releases/dr1/).
+The estimates are conditional on the optical and radio catalogues, matching, ACT footprint and map products. The third paper measures changes among observed lines of sight. It cannot determine the mean pressure profile of the targets missing from a spectroscopic sample. These analyses do not establish a new physical component, a defect in the data release, or a bias in an external pipeline. A priority search, independent scientific review, a final data-availability statement and survey-specific publication credits remain necessary for a publication version. See the [ASKAP publication guidance](https://www.atnf.csiro.au/facilities/askap/policy/ASKAP_Publication_Policy.pdf) and [DESI DR1 documentation](https://data.desi.lbl.gov/doc/releases/dr1/).
