@@ -2513,6 +2513,9 @@ reproduce_stage() {
         lrg_redshift)
             run_actx_module lrg_redshift
             ;;
+        lrg_example)
+            run_actx_module lrg_example
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
