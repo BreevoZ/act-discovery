@@ -2435,6 +2435,9 @@ reproduce_stage() {
         tail_transfer_figures)
             run_actx_module tail_transfer_figures
             ;;
+        tail_matched_sums)
+            run_actx_module tail_matched_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
