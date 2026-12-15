@@ -1,0 +1,13 @@
+sample,area,pop,n,cells,compatible,intermediate,foreground,background
+outside,NGC,LRG,430667,80,78,81,417,19
+outside,NGC,random,2496345,80,79,291,2447,137
+outside,SGC,LRG,106800,35,64,20,171,6
+outside,SGC,random,741544,35,29,178,1141,75
+outside,joint,LRG,537467,115,142,101,588,25
+outside,joint,random,3237889,115,108,469,3588,212
+inclusive,NGC,LRG,471177,80,336,140,858,29
+inclusive,NGC,random,2710787,80,160,591,4434,217
+inclusive,SGC,LRG,111387,35,131,37,239,7
+inclusive,SGC,random,771105,35,51,277,1666,111
+inclusive,joint,LRG,582564,115,467,177,1097,36
+inclusive,joint,random,3481892,115,211,868,6100,328

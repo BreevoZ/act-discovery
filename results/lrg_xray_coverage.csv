@@ -1,0 +1,15 @@
+sample,width,offset,blocks,draws,missing,usable
+outside,6,0,115,19999,0,True
+outside,12,0,38,19999,0,True
+outside,12,6,40,19999,0,True
+outside,18,0,29,19999,0,True
+outside,18,9,21,19999,0,True
+outside,24,0,15,19999,0,True
+outside,24,12,15,19999,0,True
+inclusive,6,0,115,19999,0,True
+inclusive,12,0,38,19999,0,True
+inclusive,12,6,40,19999,0,True
+inclusive,18,0,29,19999,0,True
+inclusive,18,9,21,19999,0,True
+inclusive,24,0,15,19999,0,True
+inclusive,24,12,15,19999,0,True
