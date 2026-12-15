@@ -2,11 +2,13 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**A failed transfer to X-ray-selected systems.** Only the compatible-redshift probability change passed the four-way test around [eRASS1 clusters outside the ACT exclusion](reports/lrg_xray.md). Restoring ACT sightlines gives positive lower limits on all four changes in samples with shared directions.
+
 **Line-of-sight structure in the weighting response.** [ACT clusters at separated redshifts](reports/lrg_alignment.md) inside 2.1′ contribute 1.397 [0.974, 1.819] in 10⁻⁹ to the LRG less random change. The foreground term is larger. These are sightlines through microwave-selected objects.
 
 **Removing the neighbour and ELG cuts.** A [directly weighted stack of 1,046,609 DESI LRGs](reports/lrg_parent.md) increases by 50.3% with local completeness weights and 61.3% with catalogue WEIGHT. The six signs transfer on the primary grid. One shifted grid gives weaker evidence for the local effect at additional redshifts.
 
-**Working paper on completeness weights.** [The 23-page draft](reports/completeness_paper.pdf) follows a +44.4% change in a specific red-galaxy stack through radio, coverage, weight-tail and lensing tests. [All three local manuscripts and reproduction instructions](reports/working_papers.md).
+**Working paper on completeness weights.** [The 28-page draft](reports/completeness_paper.pdf) follows a 50.3% local change in the full LRG stack and 44.4% in the matched subset through radio, cluster, coverage, weight-tail and lensing tests. [All three local manuscripts and reproduction instructions](reports/working_papers.md).
 
 **Which terms contribute to the matched shifts?** [Pairs involving C≥3](reports/tail_composition.md) carry 75.0% of the broad y change and 71.6% of the convergence change in the same filter. Their uncertainty and the angular dependence limit physical interpretations.
 

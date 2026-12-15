@@ -4,14 +4,16 @@
 
 ## How DESI completeness weights change ACT microwave stacks of luminous red galaxies
 
-[Manuscript](completeness_paper.pdf) · [Source](completeness_paper.tex) · first draft 665e7be · 23 pages · nine figures and six tables
+[Manuscript](completeness_paper.pdf) · [Source](completeness_paper.tex) · first draft 665e7be · updated a80e4e4 · 28 pages · twelve figures and eight tables
 
-Read Tables 2 and 3 for the original paired level and the radio prediction. Table 4 distinguishes removing galaxies, clipping weights and decomposing a weighting effect. Figures 4–7 follow an unsuccessful prediction in the northern sky and test a different scale dependence in the ACT data. Figures 8–9 include the complementary-sample sign test and the sensitivity of the matched-aperture test. Table 6 gives simultaneous limits on nine changes and separate pointwise limits on their decomposition.
+Tables 2 and 3 give the original paired level and the radio prediction. Table 4 distinguishes removing galaxies, clipping weights and decomposing a weighting effect. Read Table 5 for the full sample, then Table 6 and Figures 5–6 for the cluster sightlines. Figures 7–9 follow an unsuccessful prediction in the northern sky and test scale dependence in the ACT data. Figures 10–12 include the complementary-sample sign test and the sensitivity of the matched-aperture test. Table 8 gives simultaneous limits on nine changes and separate pointwise limits on their decomposition.
 
 |Question|Evidence and code|
 |---|---|
 |Which objects enter the local estimate?|[Samples](radio_populations.md), [groups and local weights](radio_completeness.md), [calculator](../src/actx/radio_completeness_sums.py)|
 |Does coverage predict the response?|[Regional comparisons](radio_redistribution.md), [changes by tile](radio_increment.md), [pair expansion and common support](radio_tail.md)|
+|Does the result require a neighbouring LRG or ELG matching?|[Full sample](lrg_parent.md), [relative changes](../results/lrg_parent_ratios.csv)|
+|Which cluster sightlines change the mean?|[ACT](lrg_alignment.md), [eRASS1](lrg_xray.md), [X-ray probabilities and contributions](../results/lrg_xray_test.csv)|
 |Does the curvature transfer to mass?|[Planck prediction](tail_lensing.md), [ACT increments](tail_shape.md), [regional variation](tail_regions.md), [projection test](../src/actx/tail_rank.py)|
 |How much do the filters matter?|[Design](tail_window.md), [two-window comparison](tail_scale.md), [test on complementary positions](tail_transfer.md)|
 |Can the directly matched windows resolve the difference?|[Measurements and injections](tail_matched.md), [class-pair contributions](tail_composition.md), [intervals](../results/tail_composition_total.csv)|
@@ -49,7 +51,7 @@ The first table is the comparison calibrated for plausible angular bands. Table 
 
 ## Build and review
 
-The [builder](../src/actx/papers.py) uses local figures and the [shared style](paper_style.tex). No input data downloads are required for typesetting. The local build used pdfTeX 1.40.25 from TeX Live 2023, Latin Modern, Pazo, TeX Gyre Heros, standard LaTeX packages, and Poppler tools pdfinfo and pdftotext. These are external typesetting utilities. Python runs in the [pinned project environment](../environment.yml). The test suite compares the numeric rows of all sixteen numbered tables against the tracked CSVs.
+The [builder](../src/actx/papers.py) uses local figures and the [shared style](paper_style.tex). No input data downloads are required for typesetting. The local build used pdfTeX 1.40.25 from TeX Live 2023, Latin Modern, Pazo, TeX Gyre Heros, standard LaTeX packages, and Poppler tools pdfinfo and pdftotext. These are external typesetting utilities. Python runs in the [pinned project environment](../environment.yml). The test suite compares the numeric rows of all eighteen numbered tables against the tracked CSVs.
 
 Start from the repository root after checking the [disk interlocks and Windows monitors](../research/storage.md). Review sources before compiling any changed version. The builder uses three passes with shell escape disabled, temporary files inside the workspace and atomic replacement only after validation.
 
