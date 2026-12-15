@@ -2477,6 +2477,9 @@ reproduce_stage() {
         lrg_xray_figures)
             run_actx_module lrg_xray_figures
             ;;
+        lrg_relative)
+            run_actx_module lrg_relative
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
