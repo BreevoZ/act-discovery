@@ -22,6 +22,8 @@ The [reader guide](reports/working_papers.md) connects the measurements to table
 
 ## Reproduction
 
+To recalculate the three main results and their uncertainty checks from a checkout, see the [independent verification program](reports/measurement_check.md) and [246-cell table](results/lrg_parent_cells.csv). No raw survey data are required for these checks.
+
 The [presentation build](reports/working_papers.md#reproduce-the-presentation-files) uses only tracked tables and source files. To check the distributed figures, papers and slides, run `sha256sum -c reports/presentation.sha256` from the repository root. The [study reports](reports/study_index.md) document earlier measurement stages that require public inputs.
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.

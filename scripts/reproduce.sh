@@ -2456,6 +2456,12 @@ reproduce_stage() {
         lrg_parent)
             run_actx_module lrg_parent
             ;;
+        lrg_cells)
+            run_actx_module lrg_cells
+            ;;
+        measurement_check)
+            run_actx_module measurement_check
+            ;;
         lrg_parent_figures)
             run_actx_module lrg_parent_figures
             ;;

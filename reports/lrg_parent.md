@@ -46,6 +46,8 @@ Pointwise [Fieller intervals](../results/lrg_parent_ratios.csv) for the full cha
 
 ## Reproduction
 
+For an independent calculation from the [cell totals](../results/lrg_parent_cells.csv), see the [measurement checks](measurement_check.md). No survey data are required for that calculation. The following instructions describe the original measurement from survey inputs.
+
 Use the existing [project environment and live Windows monitors](../research/storage.md). Prerequisites are those of [Z131](radio_completeness.md#reproduction). Reuse cached A apertures at 1,044,926 LRGs, plus existing packed masks for the central random sample. Independently evaluate galaxy mask membership before reuse. Only the outer random redshifts need additional mask scans. The analysis of new weights and samples requires re-reading random apertures because previous sky-group summaries lost object-level membership. Retain four small per-cap summaries only.
 
 ~~~bash
