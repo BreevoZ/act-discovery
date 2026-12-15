@@ -2465,6 +2465,9 @@ reproduce_stage() {
         lrg_alignment)
             run_actx_module lrg_alignment
             ;;
+        lrg_alignment_figures)
+            run_actx_module lrg_alignment_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
