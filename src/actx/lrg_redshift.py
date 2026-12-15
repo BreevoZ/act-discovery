@@ -140,6 +140,30 @@ def collect(n, site):
     return values, np.stack(losses), np.array(photometric), audit
 
 
+def budgets(value, losses, phot):
+    """Unrestricted replacement envelopes, including an exploratory mixed case.
+
+    In the mixed case first exhaust the photometric budget at no cost, then
+    count changes to spectroscopic redshifts. No redshift is shared between
+    catalogued centres. Individual losses are nonnegative and additive.
+    """
+    if losses.shape != phot.shape or phot.dtype.kind != "b":
+        raise ValueError("need one flag per cluster")
+    free = fsum([value, *(-losses[phot])])
+    settings = [("all", value, losses), ("photometric", value, losses[phot]),
+                ("spec_after_phot", free, losses[~phot])]
+    table, curves = [], []
+    for name, start, loss in settings:
+        data = envelope(start, loss)
+        table.append(dict(population=name, eligible=len(loss), **data))
+        ranked = np.sort(loss)[::-1]
+        for k in range(min(len(loss), 150)+1):
+            curves.append(dict(population=name, k=k, lower=fsum([start, *(-ranked[:k])])))
+    np.testing.assert_allclose(table[0]["lower"], table[2]["lower"], atol=2.e-17)
+    np.testing.assert_allclose(table[1]["lower"], table[2]["k0"], atol=2.e-17)
+    return table, curves
+
+
 def run():
     _, n, _, site = lrg_orbit.load()
     values, loss, phot, audit = collect(n, site)
@@ -156,6 +180,13 @@ def run():
     data = pd.DataFrame(rows)
     write_csv(ROOT / "results/lrg_redshift_audit.csv", pd.DataFrame([audit]))
     write_csv(ROOT / "results/lrg_redshift_stress.csv", data)
+    supplemental, curves = [], []
+    for i, field in enumerate(FIELDS):
+        limits, points = budgets(values[i], loss[:, MODELS.index("any"), i], phot)
+        supplemental.extend(dict(field=field, **r) for r in limits)
+        curves.extend(dict(field=field, **r) for r in points)
+    write_csv(ROOT / "results/lrg_redshift_mixed.csv", pd.DataFrame(supplemental))
+    write_csv(ROOT / "results/lrg_redshift_curve.csv", pd.DataFrame(curves))
     print(audit)
     print(data[["population", "model", "field", "crossing", "k0", "k10", "lower"]].to_string(index=False))
 

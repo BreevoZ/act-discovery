@@ -95,3 +95,21 @@ def test_insufficient_budget_and_invalid_input():
         s.envelope(1., [-1.])
     with pytest.raises(ValueError):
         s.centre([0., -.1], 0., np.ones((2, 1)))
+
+
+def test_photometric_first_then_costly_spectra():
+    # Compare all assignments to a free subset and each spectroscopic budget.
+    value = 3.
+    change = np.array([.1, 1., .5, 1.7, .4])
+    phot = np.array([True, False, True, False, False])
+    table, curves = s.budgets(value, change, phot)
+    assert table[2]["crossing"] == 2
+    for row in curves:
+        if row["population"] != "spec_after_phot":
+            continue
+        allowed = [np.array(bits, bool) for bits in product([0, 1], repeat=5)
+                   if (np.array(bits) & ~phot).sum() <= row["k"]]
+        worst = min(value - change[b].sum() for b in allowed)
+        np.testing.assert_allclose(row["lower"], worst, atol=1.e-15)
+    with pytest.raises(ValueError):
+        s.budgets(value, change, phot[:-1])
