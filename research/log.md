@@ -1608,3 +1608,7 @@ At fixed weighting the reference itself [shifts by 3.68 ± 0.24](../reports/radi
 ### Z148 · Geographic transfer and cancellation
 
 [Findings](../reports/lrg_forecast.md) 95abbbb and 3090d77. The model predicts a larger contribution after adding radius. Adding a significance split raises the compatible forecast further but gives opposite regional errors for both redshift samples. The separated 20% upper accuracy margin fails on every grid. The eight products reproduced exactly and 1,785 tests passed. [Z149](lrg_amplitude_plan.md) will test reference-amplitude normalization.
+
+### Z149 · Test amplitude normalization across separated regions
+
+[Report](../reports/lrg_amplitude.md) 412064e and 1ae49f6. Reference uncertainty accounts for most of the opposite geographic errors in this model. All four predicted shifts have the expected sign on all seven grids. A +0.460 [0.110, 0.810] compatible-redshift error in region 2 and one failed precision margin remain. Ten products reproduced exactly and 1,788 tests passed. [Z150](lrg_spectral_plan.md) will compare the directional term across four maps.

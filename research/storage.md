@@ -593,3 +593,5 @@ For [Z121](../reports/radio_symmetric.md#reproduction) use radio_symmetric_sums,
 **15 December 2026, 01:34:31 UTC · Z147.** Dual feeds and independent probe checked at 01:32 UTC. D 96,426,364,928 B, C 119,089,328,128 B, project 84,181,028,864 B including 3,084,120,064 B compact, 56,897,536 B figures, 176,820,224 B results and 1,216,512 B temporary. A new 8,058,336 B compact summary integrates earlier angles and new measurements. Bounded reconstruction compares directly in memory. The named replay used a 192 MiB reservation. No new inputs.
 
 **15 December 2026, 01:39:31 UTC · Z148.** D 96,426,360,832 B, C 119,108,259,840 B, project 84,182,392,832 B including 3,084,120,064 B compact, 177,045,504 B results, 57,073,664 B figures and 1,216,512 B temporary. The 128 MiB reservation covered both stages, checksums and tests. Existing angle summaries only.
+
+**15 December 2026, 01:44:55 UTC · Z149.** D 96,426,352,640 B, C 119,115,456,512 B, project 84,183,781,376 B including 177,393,664 B results, 57,270,272 B figures and 1,216,512 B temporary. Two advancing channels and independent query rechecked at 01:40 UTC. The replay used 128 MiB reservation. Existing data only.

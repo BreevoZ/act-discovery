@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**01:45 UTC, 15 December 2026.** [Z149](../reports/lrg_amplitude.md) through 1ae49f6. Next [Z150](lrg_spectral_plan.md), integrate the new results into a paper and test independent optical selection. Check [both advancing host streams](storage.md), renew one at a time by 13:35 UTC. No new pushes or survey downloads. [Drafts](../reports/working_papers.md) remain local after requested aec7164 snapshot. Ledger 48,998,857,007 B. Keep all data, logs, [mid partial](racs_mid_inputs.md) and WH24 reserved pairs.
+
 **01:40 UTC, 15 December 2026.** [Z148](../reports/lrg_forecast.md) through 3090d77. Next [Z149](lrg_amplitude_plan.md), paired-map angular comparison and independent optical selection tests. Keep work local after requested snapshot aec7164, including [the three drafts](../reports/working_papers.md). Check advancing [Windows streams](storage.md), renew one by one by 13:35 UTC. Preserve all previous data, [mid partial](racs_mid_inputs.md), logs and WH24 reserved pairs. Public ledger 48,998,857,007 B. No further downloads.
 
 **01:34 UTC, 15 December 2026.** [Z147](../reports/lrg_orbit.md) through 44c82a3. Next [Z148](lrg_forecast_plan.md), paired map comparisons and independent optical selection tests. [Papers](../reports/working_papers.md) local after aec7164. Check [both Windows streams](storage.md), renew individually by 13:35 UTC. No new pushes or survey downloads. Ledger 48,998,857,007 B. Keep data, logs, [mid partial](racs_mid_inputs.md) and WH24 reserved pairs.

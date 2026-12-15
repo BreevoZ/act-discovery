@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**A calibration that transfers better.** [Rescaling by the ACT reference amplitude](reports/lrg_amplitude.md) lowers the largest regional error from 37.8% to 6.9%. Different catalogue uncertainties explain much of the change in this model. A significant compatible-redshift residual and a failed precision test remain.
+
 **Two regions, opposite errors.** A [cross-region forecast](reports/lrg_forecast.md) using cluster radius and significance predicts 101.5% of the separated-redshift y contribution when pooled. The individual regions give 130.1% and 67.8%. The pooled 20% precision test fails.
 
 **What the angular offsets explain.** With the [same cluster and angular separation](reports/lrg_orbit.md), reweighting at separated redshift gives +1.386 with the original apertures and +1.371 around the circles, in 10⁻⁹ y. Finer radial bins capture +0.302 of a +0.449 residual after accounting for incidence.
