@@ -581,3 +581,5 @@ For [Z121](../reports/radio_symmetric.md#reproduction) use radio_symmetric_sums,
 **00:33 UTC, 15 Dec 2026.** Z142 reused summaries. All five tables reproduced and 51 tail tests passed. At 00:32:39 project allocation 84,149,698,560 B, D 96,480,731,136 B and C 118,148,333,568 B free. Verified advancing readers at 00:31. Ledger remains 48,998,857,007 B.
 
 **00:48 UTC, 15 December 2026.** Three-paper replay and 1,752 tests with a 192 MiB reservation. D 96,480,215,040 B, C 118,233,186,304 B, allocated project 84,150,714,368 B. The third PDF is 642,496 B. No change to public input ledger or replay trees. The two live Windows streams and the direct D probe agreed at 00:45 UTC.
+
+**00:58 UTC, 15 December 2026 · Z143.** D 96,426,418,176 B, C 118,219,304,960 B, allocated project 84,155,424,768 B. Four compact summaries total 2,939,368 B. Exact field rebuild, nine tables, both plot formats and 1,758 tests passed. No new input downloads. A 256 MiB reservation suffices for lrg_parent_sums, lrg_parent and lrg_parent_figures with Z131 inputs.

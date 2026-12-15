@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Removing the neighbour and ELG cuts.** A [directly weighted stack of 1,046,609 DESI LRGs](reports/lrg_parent.md) increases by 50.3% with local completeness weights and 61.3% with catalogue WEIGHT. The six signs transfer on the primary grid. One shifted grid gives weaker evidence for the local effect at additional redshifts.
+
 **Working paper on completeness weights.** [The 23-page draft](reports/completeness_paper.pdf) follows a +44.4% change in a specific red-galaxy stack through radio, coverage, weight-tail and lensing tests. [All three local manuscripts and reproduction instructions](reports/working_papers.md).
 
 **Which terms contribute to the matched shifts?** [Pairs involving C≥3](reports/tail_composition.md) carry 75.0% of the broad y change and 71.6% of the convergence change in the same filter. Their uncertainty and the angular dependence limit physical interpretations.
