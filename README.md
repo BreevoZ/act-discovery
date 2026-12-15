@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**An angular sign reversal in an ACT map comparison.** [Adding a single CIB constraint](reports/tail_scale.md) increases the response to local completeness weighting at 2.1′ by +4.13 and decreases it in the broader filter by −0.69, in units of 10⁻⁹ in y. This exploratory sign change survives simultaneous intervals over 18 contrasts.
+
 **A common angular window changes the evidence.** At 272,246 [source-cleared LRGs](reports/tail_window.md), a single infrared constraint lowers the two broad-window y increments by 2.43 and 2.94 in units of 10⁻⁹. The proportionality test against low-pass convergence becomes inconclusive.
 
 **The signal in each DESI cap.** [The South Galactic Cap alone](reports/tail_regions.md) rejects proportional y and lensing responses to completeness weighting after coverage matching. The North passes the same check with larger errors. A direct test of the regional difference is inconclusive.
