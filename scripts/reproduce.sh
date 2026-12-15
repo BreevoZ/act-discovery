@@ -2426,6 +2426,9 @@ reproduce_stage() {
         tail_transfer_bands)
             run_actx_module tail_transfer_bands
             ;;
+        tail_transfer_sums)
+            run_actx_module tail_transfer_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
