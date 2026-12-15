@@ -2441,6 +2441,9 @@ reproduce_stage() {
         tail_matched)
             run_actx_module tail_matched
             ;;
+        tail_matched_figures)
+            run_actx_module tail_matched_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
