@@ -2504,6 +2504,9 @@ reproduce_stage() {
         lrg_amplitude_figures)
             run_actx_module lrg_amplitude_figures
             ;;
+        lrg_spectral_sums)
+            run_actx_module lrg_spectral_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
