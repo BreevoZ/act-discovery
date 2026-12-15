@@ -1584,3 +1584,5 @@ At fixed weighting the reference itself [shifts by 3.68 ± 0.24](../reports/radi
 **00:21 UTC, 15 Dec 2026.** [Z140](../reports/tail_transfer.md) through aa33c3c. Joint prediction failed. Negative broad D replicated including at >30′ separation, positive disk D inconclusive. The middle minus broad contrast is +0.91 [0.05, 1.77] on complementary sightlines, lower bound −0.006 when separated. Next [Z141](tail_matched_plan.md) applies the same sky aperture to lensing and y.
 
 **00:31 UTC, 15 Dec 2026.** [Z141](../reports/tail_matched.md) through 6dcdb91. The 15′ matched shape test yields 0.144 projected and 0.418 empirical upper probabilities. Conditional rejection against the numerical Z136 shifts is only 6.9%. Overall changes positive. Next [Z142](tail_composition_plan.md) uses the pairwise decomposition in all selected galaxies.
+
+**00:33 UTC, 15 Dec 2026.** [Z142](../reports/tail_composition.md) through 484adee. Both overall changes positive across seven grids. Projected and full-bootstrap checks disagree about the composition of the earlier unmatched pair. Begin drafting the third local working paper.

@@ -577,3 +577,5 @@ For [Z121](../reports/radio_symmetric.md#reproduction) use radio_symmetric_sums,
 **00:21 UTC, 15 Dec 2026.** Z140 retained 5,697,834 B of signed summaries. All 18 tracked hashes replayed, raw rebuild agreed, 1,737 tests passed. Readers and direct probe verified at 00:15. Audit at 00:20:59 project allocation 84,141,101,056 B, D 96,480,739,328 B, C 118,143,148,032 B free. Ledger constant 48,998,857,007 B.
 
 **00:31 UTC, 15 Dec 2026.** Z141 retained 6,114,108 B of summaries with no synthesized skies on disk. Twelve output hashes reproduced and the eight native grids were rebuilt in memory. 1,743 tests passed. Audit at 00:30:46 project allocation 84,149,030,912 B, D 96,480,731,136 B, C 118,120,890,368 B free. Ledger constant 48,998,857,007 B.
+
+**00:33 UTC, 15 Dec 2026.** Z142 reused summaries. All five tables reproduced and 51 tail tests passed. At 00:32:39 project allocation 84,149,698,560 B, D 96,480,731,136 B and C 118,148,333,568 B free. Verified advancing readers at 00:31. Ledger remains 48,998,857,007 B.
