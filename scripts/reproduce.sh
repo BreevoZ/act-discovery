@@ -2420,6 +2420,9 @@ reproduce_stage() {
         tail_window_figures)
             run_actx_module tail_window_figures
             ;;
+        tail_scale)
+            run_actx_module tail_scale
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
