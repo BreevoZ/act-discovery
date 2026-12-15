@@ -2528,6 +2528,9 @@ reproduce_stage() {
         paper_figures)
             run_actx_module paper_figures
             ;;
+        talk)
+            run_actx_module talk
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
