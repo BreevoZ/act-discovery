@@ -2525,6 +2525,9 @@ reproduce_stage() {
         lrg_boss_pairs)
             run_actx_module lrg_boss_pairs
             ;;
+        paper_figures)
+            run_actx_module paper_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
