@@ -4,7 +4,7 @@
 
 The three papers examine different steps in a microwave stack. The first asks how much weight each sightline receives. The second changes which sightlines enter the galaxy and reference samples. The third tests the response of the filter at a single position. The papers share sky and analysis choices. Their results do not constitute three independent detections.
 
-Each PDF contains a data statement, an account of the sequence of tests and the limits of the inference. The [frozen scientific record](https://github.com/BreevoZ/act-discovery/tree/2fb4c16a6f873217a802b3abe776153ae8be464e/results) contains the underlying numerical results. The manuscript and talk files were added later. Use the links here for the presentation versions.
+Each PDF contains a data statement, an account of the sequence of tests and the limits of the inference. The papers are set for A4 printing in greyscale. Citations and links remain clickable in black. The [frozen scientific record](https://github.com/BreevoZ/act-discovery/tree/2fb4c16a6f873217a802b3abe776153ae8be464e/results) contains the underlying numerical results. The manuscript and talk files were added later. Use the links here for the presentation versions.
 
 ## Spectroscopic weights in ACT Compton-y stacks of DESI luminous red galaxies
 
@@ -67,13 +67,13 @@ To verify estimates and errors without typesetting, use the [independent numeric
 
 The presentation steps start from the **tracked summary tables**. They require no survey downloads, sky maps or GPU. To repeat the measurements themselves, follow the methods and prerequisites in the individual studies. The [historical replay record](../research/reproducibility.md) describes earlier revisions. The no-argument driver is a bulk workflow and should be avoided on the recovered host.
 
-1. Use the [project Conda environment](../README.md#environment). Typesetting also needs pdfLaTeX and Poppler with `pdfinfo -url`, `pdftotext` and `pdffonts`. The reference build used pdfTeX 1.40.25 (TeX Live 2023), Latin Modern, Pazo, TeX Gyre Heros and the packages in [paper_style.tex](paper_style.tex). The [US Letter handout](act_handout.tex) additionally uses the TeX package `qrcode`. Omit the final `act_handout` stage if it is unavailable. The [slides](../src/actx/talk.py) use Lato where available and otherwise DejaVu Sans.
+1. Use the [project Conda environment](../README.md#environment). Typesetting also needs pdfLaTeX and Poppler with `pdfinfo -url`, `pdftotext` and `pdffonts`. The reference build used pdfTeX 1.40.25 (TeX Live 2023), Latin Modern, Pazo and the packages in [paper_style.tex](paper_style.tex), including `accsupp` for the text equivalents of numerical fractions. Figures use the STIX fonts supplied with Matplotlib. The [US Letter handout](act_handout.tex) also uses TeX Gyre Heros and the package `qrcode`. Omit the final `act_handout` stage if it is unavailable. The [slides](../src/actx/talk.py) use Lato where available and otherwise DejaVu Sans.
 2. From the project root, **on the recovered WSL installation**, follow the [host protection procedure](../research/storage.md) first. Keep both Windows readers running. Use only named stages with the guard.
 
 ~~~bash
 source scripts/env.sh
 python -I -S -B scripts/guarded.py --reserve-mib 256 -- bash scripts/reproduce.sh paper_figures act_filter_paper radio_veto_paper completeness_paper talk act_handout
-python -I -S -B scripts/guarded.py --reserve-mib 128 -- python -m pytest -q tests/test_papers.py tests/test_talk.py tests/test_measurement_check.py
+python -I -S -B scripts/guarded.py --reserve-mib 128 -- python -m pytest -q tests/test_papers.py tests/test_print_layout.py tests/test_talk.py tests/test_measurement_check.py tests/test_release.py
 ~~~
 
 3. On a separate native Linux installation with sufficient space, use the same environment and named stages directly.
@@ -81,10 +81,12 @@ python -I -S -B scripts/guarded.py --reserve-mib 128 -- python -m pytest -q test
 ~~~bash
 source scripts/env.sh
 bash scripts/reproduce.sh paper_figures act_filter_paper radio_veto_paper completeness_paper talk act_handout
-python -m pytest -q tests/test_papers.py tests/test_talk.py tests/test_measurement_check.py
+python -m pytest -q tests/test_papers.py tests/test_print_layout.py tests/test_talk.py tests/test_measurement_check.py tests/test_release.py
 ~~~
 
-The [figure renderer](../src/actx/paper_figures.py) makes 17 vector figures and the homepage preview. The [PDF builder](../src/actx/papers.py) runs three passes with shell escape disabled. It checks warnings, page breaks, embedded fonts, Unicode maps and links before replacing each file. The [paper tests](../tests/test_papers.py) compare all 22 numbered tables and selected text, including 126 estimates with their quoted errors, to the numerical records.
+The [figure renderer](../src/actx/paper_figures.py) makes 17 PDF figures and the homepage preview. It checks label and legend placement. The ACT field in the redshift figure retains the map pixels within the vector artwork. The [PDF builder](../src/actx/papers.py) runs three passes with shell escape disabled. It checks warnings, page breaks, embedded fonts, Unicode maps and links before replacing each file. The [paper tests](../tests/test_papers.py) compare all 22 numbered tables and selected text, including 126 estimates with their quoted errors, to the numerical records.
+
+The [print checks](../tests/test_print_layout.py) inspect all 17 plots in memory. Poppler checks cover estimates at line breaks, text equivalents of numerical fractions, figure links and destinations in the back matter. With `pdftoppm` installed, the tests also render all 65 pages to check greyscale output and clear margins.
 
 The [PowerPoint writer](../src/actx/talk_pptx.py) follows the [PresentationML package structure](https://learn.microsoft.com/en-us/office/open-xml/presentation/structure-of-a-presentationml-document). Titles and body text remain editable. Chart labels are part of the graphics. Speaker notes come from the Chinese guide. The [slide tests](../tests/test_talk.py) check the archive, content, geometry and notes. Use the PDF for projection, especially on machines with different fonts. PowerPoint itself was unavailable for a native rendering check.
 
