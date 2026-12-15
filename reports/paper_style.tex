@@ -6,59 +6,87 @@
 \input{glyphtounicode}
 \pdfgentounicode=1
 \usepackage[T1]{fontenc}
-\usepackage[textwidth=158mm,top=25mm,bottom=24mm,headheight=25pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[textwidth=158mm,top=26mm,bottom=24mm,headheight=15pt,headsep=5.5mm,footskip=8mm]{geometry}
 \usepackage{amsmath,amssymb,lmodern,mathpazo}
-\usepackage[scale=0.91]{tgheros}
 \usepackage{microtype,booktabs,array,tabularx,graphicx,xcolor,fancyhdr,titlesec,caption}
-\usepackage{hyperref}
-\definecolor{ink}{HTML}{142D43}
-\definecolor{teal}{HTML}{006A69}
-\definecolor{steel}{HTML}{455D71}
-\definecolor{linecol}{HTML}{ABC0CB}
-\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
-  pdfauthor={},pdfdisplaydoctitle=true,bookmarksnumbered=true,bookmarksopen=false,
-  pdflang={en-GB}}
+\usepackage{accsupp,hyperref}
+% All links stay live, including the citation and DOI links in the references.
+\hypersetup{colorlinks=true,allcolors=black,pdfauthor={},pdfdisplaydoctitle=true,
+  bookmarksnumbered=true,bookmarksopen=false,pdflang={en-GB}}
 \newcommand{\revision}{15 December 2026}
 \newcommand{\project}{https://github.com/BreevoZ/act-discovery}
 \newcommand{\repo}[2]{\href{\project/blob/main/#1}{#2}}
+% Restore the class body size for the data statement and acknowledgements.
+\newcommand{\backsection}[2]{\normalsize\pdfbookmark[1]{#2}{#1}\section*{#2}}
+\newcommand{\archiveurl}{%
+  \noindent{\small\href{\project}{\texttt{github.com/BreevoZ/act-discovery}}\par}
+  \smallskip\noindent\ignorespaces}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\small\color{steel}\shorttitle}
-\fancyhead[R]{\sffamily\small\bfseries\color{ink}\thepage}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{linecol}\leaders\hrule height 0.45pt\hfill}}
-\fancypagestyle{frontpage}{\fancyhf{}\renewcommand{\headrule}{}
-  \fancyfoot[L]{\sffamily\footnotesize\color{steel}\href{\project}{github.com/BreevoZ/act-discovery}}
-  \fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}}
-\titleformat{\section}{\fontsize{15.4}{18.5}\selectfont\sffamily\bfseries\color{ink}}{\color{teal}\thesection}{0.65em}{}
-\titleformat{\subsection}{\fontsize{12.4}{15.2}\selectfont\sffamily\bfseries\color{ink}}{\color{teal}\thesubsection}{0.65em}{}
-\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{9pt plus 1pt minus 2pt}{4pt}
-\captionsetup{hypcap=false,format=plain,labelfont={bf,sf,color=teal},font=small,labelsep=period,
-  skip=5pt,justification=justified,singlelinecheck=false}
-\linespread{1.095}
-\newcommand{\keywords}[1]{\par\noindent{\small{\sffamily\bfseries\color{teal}Keywords}\quad #1\par}\medskip}
-\setlength{\parskip}{2.1pt plus 0.5pt}
-\setlength{\parindent}{1.24em}
-\setlength{\emergencystretch}{1em}
-\setlength{\tabcolsep}{5.5pt}
-\renewcommand{\arraystretch}{1.15}
-\renewcommand{\refname}{References}
+\fancyhead[L]{\small\itshape\shorttitle}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{frontpage}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+
+\titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\bfseries}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\selectfont\itshape}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 1pt minus 2pt}{4pt}
+\captionsetup{hypcap=false,format=plain,labelfont=bf,font=small,labelsep=period,
+  justification=justified,singlelinecheck=false}
+\captionsetup*[figure]{position=bottom,skip=5pt}
+\captionsetup*[table]{position=top,skip=5pt}
+\linespread{1.14}
+\setlength{\parskip}{1.15pt plus .4pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\setlength{\heavyrulewidth}{.065em}
+\setlength{\lightrulewidth}{.04em}
+\renewcommand{\arraystretch}{1.16}
 \raggedbottom
+% Keep short bracketed citations together and avoid breaking estimates at ±.
+\makeatletter
+\let\articlecite\@cite
+\renewcommand{\@cite}[2]{\mbox{\articlecite{#1}{#2}}}
+\makeatother
 \clubpenalty=8000
 \widowpenalty=8000
-\newcommand{\paperhead}[1]{\thispagestyle{frontpage}\noindent
-  {\fontsize{22.5}{26}\selectfont\sffamily\bfseries\color{ink}\raggedright #1\par}
-  \vspace{8pt}\noindent{\sffamily\small\color{steel}Research manuscript\enspace\textperiodcentered\enspace
-  \revision \hfill Independent analysis of public survey data\par}
-  \vspace{5pt}\noindent{\color{linecol}\rule{\linewidth}{.5pt}}\par\vspace{7pt}}
-\newenvironment{summary}{\begingroup\noindent\small\setlength\parindent{0pt}%
-  {\color{teal}\sffamily\bfseries Abstract}\quad\ignorespaces}
-  {\par\endgroup\vspace{6pt}}
+
+\newcommand{\paperhead}[1]{\thispagestyle{frontpage}
+  \pdfbookmark[1]{Abstract}{abstract}
+  \binoppenalty=10000
+  \relpenalty=10000
+  \hyphenpenalty=75
+  \setlength{\parfillskip}{0pt plus .84\linewidth}
+  \tolerance=650
+  \begingroup\centering
+  {\fontsize{20}{24}\selectfont\bfseries #1\par}
+  \vspace{9pt}{\normalsize\revision\par}
+  \endgroup\vspace{15pt}%
+  \fontsize{11.4}{14.2}\selectfont
+  \setlength{\abovedisplayshortskip}{4pt plus 2pt}
+  \setlength{\belowdisplayshortskip}{8pt plus 2pt minus 2pt}}
+\newenvironment{summary}{\begingroup\fontsize{10.4}{12.6}\selectfont
+  \setlength{\leftskip}{1.5em}\setlength{\rightskip}{1.5em}
+  \setlength{\parindent}{0pt}%
+  {\centering\normalsize\scshape Abstract\par}\vspace{4pt}\ignorespaces}
+  {\par\endgroup\vspace{5pt}}
+\newcommand{\keywords}[1]{\begingroup\small
+  \setlength{\leftskip}{1.5em}\setlength{\rightskip}{1.5em}
+  \noindent\textit{Keywords}\enspace #1\par\endgroup\smallskip}
+% Give stacked numerical fractions a linear reading order for text extraction.
+\newcommand{\numericfraction}[2]{%
+  \BeginAccSupp{method=escape,ActualText={#1/#2}}\frac{#1}{#2}\EndAccSupp{}}
 \newcommand{\arcmin}{^{\prime}}
 \newcommand{\arcsec}{^{\prime\prime}}
 \newcommand{\muk}{\ensuremath{\mu{\rm K}}}
-\newcommand{\fig}[3]{\par\begingroup\medskip\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par
-   \captionof{figure}{#2}\label{#3}\par\endgroup\medskip}
+\newcommand{\fig}[3]{\par\begingroup\medskip
+  \captionsetup{hypcap=true,type=figure}% Anchor cross-references above the plot.
+  \noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par
+  \caption{#2}\label{#3}\par\endgroup\medskip}
 \newcommand{\runid}[1]{\texttt{\small #1}}
-\newcommand{\paperrefs}{\small\setlength{\parskip}{0pt}\begin{thebibliography}{99}
-    \setlength{\itemsep}{3pt}\setlength{\parsep}{1pt}}
+\newcommand{\paperrefs}{\pdfbookmark[1]{\refname}{references}%
+  \small\setlength{\parskip}{0pt}\begin{thebibliography}{99}
+  \raggedright\hyphenpenalty=10000
+  \setlength{\itemsep}{2.5pt}\setlength{\parsep}{1pt}}

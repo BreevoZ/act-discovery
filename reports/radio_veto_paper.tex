@@ -10,7 +10,7 @@
 \paperhead{Radio-source cuts change the reference\\signal in ACT Compton-$y$ stacks}
 
 \begin{summary}
-A radio exclusion changes the mean microwave signal even at positions drawn without reference to individual galaxies. We apply identical radio cuts to luminous red galaxies in DESI DR1 and to survey randoms on the ACT--Planck DR6.02 Compton-$y$ map. For a compensated $2.1\arcmin$ aperture, excluding NVSS components inside the disk raises the mean by $(21.61\pm1.51)\times10^{-9}$ at 693,092 matched galaxies and by $(24.20\pm0.57)\times10^{-9}$ at 6,862,618 random positions. The paired difference is $(-2.58\pm1.43)\times10^{-9}$. An annular exclusion reverses the sign in both populations. We recover both signs at uniform positions on disjoint southern sky with a different radio catalogue. At fixed radio selection, increasing the aperture from $1.2\arcmin$ to $2.4\arcmin$ lowers the paired difference by $(9.05\pm1.72)\times10^{-9}$, averaged over two exclusion radii. In a broader sample outside ACT cluster neighbourhoods, a model fitted to randoms in a distant region predicts $6.58\times10^{-9}$ at $2.1\arcmin$ using radio separation, flux density and multiplicity. We measure $2.99\times10^{-9}$, a discrepancy of $(-3.59\pm1.05)\times10^{-9}$. Errors use a spatial jackknife for measured changes and a paired bootstrap for the prediction error. Interpreting a radio cut requires specifying both the reference selection and the microwave aperture.
+A radio exclusion changes the mean microwave signal even at positions drawn without reference to individual galaxies. We apply identical radio cuts to luminous red galaxies in DESI DR1 and to survey randoms on the ACT--Planck DR6.02 Compton-$y$ map. For a compensated $2.1\arcmin$ aperture, excluding NVSS components inside the disk raises the mean by $(21.61\pm1.51)\times10^{-9}$ at 693,092 matched galaxies and by $(24.20\pm0.57)\times10^{-9}$ at 6,862,618 random positions. The paired difference is $(-2.58\pm1.43)\times10^{-9}$. An annular exclusion reverses the sign in both populations. We recover both signs at uniform positions on disjoint southern sky with a different radio catalogue. At fixed radio selection, increasing the aperture from $1.2\arcmin$ to $2.4\arcmin$ lowers the paired difference by $(9.05\pm1.72)\times10^{-9}$, averaged over two exclusion radii. In a broader sample outside ACT cluster neighbourhoods, a model fitted to randoms in a distant region predicts $6.58\times10^{-9}$ at $2.1\arcmin$ using radio separation, flux density and multiplicity. We measure $2.99\times10^{-9}$, a discrepancy of $(-3.59\pm1.05)\times10^{-9}$. Errors use a spatial jackknife for measured changes and a paired bootstrap for the prediction error. Interpreting a radio cut requires specifying both the reference selection and the~microwave~aperture.
 \end{summary}
 \keywords{Radio continuum, Compton-$y$ maps, galaxy surveys, aperture photometry}
 
@@ -136,7 +136,7 @@ Appendix~\ref{app:finite} gives the derivation. Equation~\eqref{eq:finite} tends
 
 For the initial $2.1\arcmin$ comparison the expected paired change under this model is $-1.21\pm0.06$. Subtracting it leaves $-1.37\pm1.43$. For the crossed design the model moves $P$ from $-9.05\pm1.72$ to $-8.64\pm1.72$. The uncertainty on the model term describes spatial variation conditional on the assumed sampling.
 
-Requiring five or more objects per class leaves 482,133 galaxies and gives $P=-9.31\pm1.93$. Allowing the optical mixture to change within sky and depth groups gives $-9.48\pm1.69$ with the initial matching weights and $-9.46\pm1.24$ with equal weights. The aperture dependence persists across these choices.
+With at least five objects per class, 482,133 galaxies remain and $P=-9.31\pm1.93$. Allowing the optical mixture to change within sky and depth groups gives $-9.48\pm1.69$ with the initial matching weights and $-9.46\pm1.24$ with equal weights. The aperture dependence persists across these choices.
 
 \newpage
 \section{Cluster neighbourhoods}\label{sec:symmetric}
@@ -174,9 +174,9 @@ For either population in one sky and depth group, denote the proportions inside 
 If the inside sample empties under the cut the first term vanishes. For the full-area $2.1\arcmin$ test the paired difference is $-4.68\pm0.44$. It splits into $-4.22\pm0.42$ from changes within regions and $-0.45\pm0.06$ from their relative proportions, up to rounding. This split uses the initial field contrast in the composition term.
 
 \subsection{Close radio associations}\label{sec:central}
-For the symmetric exclusions write $m(v)$ for the galaxy minus random mean of $Y=F_{2.4}-F_{1.2}$ after a disk cut of $v$ arcseconds. The aperture subscripts are in arcminutes. Let $m(*)$ denote the uncut value. Then
+With symmetric exclusions, let $m(v)$ be the galaxy minus random mean of $Y=F_{2.4}-F_{1.2}$ after a disk cut of $v$ arcseconds. The aperture subscripts are in arcminutes. Let $m(*)$ denote the uncut value. Then
 \begin{equation}
- C=m(10)-m(*),\quad H=\tfrac12[m(72)+m(144)]-m(10),\quad P=C+H .
+ C=m(10)-m(*),\quad H=\numericfraction{1}{2}\,[m(72)+m(144)]-m(10),\quad P=C+H .
 \end{equation}
 Here $C$ is the first $10\arcsec$ step and $H$ the remaining step. Positional errors, extended emission and the $45\arcsec$ NVSS beam preclude identifying the host from this cut alone.
 
@@ -352,7 +352,11 @@ For the retained mean under $S$, first consider all draws containing at least on
 \begin{equation}
  \mu+\frac{p\Delta_S-u\Delta_U}{p-u}.
 \end{equation}
-Removing the latter contribution and dividing by $\Pr(A)$ gives $\E[\overline F_S\mid A]=\mu+(1-\beta_n)\Delta_S+\beta_n\Delta_U$. Subtracting the parent expectation yields equation~\eqref{eq:finite}. At $p=u$ the change is $(1-\alpha_n)\Delta_U$. For $n=1$ it is zero. When $u=1$ neither cut removes any positions.
+Removing the latter contribution and dividing by $\Pr(A)$ gives
+\begin{equation*}
+ \E[\overline F_S\mid A]=\mu+(1-\beta_n)\Delta_S+\beta_n\Delta_U .
+\end{equation*}
+Subtracting the parent expectation yields equation~\eqref{eq:finite}. At $p=u$ the change is $(1-\alpha_n)\Delta_U$. For $n=1$ it is zero. When $u=1$ neither cut removes any positions.
 
 \subsection{Checking signs with a Gaussian source}
 For positive unit-integral Gaussian sources of uniform Poisson density $\lambda$, let $G(r,d)$ be the fraction within $r$ of an aperture centre for a source at offset $d$. It equals the noncentral $\chi^2_2$ distribution function at $(r/\sigma)^2$ with noncentrality $(d/\sigma)^2$. In the flat-sky limit the source contributes
@@ -364,7 +368,8 @@ Requiring an empty zone $V$ changes the mean by $-\lambda\int_V K_a\,d\Omega$. F
 This example tests the geometry and sign convention. Real sources can have a different response in the component-separated field and need not follow a Poisson distribution.
 
 \newpage
-\section*{Data and reproducibility}
+\backsection{data}{Data and reproducibility}
+\archiveurl
 The \repo{reports/working_papers.md}{reproduction guide} links the surveys, input checksums, code and plotting scripts. We use the \href{https://github.com/BreevoZ/act-discovery/tree/2fb4c16a6f873217a802b3abe776153ae8be464e/results}{source tables at \texttt{2fb4c16}}. Our sources are ACT--\emph{Planck} DR6.02, DESI DR1, NVSS and SUMSS through HEASARC, ACT DR6 clusters and eRASS1. The \repo{reports/radio_veto_method.md}{aperture and matching record} gives the exact selection and independent pixel checks.
 
 \subsection*{Sequence of comparisons}
@@ -372,7 +377,7 @@ The survey random tests followed the galaxy measurements. Before examining the s
 
 After seeing the profile errors, we tested \repo{reports/radio_marks.md}{flux density and multiplicity}. All primary draws had training support. In an exploratory extension using a size flag we omitted 20 jointly empty classes and 63 resamples lacking training support. We added the \repo{reports/radio_populations.md}{two-tracer comparison} after checking the small number of LRGs without neighbours. Its design preceded measurement of their microwave fields and those of the ELGs. We inspected radio incidence before specifying the \repo{reports/radio_incidence.md}{offset tests}. The test families follow this sequence, with no adjustment for a search over the entire analysis history.
 
-\section*{Acknowledgements}
+\backsection{acknowledgements}{Acknowledgements}
 This work used public ACT and \emph{Planck} data and the \href{https://lambda.gsfc.nasa.gov/contact/}{Legacy Archive for Microwave Background Data Analysis} at NASA's High Energy Astrophysics Science Archive Research Center (HEASARC). We thank the survey and archive teams for making their data available.
 
 We used DESI DR1 under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Lawrence Berkeley National Laboratory manages DESI construction and operations. Support comes from the US Department of Energy's Office of Science, High Energy Physics, and NERSC (DE-AC02-05CH11231), the NSF through NOIRLab (AST-0950945), UK STFC, the Moore and Heising-Simons foundations, CEA, CONAHCYT, MICINN and the DESI member institutions. We acknowledge the significance of I'oligam Du'ag (Kitt Peak) to the Tohono O'odham Nation and the opportunity for DESI to observe there. These findings are independent of the surveys and their funders. The \href{https://data.desi.lbl.gov/doc/acknowledgments/}{DESI acknowledgement} gives full credits.

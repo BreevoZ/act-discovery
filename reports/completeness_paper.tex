@@ -196,7 +196,7 @@ eRASS1 & Separated & $46.6\,[-11.5, 104.8]$ & $0.108\,[-0.030, 0.245]$\\
 \end{tabular*}
 \end{center}
 
-For separated ACT alignments the galaxy probability rises by 272 per million and the random probability by only 3. Requiring a spectroscopic cluster redshift and excluding \texttt{PublicSpec}, which can include DESI, leaves a contribution of $0.771\pm0.128$. Requiring exactly one cluster within $10\arcmin$ instead gives $1.261\pm0.165$. Both checks retain the original denominators.
+For separated ACT alignments the galaxy probability rises by 272 per million and the random probability by only 3. Requiring a spectroscopic cluster redshift and excluding \texttt{PublicSpec}, which can include DESI, leaves a contribution of $0.771\pm0.128$. Requiring exactly one cluster within $10\arcmin$ instead gives $1.261\pm0.165$. Both checks retain the original~denominators.
 
 An event contribution depends on the field zero through its probability change. Removing each population's unweighted mean moves the separated value from $1.397$ to $1.388$. Accounting for the entire $10\arcmin$ exclusion requires a further correction for the change of denominator and local means (Appendix~\ref{app:matched}).
 
@@ -314,7 +314,7 @@ The larger of the two estimates is the first step in $K$ and the second in $y$. 
 For a closer comparison we construct a compensated filter $U$ of radius $15\arcmin$ with $99.974\%$ of its continuous harmonic energy in $500\le\ell\le3000$ (Appendix~\ref{app:filters}). We synthesize ACT convergence over $2\le L\le3000$ on the microwave grid with a $1.6\arcmin$ Gaussian beam. Both fields use the same pixel centres and area weights, normalizing positive and negative lobes separately. The wider mask requirements leave 260,847 sites, of which 19,801 have $C\ge3$.
 
 \begin{center}
-\captionof{table}{Direct effects of local weighting at 260,847 LRGs. Units are \unit{} for $y$ and $10^{-3}$ for lensing. The changes have simultaneous 95\% intervals over nine fields. The share in per cent gives the signed contribution from class pairs with $b\ge3$, with pointwise Fieller limits. All real denotes an unconstrained ratio.}\label{tab:common}
+\captionof{table}{Direct effects of local weighting at 260,847 LRGs. Units are \unit{} for $y$ and $10^{-3}$ for lensing. The changes have simultaneous 95\% intervals over nine fields. The share in per cent gives the signed contribution from class pairs with $b\ge3$, with pointwise Fieller limits. All real denotes an unconstrained~ratio.}\label{tab:common}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
@@ -408,7 +408,7 @@ The A$-$R increase in Table~\ref{tab:levels} is $44.4\%$ (pointwise 95\% limits 
 Among the matched LRGs, the 57,351 sites with $C\ge3$ carry $5.22\%$ of the initial mass. Pairs involving them account for $88.2\%$ of the direct change (pointwise Fieller limits $82.8$--$94.0\%$). An alternative convention assigns $w_i(u_i-1)(F_i-\bar F_h)$ to site $i$. Summing this expression over the same sites gives $77.4\%$. It credits only one side of a comparison across the threshold and depends on the centring convention.
 
 \begin{center}
-\captionof{table}{Three ways of assessing the influence of $C$ in A. The first block groups equation~\eqref{eq:pair} by the higher class. The second drops sites above each limit and recomputes local means. The third compares class means on common support. The nine intervals are simultaneous. SE is the bootstrap standard error.}\label{tab:pairs}
+\captionof{table}{Three ways of assessing the influence of $C$ in A. The first block groups equation~\eqref{eq:pair} by the higher class. The second drops sites above each limit and recomputes local means. The third compares class means on common support. The nine intervals are simultaneous. SE is the bootstrap standard~error.}\label{tab:pairs}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
 \toprule
@@ -537,12 +537,13 @@ Let $m_i$ and $d_i$ be the mean and signed difference of the two aperture values
 \end{equation}
 Independent fair choices give $\mathrm{E}S=0$ and $\var(S)=\sum_i d_i^2$. Doubling is then unbiased. Its root mean square error is $0.399$ against $3.100$ for equal weighting. Recomputing the known target on each spatial draw gives simultaneous 95\% intervals of $[2.01,4.17]$ for the expected shortfall $A/(N-P)$ and $[1.62,3.78]$ for the error reduction.
 
-\fig{paper_pairs}{Left, bias on the observed sky under fair retention or preference for higher $i$-band model flux or lower redshift. Right, absolute bias if every pair retains its higher measured aperture with the probability on the horizontal axis. This hypothetical selection can follow map noise. It is a sensitivity calculation.}{fig:hiding}
+\fig{paper_pairs}{Left, bias on the observed sky under fair retention or preference for higher $i$-band model flux or lower redshift. Right, absolute bias if every pair retains its higher measured aperture with the probability on the horizontal axis. This hypothetical selection can follow map noise. It is a~sensitivity~calculation.}{fig:hiding}
 
 Bound the odds for retaining either member by $\Gamma\ge1$ \cite{rosenbaum}. Then $|\mathrm{E}S|\le\rho\sum_i|d_i|$ with $\rho=(\Gamma-1)/(\Gamma+1)$. Comparing the two expected errors, the closest tie in absolute bias occurs at $|\mathrm{E}S|=|A|/(1.5-P/N)$ with the sign of $A$. Here the guarantee of smaller absolute bias ends at $\Gamma=1.161$ (Fig.~\ref{fig:hiding}). The value concerns the worst allowed preference on this sky. Actual retention odds for missed targets remain unknown.
 
 \newpage
-\section*{Data, code and analysis history}
+\backsection{data}{Data, code and analysis history}
+\archiveurl
 The \repo{reports/working_papers.md}{reproduction guide} links the public input releases, analysis code, machine-readable tables and figure sources. The calculations use DESI DR1, BOSS CMASS, ACT--\emph{Planck} DR6.02 component maps, ACT DR6 clusters and lensing products, \emph{Planck} PR4 convergence, NVSS and eRASS1. We use the \href{https://github.com/BreevoZ/act-discovery/tree/2fb4c16a6f873217a802b3abe776153ae8be464e/results}{source tables at \texttt{2fb4c16}}. The archives provide the original data.
 
 \subsection*{Sequence of tests}
@@ -550,7 +551,7 @@ The programme began with the \repo{reports/radio_completeness.md}{matched compar
 
 The \repo{research/lrg_parent_plan.md}{full-sample design} removed the neighbour and tracer restrictions. We then specified the \repo{research/lrg_alignment_plan.md}{cluster alignment} and \repo{research/lrg_xray_plan.md}{X-ray} comparisons. The redshift-order calculation motivated the \repo{research/lrg_orbit_plan.md}{circular controls}. Opposite errors in a \repo{research/lrg_forecast_plan.md}{geographic prediction} motivated \repo{research/lrg_amplitude_plan.md}{amplitude scaling}. The \repo{research/lrg_spectral_plan.md}{angular test} followed inspection of the constrained maps. The \repo{research/lrg_redshift_plan.md}{redshift sensitivity} and \repo{research/lrg_boss_plan.md}{BOSS comparison} came next. The \repo{research/lrg_boss_pairs_plan.md}{controlled losses} followed the BOSS result.
 
-\section*{Acknowledgements}
+\backsection{acknowledgements}{Acknowledgements}
 This work used public ACT and \emph{Planck} data and the \href{https://lambda.gsfc.nasa.gov/contact/}{Legacy Archive for Microwave Background Data Analysis} at NASA's High Energy Astrophysics Science Archive Research Center (HEASARC). We thank the survey and archive teams for making their data available.
 
 We used DESI DR1 under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Lawrence Berkeley National Laboratory manages DESI construction and operations. Support comes from the US Department of Energy's Office of Science, High Energy Physics, and NERSC (DE-AC02-05CH11231), the NSF through NOIRLab (AST-0950945), UK STFC, the Moore and Heising-Simons foundations, CEA, CONAHCYT, MICINN and the DESI member institutions. We acknowledge the significance of I'oligam Du'ag (Kitt Peak) to the Tohono O'odham Nation and the opportunity for DESI to observe there. These findings are independent of the surveys and their funders. The \href{https://data.desi.lbl.gov/doc/acknowledgments/}{DESI acknowledgement} gives full credits.
@@ -576,7 +577,7 @@ OpenAI Codex contributed to study design, numerical analysis, validation, figure
 \bibitem{lambda} ACT Collaboration, \href{https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_nilc_info.html}{ACT DR6.02 needlet ILC maps}, NASA LAMBDA.
 \bibitem{clusters} ACT--DES--HSC Collaboration, M. Aguena et al., 2026, \href{https://doi.org/10.33232/001c.155863}{Open J. Astrophys. \textbf{9}}. \href{https://lambda.gsfc.nasa.gov/product/act/actadv_dr6_szcluster_catalog_info.html}{Catalogue}.
 \bibitem{alam} S. Alam et al., 2015, \href{https://doi.org/10.1088/0067-0049/219/1/12}{ApJS \textbf{219}, 12} (\href{https://arxiv.org/abs/1501.00963}{arXiv:1501.00963}).
-\bibitem{reid} B. Reid et al., 2016, \href{https://doi.org/10.1093/mnras/stv2382}{MNRAS \textbf{455}, 1553} (\href{https://arxiv.org/abs/1509.06529}{arXiv:1509.06529}). \href{https://data.sdss.org/sas/dr12/boss/lss/}{BOSS DR12 large-scale structure catalogues}.
+\bibitem{reid} B. Reid et al., 2016, \href{https://doi.org/10.1093/mnras/stv2382}{MNRAS \textbf{455}, 1553} (\href{https://arxiv.org/abs/1509.06529}{arXiv:1509.06529}). \href{https://data.sdss.org/sas/dr12/boss/lss/}{\mbox{BOSS DR12 large-scale structure catalogues}}.
 \bibitem{gralla} M.~B. Gralla et al., 2014, \href{https://doi.org/10.1093/mnras/stu1592}{MNRAS \textbf{445}, 460}.
 \bibitem{battaglia} N. Battaglia, J.-B. Melin, J.~C. Hill and J. Bartlett, 2026, \href{https://arxiv.org/abs/2607.08721}{arXiv:2607.08721}.
 \bibitem{zhao} G. Zhao, A. Krolewski and N. Afshordi, 2026, \href{https://arxiv.org/abs/2606.28099}{arXiv:2606.28099}.

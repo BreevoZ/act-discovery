@@ -378,7 +378,11 @@ Write stored samples as $z_i=f(t_0+ih)+r_i+\epsilon_i$, with $f$ the polynomial,
  -B\sqrt{2L+1}\sup_{|\omega|\le Lh}|W(\omega)|}
  {\sum_i|w_i|}.
 \end{equation}
-We use Laurent coefficients of $T_m(2\sin^2(\omega/2)/s^2-1)$ on $2m+1$ samples for $s^2\ge\sin^2(Lh/2)$, a modulated Dolph--Chebyshev window \cite{dolph}. The Chebyshev polynomial has magnitude at most one over the allowed band. We round $s^2$ upwards on a rational grid and bound coefficient error separately using integer arithmetic.
+On $2m+1$ samples we use the Laurent coefficients of a modulated Dolph--Chebyshev window \cite{dolph},
+\begin{equation*}
+ T_m(2\sin^2(\omega/2)/s^2-1), \qquad s^2\ge\sin^2(Lh/2).
+\end{equation*}
+The Chebyshev polynomial has magnitude at most one over the allowed band. We round $s^2$ upwards on a rational grid and bound coefficient error separately using integer arithmetic.
 
 For $L=4{,}000$ and $B=1$ only 15 of 2,205 clear $\triple$ strips of 511 samples exclude the strict model. Allowing eight times the final rounding radius leaves none. A second window centred at order 5,400 excludes none at the original allowance. The proposed widespread violation fails these tests. The counts describe the chosen strips, with no independence assumption.
 
@@ -468,7 +472,7 @@ for $\ell=N,N-1$ and $Ns\ge1$, proving the bound in equation~\eqref{eq:kernel}.
 
 Let $Q_N=\sum_{\ell<N}(2\ell+1)(q\mu J_{A\ell}-J_{V\ell})=\sum_{ij}H_{ij}K_N(\theta_{ij})$. Diagonal pairs give $N^2D_q$. With $b\ge2a$, bounding the other terms gives
 \begin{equation}\label{eq:tail}
- Q_b-Q_a\ge\tfrac34 b^2D_q-\sqrt{6b}(1+1/\sqrt2)T_q .
+ Q_b-Q_a\ge\numericfraction{3}{4}\,b^2D_q-\sqrt{6b}(1+1/\sqrt2)T_q .
 \end{equation}
 A positive lower bound implies $\mathcal U<q$. For $q=1$, increasing $T_q$ and decreasing $D_q$ by 0.1\% each for numerical safety, the sufficient upper edges range from 10,482 to 13,803.
 
@@ -494,7 +498,8 @@ Equation~\eqref{eq:legfourier} follows by expanding the generating function $(1-
 Using $m=22$ and $\lceil5R/6\rceil$ cells changes powers by less than $1.7\times10^{-13}D_Z$. Recurrences through 14,335 and direct harmonic sums through 1,023 agree to $2\times10^{-11}D_Z$. Moving every power by $10^{-7}D_Z$ in adverse directions changes the extrema by less than $2\times10^{-7}$. These numerical checks complement the analytic bound at high degree.
 
 \newpage
-\section*{Data, code and analysis history}
+\backsection{data}{Data, code and analysis history}
+\archiveurl
 The ACT maps and masks are available from NASA LAMBDA \cite{lambda}. For ASKAP we query project AS110 in \href{https://casda.csiro.au/casda_vo_tools/tap}{CASDA}, using \texttt{racs\_dr1\_gaussians\_galacticcut\_v2021\_08\_v02} and \texttt{racs\_low2\_v02}. The \repo{reports/working_papers.md}{reproduction guide} links the input manifests, selections, code, coefficients, spatial deletions and figure sources. We check the printed values against the \href{https://github.com/BreevoZ/act-discovery/tree/2fb4c16a6f873217a802b3abe776153ae8be464e/results}{source tables at \texttt{2fb4c16}}. The file names below start with \texttt{act\_filter\_} and end in \texttt{.csv}.
 
 \begin{center}
@@ -517,7 +522,7 @@ The original \repo{reports/act_filter.md}{power comparison} preceded the \repo{r
 
 The \repo{reports/act_filter_robust.md}{continuum constraint} followed the calibration reversal. Our \repo{reports/act_filter_stack.md}{signed-stack study} began with six covariance components. Single-degree crossings motivated site-specific bounds. We extended the search to \repo{reports/act_filter_tail.md}{unbounded upper edges} after inspecting finite bands. Each linked record identifies the corresponding protocols and amendments. The two regions share an instrument, processing and design. They do not provide blind replications of the entire sequence.
 
-\section*{Acknowledgements}
+\backsection{acknowledgements}{Acknowledgements}
 This work used public ACT and \emph{Planck} data and the \href{https://lambda.gsfc.nasa.gov/contact/}{Legacy Archive for Microwave Background Data Analysis} at NASA's High Energy Astrophysics Science Archive Research Center (HEASARC). We thank the survey and archive teams for making their data available.
 
 We thank the RACS team and CSIRO for ASKAP observations, distributed by the CSIRO ASKAP Science Data Archive. We acknowledge the Wajarri Yamaji People, Traditional Owners and native title holders at Inyarrimanha Ilgari Bundara, the CSIRO Murchison Radio-astronomy Observatory. ASKAP belongs to the \href{https://ror.org/05qajvd42}{Australia Telescope National Facility} and draws on the Pawsey Supercomputing Research Centre. The Australian Government funds operations with NCRIS support. The Western Australian Government and the Science and Industry Endowment Fund supported the national initiatives to establish these facilities.

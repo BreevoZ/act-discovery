@@ -15,14 +15,20 @@ from matplotlib.patches import Circle, Rectangle
 from matplotlib.text import Text
 
 from .compact import ROOT, staging
-from .paper_figures import (
-    BLUE, GREY, GRID, INK, LIGHT, PLUM, RED, STYLE, TEAL, estimate, one, select,
-)
+from .paper_figures import BASE_STYLE, estimate, one, select
 from .paper_filter import LAYERS
 from .paper_weights import field_map, pair_data, pair_response
 from .talk_pptx import Label, Page, WIDTH as W, HEIGHT as H, presentation
 
 TITLE = "Galaxy stacks on the ACT microwave sky"
+INK = "#142D43"
+GREY = "#566D7C"
+BLUE = "#08689E"
+TEAL = "#007565"
+RED = "#BA451A"
+PLUM = "#785192"
+GRID = "#D2DDE3"
+LIGHT = "#E5F2F0"
 WHITE = "#FFFFFF"
 DARK = "#102C41"
 SEA = "#84E4CE"
@@ -36,7 +42,9 @@ PRIMARY = dict(width=6, offset=0)
 JOINT = ("lo", "hi")
 FAMILY = "Lato" if any(f.name == "Lato" for f in fontManager.ttflist) else "DejaVu Sans"
 TALK_STYLE = {
-    **STYLE, "font.family": FAMILY, "font.size": 17,
+    **BASE_STYLE, "font.family": FAMILY, "font.size": 17, "mathtext.fontset": "dejavusans",
+    "axes.labelcolor": INK, "text.color": INK, "axes.edgecolor": GREY,
+    "xtick.color": INK, "ytick.color": INK, "grid.color": GRID,
     "axes.labelsize": 15.2, "axes.labelpad": 7.5, "axes.linewidth": .95,
     "grid.linewidth": .78, "xtick.major.pad": 6., "ytick.major.pad": 6.,
     "xtick.labelsize": 14.2, "ytick.labelsize": 14.2, "legend.fontsize": 14.7,
@@ -195,7 +203,7 @@ def opening(i):
     s.text(46, 505, "15 December 2026", 13.3, SILVER)
     ax = s.ax(543, 39, 371, 371)
     cax = s.ax(543, 422, 371, 8)
-    field_map(s.figure, ax, cax, font=13.6)
+    field_map(s.figure, ax, cax, font=13.6, ink=INK, cmap="cividis")
     cax.tick_params(colors=SILVER)
     cax.xaxis.label.set_color(WHITE)
     cax.spines["outline"].set_edgecolor(SILVER)
@@ -311,7 +319,7 @@ def alignment(i):
     s.head("PROJECTION", "Weights paper   •   Table 4   /   The ACT sample uses microwave selection. The example was chosen for its high detection significance.")
     ax = s.ax(56, 132, 274, 274)
     cax = s.ax(56, 416, 274, 7)
-    site = field_map(s.figure, ax, cax, font=13.)
+    site = field_map(s.figure, ax, cax, font=13., ink=INK, cmap="cividis")
     s.text(354, 177, "+   Galaxy", 16., INK, bold=True)
     s.text(354, 203, f"z = {site['z']:.3f}", 16., QUIET)
     s.text(354, 255, "×   Cluster", 16., INK, bold=True)

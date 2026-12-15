@@ -18,29 +18,28 @@ from matplotlib.text import Text
 
 from .compact import ROOT, staging
 
-INK = "#142D43"
-GREY = "#566D7C"
-BLUE = "#08689E"
-TEAL = "#007565"
-RED = "#BA451A"
-PLUM = "#785192"
-GRID = "#D2DDE3"
-LIGHT = "#E5F2F0"
+# Projected slides have their own palette. Only rendering defaults are shared.
+BASE_STYLE = {
+    "font.weight": "regular", "axes.spines.top": False, "axes.spines.right": False,
+    "xtick.major.size": 2.5, "ytick.major.size": 2.5, "axes.axisbelow": True,
+    "legend.frameon": False, "pdf.fonttype": 42, "pdf.compression": 9,
+    "savefig.bbox": None, "figure.autolayout": False, "figure.constrained_layout.use": False,
+    "path.simplify": False, "lines.solid_capstyle": "round",
+}
+
+INK = "#141414"
+GREY = "#595959"
+GRID = "#DBDBDB"
+LIGHT = "#EEEEEE"
 WIDTH = 158 / 25.4
 Y = r"[$10^{-9}$]"
 STYLE = {
-    "font.family": "DejaVu Sans", "font.size": 9.0, "font.weight": "regular",
-    "mathtext.fontset": "dejavusans", "axes.labelsize": 9.0,
-    "axes.labelcolor": INK, "axes.labelpad": 4, "axes.linewidth": .7,
-    "text.color": INK, "axes.edgecolor": GREY, "axes.spines.top": False,
-    "axes.spines.right": False, "xtick.color": INK, "ytick.color": INK,
-    "xtick.labelsize": 8.3, "ytick.labelsize": 8.3, "xtick.major.size": 2.5,
-    "ytick.major.size": 2.5, "xtick.major.pad": 3.3, "ytick.major.pad": 3.3,
-    "legend.frameon": False, "legend.fontsize": 8.1,
-    "grid.linewidth": .55, "grid.color": GRID, "axes.axisbelow": True,
-    "pdf.fonttype": 42, "pdf.compression": 9, "savefig.bbox": None,
-    "figure.autolayout": False, "figure.constrained_layout.use": False,
-    "path.simplify": False, "lines.solid_capstyle": "round",
+    **BASE_STYLE, "font.family": "STIXGeneral", "font.size": 10.25,
+    "mathtext.fontset": "stix", "axes.labelsize": 10.25,
+    "axes.labelcolor": INK, "axes.labelpad": 3.5, "axes.linewidth": .6,
+    "text.color": INK, "axes.edgecolor": GREY, "xtick.color": INK, "ytick.color": INK,
+    "xtick.labelsize": 9.5, "ytick.labelsize": 9.5, "xtick.major.pad": 3., "ytick.major.pad": 3.,
+    "legend.fontsize": 9.5, "grid.linewidth": .42, "grid.color": GRID,
 }
 
 
@@ -84,16 +83,18 @@ def canvas(height=2.52):
 
 
 def heading(fig, x, title, y=.985):
-    fig.text(x, y, title, va="top", ha="left", size=9.6, weight="bold")
+    fig.text(x, y, title, va="top", ha="left", size=11.2)
 
 
-def key(fig, x, y, label, color, marker="o", *, line=False, hollow=False):
-    """A short legend entry with a redundant shape code for greyscale printing."""
-    handle = Line2D([x+.002, x+.013, x+.024], [y]*3, marker=marker, markevery=[1],
-                    ms=4.1, mfc="white" if hollow else color, mec=color, mew=1.,
-                    lw=1.4 if line else 0, color=color, transform=fig.transFigure)
+def key(fig, x, y, label, color, marker="o", *, line=None, hollow=False):
+    """Match the marker fill and dash pattern of the printed series."""
+    length = .034 if line else .016
+    points = [x, x+length/2, x+length] if line else [x+length/2]
+    handle = Line2D(points, [y]*len(points), marker=marker, markevery=[len(points)//2],
+                    ms=4.2, mfc="white" if hollow else color, mec=color, mew=.85,
+                    lw=1.05, ls=line or "none", color=color, transform=fig.transFigure)
     fig.add_artist(handle)
-    fig.text(x+.033, y, label, size=8.2, ha="left", va="center")
+    fig.text(x+length+.01, y, label, size=9.5, ha="left", va="center")
 
 
 def axes(fig, left, right, bottom=.225, top=.755, grid="y"):
@@ -117,27 +118,46 @@ def forest(fig, left, right, labels, limits, ticks, xlabel, *, ref=0, bottom=.22
     return ax
 
 
-def interval(ax, pos, limits, color=BLUE, marker="o", *, hollow=False):
+def interval(ax, pos, limits, color=INK, marker="o", *, hollow=False):
     x, lo, hi = limits
     left, right = ax.get_xlim()
     if not left < lo <= x <= hi < right:
         raise ValueError(("interval outside plot", limits, (left, right)))
     ax.errorbar(x, pos, xerr=[[x-lo], [hi-x]], fmt=marker, ms=4.5, color=color,
                 markerfacecolor="white" if hollow else color,
-                markeredgewidth=1., capsize=2.2, elinewidth=1.15, zorder=4)
+                markeredgewidth=.85, capsize=2.3, elinewidth=1.0, zorder=4)
 
 
 def validate(fig):
-    """Check text against the page boundary, including labels outside axes."""
+    """Check the printed labels and legend symbols in the final coordinates."""
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     page = fig.bbox
-    for item in fig.findobj(Text):
-        if not item.get_visible() or not item.get_text():
+    # Locators often generate one extra tick on either side of the visible range.
+    hidden = set()
+    for ax in fig.axes:
+        for axis in (ax.xaxis, ax.yaxis):
+            if not ax.axison or not axis.get_visible():
+                hidden.update(axis.findobj(Text))
+                continue
+            lo, hi = sorted(axis.get_view_interval())
+            for tick in [*axis.get_major_ticks(), *axis.get_minor_ticks()]:
+                if not tick.get_visible() or not lo <= tick.get_loc() <= hi:
+                    hidden.update((tick.label1, tick.label2))
+    boxes = []
+    for item in [*fig.findobj(Text), *fig.artists]:
+        if item in hidden or not item.get_visible():
+            continue
+        label = item.get_text() if isinstance(item, Text) else "legend symbol"
+        if not label:
             continue
         box = item.get_window_extent(renderer)
         if not (box.x0 > 0 and box.x1 < page.width and box.y0 > 0 and box.y1 < page.height):
-            raise ValueError(("text outside figure", item.get_text(), box.bounds, page.bounds))
+            raise ValueError(("outside figure", label, box.bounds, page.bounds))
+        for previous, other in boxes:
+            if box.fully_overlaps(other):
+                raise ValueError(("overlapping labels", previous, label))
+        boxes.append((label, box))
 
 
 def save(fig, name, title):
