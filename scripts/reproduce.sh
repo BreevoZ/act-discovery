@@ -2438,6 +2438,9 @@ reproduce_stage() {
         tail_matched_sums)
             run_actx_module tail_matched_sums
             ;;
+        tail_matched)
+            run_actx_module tail_matched
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
