@@ -2450,6 +2450,9 @@ reproduce_stage() {
         completeness_paper)
             run_actx_module papers completeness_paper
             ;;
+        lrg_parent_sums)
+            run_actx_module lrg_parent_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
