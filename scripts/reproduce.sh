@@ -2516,6 +2516,9 @@ reproduce_stage() {
         lrg_example)
             run_actx_module lrg_example
             ;;
+        lrg_boss_sums)
+            run_actx_module lrg_boss_sums
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
