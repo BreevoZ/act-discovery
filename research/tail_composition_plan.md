@@ -1,0 +1,13 @@
+# Z142 · Does the full completeness response have the same composition in both fields?
+
+15 December 2026 after [Z141](../reports/tail_matched.md). The matched-pixel test lacked sensitivity to the early/late distinction. It used only strata having all C=1,2,3 and compared precisely those three classes. A separate descriptive test can use all galaxies and retain the covariance within each local stratum. The individual components have already been inspected. **These comparisons are post hoc.** Do not replace the prior shape test or conflate the two estimands.
+
+## Statistical objects
+
+For each field decompose the completeness-induced local shift $\Delta$ as in [Z134](../reports/radio_tail.md). Let $A$ be the sum of terms comparing C=1 and 2, and $B$ the terms involving every other unequal pair, including at least one C≥3. The ratio $B/(A+B)$ is a signed contribution to an overall response, not a fraction of sky signal. Strata without any observed contrast contribute zero.
+
+Using the Z141 strict-cap selection, report simultaneous 95% geographic bootstrap intervals on the **total** responses across nine fields, the standard y at 2.1′, the broad standard, single- and triple-constrained y maps, the broad MV, TT, polarization-only, curl and frequency-difference reconstructions. Report simultaneous intervals for the four science channels' $A$, $B$ and $B-A$ (broad y, matched MV, narrow y, earlier low-band convergence). Also show pointwise Fieller intervals including cases that are unbounded. Include the earlier 100–800 lensing contrast in direct summaries as a separate diagnostic. Check each mean against the previous pipeline.
+
+Compare $[A,B]$ directions with the same rank test as Z136, including zero-response cases. The four-test family comprises broad y versus matched MV, narrow y versus earlier convergence, narrow y versus broad y, and earlier convergence versus matched convergence. Holm-adjust projected bounds and the full bootstrap checks separately in this family. Keep the earlier region-preserving scheme, 19,999 paired draws and seven grids. Include the center-only mask and cap-specific estimates as sensitivities. Use the calibrated numerical procedure for angle minimization. Report disagreement between calibrations. This comparison cannot calibrate lensing or recover the gas-to-mass ratio.
+
+No maps, catalogue reads, downloads or new local products beyond tables and any figures. Read the signed sums with the current Conda and [host protection](storage.md). Then consolidate the LRG weighting analysis, angular tests and limitations into a manuscript alongside the existing working papers.
