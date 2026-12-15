@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**A common angular window changes the evidence.** At 272,246 [source-cleared LRGs](reports/tail_window.md), a single infrared constraint lowers the two broad-window y increments by 2.43 and 2.94 in units of 10⁻⁹. The proportionality test against low-pass convergence becomes inconclusive.
+
 **The signal in each DESI cap.** [The South Galactic Cap alone](reports/tail_regions.md) rejects proportional y and lensing responses to completeness weighting after coverage matching. The North passes the same check with larger errors. A direct test of the regional difference is inconclusive.
 
 **Matched ACT y and lensing change at different completeness weights.** [At identical red galaxies](reports/tail_shape.md), the two successive increments from C=1 through C=3 are 9.22 and 78.19 in 10⁻⁹ in y, versus 3.04 and 0.38 in 10⁻³ in convergence. A projected test finds no constant scaling at 95%. Region, angular scale and map choice matter.

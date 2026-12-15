@@ -1,5 +1,7 @@
 # Continuation checkpoint
 
+**00:09 UTC, 15 December 2026.** [Z138](../reports/tail_window.md) through e4c063d. Next [Z139](tail_scale_plan.md), matched angular tests with convergence, and the completeness paper. [Two drafts](../reports/working_papers.md) local after requested aec7164 snapshot. Verify both [Windows readers](storage.md), renew individually by 13:35 UTC. Preserve all data, [mid partial](racs_mid_inputs.md), logs and WH24 reserved pairs. Ledger 48,998,857,007 B. No new downloads.
+
 **23:55 UTC, 14 December 2026.** [Z137](../reports/tail_regions.md) through 5d0dc7f. Next [Z138](tail_window_plan.md), then joint angular filtering and the completeness paper. [Earlier drafts](../reports/working_papers.md) remain local after requested aec7164 snapshot. Verify both [Windows readers](storage.md), renew individually by 13:35 UTC 15 December. Keep all data, [mid partial](racs_mid_inputs.md), logs and reserved WH24 pairs. Ledger 48,998,857,007 B. No new downloads.
 
 **23:48 UTC, 14 December 2026.** [Z136](../reports/tail_shape.md) through 9ac41ee. Next [Z137](tail_regions_plan.md), then broad compensated angular kernels and a paper on the y and lensing response. [Existing drafts](../reports/working_papers.md) remain local after requested aec7164 snapshot. Monitor [both Windows readers](storage.md), renew individually by 13:35 UTC 15 December. Ledger 48,998,857,007 B. Preserve all data, [mid partial](racs_mid_inputs.md), old logs and reserved WH24 pairs.

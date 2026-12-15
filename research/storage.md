@@ -569,3 +569,5 @@ For [Z121](../reports/radio_symmetric.md#reproduction) use radio_symmetric_sums,
 **23:48 UTC, 14 Dec 2026.** Z136 streams checked ACT archive members in memory and records only 8,519,876 B of combined summaries. Eleven hashes checked, native synthesis repeated and 1,711 tests passed. Audit at 23:47:36 had D 96,480,739,328 B and C 118,228,127,744 B free. Project 84,124,913,664 B and ledger 48,998,857,007 B. Both reader streams confirmed against direct probe and mount at 23:45.
 
 **23:55 UTC, 14 Dec 2026.** Z137 reused blocked statistics. Nine outputs replayed and suite passed. At 23:54:40 project allocation 84,126,142,464 B, D 96,480,739,328 B, C 118,228,287,488 B free. Readers and direct guard confirmed at 23:53. Ledger 48,998,857,007 B unchanged.
+
+**00:09 UTC, 15 Dec 2026.** Z138 left a 3,783,006 B local checkpoint. Verified all 17 output hashes, independently rebuilt the cache from native sky and passed 1,728 tests. Both readers and direct probe checked at 00:06. Audit at 00:08:38 project allocation 84,132,499,456 B, D 96,480,739,328 B, C 118,144,008,192 B free. Ledger remains 48,998,857,007 B.
