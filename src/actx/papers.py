@@ -22,6 +22,32 @@ def validate_log(log):
         raise ValueError("\n".join(bad[:20]))
 
 
+def validate_output(source, content, metadata, fonts, urls):
+    """Catch wrong page breaks, missing glyph mappings and lost external links."""
+    pages = [len(p.strip()) for p in content.split("\f") if p.strip()]
+    count = 1 + len(re.findall(r"^\\newpage\b", source, re.M))
+    if len(pages) != count or min(pages) < 400 or not re.search(
+            rf"^Pages:\s+{count}\s*$", metadata, re.M):
+        raise ValueError("Unexpected page break or near-empty page")
+    if "??" in content or not re.search(r"^Title:\s+\S", metadata, re.M):
+        raise ValueError("Check text, links and metadata")
+    if str(ROOT) in content or str(ROOT) in metadata:
+        raise ValueError("A project path reached the paper")
+    # Poppler reports emb, sub, uni and the two-part object ID at the right.
+    entries = [x for x in fonts.splitlines()[2:] if x.strip()]
+    if not entries or any(len(x.split()) < 8 or x.split()[-5] != "yes" or
+                          x.split()[-3] != "yes" or "Type 3" in x for x in entries):
+        raise ValueError("Use embedded outline fonts with Unicode mappings")
+    project = "https://github.com/BreevoZ/act-discovery"
+    expected = {project, *re.findall(r"\\href\{([^{}]+)\}", source)}
+    expected.update(project + "/blob/main/" + name
+                    for name in re.findall(r"\\repo\{([^{}]+)\}", source))
+    rendered = {x.split()[-1] for x in urls.splitlines()[1:] if x.strip()}
+    if rendered != expected or not all(x.startswith("https://") for x in rendered):
+        raise ValueError("Check PDF hyperlinks against the manuscript")
+    return pages
+
+
 def build(name):
     if name not in TITLES:
         raise ValueError("Unknown paper")
@@ -57,14 +83,12 @@ def build(name):
         meta = subprocess.check_output(["pdfinfo", str(pdf)], env=env, timeout=20, text=True)
         content = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"],
                                           env=env, timeout=20, text=True)
-        if "??" in content or len(content) < 4000 or not re.search(r"^Title:\s+\S", meta, re.M):
-            raise ValueError("Check text, links and metadata")
-        if str(ROOT) in content or str(ROOT) in meta:
-            raise ValueError("A project path reached the paper")
+        fonts = subprocess.check_output(["pdffonts", str(pdf)], env=env, timeout=20, text=True)
+        urls = subprocess.check_output(["pdfinfo", "-url", str(pdf)], env=env, timeout=20, text=True)
+        pages = validate_output(src.read_text(), content, meta, fonts, urls)
         with staging(src.with_suffix(".pdf")) as f:
             os.fchmod(f.fileno(), 0o644)
             f.write(data)
-        pages = [len(p.strip()) for p in content.split("\f") if p.strip()]
         print(name, "page lengths", pages, "bytes", len(data), hashlib.sha256(data).hexdigest())
 
 

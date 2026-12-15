@@ -332,3 +332,309 @@ def test_extended_abstract_claims():
              for k in ["probability", "y4"] for d in ["compatible","separated"]]
     assert sum(float(r["lo"]) > 0 for r in table) == 1
     assert "three of four predictions fail" in source
+
+def test_amplitude_calibration_table():
+    rows = []
+    for order in ("compatible", "separated"):
+        for idx, region in enumerate(("first", "second"), 1):
+            query = dict(region=region, order=order, **PRIMARY_GRID)
+            data = [select("lrg_amplitude_levels", model=model, pop="difference", **query)
+                    for model in ("observed", "score", "amplitude")]
+            final = select("lrg_amplitude_test", family="calibration", term="error", **query)
+            assert float(final["value"]) == pytest.approx(
+                float(data[0]["value"])-float(data[2]["value"]), abs=2.e-14)
+            rows.append([order.title(), str(idx), *["$"+fmt(row, "value", 3, 1000)+"$" for row in data],
+                         limit_cm(final, 3)])
+    check_table(CM, "calibration", rows)
+
+
+def test_radio_abstract_and_extensions():
+    src = (papers.ROOT / "reports/radio_veto_paper.tex").read_text()
+    abstract = src.split(r"\end{summary}")[0]
+    for sample in ("galaxy", "random", "residual"):
+        for field in ("ap", "disk", "annulus"):
+            if sample == "residual" and field != "ap":
+                continue
+            r = select("radio_random_profile", test="main", sample=sample, stage="D_change",
+                       map="y4", field=field, radius=2.1)
+            label = fmt(r, "value", 2, 1000)+r"\pm"+fmt(r, "se", 2, 1000)
+            assert label in (abstract if field == "ap" else src)
+    r = select("radio_scales_contrast", case="main", sample="residual", cut="D",
+               layer="y4", field="ap", term="aperture")
+    assert fmt(r, "value", 2, -1000)+r"\pm"+fmt(r, "se", 2, 1000) in abstract
+    for population in ("paired_A-E", "overlap_A-E"):
+        r = select("radio_populations_test", label=population, family="union", **PRIMARY_GRID)
+        for key in ("error", "lo", "hi"):
+            assert fmt(r, key, 2, 1000) in src
+    for tracer in ("E", "E-R"):
+        r = select("radio_incidence_offsets_test", contrast=tracer, radius=126, **PRIMARY_GRID)
+        for key in ("value", "lo", "hi"):
+            assert fmt(r, key, 3, 100) in src
+
+
+def test_filter_abstract_and_precision_checks():
+    src = (papers.ROOT / "reports/act_filter_paper.tex").read_text()
+    abstract = src.split(r"\end{summary}")[0]
+    upper = []
+    for area in AREAS:
+        row = select("act_filter_translate_main", case="main", area=area,
+                     method="matched", term="fraction")
+        assert fmt(row, "value", 1, 100)+r"\%" in abstract
+        row = select("act_filter_precision_holdout", area=area)
+        assert fmt(row, "lower", 2, 1.e12)+r"\times10^{-12}" in src
+        for layer in ("y4", "tsznull"):
+            row = select("act_filter_robust_main", area=area, layer=layer, method="robust")
+            upper.append(fmt(row, "upper", 3))
+    assert min(upper) in abstract and max(upper) in abstract
+    options = [dict(area=area, direction=d, layer="triple", main=1)
+               for area in AREAS for d in ("north", "east")]
+    raw = [select("act_filter_precision_band", **opt) for opt in options]
+    check = [select("act_filter_precision_carrier", carrier=5400, **opt) for opt in options]
+    pos, count = (sum(int(t[k]) for t in raw) for k in ("positive", "strips"))
+    assert f"{pos} of {count:,}" in src
+    assert sum(int(t["positive"]) for t in check) == 0
+
+
+@pytest.mark.parametrize("title", papers.TITLES)
+def test_literature_graphics_and_data_links(title):
+    import re
+
+    src = (papers.ROOT / "reports" / (title+".tex")).read_text()
+    cites = {tag for v in re.findall(r"\\cite\{([^{}]*)\}", src) for tag in v.split(",")}
+    refs = re.findall(r"\\bibitem\{(\w+)\}", src)
+    assert len(refs) == len(set(refs)) and set(refs) == cites
+    assert not re.search(r"^% .+_RESULTS", src, re.M)
+    assert "OpenAI Codex" in src and "peer review" in src
+    charts = re.findall(r"\\fig\{([^{}]+)\}", src)
+    assert charts and len(charts) == len(set(charts))
+    for name in charts:
+        data = (papers.ROOT / "figures" / (name+".pdf")).read_bytes()
+        assert data.startswith(b"%PDF") and data.rstrip().endswith(b"%%EOF")
+    for path in re.findall(r"\\repo\{([^{}]+)\}", src):
+        assert (papers.ROOT / path).is_file(), path
+
+def test_boss_transfer_table_and_abstract():
+    rows = []
+    labels = ["All centres", r"No DESI LRG within $2\arcsec$",
+              "Displaced mean, unmatched", "Centre minus displaced mean"]
+    for label, k in zip(labels, ("all", "unmatched", "offset", "difference"), strict=True):
+        r = select("lrg_boss_test", **PRIMARY_GRID, sample=k)
+        info = select("lrg_boss_support", area="all", sample=k)
+        num = lambda v: fmt(r, v, 2, 1000)
+        rows.append([label, f"{int(info['n']):,}", "$"+num("value")+"$",
+                     "$["+num("lo")+", "+num("hi")+"]$"])
+        assert (float(r["lo"]) > 0.) == (k != "offset")
+    check_table(CM, "boss", rows)
+
+
+def test_boss_and_sensitivity_claims():
+    tex = (papers.ROOT / "reports" / (CM+".tex")).read_text()
+    y = dict(field="y4", model="any")
+    all_centres = select("lrg_redshift_stress", population="all", **y)
+    phot = select("lrg_redshift_stress", population="photometric", **y)
+    mixed = select("lrg_redshift_mixed", population="spec_after_phot", field="y4")
+    assert float(all_centres["before"]) > 0. > float(all_centres["at"])
+    assert int(phot["crossing"]) == -1 and float(phot["lower"]) > 0.
+    for value in (all_centres["crossing"], mixed["crossing"],
+                  fmt(all_centres, "k10", 3, 1000), fmt(phot, "lower", 3, 1000)):
+        assert "$"+value+"$" in tex or " "+value+" " in tex
+    pairs = select("lrg_boss_pairs_effects", field="y4", area="all")
+    assert f"{int(pairs['pairs']):,}" in tex.replace("{,}", ",")
+    for v, scale in [("rmse_equal", 1000), ("rmse_double", 1000), ("odds_critical", 1)]:
+        assert fmt(pairs, v, 3, scale) in tex
+    for k in ("shortfall", "rmse_gain"):
+        r = select("lrg_boss_pairs_test", stat=k, **PRIMARY_GRID)
+        assert "["+fmt(r, "lo", 2, 1000)+","+fmt(r, "hi", 2, 1000)+"]" in tex
+
+
+def test_manuscript_page_font_and_link_checks():
+    root = "https://github.com/BreevoZ/act-discovery"
+    source = "\\repo{results/a.csv}{A}\n\\newpage\n\\href{https://example.org/x}{B}"
+    body = "title " * 100 + "\f" + "text " * 100
+    meta = "Title: A\nPages: 2"
+    fonts = "name type encoding emb sub uni object ID\n---\nRoman Type 1 Custom yes yes yes 2 0"
+    urls = ("Page Type URL\n1 Annotation " + root + "\n1 Annotation " + root +
+            "/blob/main/results/a.csv\n2 Annotation https://example.org/x")
+    args = [source, body, meta, fonts, urls]
+    assert papers.validate_output(*args) == [599, 499]
+    for idx, bad in ((1, body.replace("\f", "")), (1, body + "??"), (2, "Pages: 2"),
+                     (2, meta + "\n" + str(papers.ROOT)), (2, meta.replace("2", "3")),
+                     (3, fonts.replace("Type 1", "Type 3")), (3, fonts.replace("yes", "no", 1)),
+                     (3, fonts.replace("yes 2", "no 2")), (4, urls.replace("results/", "report/")),
+                     (4, urls + "\n2 Annotation file:///bad")):
+        with pytest.raises(ValueError):
+            papers.validate_output(*args[:idx], bad, *args[idx+1:])
+
+
+def test_directional_contrasts():
+    rows = []
+    labels = (r"Full sample, $\F$", r"Common sites, $\F$", "Common sites, $U$",
+              r"Common sites, $U-\F$")
+    keys = ("native", "matched", "broad", "broad_matched")
+    for label, mode in zip(labels, keys, strict=True):
+        row = [label]
+        for order in ("compatible", "separated"):
+            r = select("lrg_spectral_test", window=mode, field="triple_delta",
+                       order=order, **PRIMARY_GRID)
+            row.append(limit_cm(r, 3).replace(", ", ","))
+        rows.append(row)
+    check_table(CM, "direction", rows)
+
+
+def prose_errors(stem):
+    """All decimal estimates with an explicit SE, outside the separately tested tables."""
+    import re
+
+    src = (papers.ROOT / "reports" / (stem + ".tex")).read_text()
+    out = {}
+    for index, page in enumerate(src.split(r"\newpage"), 1):
+        body = re.sub(r"\\begin\{center\}.*?\\end\{center\}", "", page, flags=re.S)
+        found = re.findall(r"(-?\d+\.\d+)\\pm(\d+\.\d+)", body)
+        if found:
+            out[index] = found
+    return out
+
+
+def estimate(stem, digits=2, cols=("value", "se"), reverse=False, **query):
+    # These products store y in micro-y, temperatures in microkelvin or convergence
+    # in absolute units. The corresponding manuscript units are all 1000x smaller.
+    data = select(stem, **query)
+    return fmt(data, cols[0], digits, -1000 if reverse else 1000), fmt(data, cols[1], digits, 1000)
+
+
+def test_radio_prose_errors():
+    def matched(sample, stage, field="ap", test="main", digits=2, reverse=False):
+        return estimate("radio_random_profile", digits, test=test, sample=sample, stage=stage,
+                        field=field, map="y4", radius=2.1, reverse=reverse)
+
+    def uniform(area, case="main", stage="exchange"):
+        return estimate("radio_uniform_profile", area=area, case=case, stage=stage,
+                        field="ap", map="y4")
+
+    def scales(term="aperture", layer="y4", reverse=False):
+        return estimate("radio_scales_contrast", sample="residual", case="main",
+                        cut="D", layer=layer, field="ap", term=term, reverse=reverse)
+
+    def symmetric(case):
+        return estimate("radio_symmetric_main", area="act", weight="full",
+                        term="center", case=case)
+
+    def central(area, step, layer="y4"):
+        return estimate("radio_central_parts", area=area, sample="residual",
+                        component=step, layer=layer, term="aperture")
+
+    def marked(region, term):
+        return estimate("radio_marks_main", cols=("error", "se"), model="joint",
+                        validation=region, term=term, sample="residual", layer="y4")
+
+    def tracer_change():
+        # The redshift-matched and parent estimates share draws and training profiles.
+        low, high = "paired_A-E", "overlap_A-E"
+        a, b = [float(select("radio_populations_test", label=tag, family="union",
+                             **PRIMARY_GRID)["error"]) for tag in (low, high)]
+        def cov(i, j):
+            return float(select("radio_populations_cov", left=i, right=j)["covariance"])
+        sigma = (cov(low, low) + cov(high, high) - 2 * cov(low, high)) ** .5
+        return f"{1000*(b-a):.2f}", f"{1000*sigma:.2f}"
+
+    expected = {}
+    expected[1] = [matched(tag, "D_change") for tag in ("galaxy", "random", "residual")]
+    expected[1] += [scales(reverse=True), marked("joint", "X126")]
+    expected[3] = [matched("random", "all", digits=3), matched("random", "D_change"),
+                   matched("random", "A_change", reverse=True), matched("galaxy", "all")]
+    expected[3] += [matched(s, "D_change", k) for s in ("galaxy", "random")
+                    for k in ("disk", "annulus")]
+    expected[4] = [matched("random", "exchange", test=k) for k in ("main", "west", "east")]
+    expected[4] += [uniform("south", stage=k) for k in ("D_change", "A_change", "joint_change")]
+    expected[4] += [uniform(a, c) for a in ("south", "north") for c in ("main", "shifted")]
+    expected[4] += [uniform("strip", k) for k in ("paired_full", "paired_flux20")]
+    expected[5] = [scales(t) for t in ("ap_small_veto", "ap_large_veto", "aperture")]
+    expected[6] = [estimate("radio_scales_retained_main", case="separate", aperture=2.1,
+                            veto=2.1, sample=k) for k in ("expected_raw", "adjusted")]
+    keys = [("common", "raw"), ("common", "adjusted"), ("five", "raw"),
+            ("prior_overlap", "raw"), ("all", "raw")]
+    expected[6] += [estimate("radio_scales_retained_contrast", case=c, sample=s, width=6,
+                             shift=0, term="aperture") for c, s in keys]
+    expected[7] = [estimate("radio_count_galaxy", 1, sample="inside", kind="pooled",
+                            radius=2.1, region="D", term="delta", map="y4"),
+                   symmetric("original"), symmetric("galaxy_only"),
+                   estimate("radio_symmetric_parts", area="act", sample="random", cut="D",
+                            layer="y4", term="center", component="removed", reverse=True),
+                   symmetric("symmetric")]
+    expected[8] = [symmetric(k) for k in ("removed", "within", "composition")]
+    expected[8] += [estimate("radio_central_trace", 1, ("conditional", "cond_se"), area="act",
+                             sample=k, radius=10, obs="aperture", layer="y4")
+                    for k in ("galaxy", "random")]
+    expected[8] += [central(a, s) for a in ("act", "west_both") for s in ("C", "H")]
+    expected[10] = [marked(k, "X126") for k in ("middle_ra", "outer_ra")]
+    expected[10] += [marked("joint", k) for k in ("C", "H")]
+    expected[10] += [estimate("radio_transport_main", cols=("error", "error_se"),
+                              model="fine", validation="joint", sample="random",
+                              term="X126", layer="y4")]
+    expected[11] = [tracer_change()]
+    expected[12] = [scales(layer=k) for k in ("cib4", "triple")]
+    expected[12] += [central("act", k, "triple") for k in ("C", "H")]
+    expected[13] = [uniform("south", "split", "D_change"), uniform("north", "split", "joint_change")]
+    expected[15] = [estimate("radio_count_series", area="north", radius=2.1, region="D",
+                             rate=1, term=t, map="y4") for t in ("normalization", "excess")]
+    expected[15] += [estimate("radio_count_partition", 1, sample="snr12", case="O", part="all")]
+    expected[15] += [estimate("radio_rotation_main", 1, sample="ACT", variant="main",
+                              radius=2.1, case=k, stage="exchange", map="y4") for k in ("O", "B", "O-B")]
+    assert expected == prose_errors("radio_veto_paper")
+
+
+def test_weight_prose_errors():
+    def level(stat="change_local_c", area="joint", pop="difference", sample="full", field="y4"):
+        return estimate("lrg_parent_levels", area=area, pop=pop, sample=sample,
+                        field=field, stat=stat)
+
+    def matched(metric, contrast="A-R"):
+        return estimate("radio_completeness_levels", weights="comp", area="joint",
+                        radius=126, contrast=contrast, metric=metric)
+
+    def tail(metric, limit=0):
+        return estimate("radio_tail_effects", area="joint", radius=2.1, metric=metric,
+                        field="y4", limit=limit)
+
+    def align(dz="separated", case="all", xray=False):
+        if xray:
+            return estimate("lrg_xray_effects", 3, sample="outside", area="joint", pop="difference",
+                            radius="inner", dz=dz, case=case, stat="change", field="y4")
+        return estimate("lrg_alignment_effects", 3, area="joint", pop="difference",
+                        radius="inner", dz=dz, case=case, stat="change", field="y4")
+
+    expected = {}
+    expected[1] = [estimate("lrg_parent_test", sample="full", mode="catalogue", **PRIMARY_GRID),
+                   estimate("lrg_alignment_test", field="y4", dz="separated", **PRIMARY_GRID)]
+    expected[3] = [level(k) for k in ("unit", "local_c", "catalogue")]
+    expected[3] += [level(sample=k) for k in ("low", "high")]
+    expected[4] = [level(pop="LRG"), level(pop="random"), level("change_raw_c"),
+                   level("change_other"), level("large", pop="LRG")]
+    expected[4] += [level(s, a) for s in ("change_local_c", "change_catalogue") for a in ("NGC", "SGC")]
+    expected[5] = [estimate("lrg_boss_effects", area="all", sample=k, stat=v, field="y4")
+                   for k, v in (("all", "equal"), ("far", "cp"))]
+    expected[6] = [matched(k) for k in ("initial", "weighted", "change")]
+    expected[6] += [matched("change", "A"), tail("survive2"), tail("clip2")]
+    expected[7] = [estimate("radio_completeness_field", cols=("predicted", "predicted_se"),
+                            depth="all", area="joint", contrast=k, weights="comp", step="before",
+                            field="F21", layer="y4") for k in ("A-R", "E-R")]
+    expected[7] += [matched(k) for k in ("composition", "within_hit", "within_clear")]
+    expected[7] += [level(sample="radio_clear")]
+    expected[8] = [level(sample="clusters_kept"), align(case="no_public_spec"), align(case="one")]
+    expected[10] = [align(case="spec", xray=True), align("foreground"), align("background")]
+    expected[11] = [estimate("lrg_orbit_effects", 3, case="complete", nb=6, field="y4",
+                             order="sum", term=t) for t in ("radius", "angle")]
+    expected[13] = [estimate("lrg_amplitude_effects", 3, order=k, term="error_"+t,
+                             region="second_first", **PRIMARY_GRID)
+                    for k in ("separated", "compatible") for t in ("score", "continuous", "uncertainty")]
+    expected[14] = [estimate("tail_lensing_effects", 3, tag="lrg", cut="all", metric=k,
+                             field="MV_low", **PRIMARY_GRID) for k in ("direct", "d21", "d32", "curve")]
+    expected[14] += [estimate("tail_shape_effects", d, tag="act", cut="all", area="joint",
+                              field=k, metric="direct") for k, d in (("y4_21", 2), ("mv_low", 3))]
+    expected[15] = [estimate("tail_matched_increments", sample="cap", area="joint",
+                             field=k, metric=step, **PRIMARY_GRID)
+                    for k in ("y4_broad", "k_mv") for step in ("d21", "d32")]
+    expected[16] = [level(field=k) for k in ("cib4", "triple", "tsznull")]
+    expected[18] = [tail("three_curve", 5)]
+    expected[19] = [estimate("radio_completeness_test", contrast="A-R", metric="field", **PRIMARY_GRID)]
+    assert expected == prose_errors(CM)
