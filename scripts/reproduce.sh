@@ -2495,6 +2495,9 @@ reproduce_stage() {
         lrg_forecast)
             run_actx_module lrg_forecast
             ;;
+        lrg_forecast_figures)
+            run_actx_module lrg_forecast_figures
+            ;;
         width_figures)
             run_actx_module width_figures
             ;;
