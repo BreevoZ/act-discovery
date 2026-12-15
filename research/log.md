@@ -1596,3 +1596,7 @@ At fixed weighting the reference itself [shifts by 3.68 ± 0.24](../reports/radi
 ### Z145 · Independent sightlines at X-ray clusters and a revision of the completeness paper
 
 [Three failed tests](../reports/lrg_xray.md) with the outside-ACT cut. The separated y contribution is +0.108 [−0.030, 0.245] in 10⁻⁹. Code and plot f9cb96e, 8698cad, c16afcb. [Local 28-page revision](../reports/completeness_paper.pdf) a80e4e4 now includes Z143–145, twelve figures and eight checked tables. All three PDFs reproduced byte for byte. The 1,770 tests include the negative comparisons. Next [Z146](lrg_relative_plan.md) tests relative rather than absolute incidence and a prediction from random-event profiles.
+
+### Z146 · Fractional alignment changes and the excess over a central mean
+
+[Results](../reports/lrg_relative.md) 6de5d1a and plot 63ce1fe. Both redshift orders gain in excess per chance alignment but their gains cannot be distinguished. Contrasts of levels before and after weighting pass the nine-way test. A separate six-way test rejects a constant within-event profile prediction in front and for the sum. No such conclusion behind. Six files reproduced byte for byte, 1,774 tests passed. [Z147](lrg_orbit_plan.md) separates radial, cluster and directional terms.

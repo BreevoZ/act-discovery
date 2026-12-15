@@ -2,6 +2,8 @@
 
 **WSL recovery notice.** Read [host disk protection and bounded reproduction](research/storage.md) before launching batches. Use the existing project environment, live Windows guard and named stages here. The full offline driver and bulk downloads exceed current safe headroom.
 
+**Per chance alignment.** [Relative changes in the two redshift orders](reports/lrg_relative.md) differ by 5.35 [−3.26, 13.97] percentage points. Applying average central profiles to excess counts leaves 0.459 [0.175, 0.743] in 10⁻⁹ y unexplained.
+
 **A failed transfer to X-ray-selected systems.** Only the compatible-redshift probability change passed the four-way test around [eRASS1 clusters outside the ACT exclusion](reports/lrg_xray.md). Restoring ACT sightlines gives positive lower limits on all four changes in samples with shared directions.
 
 **Line-of-sight structure in the weighting response.** [ACT clusters at separated redshifts](reports/lrg_alignment.md) inside 2.1′ contribute 1.397 [0.974, 1.819] in 10⁻⁹ to the LRG less random change. The foreground term is larger. These are sightlines through microwave-selected objects.

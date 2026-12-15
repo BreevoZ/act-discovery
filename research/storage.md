@@ -587,3 +587,5 @@ For [Z121](../reports/radio_symmetric.md#reproduction) use radio_symmetric_sums,
 **01:08 UTC, 15 December 2026 · Z144.** D 96,426,409,984 B, C 118,213,890,048 B, project 84,162,932,736 B. Four compact alignment summaries, each smaller than 1.5 MB. Exact remeasurement, six tables, two plot formats, and 1,763 tests passed with a 192 MiB reservation. Reuse Z143 anchors and existing packed random masks. No ledger change.
 
 **15 December 2026, 01:18:47 UTC · Z145 and paper revision.** D 96,426,381,312 B, C 118,218,964,992 B. Workspace 84,169,973,760 B including 14,381,101,056 B other derived, 3,076,059,136 B compact, 4,411,392 B reports, 1,216,512 B temp. Both host feeds and direct probe checked before the paper verification. Three manuscripts and suite replay used a 160 MiB reservation. No new input downloads.
+
+**15 December 2026, 01:25:36 UTC · Z146.** Dual advancing feeds and independent meter verified 01:24 UTC. D 96,426,373,120 B, C 119,878,995,968 B. Workspace 84,171,665,408 B including 176,726,016 B results, 56,639,488 B figures, 1,216,512 B temp. A 112 MiB reservation covered the stage replay, consistency checks and tests. Only existing summaries read.

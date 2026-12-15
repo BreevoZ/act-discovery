@@ -1,0 +1,19 @@
+# Z147 · At fixed distance from the same ACT cluster, does the weighting response follow the mean around the circle?
+
+15 December 2026. [Z146](../reports/lrg_relative.md) shows that multiplying the excess number of weighted sightlines by the average field across the central 2.1′ underpredicts the measured signal for separated redshifts. Test whether the residual follows (i) distance from the centre, (ii) the distribution of systems at fixed radial bin or (iii) angle relative to each individual system. Galaxy and random labels, weight increments and redshifts always stay with the original site. The method extends [the earlier radio experiment](../reports/radio_rotation_method.md). Earlier radio data include some of the same galaxies and angles.
+
+## Constructing the prediction
+
+Use Z144 nearest ACT cluster sightlines within 2.1′. For all four gap classes, keep the 16 original angular offsets, spherical destinations, 16′ footprint, source and inpaint cuts, declination and latitude checks, and the compensated central maps. Use available earlier directions where coordinates agree. Verify selected original and rotated aperture values independently. A direction has no independent galaxy requirement. Require at least eight of 16 valid angles. Track probability and field changes excluded by this cut, keeping Z144 population denominators and weights throughout. Also show the subset with all angles valid and separate even and odd predictions.
+
+Let $F$ be the measured map value, $M$ the mean on that site's valid circle around its cluster. In each redshift order take $\mu(T)$ to be the equal-weight average of a mark $T$ on the included random events. Use $L(T)=\Delta Q_G(T)-\Delta Q_R(T)$ and $K(T)=L(T)-\mu(T)(\Delta P_G-\Delta P_R)$ on the included rows, re-estimating random means in each resample. Define $P$ by averaging random-site values of $M$ within six bins of equal area across the central disk separately in each order. Then
+
+$$K(F)=K(P)+K(M-P)+K(F-M).$$
+
+Here $K(P)$ follows the coarse radial distribution, $K(M-P)$ captures departures of individual systems from this radial prediction, including sub-bin structure, and $K(F-M)$ is sensitive to direction. Distinguish the corrected angular term from the raw angular change $L(F-M)$. The chosen centre is selected using microwave observations, and a true cluster profile can vary strongly in ellipticity, miscentring and amplitude. Rotation does not isolate a pressure component at the LRG redshift.
+
+## Tests and falsifications
+
+The primary test concerns events with normalized absolute redshift gap above 0.10. Sum separately centred components over the foreground and background orders. Compare the three pieces and their sum using a **single family of four simultaneous 95% limits** from paired sky blocks, 19,999 draws, seven grids and the primary 6° grid. A nonzero positive radial piece is predicted. Reject a radius-only description if either other piece excludes zero. A weak angular constraint does not imply symmetry. Keep nulls, including any missing denominators, with a 1% ceiling on dropped draws in each comparison.
+
+For interpretation show separate orders, compatible pairs, full circle support, alternating angles, the other three map projections, clipping, a spectroscopic check without PublicSpec and radio clearance. Try three and twelve radial bins and additionally splitting the six by ACT fixed-filter signal to noise at 6.0. Evaluate the latter as a diagnostic of how much the catalogue statistic absorbs in this same microwave sample. Use spatial deletions for descriptive errors. Reconcile the raw contributions with Z144 and the residual with Z146, check radial and directional injections and account exactly for unsupported positions. Use bounded [guarded jobs](storage.md) on existing data, saving compact site summaries and no sky images or reproduction copies.
