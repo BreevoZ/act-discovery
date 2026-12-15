@@ -1600,3 +1600,7 @@ At fixed weighting the reference itself [shifts by 3.68 ± 0.24](../reports/radi
 ### Z146 · Fractional alignment changes and the excess over a central mean
 
 [Results](../reports/lrg_relative.md) 6de5d1a and plot 63ce1fe. Both redshift orders gain in excess per chance alignment but their gains cannot be distinguished. Contrasts of levels before and after weighting pass the nine-way test. A separate six-way test rejects a constant within-event profile prediction in front and for the sum. No such conclusion behind. Six files reproduced byte for byte, 1,774 tests passed. [Z147](lrg_orbit_plan.md) separates radial, cluster and directional terms.
+
+### Z147 · Separate position angle from radial coverage
+
+[Findings](../reports/lrg_orbit.md) from 444,651 valid angles, 5c78e81, 5b3e7a7 and 44c82a3. At separated redshift K(P) = +0.302 [0.185, 0.420] in 10⁻⁹ y, compared with direction +0.012 [−0.061, 0.085]. Spectral follow-up is warranted by the negative direction term on the triple-constraint field. Compatible redshifts have a much larger residual after controlling for radius. Exact rebuild, matched checksums for nine outputs and 1,781 tests. Next [Z148](lrg_forecast_plan.md).
