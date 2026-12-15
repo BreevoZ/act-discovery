@@ -23,7 +23,7 @@ All results in this report are in **10⁻⁹** unless otherwise specified. D app
 
 Panel a compares the direct conditional response of the two surveys (points) with the forecast from the slope at zero (lines). Panel b compares two approximations at full strength. Panels c and d use cluster neighborhoods. Bars are 1.96 spatial errors.
 
-The small errors are not simply a result of negligible multiplicity. For example, in the northern disk the change in normalization contributes +5.51 ± 0.12 to the linear error. Extra counts above one contribute −5.49 ± 0.22. The cancellation is visible in the [series and decomposition table](../results/radio_count_series.csv). The first-order term for the union is exactly the sum for D and A. The measured union changes differ from that sum by −0.07 ± 0.11 south and −0.20 ± 0.23 north. Other scales need separate checks, including the northern disk at 1.2′ with an uncorrected error of +0.145 ± 0.064.
+The small errors are not simply a result of negligible multiplicity. For example, in the northern disk the change in normalization contributes +5.51 ± 0.12 to the linear error. Extra counts above one contribute −5.49 ± 0.23. The cancellation is visible in the [series and decomposition table](../results/radio_count_series.csv). The first-order term for the union is exactly the sum for D and A. The measured union changes differ from that sum by −0.07 ± 0.11 south and −0.20 ± 0.23 north. Other scales need separate checks, including the northern disk at 1.2′ with an uncorrected error of +0.145 ± 0.064.
 
 ## When the approximation fails
 
