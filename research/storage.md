@@ -599,3 +599,21 @@ For [Z121](../reports/radio_symmetric.md#reproduction) use radio_symmetric_sums,
 **15 December 2026, 03:16 UTC.** Z150 and Z151 plus the redshift sensitivity and illustrative field used existing survey files. The two new compact summaries were 3,008,312 and 432,506 bytes. Guarded source rebuilds compared in memory. The inventory after 1,808 tests recorded 84,189,855,744 allocated project bytes including repositories, previous replays, caches, temporary outputs and the project environment. Public ledger 48,998,857,007 B. No new data download or archive extraction. Windows D free 96,425,508,864 B. The 03:19 UTC independent probe and two advancing channels agreed.
 
 **03:24 UTC.** The paired CMASS validation produced a 75,570 B cell cache. Guarded accounting after input rebuild recorded 84,190,519,296 allocated project bytes and 96,425,508,864 B free on Windows D. Download ledger unchanged.
+
+**15 December 2026, 04:15:56 UTC · Presentation checks.** Both Windows streams advanced and agreed with the independent D query at 04:12 UTC. After the final builds and tests the [accounting script](../scripts/storage.py) measured D 96,424,964,096 B, C 118,810,189,824 B and 84,197,879,808 allocated project bytes. This was 7,360,512 B more than at 03:24 UTC. The totals include hidden and temporary files, tables, plots, Git objects, the environment, caches and replay trees. The cold archive on D was 21,911,591,851 B outside the checkout. The transfer ledger remained 48,998,857,007 B.
+
+| Project component | Allocated bytes |
+|---|---:|
+| Raw inputs including retained partial transfers | 47,375,376,384 |
+| Existing replays | 9,070,419,968 |
+| Other derived inputs | 14,381,101,056 |
+| Velocity data outside compact storage | 8,509,841,408 |
+| Compact storage | 3,087,642,624 |
+| Git | 260,333,568 |
+| Results | 178,302,976 |
+| Figures | 58,036,224 |
+| Reports | 5,672,960 |
+| Project temporary directory | 1,216,512 |
+| Remaining environment, caches, logs and source files | 1,269,936,128 |
+
+The largest reservation for the presentation build was 256 MiB. The [table-only verification](../reports/measurement_check.md) uses a 64 MiB reservation. A complete offline survey replay and bulk downloads remain outside the safe operating plan. Start new readers and verify them before future runs.
